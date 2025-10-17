@@ -1,0 +1,13 @@
+package capa_logica.entidadesJuego;
+
+import capa_logica.Observer;
+
+public interface EntidadJugador extends EntidadLogica {
+    public void moverJugador(float dx, float dy);
+    public PuntajeJugador getPuntaje();
+    public void agregarObserver(Observer o);
+    public void eliminarObserver(Observer o);
+    public void notificarObserver();
+    public void recibirOrdenPorTeclado(EntradaTeclado e);
+    public void recogerItem(PowerUp p);
+}
