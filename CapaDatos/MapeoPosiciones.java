@@ -2,6 +2,7 @@ package CapaDatos;
 import java.util.HashMap;
 import java.util.List;
 
+
 public class MapeoPosiciones {
     private HashMap<Long,List<EntidadJuego>> entidades;
     float tamañoCelda;
