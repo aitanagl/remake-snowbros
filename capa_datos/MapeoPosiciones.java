@@ -2,7 +2,7 @@ package capa_datos;
 import java.util.HashMap;
 import java.util.List;
 
-import capa_logica.entidadesJuego;
+import capa_logica.entidadesJuego.EntidadJuego;
 
 
 public class MapeoPosiciones {
