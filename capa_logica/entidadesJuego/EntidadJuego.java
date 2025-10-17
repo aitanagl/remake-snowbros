@@ -1,6 +1,5 @@
 package capa_logica.entidadesJuego;
 
-import capa_vista.Sprite;
 import java.awt.Rectangle;
 import java.util.List;
 

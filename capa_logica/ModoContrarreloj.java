@@ -1,0 +1,21 @@
+public class ModoContrarreloj extends ModoDeJuego{
+  protected float tiempoLimite;
+  protected float tiempoRestante;
+
+  ModoContrarreloj(){
+
+  }
+  
+  @Override
+  public boolean verificarFin() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'verificarFin'");
+  }
+
+  @Override
+  public void iniciar() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'iniciar'");
+  }
+  
+}
