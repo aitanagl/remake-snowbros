@@ -1,4 +1,6 @@
-package capa_logica;
+package capa_logica.entidadesJuego;
+
+import capa_logica.Observer;
 
 public interface EntidadLogica{
   public void actualizar();

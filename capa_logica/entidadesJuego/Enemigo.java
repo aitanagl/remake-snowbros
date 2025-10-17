@@ -1,4 +1,4 @@
-package capa_logica;
+package capa_logica.entidadesJuego;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -6,6 +6,6 @@ package capa_logica;
  */
 
 
-class Jugador {
-//TO-DO
+class Enemigo {
+
 }
