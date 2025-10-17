@@ -1,3 +1,5 @@
+package capa_logica;
+
 public abstract class GeneradorNivel{
   protected int nivelActual;
   protected ModoDeJuego modoJuego;

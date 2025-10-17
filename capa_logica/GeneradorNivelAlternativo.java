@@ -1,3 +1,5 @@
+package capa_logica;
+
 public class GeneradorNivelAlternativo extends GeneradorNivel {
 
   @Override

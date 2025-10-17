@@ -1,3 +1,5 @@
+package capa_logica;
+
 public class ModoSupervivencia extends ModoDeJuego{
   protected int puntajeObjetivo;
   protected int oleadaActual;

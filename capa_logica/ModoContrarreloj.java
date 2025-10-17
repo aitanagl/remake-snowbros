@@ -1,3 +1,5 @@
+package capa_logica;
+
 public class ModoContrarreloj extends ModoDeJuego{
   protected float tiempoLimite;
   protected float tiempoRestante;

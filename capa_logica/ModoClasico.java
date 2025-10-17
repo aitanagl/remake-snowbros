@@ -1,3 +1,5 @@
+package capa_logica;
+
 public class ModoClasico extends ModoDeJuego{
   public int enemigosRestantes;
 
