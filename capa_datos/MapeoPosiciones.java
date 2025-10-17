@@ -1,4 +1,5 @@
-package CapaDatos;
+package capa_datos;
+import capa_logica.EntidadJuego;
 import java.util.HashMap;
 import java.util.List;
 
@@ -9,7 +10,7 @@ public class MapeoPosiciones {
     int anchoGrilla;
     int altoGrilla;
     public MapeoPosiciones(int anchoMundo, int altoMundo, float sizeCelda){
-        entidades= new HashMap<>();
+        entidades= new HashMap<Long,List<EntidadJuego>>();
         tamañoCelda=sizeCelda;
         //cuantas celdas se puede dividir la pantalla segun su tamaño y tamaño de celdas asignado
         anchoGrilla=(int) Math.ceil(anchoMundo/tamañoCelda);

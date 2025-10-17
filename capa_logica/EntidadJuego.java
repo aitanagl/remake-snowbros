@@ -1,10 +1,12 @@
-import java.util.List;
-import java.util.Observer;
+package capa_logica;
+
+import capa_vista.Sprite;
 import java.awt.Rectangle;
+import java.util.List;
 public abstract class EntidadJuego implements EntidadLogica {
     protected float posX;
     protected float posY;
-    protected List<Sprites> sprites;
+    protected List<Sprite> sprites;
     protected Rectangle hitbox; 
     protected List<Observer> obs; 
     protected boolean activo;
@@ -24,10 +26,10 @@ public abstract class EntidadJuego implements EntidadLogica {
         this.posY = posY;
     }
 
-    public List<Sprites> getSprites() {
+    public List<Sprite> getSprites() {
         return sprites;
     }
-    public void setSprites(List<Sprites> sprites) {
+    public void setSprites(List<Sprite> sprites) {
         this.sprites = sprites;
     }
 
