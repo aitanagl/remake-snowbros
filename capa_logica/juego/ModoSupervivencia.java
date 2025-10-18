@@ -1,13 +1,10 @@
-package capa_logica;
+package capa_logica.juego;
 
-public class ModoClasico extends ModoDeJuego{
-  public int enemigosRestantes;
+public class ModoSupervivencia extends ModoDeJuego{
+  protected int puntajeObjetivo;
+  protected int oleadaActual;
+  // proctected SpawnManager spawnManager;
 
-
-  public ModoClasico(){
-
-  }
-  
   @Override
   public boolean verificarFin() {
     // TODO Auto-generated method stub

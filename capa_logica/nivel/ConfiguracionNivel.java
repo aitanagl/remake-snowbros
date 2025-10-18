@@ -1,4 +1,4 @@
-package capa_logica;
+package capa_logica.nivel;
 
 import java.time.Duration;
 

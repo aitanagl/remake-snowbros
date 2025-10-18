@@ -1,4 +1,6 @@
-package capa_logica;
+package capa_logica.juego;
+
+import java.awt.event.KeyEvent;
 
 public interface ControladorJuego {
 
