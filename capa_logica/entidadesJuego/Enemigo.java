@@ -75,43 +75,11 @@ public class Enemigo extends Personaje {
  
         posY += 2; 
     }
-   
-    public void colisionarCon(EntidadJuego entidad){
-        
-    }
-
-    public void colisionarConPlataforma(Plataforma plataforma){
-
-    }
-
-    public void colisionarConJugador(Jugador jugador){
-
-    }
-
-    public void colisionarConEnemigo(Enemigo otroEnemigo){
-
-    } 
-
-    public void colisionarConProyectil(Proyectil proyectil){
-
-    }
 
     public void atacarJugador(Jugador jugador) {
         jugador.recibirDanio(1);
     }
     
-
-        posY += 2; // Velocidad de caída
-    }    
-    /**
-     * Ataca al jugador (solo en estado normal)
-     */
-    public void atacarJugador(Jugador j) {
-        // Lógica para dañar al jugador
-        j.recibirDanio(1);
-    }
-    
-    // Getters y Setters
     public EstadoEnemigo getEstado() {
         return estado;
     }
