@@ -1,4 +1,6 @@
-package capa_logica;
+package capa_logica.juego;
+
+import capa_logica.nivel.GeneradorNivel;
 
 public abstract class ModoDeJuego {
 

@@ -20,7 +20,7 @@ public class MapeoPosiciones {
         anchoGrilla=(int) Math.ceil(anchoMundo/tamañoCelda);
         altoGrilla=(int) Math.ceil(altoMundo/tamañoCelda); 
     }
-    
+
     private Long hash(float posx, float posy){
         int x=(int) Math.floor(posx/tamañoCelda);
         int y= (int) Math.floor(posy/tamañoCelda);
@@ -83,7 +83,12 @@ public class MapeoPosiciones {
 
         return new ArrayList<>(resultado);
     }
-   
+   public void actualizarEntidad(){
+    //  TO-DO   
+   }
+   public void clear(){
+    entidades.clear();
+   }
     
 
 }

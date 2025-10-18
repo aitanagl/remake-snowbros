@@ -1,4 +1,6 @@
-package capa_logica;
+package capa_logica.juego;
+
+import java.awt.event.KeyEvent;
 
 public interface ControladorJuego {
 
@@ -7,5 +9,5 @@ public interface ControladorJuego {
     public void reaundar();
     public void finalizarPartida();
 
-    public teclaPresionada(KeyEvent keyevent);
+    public void teclaPresionada(KeyEvent keyevent);
 }

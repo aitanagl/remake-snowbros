@@ -1,4 +1,6 @@
-package capa_logica;
+package capa_logica.nivel;
+
+import capa_logica.juego.ModoDeJuego;
 
 public class GeneradorNivelAlternativo extends GeneradorNivel {
 
