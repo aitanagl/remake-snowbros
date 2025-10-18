@@ -105,48 +105,7 @@ public class Enemigo extends Personaje {
      */
     private void aplicarGravedad() {
         posY += 2; // Velocidad de caída
-    }
-    
-    /**
-     * Maneja la colisión del enemigo con otra entidad
-     */
-    @Override
-    public void colisionarCon(EntidadJuego e) {
-        if (e instanceof Plataforma) {
-            colisionarConPlataforma((Plataforma) e);
-        } else if (e instanceof Jugador) {
-            estado.interactuarConJugador(this, (Jugador) e);
-        } else if (e instanceof Enemigo) {
-            // Al chocar con otro enemigo, puede cambiar de estrategia
-            if (estrategiaCaminar instanceof CaminarNormalStrategy) {
-                ((CaminarNormalStrategy) estrategiaCaminar).cambiarDireccion();
-            }
-        }
-    }
-    
-    /**
-     * Maneja la colisión con una plataforma
-     */
-    private void colisionarConPlataforma(Plataforma plataforma) {
-        // Si está cayendo y colisiona con la plataforma
-        if (posY < plataforma.getPosY()) {
-            enSuelo = true;
-            plataformaActual = plataforma;
-            posY = plataforma.getPosY() - altura; // Ajustar posición sobre la plataforma
-        }
-        
-        // Notificar a la estrategia sobre la colisión con plataforma
-        if (estrategiaCaminar instanceof CaminarNormalStrategy) {
-            CaminarNormalStrategy estrategia = (CaminarNormalStrategy) estrategiaCaminar;
-            
-            // Si llega al borde de la plataforma, cambiar dirección
-            if (posX <= plataforma.getPosX() || 
-                posX >= plataforma.getPosX() + plataforma.getAncho()) {
-                estrategia.cambiarDireccion();
-            }
-        }
-    }
-    
+    }    
     /**
      * Ataca al jugador (solo en estado normal)
      */
