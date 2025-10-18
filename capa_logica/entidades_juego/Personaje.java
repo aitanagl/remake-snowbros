@@ -1,4 +1,4 @@
-package capa_logica.entidadesJuego;
+package capa_logica.entidades_juego;
 
 public abstract class Personaje extends EntidadJuego {
     private static final int VIDA_MINIMA = 0;

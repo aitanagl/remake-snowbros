@@ -1,4 +1,4 @@
-package capa_logica.entidadesJuego;
+package capa_logica.entidades_juego;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -6,6 +6,6 @@ package capa_logica.entidadesJuego;
  */
 
 
-class Proyectil {
-    //TO-DO
+class PowerUp {
+//TO-DO
 }

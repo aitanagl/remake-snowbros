@@ -1,4 +1,4 @@
-package capa_logica.entidadesJuego;
+package capa_logica.entidades_juego;
 
 import capa_logica.Observer;
 
