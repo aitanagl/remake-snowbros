@@ -5,57 +5,39 @@ package capa_logica.entidades_juego;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-public class Enemigo extends Personaje {
+public abstract class Enemigo extends Personaje {
     
-    private static final int VIDA_INICIAL = 1;
-    private static final float VELOCIDAD_INICIAL = 2.0f;
-    private static final int PUNTOS_AL_DERROTAR = 100;
+    private static int VIDA_INICIAL;
+    private static float VELOCIDAD_INICIAL;
+    private static int PUNTOS_AL_DERROTAR; //deberia depender del enemigo 
     
     private EstadoEnemigo estado;
     private int puntosAlCongelar;
     private int puntosAlEliminar;
     private int cantidadNieveActual;
+    //Falta implementar CaminarStrategy
+    //private CaminarStrategy estrategiaCaminar;
     
-    private CaminarStrategy estrategiaCaminar;
     
-    public Enemigo(float x, float y) {
-        this.posX = x;
-        this.posY = y;
-        this.vida = VIDA_INICIAL;
-        this.velocidadMovimiento = VELOCIDAD_INICIAL;
-        this.enSuelo = false;
-        this.estado = new EstadoNormal();
-        this.puntosAlCongelar = 50;
-        this.puntosAlEliminar = PUNTOS_AL_DERROTAR;
-        this.cantidadNieveActual = 0;
-        
-        this.estrategiaCaminar = new CaminarNormalStrategy();
-    }
     
-   
-    public Enemigo(float x, float y, CaminarStrategy estrategia) {
-        this(x, y);
-        this.estrategiaCaminar = estrategia;
-    }
-    
-    @Override
+   /*  @Override
     public void aceptarImpacto(Proyectil p) {
         estado.aceptarImpacto(p, this);
-    }
+    } */
     
     public void aumentarNieve() {
         cantidadNieveActual++;
     }
     
-    public void convertirEnBola() {
+    /* public void convertirEnBola() {
         estado.cambiarEstado(new EstadoBolaDeNieve(), this);
-    }
+    } */
     
     public void cambiarEstado(EstadoEnemigo nuevoEstado) {
         this.estado = nuevoEstado;
     }
     
-    public void setEstrategiaCaminar(CaminarStrategy estrategia) {
+   /*  public void setEstrategiaCaminar(CaminarStrategy estrategia) {
         this.estrategiaCaminar = estrategia;
     }
     
@@ -65,20 +47,17 @@ public class Enemigo extends Personaje {
         if (!enSuelo) {
             aplicarGravedad();
         }
-    }
+    } */
     
-    public void moverAutomaticamente(Jugador jugador) {
+    /* public void moverAutomaticamente(Jugador jugador) {
         estrategiaCaminar.ejecutar(this, jugador);
-    }
+    } */
     
     private void aplicarGravedad() {
- 
-        posY += 2; 
+        posY -= 2; 
     }
-
-    public void atacarJugador(Jugador jugador) {
-        jugador.recibirDanio(1);
-    }
+    //depende del enemigo
+    public  abstract void atacarJugador(Jugador jugador);
     
     public EstadoEnemigo getEstado() {
         return estado;
@@ -96,8 +75,8 @@ public class Enemigo extends Personaje {
         return cantidadNieveActual;
     }
     
-    public CaminarStrategy getEstrategiaCaminar() {
+   /*  public CaminarStrategy getEstrategiaCaminar() {
         return estrategiaCaminar;
-    }
+    } */
 }
 
