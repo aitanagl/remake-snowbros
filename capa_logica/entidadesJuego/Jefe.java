@@ -5,7 +5,7 @@ public abstract class Jefe extends Enemigo{
     protected static final float VELOCIDAD_JEFE = 1.5f;
     protected static final int PUNTOS_JEFE_BASE = 1000;
 
-    protected boolean modoEnfurecido;
+    //protected boolean modoEnfurecido;
     protected AttackStrategy estrategiaAtaque;
     protected int vidaMaxima;
 
@@ -26,7 +26,7 @@ public abstract class Jefe extends Enemigo{
 
     abstract public void aceptarImpacto(Proyectil p);
 
-    public boolean isModoEnfurecido() {
-        return modoEnfurecido;
-    }
+    //public boolean isModoEnfurecido() {
+    //    return modoEnfurecido;
+    //}
 }
