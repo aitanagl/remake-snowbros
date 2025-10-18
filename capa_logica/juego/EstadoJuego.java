@@ -8,8 +8,6 @@ package capa_logica.juego;
 
 public enum EstadoJuego {
     MENU_INICIAL,
-    MODO_SELECCIONADO,
-    CARGANDO_NIVEL,
     EN_CURSO,
     PAUSADO,
     NIVEL_COMPLETADO,

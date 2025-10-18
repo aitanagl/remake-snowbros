@@ -10,7 +10,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected int puntaje;
     protected Direccion direccionActual;
     protected float pos[];
-    protected Jugador instancia;
+    protected static Jugador instancia;
     protected CaminarStrategy estrategiaCaminar;
     protected SaltarStrategy estrategiaSaltar;
     protected DispararStrategy estrategiaDisparar;
@@ -29,8 +29,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public void disparar() {
 
     }
-    @Override
-    public void actualizar() {
+    public void actualizar(float deltaTime) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
@@ -108,5 +107,13 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public void colisionarCon(Proyectil p) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+    public static Jugador getInstancia(){
+        return instancia;
+    }
+    @Override
+    public void actualizar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 }

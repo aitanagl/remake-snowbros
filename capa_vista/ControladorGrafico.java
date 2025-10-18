@@ -8,4 +8,8 @@ public interface ControladorGrafico {
   public void dibujarFrame();
   public void limpiarPantalla();
   public void mostrarNivel(/*n:Nivel*/);
+
+    public void mostrar_pantalla_inicial();
+
+    public void mostrar_pantalla_nivel();
 }
