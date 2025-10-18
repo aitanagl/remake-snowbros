@@ -12,8 +12,8 @@ public interface ControladorJuego {
     public void finalizarPartida();
     public void cargarNivel(int numero); //lo delega a modo de juego
 
-    public float convertirLogicaAGrafica(float posLogica);
-    public float convertirGraficaALogica(float posGrafica);
+    float[] convertirLogicaAGrafica(float[] posLogica);
+    public float[] convertirGraficaALogica(float[] posGrafica);
     
     public void actualizar(float deltaTime); //deltaTime tiempre entre frames
     
@@ -27,4 +27,5 @@ public interface ControladorJuego {
     public int obtenerPuntuacion(); 
     public int obtenerNivelActual();
     public void teclaPresionada(int keycode);
+    
 }
