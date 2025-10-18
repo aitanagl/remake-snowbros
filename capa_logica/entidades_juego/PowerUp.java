@@ -6,6 +6,6 @@ package capa_logica.entidades_juego;
  */
 
 
-class PowerUp {
+public class PowerUp {
 //TO-DO
 }

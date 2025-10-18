@@ -9,8 +9,13 @@ public class Nivel {
     protected ColisionManager colisionManager;
     protected ConfiguracionNivel config;
     protected float[] puntoInicial;
-    public Nivel(int ancho, int alto,int cellSize){
+    protected int numeroNivel;
+    public Nivel(int ancho, int alto,int cellSize, int numero){
         mapeoEntidades=new MapeoPosiciones(ancho, alto, cellSize);
+        numeroNivel=numero;
+    }
+    public int getNumeroNivel(){
+        return numeroNivel;
     }
     public void agregarEntidad(EntidadJuego e){
         mapeoEntidades.agregarEntidad(e);
