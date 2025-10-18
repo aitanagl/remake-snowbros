@@ -1,9 +1,8 @@
 package capa_logica.nivel;
 
-import java.util.List;
-
 import capa_datos.MapeoPosiciones;
-import capa_logica.entidadesJuego.EntidadJuego;
+import capa_logica.entidades_juego.EntidadJuego;
+import java.util.List;
 
 public class Nivel {
     protected MapeoPosiciones mapeoEntidades;

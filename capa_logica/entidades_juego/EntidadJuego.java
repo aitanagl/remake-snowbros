@@ -2,7 +2,7 @@ package capa_logica.entidades_juego;
 
 import java.awt.Rectangle;
 import java.util.List;
-
+import capa_vista.Sprite;
 import capa_logica.Observer;
 public abstract class EntidadJuego implements EntidadLogica {
     protected float posX;
