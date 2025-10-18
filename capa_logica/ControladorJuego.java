@@ -7,5 +7,5 @@ public interface ControladorJuego {
     public void reaundar();
     public void finalizarPartida();
 
-    public teclaPresionada(KeyEvent keyevent);
+    public void teclaPresionada(int keycode);
 }

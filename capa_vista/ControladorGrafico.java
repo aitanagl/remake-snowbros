@@ -1,3 +1,5 @@
+package capa_vista;
+
 public interface ControladorGrafico {
   public void mostrarEntidad(/*e:EntidadJuego*/);
   public void ocultarEntidad(/*e:EntidadJuego*/);
