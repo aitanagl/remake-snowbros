@@ -6,6 +6,6 @@ package capa_logica.entidades_juego;
  */
 
 
-class Proyectil {
+public class Proyectil {
     //TO-DO
 }

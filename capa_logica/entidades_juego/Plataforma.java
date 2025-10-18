@@ -6,6 +6,6 @@ package capa_logica.entidades_juego;
  */
 
 
-class Plataforma {
+public class Plataforma {
 //TO-DO
 }

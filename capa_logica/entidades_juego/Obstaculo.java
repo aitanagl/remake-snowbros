@@ -6,6 +6,6 @@
 package capa_logica.entidades_juego;
 
 
-class Obstaculo {
+public class Obstaculo {
 //TO-DO
 }

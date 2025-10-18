@@ -6,6 +6,13 @@
 package capa_logica.juego;
 
 
-class EstadoJuego {
-
+public enum EstadoJuego {
+    MENU_INICIAL,
+    MODO_SELECCIONADO,
+    CARGANDO_NIVEL,
+    EN_CURSO,
+    PAUSADO,
+    NIVEL_COMPLETADO,
+    GAME_OVER,
+    VICTORIA
 }

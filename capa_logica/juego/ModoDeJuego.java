@@ -9,4 +9,5 @@ public abstract class ModoDeJuego {
 
   public abstract boolean verificarFin();
   public abstract void iniciar(/*n Nivel*/);
+  protected abstract void cargarNivel();
 }
