@@ -1,0 +1,30 @@
+package Juego;
+
+import java.util.List;
+
+import entidades_juego.Personaje.Enemigo.Enemigo;
+import entidades_juego.PowerUp.PowerUp;
+public interface ControladorJuego {
+
+    public void iniciarPartida();
+    public void pausar();
+    public void reaundar();
+    public void finalizarPartida();
+    public void cargarNivel(int numero); //lo delega a modo de juego
+
+    public float convertirLogicaAGrafica(float posLogica);
+    public float convertirGraficaALogica(float posGrafica);
+    
+    public void actualizar(float deltaTime); //deltaTime tiempre entre frames
+    
+    //getters utiles para la GUI, lo comentado sera util luego
+    public EstadoJuego obtenerEstadoJuego();
+    public float[] obtenerPosicionJugador();
+    public List<Enemigo> obtenerEnemigos();
+    //public List<Proyectiles> obtenerProyectiles();
+    public List<PowerUp> obtenerPowerUps();
+    public int obtenerVidasJugador();
+    public int obtenerPuntuacion(); 
+    public int obtenerNivelActual();
+    public void teclaPresionada(int keycode);
+}

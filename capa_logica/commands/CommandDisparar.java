@@ -1,5 +1,5 @@
 package capa_logica.commands;
-import capa_logica.entidades_juego.Jugador;
+import entidades_juego.Personaje.Jugador;
 
 public class CommandDisparar implements Command {
 //METODOS    

@@ -1,6 +1,6 @@
 package capa_logica.commands;
 import capa_logica.Direccion;
-import capa_logica.entidades_juego.Jugador;
+import entidades_juego.Personaje.Jugador;
 
 public class CommandCaminar implements Command {
 //ATRIBUTOS
