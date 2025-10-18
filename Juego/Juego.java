@@ -1,17 +1,19 @@
-package capa_logica.juego;
+package Juego;
 import capa_vista.ControladorGrafico;
+import entidades_juego.Personaje.Enemigo.Enemigo;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.awt.event.KeyEvent;
 
 import capa_logica.Direccion;
 import capa_logica.commands.*;
-import capa_logica.entidades_juego.Enemigo;
-import capa_logica.entidades_juego.Jugador;
-import capa_logica.entidades_juego.PowerUp;
-import capa_logica.entidades_juego.Proyectil;
+import entidades_juego.Personaje.Jugador;
+import entidades_juego.PowerUp.PowerUp;
+import entidades_juego.Personaje.Proyectil;
+import entidades_juego.Personaje.Enemigo.EstadoEnemigo;
 
 public class Juego implements ControladorJuego {
 //ATRIBUTOS
@@ -113,7 +115,7 @@ public class Juego implements ControladorJuego {
         Command comando = mapeoTeclasAceptadasYSusComandos.get(keycode);
 
         if(comando!=null) {
-            comando.execute(jugador jugador);
+            comando.execute(jugador);
         }
     }
 
@@ -195,7 +197,6 @@ public class Juego implements ControladorJuego {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'obtenerPuntuacion'");
     }
-
     @Override
     public int obtenerNivelActual() {
         // TODO Auto-generated method stub
