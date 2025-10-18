@@ -72,6 +72,7 @@ public class Enemigo extends Personaje {
     }
     
     private void aplicarGravedad() {
+ 
         posY += 2; 
     }
    
@@ -99,6 +100,18 @@ public class Enemigo extends Personaje {
         jugador.recibirDanio(1);
     }
     
+
+        posY += 2; // Velocidad de caída
+    }    
+    /**
+     * Ataca al jugador (solo en estado normal)
+     */
+    public void atacarJugador(Jugador j) {
+        // Lógica para dañar al jugador
+        j.recibirDanio(1);
+    }
+    
+    // Getters y Setters
     public EstadoEnemigo getEstado() {
         return estado;
     }
