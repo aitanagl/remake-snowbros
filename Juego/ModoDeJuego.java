@@ -1,6 +1,9 @@
 package Juego;
 
+import java.util.List;
+
 import Juego.nivel.GeneradorNivel;
+import entidades_juego.Personaje.Enemigo.Enemigo;
 
 public abstract class ModoDeJuego {
 

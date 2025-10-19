@@ -110,28 +110,24 @@ public class Jugador extends Personaje implements EntidadJugador  {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
-    @Override
-    public void recogerItem(Juego.PowerUp p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'recogerItem'");
-    }
-    @Override
-    public void colisionarCon(Juego.PowerUp p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-    @Override
-    public void colisionarCon(Juego.Plataforma p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-    @Override
-    public void colisionarCon(Juego.Obstaculo o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
+
     public static Jugador getInstancia() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getInstancia'");
+    }
+    @Override
+    public void actualizar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    }
+    @Override
+    public Object get_sprites() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
+    }
+    @Override
+    public int get_pos_x() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
     }
 }

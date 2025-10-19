@@ -1,6 +1,6 @@
 package Juego;
 
-import capa_logica.entidades_juego.Enemigo;
+import entidades_juego.Personaje.Enemigo.Enemigo;
 import java.util.List;
 
 public class ModoClasico extends ModoDeJuego{
@@ -22,8 +22,6 @@ public class ModoClasico extends ModoDeJuego{
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'iniciar'");
   }
-
-  
 
   @Override
   protected void cargarNivel(int i) {

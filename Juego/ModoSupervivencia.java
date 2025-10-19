@@ -1,7 +1,8 @@
 package Juego;
 
-import capa_logica.entidades_juego.Enemigo;
 import java.util.List;
+
+import entidades_juego.Personaje.Enemigo.Enemigo;
 
 public class ModoSupervivencia extends ModoDeJuego{
   protected int puntajeObjetivo;

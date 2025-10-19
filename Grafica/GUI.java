@@ -4,6 +4,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import Juego.ControladorJuego;
+import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 
 public class GUI implements ControladorVistas, ControladorGrafica{
@@ -40,7 +41,7 @@ public class GUI implements ControladorVistas, ControladorGrafica{
 
   public void mostrar_pantalla_menu(){
     pantalla.setContentPane(panelMenu);
-    refresh();
+    //refresh();
   }
 
   public void mostrar_pantalla_jugable(){
@@ -51,9 +52,9 @@ public class GUI implements ControladorVistas, ControladorGrafica{
     pantalla.setContentPane(panelRanking);
   }
 
-  public Observer registerGameElement(EntidadLogica entidad){
-    Observer observer = panelJugable.agregarElemento(entidad);
-    refresh();
+  public Observer registrar_entidad(EntidadLogica entidad_logica){
+    Observer observer = panelJugable.agregarElemento(entidad_logica);
+    //refresh();
     return observer;
   }
 
@@ -62,6 +63,57 @@ public class GUI implements ControladorVistas, ControladorGrafica{
   }
   public void accionarRanking(){
     mostrar_pantalla_ranking();
+  }
+
+  @Override
+  public void registrar_controlador_juego(ControladorJuego controlador_juego) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'registrar_controlador_juego'");
+  }
+
+
+
+  @Override
+  public void mostrar_pantalla_fin_juego() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'mostrar_pantalla_fin_juego'");
+  }
+
+
+  @Override
+  public Observer registrar_jugador(EntidadJugador entidad_jugador) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'registrar_jugador'");
+  }
+
+  @Override
+  public Observer registrar_silueta(EntidadLogica silueta) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'registrar_silueta'");
+  }
+
+  @Override
+  public void accionar_inicio_juego() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'accionar_inicio_juego'");
+  }
+
+  @Override
+  public void accionar_pantalla_puntajes() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'accionar_pantalla_puntajes'");
+  }
+
+  @Override
+  public void accionar_pantalla_modo_juego() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'accionar_pantalla_modo_juego'");
+  }
+
+  @Override
+  public void cambiar_modo_juego(int modo) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'cambiar_modo_juego'");
   }
   
 }

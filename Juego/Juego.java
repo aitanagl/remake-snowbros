@@ -177,7 +177,7 @@ public class Juego implements ControladorJuego {
     }
 
      private void cargarEntidadesDelModo() {
-        enemigos.addAll(modoJuego.obtenerEnemigosNivelActual());
+        enemigos.addAll(this.modoJuego.obtenerEnemigosNivelActual());
     }
 
     @Override
@@ -196,10 +196,5 @@ public class Juego implements ControladorJuego {
     public int obtenerPuntuacion() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'obtenerPuntuacion'");
-    }
-    @Override
-    public int obtenerNivelActual() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'obtenerNivelActual'");
     }
 }

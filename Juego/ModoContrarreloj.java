@@ -1,6 +1,6 @@
 package Juego;
 
-import capa_logica.entidades_juego.Enemigo;
+import entidades_juego.Personaje.Enemigo.Enemigo;
 import java.util.List;
 
 public class ModoContrarreloj extends ModoDeJuego{

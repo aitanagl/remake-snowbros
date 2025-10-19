@@ -28,7 +28,7 @@ public class ObserverGrafico extends JLabel implements Observer{
 	
 	protected void actualizar_posicion_tamano() {
 		int x = AdaptadorPosicionPixel.transformar_x(entidad_observada.get_pos_x());
-		int y = AdaptadorPosicionPixel.transformar_y(entidad_observada.get_pos_y());
+		int y = AdaptadorPosicionPixel.transformar_y(entidad_observada.get_pos_x());
 		int ancho = this.getIcon().getIconWidth();
 		int alto = this.getIcon().getIconHeight();
 		setBounds(x, y, ancho, alto);

@@ -25,11 +25,6 @@ public class Jefes extends Enemigo{
     }
 
     @Override
-    public void agregarObserver(Observer obs) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
     public void colisionarCon(Jugador j) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
@@ -71,15 +66,15 @@ public class Jefes extends Enemigo{
     }
 
     @Override
-    public void colisionarCon(Juego.Plataforma p) {
+    public Object get_sprites() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
     }
 
     @Override
-    public void colisionarCon(Juego.Obstaculo o) {
+    public int get_pos_x() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
     }
     
 }
