@@ -13,7 +13,7 @@ public class Launcher {
 			public void run() {
 				try {
 					ControladorGrafica controlador_grafica = new GUI();
-					Juego juego = new Juego(controlador_grafica);
+					Juego juego = new Juego();
 					controlador_grafica.registrar_controlador_juego(juego);
 					juego.configurar();
 				} catch (Exception e) {
