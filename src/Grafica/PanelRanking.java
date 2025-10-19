@@ -7,6 +7,8 @@ import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import Interfaces.ControladorVistas;
+
 public class PanelRanking  extends PanelVista{
     protected JPanel panelRanking;
     protected JButton botonInicio;

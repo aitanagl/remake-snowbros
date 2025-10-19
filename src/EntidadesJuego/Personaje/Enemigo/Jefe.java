@@ -1,21 +1,29 @@
-package src.entidades_juego.Personaje.Enemigo;
+package EntidadesJuego.Personaje.Enemigo;
 
-import src.Grafica.Observer;
-//import src.entidades_juego.Estructura.Obstaculo;
-import src.entidades_juego.Estructura.Plataforma;
-import src.entidades_juego.Personaje.Jugador;
-import src.entidades_juego.Personaje.Proyectil;
-import src.entidades_juego.PowerUp.PowerUp;
-import src.capa_logica.Direccion;
-import src.entidades_juego.Personaje.Proyectil;
-import src.entidades_juego.Personaje.Enemigo.Enemigo;
-import src.entidades_juego.Personaje.Enemigo.EstadoEnemigo;
+import CapaLogica.Direccion;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
+import Juego.EntidadJuego;
+import Observers.Observer;
 
-public abstract class Jefes extends Enemigo{
-
-    public Jefes(float x, float y, int vidaMaxima, float velocidad, EstadoEnemigo estado, int puntosCongelar, int umbral, int puntosMuerte, Direccion direccion){
-        super(x, y, vidaMaxima, velocidad, estado, puntosCongelar, umbral, puntosMuerte, direccion);
+/*    public Kamakichi/moghera(float x, float y, int vidaMaxima, float velocidad, EstadoEnemigo estado, int puntosCongelar, int umbral, int puntosMuerte, Direccion direccion){
+        this.posX = x;
+        this.posY = y;
+        //this.vida = vida;
+        this.velocidadMovimiento = velocidad;
+        this.estado = estado;
+        this.puntosAlEliminar = puntosMuerte;
+        this.puntosAlCongelar = puntosCongelar;
+        this.umbral = umbral;
+        this.cantidadNieveActual = 0;
+        //this.direccionActual = direccion;
     }
+ */
+
+public abstract class Jefe extends Enemigo{
 
     @Override
     public void atacarJugador(Jugador jugador) {
@@ -52,10 +60,10 @@ public abstract class Jefes extends Enemigo{
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    //@Override
-    //public void colisionarCon(Obstaculo o) {
-      //  throw new UnsupportedOperationException("Not supported yet.");
-    //}
+    @Override
+    public void colisionarCon(Obstaculo o) {
+      throw new UnsupportedOperationException("Not supported yet.");
+    }
 
     @Override
     public void colisionarCon(Proyectil p) {
@@ -74,15 +82,19 @@ public abstract class Jefes extends Enemigo{
     }
 
     @Override
-    public Object get_sprites() {
+    public Sprite get_sprites() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
     }
 
     @Override
-    public int get_pos_x() {
+    public float get_pos_x() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
+    }
+
+    public float get_pos_y(){
+        return 0;
     }
 
 }

@@ -4,13 +4,17 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 import EntidadesJuego.Personaje.Jugador;
+import Interfaces.ControladorGrafica;
+import Interfaces.ControladorVistas;
+import Interfaces.EntidadJugador;
+import Interfaces.EntidadLogica;
 
 import java.awt.event.KeyListener;
 import java.awt.event.KeyEvent;
 
 import Juego.ControladorJuego;
-import Juego.EntidadJugador;
-import Juego.EntidadLogica;
+import Observers.Observer;
+import Observers.ObserverMuerte;
 
 public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener{
   protected PanelRanking panelRanking;

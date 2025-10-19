@@ -1,68 +1,33 @@
 package EntidadesJuego.PowerUp;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+import Fabricas.Sprite;
+import Juego.EntidadJuego;
+import Observers.Observer;
 
+public class PowerUp extends EntidadJuego{
 
-import src.entidades_juego.Personaje.Jugador;
-import src.entidades_juego.Personaje.Proyectil;
-import src.entidades_juego.Personaje.Enemigo.Enemigo;
-import src.entidades_juego.PowerUp.PowerUp;
-//import src.entidades_juego.Estructura.Obstaculo;
+  @Override
+  public void actualizar() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+  }
 
-class Obstaculo extends Estructura {
-    public Obstaculo(float x, float y) {
-        super(x, y);
-        this.destructible = true;
-    }
+  @Override
+  public Sprite get_sprites() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
+  }
 
-    @Override
-    public void actualizar() {
-        
-    }
+  @Override
+  public void notificarObservers() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
+  }
 
-    @Override
-    public Object get_sprites() {
-        return sprites;
-    }
-
-    @Override
-    public int get_pos_x() {
-        return get_pos_x();
-    }
-    @Override
-    public int get_pos_y() {
-        return get_pos_y();
-    }
-
-    @Override
-    public void colisionarCon(Jugador j) {
-    }
-
-    @Override
-    public void colisionarCon(Enemigo e) {
-    }
-
-    @Override
-    public void colisionarCon(PowerUp p) {
-    }
-
-    @Override
-    public void colisionarCon(Plataforma p) {
-    }
-
-    @Override
-    public void colisionarCon(Obstaculo o) {
-    }
-
-    @Override
-    public void colisionarCon(Proyectil p) {
-    }
-
-    @Override
-    public void colisionarCon(src.Juego.Obstaculo o) {
-    }
-
+  @Override
+  public void agregarObserver(Observer obs) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
+  }
+  
 }

@@ -5,9 +5,12 @@ import java.util.List;
 
 import javax.swing.Timer;
 
+import Interfaces.ControladorVistas;
+import Interfaces.EntidadJugador;
+import Interfaces.EntidadLogica;
 import Juego.ControladorJuego;
-import Juego.EntidadJugador;
-import Juego.EntidadLogica;
+import Observers.Observer;
+import Observers.ObserverGrafico;
 
 public class PanelJugable extends PanelVista {
   

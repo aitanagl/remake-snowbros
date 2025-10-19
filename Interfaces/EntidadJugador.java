@@ -1,8 +1,7 @@
-package Juego;
+package Interfaces;
 
 import EntidadesJuego.PowerUp.PowerUp;
-import Grafica.Observer;
-
+import Observers.Observer;
 public interface EntidadJugador extends EntidadLogica {
     public void moverJugador(float dx, float dy);
     public int getPuntaje();

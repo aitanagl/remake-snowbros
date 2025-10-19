@@ -1,48 +1,33 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Jugador;
 //import src.capa_logica.Direccion;
 //import src.entidades_juego.Estructura.Plataforma;
 //import src.entidades_juego.Personaje.Jugador;
 //import src.entidades_juego.Personaje.Personaje;
 //import src.entidades_juego.Personaje.Proyectil;
 import EntidadesJuego.Personaje.Personaje;
+import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+import Juego.EntidadJuego;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-public abstract class Enemigo extends Personaje {
+public abstract class Enemigo extends EntidadJuego {
     
     protected EstadoEnemigo estado;
     protected int puntosAlEliminar;
     protected int cantidadNieveActual;
     protected int puntosAlCongelar;
     protected int umbral;
+    protected float velocidadMovimiento;
     //protected List<ObservadorMuerteEnemigo> obsMuerte;
     
     //protected Direccion direccionActual;
-    
-    public Enemigo(float x, float y, int vida, float velocidad, EstadoEnemigo estado, int puntosCongelar, int umbral, int puntosMuerte) {
-        this.posX = x;
-        this.posY = y;
-        //this.vida = vida;
-        this.enSuelo = false;
-        this.velocidadMovimiento = velocidad;
-        this.estado = estado;
-        this.puntosAlEliminar = puntosMuerte;
-        this.puntosAlCongelar = puntosCongelar;
-        this.umbral = umbral;
-        this.cantidadNieveActual = 0;
-        //this.direccionActual = direccion;
-    }
-/* deberia depender del enemigo en particular: cada uno tiene vida, velocidad y puntaje distintos
-    private static int VIDA_INICIAL;
-    private static float VELOCIDAD_INICIAL;
-    private static int PUNTOS_AL_DERROTAR;
-*/
-    
     //Falta implementar CaminarStrategy
     //private CaminarStrategy estrategiaCaminar;
     
@@ -122,16 +107,41 @@ public abstract class Enemigo extends Personaje {
     //    posY += 2; 
     //}
 
-    //abstract public void colisionarConPlataforma(Plataforma plataforma);
+    abstract public void colisionarConPlataforma(Plataforma plataforma);
 
-    //abstract public void colisionarConJugador(Jugador jugador);
+    abstract public void colisionarConJugador(Jugador jugador);
 
     abstract public void colisionarConEnemigo(Enemigo otroEnemigo);
 
     abstract public void colisionarConProyectil(Proyectil proyectil);
     
     //depende del enemigo
-    //public  abstract void atacarJugador(Jugador jugador);
+    public  abstract void atacarJugador(Jugador jugador);
+
+    public void colisionarCon(Proyectil p) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
+    public void colisionarCon(Plataforma p) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
+    public void colisionarCon(PowerUp p) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
+    public void colisionarCon(Enemigo e) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
+    public void colisionarCon(Jugador j) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
     
    /*  public CaminarStrategy getEstrategiaCaminar() {
         return estrategiaCaminar;

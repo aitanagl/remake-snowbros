@@ -6,9 +6,9 @@ import java.util.Map;
 
 import CapaLogica.Direccion;
 import CapaLogica.Commands.*;
-import Grafica.ControladorGrafica;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.Proyectil;
+import Interfaces.ControladorGrafica;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Enemigo.EstadoEnemigo;
 import EntidadesJuego.PowerUp.PowerUp;
