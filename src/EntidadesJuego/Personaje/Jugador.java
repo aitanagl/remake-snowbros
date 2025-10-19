@@ -2,11 +2,13 @@ package EntidadesJuego.Personaje;
 
 import Fabricas.Sprite;
 import Grafica.Observer;
+import Grafica.ObserverMuerte;
 import Juego.EntidadJugador;
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+import java.util.LinkedList;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje implements EntidadJugador  {
@@ -20,6 +22,9 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected SaltarStrategy estrategiaSaltar;
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
+
+    protected LinkedList<ObserverMuerte> observadoresMuerte;
+
 
     public Jugador() { //privado porque jugador es un singleton
         this.vidas = 3;
@@ -118,6 +123,14 @@ public class Jugador extends Personaje implements EntidadJugador  {
         this.estrategiaCaer = estrategiaCaer;
     }
 
+    public void agregarObserverMuerte(ObserverMuerte obsmuerte) {
+        observadoresMuerte.add(obsmuerte);
+    }
+
+    public void eliminarObserverMuerte(ObserverMuerte obsmuerte) {
+        observadoresMuerte.remove(obsmuerte);
+    }
+
 //Metodos
 
     public void caminar(Direccion direccion) {
@@ -143,7 +156,9 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
     private void morir() {
-        //TODO
+        for(ObserverMuerte obsmuerte : observadoresMuerte) {
+            obsmuerte.muereJugador(this);
+        }
     }
 
     public void actualizar(float deltaTime) {
