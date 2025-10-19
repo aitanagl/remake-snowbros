@@ -5,12 +5,6 @@ import java.util.List;
 
 import Fabricas.Sprite;
 import Grafica.Observer;
-import entidades_juego.Estructura.Obstaculo;
-import entidades_juego.Estructura.Plataforma;
-import entidades_juego.Personaje.Jugador;
-import entidades_juego.Personaje.Proyectil;
-import entidades_juego.Personaje.Enemigo.Enemigo;
-import entidades_juego.PowerUp.PowerUp;
 
 public abstract class EntidadJuego implements EntidadLogica {
     protected float posX;
@@ -68,10 +62,13 @@ public abstract class EntidadJuego implements EntidadLogica {
     public abstract void notificarObservers();
     public abstract void agregarObserver(Observer obs);
 
+/*  todavia no nos preocupamos por colisiones..
+
     public abstract void colisionarCon(Jugador j);
     public abstract void colisionarCon(Enemigo e);
     public abstract void colisionarCon(PowerUp p);
     public abstract void colisionarCon(Plataforma p);
     public abstract void colisionarCon(Obstaculo o);
     public abstract void colisionarCon(Proyectil p);
+*/
 }

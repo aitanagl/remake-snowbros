@@ -3,11 +3,15 @@ package Grafica;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyListener;
+import java.awt.event.KeyEvent;
+
 import Juego.ControladorJuego;
 import Juego.EntidadJugador;
 import Juego.EntidadLogica;
 
-public class GUI implements ControladorVistas, ControladorGrafica{
+public class GUI implements ControladorVistas, ControladorGrafica, KeyListener{
   protected PanelRanking panelRanking;
   protected PanelJugable panelJugable;
   protected JPanel panelPruebas;
@@ -115,5 +119,20 @@ public class GUI implements ControladorVistas, ControladorGrafica{
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'cambiar_modo_juego'");
   }
-  
+
+//Implementacion de KeyListener
+  @Override
+  public void keyPressed(KeyEvent keyevent) {
+    controladorJuego.teclaPresionada(keyevent.getKeyCode());
+  }
+
+  @Override
+  public void keyTyped(KeyEvent keyevent) {
+    //TO DO?
+  }
+
+  @Override
+  public void keyReleased(KeyEvent keyevent) {
+    //TO DO
+  }
 }
