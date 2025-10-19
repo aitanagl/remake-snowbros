@@ -17,7 +17,7 @@ public abstract class PanelVista extends JPanel {
 
     	protected void agregar_imagen_fondo(String ruta) {
 		imagen_fondo = new JLabel();
-		ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("Assets/Sprites/pantalla_inicio.jpg"));
+		ImageIcon icono_imagen = new ImageIcon(ruta);
 		Image imagen_escalada = icono_imagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
 		Icon icono_imagen_escalado = new ImageIcon(imagen_escalada);
 		imagen_fondo.setIcon(icono_imagen_escalado);

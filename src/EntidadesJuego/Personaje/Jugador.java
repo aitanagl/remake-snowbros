@@ -1,9 +1,14 @@
 package EntidadesJuego.Personaje;
 
+import Fabricas.Sprite;
 import Grafica.Observer;
 import Juego.EntidadJugador;
+import Juego.PuntajeJugador;
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
+import EntidadesJuego.Estructura.Obstaculo;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 
@@ -136,11 +141,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
     @Override
-    public void actualizar() {
-        //TODO
-    }
-
-    @Override
     public void moverJugador(float dx, float dy) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'moverJugador'");
@@ -231,6 +231,30 @@ public class Jugador extends Personaje implements EntidadJugador  {
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
 
+<<<<<<< HEAD:src/EntidadesJuego/Personaje/Jugador.java
 */
 
+=======
+    public static Jugador getInstancia() {
+        if (instancia == null) {
+            instancia = new Jugador();
+        }
+        return instancia;
+    }
+    @Override
+    public void actualizar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    }
+    @Override
+    public Sprite get_sprites() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
+    }
+    @Override
+    public float get_pos_x() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
+    }
+>>>>>>> 3615a02a1eb5005d7eea72cfd596956d539b406d:src/entidades_juego/Personaje/Jugador.java
 }

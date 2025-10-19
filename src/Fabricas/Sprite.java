@@ -1,9 +1,13 @@
 package Fabricas;
 
 public class Sprite {
-    //  TO-DO
+    protected String ruta;
 
+
+    public Sprite(String path){
+        ruta = path;
+    }
     public String get_ruta_imagen_actual(){
-        return null;
+        return ruta;
     }
 }

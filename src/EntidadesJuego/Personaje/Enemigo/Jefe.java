@@ -1,6 +1,7 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import Grafica.Observer;
+import Fabricas.Sprite;
 
 public class Jefe extends Enemigo{
 
@@ -21,7 +22,7 @@ public class Jefe extends Enemigo{
     }
 
     @Override
-    public Object get_sprites() {
+    public Sprite get_sprites() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
     }
