@@ -25,29 +25,26 @@ public class ModoContrarreloj extends ModoDeJuego{
   }
 
   @Override
-  protected void cargarNivel(int i) {
+  public void cargarNivel(int i) {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'cargarNivel'");
   }
 
   @Override
-  protected float[] obtenerPosicionInicial() {
+  public float[] obtenerPosicionInicial() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'obtenerPosicionInicial'");
   }
 
   @Override
-  protected List<Enemigo> obtenerEnemigosNivelActual() {
+  public List<Enemigo> obtenerEnemigosNivelActual() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'obtenerEnemigosNivelActual'");
   }
 
   @Override
-  protected int getNumeroNivelActual() {
+  public int getNumeroNivelActual() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'getNumeroNivelActual'");
   }
-
- 
-  
 }

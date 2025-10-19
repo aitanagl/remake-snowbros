@@ -102,13 +102,6 @@ public abstract class Enemigo extends EntidadJuego {
     //private void aplicarGravedad() {
     //    posY += 2; 
     //}
-
-    abstract public void colisionarConPlataforma(Plataforma plataforma);
-    abstract public void colisionarConPlataforma(Plataforma plataforma);
-
-    abstract public void colisionarConJugador(Jugador jugador);
-    abstract public void colisionarConJugador(Jugador jugador);
-
     abstract public void colisionarConEnemigo(Enemigo otroEnemigo);
 
     abstract public void colisionarConProyectil(Proyectil proyectil);
