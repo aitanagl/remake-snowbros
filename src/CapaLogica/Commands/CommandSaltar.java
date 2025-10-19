@@ -1,5 +1,5 @@
-package CapaLogica.commands;
-import EntidadesJuego.Personaje.Jugador;
+package CapaLogica.Commands;
+import EntidadesJuego.Personaje.*;
 
 public class CommandSaltar implements Command {
 //METODOS    

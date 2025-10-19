@@ -20,7 +20,17 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
 
-    protected Runnable hiloSaltar;
+    private Jugador() { //privado porque jugador es un singleton
+        this.vidas = 3;
+        this.fuerza = 10;
+        this.puntaje = 0;
+        this.pos = new float[2];
+        this.direccionActual = Direccion.DERECHA;
+        this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
+        this.estrategiaSaltar = new SaltarNormalStrategy();
+        this.estrategiaDisparar = new DispararNormalStrategy();
+        this.estrategiaCaer = new CaerNormalStrategy();
+    }
 
 //METODOS
 
@@ -96,6 +106,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
 
     public void caminar(Direccion direccion) {
         estrategiaCaminar.ejecutar(this, direccion);
+        
     }
 
     public void saltar() {
@@ -186,6 +197,9 @@ public class Jugador extends Personaje implements EntidadJugador  {
         throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
     }
 
+
+
+
     /*
     todavia colisiones no
     
@@ -216,5 +230,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
+
 */
+
 }

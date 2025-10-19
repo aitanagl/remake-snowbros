@@ -1,4 +1,4 @@
-package CapaLogica.commands;
+package CapaLogica.Commands;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Jugador;
 

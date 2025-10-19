@@ -1,4 +1,4 @@
-package CapaLogica.commands;
+package CapaLogica.Commands;
 import EntidadesJuego.Personaje.Jugador;
 
 public interface Command {

@@ -1,4 +1,5 @@
-package CapaLogica.commands;
+package CapaLogica.Commands;
+
 import EntidadesJuego.Personaje.Jugador;
 
 public class CommandCaer implements Command {

@@ -77,7 +77,7 @@ public abstract class Personaje extends EntidadJuego {
     
     public void saltar() {
     if (enSuelo) {  // Solo si ESTÁ en el suelo
-        posY-- ;  // mover hacia arriba
+        posY++ ;  // mover hacia arriba
         enSuelo = false;    // Ya no está en el suelo
         }
     }

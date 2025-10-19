@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import CapaLogica.Direccion;
-import CapaLogica.commands.*;
+import CapaLogica.Commands.*;
 import CapaVista.ControladorGrafico;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.Proyectil;

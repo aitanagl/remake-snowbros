@@ -28,8 +28,9 @@ public class EnemigoBola extends Proyectil {
         enemigo.morir();
     }
 
+    /*
     public void impactarParedDestructible(ParedDestructible paredDestructible) {
         //TODO
     }
-
+    */
 }
