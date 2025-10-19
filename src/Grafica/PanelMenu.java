@@ -1,5 +1,6 @@
 package Grafica;
 
+import java.awt.Color;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -8,6 +9,7 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 
 public class PanelMenu extends PanelVista {
 	
@@ -25,21 +27,23 @@ public class PanelMenu extends PanelVista {
 	}
 	
 	protected void agregar_boton_iniciar() {
-		boton_iniciar = new JButton();
+		boton_iniciar = new JButton("Iniciar");
 		decorar_boton_iniciar();
 		registrar_oyente_boton_iniciar();
-		add(boton_iniciar);
+		this.add(boton_iniciar);
 	}
 	
 	protected void agregar_boton_puntaje() {
 		boton_puntajes = new JButton();
 		decorar_boton_puntajes();
 		registrar_oyente_boton_puntajes();
-		add(boton_puntajes);
+		this.add(boton_puntajes);
 	}
 	
 	protected void decorar_boton_iniciar() {
-		transparentar_boton(boton_iniciar);
+		//transparentar_boton(boton_iniciar);
+        boton_iniciar.setOpaque(true);
+        boton_iniciar.setBackground(Color.decode("#33bd53ff"));
 		boton_iniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
 	}
 	
@@ -50,14 +54,16 @@ public class PanelMenu extends PanelVista {
 	
 	protected void registrar_oyente_boton_iniciar() {
 		boton_iniciar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+            @Override
+            public void actionPerformed(ActionEvent e) {
 				controlador_vistas.accionar_inicio_juego();
-			}
-		});
+            }
+        });
 	}
 	
 	protected void registrar_oyente_boton_puntajes() {
 		boton_puntajes.addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent e) {
 				controlador_vistas.accionar_pantalla_puntajes();
 			}
