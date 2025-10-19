@@ -77,6 +77,12 @@ public abstract class Enemigo extends Personaje {
     public void cambiarEstado(EstadoEnemigo nuevoEstado) {
         this.estado = nuevoEstado;
     }
+
+    public void morir() {
+        //TODO
+        //MUERO CUANDO ME TRANSFORMO EN ENEMIGOBOLA, O CUANDO UNA
+        //ENEMIGOBOLA ME GOLPEA
+    }
     
    /*  public void setEstrategiaCaminar(CaminarStrategy estrategia) {
         this.estrategiaCaminar = estrategia;
