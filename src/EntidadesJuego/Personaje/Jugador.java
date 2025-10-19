@@ -26,16 +26,19 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected LinkedList<ObserverMuerte> observadoresMuerte;
 
 
-    public Jugador() { //privado porque jugador es un singleton
-        this.vidas = 3;
-        this.fuerza = 10;
-        this.puntaje = 0;
-        this.pos = new float[2];
-        this.direccionActual = Direccion.DERECHA;
-        this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
-        this.estrategiaSaltar = new SaltarNormalStrategy();
-        this.estrategiaDisparar = new DispararNormalStrategy();
-        this.estrategiaCaer = new CaerNormalStrategy();
+    public Jugador(float[] pos) { //privado porque jugador es un singleton
+        if(instancia==null){
+            this.vidas = 3;
+            this.fuerza = 10;
+            this.puntaje = 0;
+            this.pos = pos;
+            this.direccionActual = Direccion.DERECHA;
+            this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
+            this.estrategiaSaltar = new SaltarNormalStrategy();
+            this.estrategiaDisparar = new DispararNormalStrategy();
+            this.estrategiaCaer = new CaerNormalStrategy();
+        }
+       
     }
 
 //METODOS
@@ -87,8 +90,23 @@ public class Jugador extends Personaje implements EntidadJugador  {
         pos[1] = newPos;
     }
 
-    public static void setInstancia(Jugador instancia) {
-        Jugador.instancia = instancia;
+    public static void resetInstancia() {
+        Jugador.instancia =null;
+    }
+    // Método para obtener la instancia (Thread-safe)
+    public static synchronized Jugador getInstance(float[] pos) {
+        if(instancia == null) {
+            instancia = new Jugador(pos);
+        }
+        return instancia;
+    }
+    
+    // Sobrecarga sin parámetros (usa posición por defecto)
+    public static synchronized Jugador getInstance() {
+        if(instancia == null) {
+            instancia = new Jugador(new float[]{0, 0});
+        }
+        return instancia;
     }
 
     public CaminarStrategy getEstrategiaCaminar() {
@@ -207,10 +225,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
 
-    public static Jugador getInstancia() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getInstancia'");
-    }
+  
 
 
     /*
