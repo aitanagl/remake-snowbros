@@ -1,5 +1,10 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.Direccion;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Personaje;
+import EntidadesJuego.Proyectil.*;
 import EntidadesJuego.Personaje.Personaje;
 import EntidadesJuego.Proyectil.Proyectil;
 
@@ -10,19 +15,36 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public abstract class Enemigo extends Personaje {
     
-/* deberia depender del enemigo en particular: cada uno tiene vida, velocidad y puntaje distintos
-    private static int VIDA_INICIAL;
-    private static float VELOCIDAD_INICIAL;
-    private static int PUNTOS_AL_DERROTAR;
-*/
+    protected EstadoEnemigo estado;
+    protected int puntosAlEliminar;
+    protected int cantidadNieveActual;
+    protected int puntosAlCongelar;
+    protected int umbral;
+    //protected List<ObservadorMuerteEnemigo> obsMuerte;
     
-    private EstadoEnemigo estado;
-    private int puntosAlCongelar;
-    private int puntosAlEliminar;
-    private int cantidadNieveActual;
+    //protected Direccion direccionActual;
+    
+    public Enemigo(float x, float y, int vida, float velocidad, EstadoEnemigo estado, int puntosCongelar, int umbral, int puntosMuerte) {
+        this.posX = x;
+        this.posY = y;
+        this.vidas = vida;
+        this.enSuelo = false;
+        this.velocidadMovimiento = velocidad;
+        this.estado = estado;
+        this.puntosAlEliminar = puntosMuerte;
+        this.puntosAlCongelar = puntosCongelar;
+        this.umbral = umbral;
+        this.cantidadNieveActual = 0;
+    }
+    
     //Falta implementar CaminarStrategy
     //private CaminarStrategy estrategiaCaminar;
     
+    abstract public void aceptarImpacto(Proyectil p);
+    
+    abstract public void aumentarNieve();
+    
+    abstract public void convertirEnBola();
 
 //Getters y setters
 
@@ -58,13 +80,12 @@ public abstract class Enemigo extends Personaje {
         this.cantidadNieveActual = cantidadNieveActual;
     }
 
+    public float get_pos_y(){
+        return posY; 
+    }
+
 
 //Metodos
-    @Override
-    public void aceptarImpacto(Proyectil proyectil) {
-        proyectil.impactarEnemigo(this);
-    }
-    
     public void aumentarNieve(int fuerza) {
         cantidadNieveActual += fuerza;
         //si el jugador tomo una pocion azul, la bola de nieve aumenta mas nieve
@@ -84,26 +105,23 @@ public abstract class Enemigo extends Personaje {
         //ENEMIGOBOLA ME GOLPEA
     }
     
-   /*  public void setEstrategiaCaminar(CaminarStrategy estrategia) {
-        this.estrategiaCaminar = estrategia;
-    }
-    
     public void actualizar(float deltaTime) {
-        estado.manejarMovimiento(this);
-        
-        if (!enSuelo) {
-            aplicarGravedad();
-        }
-    } */
-    
-    /* public void moverAutomaticamente(Jugador jugador) {
-        estrategiaCaminar.ejecutar(this, jugador);
-    } */
-    
-    private void aplicarGravedad() {
-        posY -= 2; 
     }
+    
+    //private void aplicarGravedad() {
+    //    posY += 2; 
+    //}
 
+    abstract public void colisionarConPlataforma(Plataforma plataforma);
+
+    abstract public void colisionarConJugador(Jugador jugador);
+
+    abstract public void colisionarConEnemigo(Enemigo otroEnemigo);
+
+    abstract public void colisionarConProyectil(Proyectil proyectil);
+    
+    //depende del enemigo
+    public  abstract void atacarJugador(Jugador jugador);
     
    /*  public CaminarStrategy getEstrategiaCaminar() {
         return estrategiaCaminar;
