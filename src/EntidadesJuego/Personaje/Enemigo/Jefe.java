@@ -27,7 +27,7 @@ public class Jefe extends Enemigo{
     }
 
     @Override
-    public int get_pos_x() {
+    public float get_pos_x() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
     }

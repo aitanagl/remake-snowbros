@@ -43,7 +43,7 @@ public class MapeoPosiciones {
     }
 
     public void agregarEntidad(EntidadJuego e){
-        long key=hash(e.getPosX(),e.getPosY());
+        long key=hash(e.get_pos_x(),e.get_pos_y());
         if(!entidades.containsKey(key)){
             entidades.put(key,new ArrayList<>());
         }
@@ -51,7 +51,7 @@ public class MapeoPosiciones {
     }
 
     public void eliminarEntidad(EntidadJuego e){
-        long key= hash(e.getPosX(),e.getPosY());
+        long key= hash(e.get_pos_x(),e.get_pos_y());
         entidades.get(key).remove(e);
     }
 
