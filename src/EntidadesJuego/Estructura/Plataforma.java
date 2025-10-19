@@ -1,22 +1,24 @@
 package EntidadesJuego.Estructura;
 
 import java.util.List;
+import Fabricas.Sprite;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-import src.entidades_juego.Personaje.Jugador;
-import src.entidades_juego.Personaje.Proyectil;
-import src.entidades_juego.Personaje.Enemigo.Enemigo;
-import src.entidades_juego.PowerUp.PowerUp;
-import src.entidades_juego.Estructura.Plataforma;
-import src.entidades_juego.Estructura.Obstaculo;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Proyectil.*;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.*;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.Obstaculo;
 
 public class Plataforma extends Estructura{
-    public Plataforma(float x, float y) {
+    public Plataforma(float x, float y, List<Sprite> list) {
         super(x,y);
         solido=true;
+        this.sprites = list;
     }
     
     public void colisionarCon(Jugador j){
@@ -46,20 +48,15 @@ public class Plataforma extends Estructura{
     public void actualizar(){
 
     }
-    public Object get_sprites(){
-        return sprites;
+    public List<Sprite> get_sprites(){
+        return this.sprites;
     }
-    public int get_pos_x(){
-        return get_pos_x();
-    }
-
-    @Override
-    public int get_pos_y() {
-        return get_pos_y();
+    public float get_pos_x(){
+        return posX;
     }
 
     @Override
-    public void colisionarCon(src.Juego.Obstaculo o) {
+    public float get_pos_y() {
+        return posY;
     }
-
 }

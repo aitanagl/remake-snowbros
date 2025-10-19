@@ -24,12 +24,12 @@ public class Pared extends Estructura{
 
     @Override
     public float get_pos_x() {
-       return get_pos_x();
+       return posX;
     }
 
     @Override
     public float get_pos_y() {
-       return get_pos_y();
+       return posY;
     }
 
     @Override

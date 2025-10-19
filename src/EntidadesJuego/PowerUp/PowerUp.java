@@ -7,9 +7,9 @@ package EntidadesJuego.PowerUp;
 
 
 import EntidadesJuego.Personaje.Jugador;
-import src.entidades_juego.Personaje.Proyectil;
-import src.entidades_juego.Personaje.Enemigo.Enemigo;
-import src.entidades_juego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.*;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.*;
 //import src.entidades_juego.Estructura.Obstaculo;
 
 class Obstaculo extends Estructura {
@@ -29,7 +29,7 @@ class Obstaculo extends Estructura {
     }
 
     @Override
-    public int get_pos_x() {
+    public float get_pos_x() {
         return get_pos_x();
     }
     @Override
