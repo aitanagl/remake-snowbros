@@ -5,10 +5,10 @@ import java.awt.Rectangle;
 
 import Grafica.Observer;
 import Juego.EntidadJuego;
-import src.entidades_juego.Personaje.Jugador;
-import src.entidades_juego.Personaje.Proyectil;
-import src.entidades_juego.Personaje.Enemigo.Enemigo;
-import src.entidades_juego.PowerUp.PowerUp;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Proyectil.*;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.*;
 
 public abstract class Estructura extends EntidadJuego{
     protected boolean solido;

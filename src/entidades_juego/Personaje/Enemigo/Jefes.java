@@ -1,6 +1,6 @@
-package src.entidades_juego.Personaje.Enemigo;
+package entidades_juego.Personaje.Enemigo;
 
-import src.Grafica.Observer;
+import Grafica.Observer;
 //import src.entidades_juego.Estructura.Obstaculo;
 import src.entidades_juego.Estructura.Plataforma;
 import src.entidades_juego.Personaje.Jugador;
