@@ -27,93 +27,102 @@ public class GUI implements ControladorVistas, ControladorGrafica{
     pantalla.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     pantalla.setResizable(false);
     pantalla.setSize(ConstantesVistas.PANEL_ANCHO,ConstantesVistas.PANEL_ALTO);
-    pantalla.setLocationRelativeTo(panelJugable);
+    pantalla.setLocationRelativeTo(null);
     pantalla.setVisible(true);
     pantalla.setFocusable(true);
     mostrar_pantalla_menu();
   }
 
   protected void registrarOyentesVentana(){}
-  
-  public void registrarControladorJuego(ControladorJuego controladorJuego){
-    this.controladorJuego = controladorJuego;
-  }
 
   public void mostrar_pantalla_menu(){
     pantalla.setContentPane(panelMenu);
-    //refresh();
+    pantalla.revalidate();
+    pantalla.repaint();
   }
 
   public void mostrar_pantalla_jugable(){
     pantalla.setContentPane(panelJugable);
+    pantalla.revalidate();
+    pantalla.repaint();
+    panelJugable.requestFocusInWindow();
   }
 
   public void mostrar_pantalla_ranking(){
     pantalla.setContentPane(panelRanking);
-  }
-
-  public Observer registrar_entidad(EntidadLogica entidad_logica){
-    Observer observer = panelJugable.agregarElemento(entidad_logica);
-    //refresh();
-    return observer;
-  }
-
-  public void accionarJuego(){
-    mostrar_pantalla_jugable();
-  }
-  public void accionarRanking(){
-    mostrar_pantalla_ranking();
+    pantalla.revalidate();
+    pantalla.repaint();
   }
 
   @Override
   public void registrar_controlador_juego(ControladorJuego controlador_juego) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'registrar_controlador_juego'");
+    this.controladorJuego = controlador_juego;
+    panelJugable.registrarControladorJuego(controlador_juego);
+  }
+
+ public void mostrar_pantalla_fin_juego() {
+    // crear un panel de fin de juego o volver al menú
+    mostrar_pantalla_menu();
   }
 
 
-
-  @Override
-  public void mostrar_pantalla_fin_juego() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'mostrar_pantalla_fin_juego'");
+ @Override
+  public Observer registrar_entidad(EntidadLogica entidad_logica){
+    Observer obs= panelJugable.agregarElemento(entidad_logica);
+    pantalla.revalidate();
+    pantalla.repaint();
+    return obs;
   }
-
 
   @Override
   public Observer registrar_jugador(EntidadJugador entidad_jugador) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'registrar_jugador'");
+    Observer obs = panelJugable.agregarJugador(entidad_jugador);
+    pantalla.revalidate();
+    pantalla.repaint();
+    return obs;
   }
 
   @Override
   public Observer registrar_silueta(EntidadLogica silueta) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'registrar_silueta'");
+    Observer obs = panelJugable.agregarSilueta(silueta);
+    pantalla.revalidate();
+    pantalla.repaint();
+    return obs;
   }
 
+  // Métodos de ControladorVistas
   @Override
   public void accionar_inicio_juego() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'accionar_inicio_juego'");
+    if(controladorJuego != null) {
+      mostrar_pantalla_jugable();
+      controladorJuego.iniciarPartida();
+    }
   }
 
   @Override
   public void accionar_pantalla_puntajes() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'accionar_pantalla_puntajes'");
+    mostrar_pantalla_ranking();
   }
 
   @Override
   public void accionar_pantalla_modo_juego() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'accionar_pantalla_modo_juego'");
+    // Implementar si tienes un panel de selección de modo
+    System.out.println("Accionar pantalla modo de juego");
   }
 
   @Override
   public void cambiar_modo_juego(int modo) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'cambiar_modo_juego'");
+    // Implementar cambio de modo si es necesario
+    System.out.println("Cambiar modo de juego: " + modo);
+  }
+
+  // Métodos auxiliares (mantener compatibilidad con código anterior)
+  public void accionarJuego(){
+    accionar_inicio_juego();
+  }
+  
+  public void accionarRanking(){
+    accionar_pantalla_puntajes();
   }
   
 }

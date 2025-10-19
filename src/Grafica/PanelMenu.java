@@ -12,7 +12,6 @@ import javax.swing.JLabel;
 public class PanelMenu extends PanelVista {
 	
 	private static final long serialVersionUID = -3884090044789061650L;
-	private JLabel imagen_fondo;
 	private JButton boton_iniciar;
 	private JButton boton_puntajes;
 
@@ -20,19 +19,9 @@ public class PanelMenu extends PanelVista {
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregar_imagen_fondo();
+		agregar_imagen_fondo("Assets\\Sprites\\pantalla_inicio.jpg");
 		agregar_boton_iniciar();
 		agregar_boton_puntaje();
-	}
-	
-	protected void agregar_imagen_fondo() {
-		imagen_fondo = new JLabel();
-		ImageIcon icono_imagen = new ImageIcon(this.getClass().getResource("/imagenes/pantalla-inicial.png"));
-		Image imagen_escalada = icono_imagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
-		Icon icono_imagen_escalado = new ImageIcon(imagen_escalada);
-		imagen_fondo.setIcon(icono_imagen_escalado);
-		imagen_fondo.setBounds(0,0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
-		add(imagen_fondo);
 	}
 	
 	protected void agregar_boton_iniciar() {

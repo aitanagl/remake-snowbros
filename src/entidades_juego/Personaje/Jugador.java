@@ -22,7 +22,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
 
-    private Jugador() { //privado porque jugador es un singleton
+    public Jugador() { //privado porque jugador es un singleton
         this.vidas = 3;
         this.fuerza = 10;
         this.puntaje = 0;
@@ -149,7 +149,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
         throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
     }
     @Override
-    public int get_pos_x() {
+    public float get_pos_x() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
     }

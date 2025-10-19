@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.awt.event.KeyEvent;
 
+import src.Grafica.ControladorGrafica;
 import src.capa_logica.Direccion;
 import src.capa_logica.commands.*;
-import src.capa_vista.ControladorGrafico;
 import src.entidades_juego.Personaje.Jugador;
 import src.entidades_juego.Personaje.Proyectil;
 import src.entidades_juego.Personaje.Enemigo.Enemigo;
@@ -17,7 +17,7 @@ import src.entidades_juego.PowerUp.PowerUp;
 public class Juego implements ControladorJuego {
 //ATRIBUTOS
     protected ModoDeJuego modoJuego;
-    protected ControladorGrafico controladorGrafico;
+    protected ControladorGrafica controladorGrafica;
     protected Map<Integer, Command> mapeoTeclasAceptadasYSusComandos;
     protected EstadoJuego estado;
     protected Jugador jugador;
@@ -34,9 +34,9 @@ public class Juego implements ControladorJuego {
     private static final float ESCALA_Y = ALTO_GRAFICO / ALTO_LOGICO;    // 3.0
 
 //CONSTRUCTOR
-    public Juego() {
-        
-        jugador=new Jugador();
+    public Juego(ControladorGrafica contgrafica) {
+        controladorGrafica = contgrafica;
+        jugador= new Jugador();
         enemigos=new ArrayList<>();
         proyectiles=new ArrayList<>();
         powerUps= new ArrayList<>();
@@ -61,7 +61,7 @@ public class Juego implements ControladorJuego {
         powerUps.clear();
 
         cargarNivel(1);
-        controladorGrafico.mostrar_pantalla_nivel();
+        controladorGrafica.mostrar_pantalla_jugable();
         
 
         estado=EstadoJuego.EN_CURSO;
@@ -70,7 +70,7 @@ public class Juego implements ControladorJuego {
    
 
     public void configurar(){
-        controladorGrafico.mostrar_pantalla_inicial();
+        controladorGrafica.mostrar_pantalla_menu();
     }
     @Override
     public void actualizar(float deltaTime) {
@@ -128,8 +128,8 @@ public class Juego implements ControladorJuego {
 
         Jugador jugador= Jugador.getInstancia();
         float[] posInicial= modoJuego.obtenerPosicionInicial();
-        jugador.setPosX(posInicial[0]);
-        jugador.setPosY(posInicial[1]);
+        jugador.set_pos_x(posInicial[0]);
+        jugador.set_pos_y(posInicial[1]);
     }
 
     @Override
@@ -159,8 +159,8 @@ public class Juego implements ControladorJuego {
     public float[] obtenerPosicionJugador() {
         Jugador jugador=Jugador.getInstancia();
         float[] pos= new float[2];
-        pos[0]=jugador.getPosX();
-        pos[1]=jugador.getPosY();
+        pos[0]=jugador.get_pos_x();
+        pos[1]=jugador.get_pos_y();
         return pos;
         
     }
