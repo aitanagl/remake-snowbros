@@ -1,5 +1,6 @@
 package Juego;
 
+import java.io.IOException;
 import java.util.List;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -10,7 +11,7 @@ public interface ControladorJuego {
     public void pausar();
     public void reaundar();
     public void finalizarPartida();
-    public void cargarNivel(int numero); //lo delega a modo de juego
+    public void cargarNivel(int numero) throws IOException; //lo delega a modo de juego
 
     float[] convertirLogicaAGrafica(float[] posLogica);
     public float[] convertirGraficaALogica(float[] posGrafica);

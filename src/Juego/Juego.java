@@ -15,6 +15,7 @@ import EntidadesJuego.Personaje.Enemigo.EstadoEnemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 
 import java.awt.event.KeyEvent;
+import java.io.IOException;
 
 public class Juego implements ControladorJuego {
 //ATRIBUTOS
@@ -122,12 +123,13 @@ public class Juego implements ControladorJuego {
     }
 
     @Override
-    public void cargarNivel(int numero) {
+    public void cargarNivel(int numero) throws IOException {
         enemigos.clear();
         proyectiles.clear();
         powerUps.clear();
         
         nivelActual=modoJuego.cargarNivel(numero);
+
 
         Jugador jugador= Jugador.getInstance();
         float[] posInicial= modoJuego.obtenerPosicionInicial();
