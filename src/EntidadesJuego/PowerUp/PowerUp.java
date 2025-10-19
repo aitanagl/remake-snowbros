@@ -6,7 +6,7 @@ package EntidadesJuego.PowerUp;
  */
 
 
-import src.entidades_juego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Jugador;
 import src.entidades_juego.Personaje.Proyectil;
 import src.entidades_juego.Personaje.Enemigo.Enemigo;
 import src.entidades_juego.PowerUp.PowerUp;

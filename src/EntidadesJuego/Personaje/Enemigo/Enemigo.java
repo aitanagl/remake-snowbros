@@ -1,10 +1,10 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-//import src.capa_logica.Direccion;
-//import src.entidades_juego.Estructura.Plataforma;
-//import src.entidades_juego.Personaje.Jugador;
-//import src.entidades_juego.Personaje.Personaje;
-//import src.entidades_juego.Personaje.Proyectil;
+import CapaLogica.Direccion;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Personaje;
+import EntidadesJuego.Proyectil.*;
 import EntidadesJuego.Personaje.Personaje;
 import EntidadesJuego.Proyectil.Proyectil;
 
@@ -27,7 +27,7 @@ public abstract class Enemigo extends Personaje {
     public Enemigo(float x, float y, int vida, float velocidad, EstadoEnemigo estado, int puntosCongelar, int umbral, int puntosMuerte) {
         this.posX = x;
         this.posY = y;
-        //this.vida = vida;
+        this.vidas = vida;
         this.enSuelo = false;
         this.velocidadMovimiento = velocidad;
         this.estado = estado;
@@ -35,13 +35,7 @@ public abstract class Enemigo extends Personaje {
         this.puntosAlCongelar = puntosCongelar;
         this.umbral = umbral;
         this.cantidadNieveActual = 0;
-        //this.direccionActual = direccion;
     }
-/* deberia depender del enemigo en particular: cada uno tiene vida, velocidad y puntaje distintos
-    private static int VIDA_INICIAL;
-    private static float VELOCIDAD_INICIAL;
-    private static int PUNTOS_AL_DERROTAR;
-*/
     
     //Falta implementar CaminarStrategy
     //private CaminarStrategy estrategiaCaminar;
@@ -111,10 +105,6 @@ public abstract class Enemigo extends Personaje {
         //ENEMIGOBOLA ME GOLPEA
     }
     
-    //abstract public void setDireccionActual(Direccion direccion);
-
-    abstract public void cambiarDireccion();
-    
     public void actualizar(float deltaTime) {
     }
     
@@ -122,16 +112,16 @@ public abstract class Enemigo extends Personaje {
     //    posY += 2; 
     //}
 
-    //abstract public void colisionarConPlataforma(Plataforma plataforma);
+    abstract public void colisionarConPlataforma(Plataforma plataforma);
 
-    //abstract public void colisionarConJugador(Jugador jugador);
+    abstract public void colisionarConJugador(Jugador jugador);
 
     abstract public void colisionarConEnemigo(Enemigo otroEnemigo);
 
     abstract public void colisionarConProyectil(Proyectil proyectil);
     
     //depende del enemigo
-    //public  abstract void atacarJugador(Jugador jugador);
+    public  abstract void atacarJugador(Jugador jugador);
     
    /*  public CaminarStrategy getEstrategiaCaminar() {
         return estrategiaCaminar;
