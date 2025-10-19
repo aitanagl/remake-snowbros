@@ -8,7 +8,7 @@ public class FabricaSprites {
     }
 
     public Sprite crearJugador() {
-        String rutaCompleta = rutaACarpeta + "/Assests/Sprites/Nick/";
+        String rutaCompleta = rutaACarpeta + "/Assests/Sprites/Jugador/";
         return new Sprite(rutaCompleta);
     }
 
