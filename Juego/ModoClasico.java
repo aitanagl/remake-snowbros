@@ -1,7 +1,8 @@
 package Juego;
 
-import entidades_juego.Personaje.Enemigo.Enemigo;
 import java.util.List;
+
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public class ModoClasico extends ModoDeJuego{
   public int enemigosRestantes;

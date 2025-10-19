@@ -1,19 +1,19 @@
 package Juego;
-import capa_vista.ControladorGrafico;
-import entidades_juego.Personaje.Enemigo.Enemigo;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.awt.event.KeyEvent;
 
-import capa_logica.Direccion;
-import capa_logica.commands.*;
-import entidades_juego.Personaje.Jugador;
-import entidades_juego.PowerUp.PowerUp;
-import entidades_juego.Personaje.Proyectil;
-import entidades_juego.Personaje.Enemigo.EstadoEnemigo;
+import CapaLogica.Direccion;
+import CapaLogica.commands.*;
+import CapaVista.ControladorGrafico;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Proyectil.Proyectil;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Enemigo.EstadoEnemigo;
+import EntidadesJuego.PowerUp.PowerUp;
+
+import java.awt.event.KeyEvent;
 
 public class Juego implements ControladorJuego {
 //ATRIBUTOS

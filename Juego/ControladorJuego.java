@@ -2,8 +2,8 @@ package Juego;
 
 import java.util.List;
 
-import entidades_juego.Personaje.Enemigo.Enemigo;
-import entidades_juego.PowerUp.PowerUp;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.PowerUp;
 public interface ControladorJuego {
 
     public void iniciarPartida();

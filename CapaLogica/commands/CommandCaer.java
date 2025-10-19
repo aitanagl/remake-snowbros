@@ -1,0 +1,13 @@
+package CapaLogica.commands;
+import EntidadesJuego.Personaje.Jugador;
+
+public class CommandCaer implements Command {
+//METODOS    
+    public CommandCaer() {
+    }
+
+    @Override
+    public void execute(Jugador jugador) {
+        jugador.caer();
+    }
+}
