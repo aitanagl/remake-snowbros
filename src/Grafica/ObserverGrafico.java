@@ -22,7 +22,7 @@ public class ObserverGrafico extends JLabel implements Observer{
 	
 	protected void actualizar_imagen() {
 		String ruta_imagen = entidad_observada.get_sprites().get_ruta_imagen_actual();
-		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(ruta_imagen));
+		ImageIcon icono = new ImageIcon(ruta_imagen);
 		setIcon(icono);
 	}
 	

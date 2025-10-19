@@ -19,7 +19,7 @@ public class PanelMenu extends PanelVista {
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregar_imagen_fondo("Assets\\Sprites\\pantalla_inicio.jpg");
+		agregar_imagen_fondo("Assets/Sprites/pantalla_inicio.jpg");
 		agregar_boton_iniciar();
 		agregar_boton_puntaje();
 	}

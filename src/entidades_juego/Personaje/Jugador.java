@@ -1,4 +1,5 @@
 package src.entidades_juego.Personaje;
+import src.Fabricas.Sprite;
 import src.Grafica.Observer;
 import src.Juego.EntidadJugador;
 import src.Juego.PuntajeJugador;
@@ -86,10 +87,10 @@ public class Jugador extends Personaje implements EntidadJugador  {
         throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
     }
     @Override
-    public void recibirOrdenPorTeclado(EntradaTeclado e) {
+   /*public void recibirOrdenPorTeclado(EntradaTeclado e) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'recibirOrdenPorTeclado'");
-    }
+    }*/
     public void recogerItem(PowerUp p) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'recogerItem'");
@@ -144,7 +145,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
     @Override
-    public Object get_sprites() {
+    public Sprite get_sprites() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
     }

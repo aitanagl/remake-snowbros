@@ -9,6 +9,6 @@ public interface EntidadJugador extends EntidadLogica {
     public void agregarObserver(Observer o);
     public void eliminarObserver(Observer o);
     public void notificarObserver();
-    public void recibirOrdenPorTeclado(EntradaTeclado e);
+    //public void recibirOrdenPorTeclado(EntradaTeclado e);
     public void recogerItem(PowerUp p);
 }

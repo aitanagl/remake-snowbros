@@ -1,5 +1,6 @@
 package src.entidades_juego.Personaje.Enemigo;
 
+import src.Fabricas.Sprite;
 import src.Grafica.Observer;
 import src.entidades_juego.Estructura.Obstaculo;
 import src.entidades_juego.Estructura.Plataforma;
@@ -66,7 +67,7 @@ public class Jefes extends Enemigo{
     }
 
     @Override
-    public Object get_sprites() {
+    public Sprite get_sprites() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
     }
