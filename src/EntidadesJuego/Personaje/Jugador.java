@@ -3,12 +3,8 @@ package EntidadesJuego.Personaje;
 import Fabricas.Sprite;
 import Grafica.Observer;
 import Juego.EntidadJugador;
-import Juego.PuntajeJugador;
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
-import EntidadesJuego.Estructura.Obstaculo;
-import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 
@@ -69,6 +65,21 @@ public class Jugador extends Personaje implements EntidadJugador  {
 
     public void setPos(float[] pos) {
         this.pos = pos;
+    }
+
+    public float getPosX() {
+        return pos[0];
+    }
+
+    public void setPosX(float newPos) {
+        pos[0] = newPos;
+    }
+
+    public float getPosY() {
+        return pos[1];
+    }
+    public void setPosY(float newPos) {
+        pos[1] = newPos;
     }
 
     public static void setInstancia(Jugador instancia) {
@@ -180,24 +191,11 @@ public class Jugador extends Personaje implements EntidadJugador  {
         throw new UnsupportedOperationException("Unimplemented method 'aceptarImpacto'");
     }
 
-    @Override
-    public Object get_sprites() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
-    }
 
     public static Jugador getInstancia() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getInstancia'");
     }
-
-    @Override
-    public float get_pos_x() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
-    }
-
-
 
 
     /*
@@ -230,17 +228,8 @@ public class Jugador extends Personaje implements EntidadJugador  {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
-
-<<<<<<< HEAD:src/EntidadesJuego/Personaje/Jugador.java
 */
 
-=======
-    public static Jugador getInstancia() {
-        if (instancia == null) {
-            instancia = new Jugador();
-        }
-        return instancia;
-    }
     @Override
     public void actualizar() {
         // TODO Auto-generated method stub
@@ -256,5 +245,4 @@ public class Jugador extends Personaje implements EntidadJugador  {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
     }
->>>>>>> 3615a02a1eb5005d7eea72cfd596956d539b406d:src/entidades_juego/Personaje/Jugador.java
 }
