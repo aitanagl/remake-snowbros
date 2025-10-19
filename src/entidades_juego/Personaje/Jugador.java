@@ -22,18 +22,39 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
 
+    private Jugador() { //privado porque jugador es un singleton
+        this.vidas = 3;
+        this.fuerza = 10;
+        this.puntaje = 0;
+        this.pos = new float[2];
+        this.direccionActual = Direccion.DERECHA;
+        this.estrategiaCaminar = new CaminarNormalStrategy();
+        this.estrategiaSaltar = new SaltarNormalStrategy();
+        this.estrategiaDisparar = new DispararNormalStrategy();
+        this.estrategiaCaer = new CaerNormalStrategy();
+    }
+
 //METODOS
     public void caminar(Direccion direccion) {
-
+        if (estrategiaCaminar != null) {
+            direccionActual = direccion;
+            estrategiaCaminar.caminar(this, direccion);
+        }
     }
     public void saltar() {
-
+        if (estrategiaSaltar != null) {
+            estrategiaSaltar.saltar(this);
+        }
     }
     public void caer() {
-
+        if (estrategiaCaer != null) {
+            estrategiaCaer.caer(this);
+        }
     }
     public void disparar() {
-
+        if (estrategiaDisparar != null) {
+            estrategiaDisparar.disparar(this);
+        }
     }
     public void actualizar(float deltaTime) {
         // TODO Auto-generated method stub
@@ -112,8 +133,10 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
     public static Jugador getInstancia() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getInstancia'");
+        if (instancia == null) {
+            instancia = new Jugador();
+        }
+        return instancia;
     }
     @Override
     public void actualizar() {
