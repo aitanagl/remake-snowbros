@@ -3,19 +3,20 @@ package Juego;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.nivel.GeneradorNivel;
 import Juego.nivel.Nivel;
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
 public abstract class ModoDeJuego {
 
-  protected GeneradorNivel nivel;
+  protected GeneradorNivel generadorNivel;
   protected int nivelActual;
   protected Map<Integer,String> rutaNiveles;
   //protected Ranking rank;
 
   public abstract boolean verificarFin();
   public abstract void iniciar(/*n Nivel*/);
-  public abstract Nivel cargarNivel(int i);
+  public abstract Nivel cargarNivel(int i) throws IOException;
   public abstract float[] obtenerPosicionInicial();
   public abstract List<Enemigo> obtenerEnemigosNivelActual();
   public abstract int getNumeroNivelActual();

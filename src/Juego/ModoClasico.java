@@ -1,14 +1,23 @@
 package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import Fabricas.FabricaEntidades;
+import Juego.nivel.GeneradorNivelClasico;
 import Juego.nivel.Nivel;
+import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
 
 public class ModoClasico extends ModoDeJuego{
-  public int enemigosRestantes;
-
+  protected int enemigosRestantes;
+  protected FabricaEntidades fabrica;
 
   public ModoClasico(){
+    fabrica=new FabricaEntidades();
+    generadorNivel=new GeneradorNivelClasico(this,fabrica);
+    nivelActual=1;
+    rutaNiveles=new HashMap<>();
+    rutaNiveles.put(1, "Niveles/PrimerNivelClasico.txt");
 
   }
   
@@ -25,9 +34,9 @@ public class ModoClasico extends ModoDeJuego{
   }
 
   @Override
-  public Nivel cargarNivel(int i) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'cargarNivel'");
+  public Nivel cargarNivel(int i) throws IOException {
+    Nivel nivel=generadorNivel.crearNivel(i, this);
+    return nivel;
   }
 
   @Override
