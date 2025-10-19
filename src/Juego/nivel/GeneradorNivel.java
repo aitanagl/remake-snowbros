@@ -1,6 +1,6 @@
-package src.Juego.nivel;
+package Juego.nivel;
 
-import src.Juego.ModoDeJuego;
+import Juego.ModoDeJuego;
 
 public abstract class GeneradorNivel{
   protected int nivelActual;

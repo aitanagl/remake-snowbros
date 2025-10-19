@@ -1,4 +1,4 @@
-package src.Grafica;
+package Grafica;
 
 public class ConstantesVistas {
 	public static final int VENTANA_ALTO = 650;

@@ -1,9 +1,9 @@
-package src.Juego.nivel;
+package Juego.nivel;
 
 import java.util.List;
 
-import src.Juego.EntidadJuego;
-import src.capa_datos.MapeoPosiciones;
+import CapaDatos.MapeoPosiciones;
+import Juego.EntidadJuego;
 
 public class Nivel {
     protected MapeoPosiciones mapeoEntidades;

@@ -1,9 +1,9 @@
-package src.Grafica;
+package Grafica;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
-import src.Juego.EntidadLogica;
+import Juego.EntidadLogica;
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
@@ -22,13 +22,13 @@ public class ObserverGrafico extends JLabel implements Observer{
 	
 	protected void actualizar_imagen() {
 		String ruta_imagen = entidad_observada.get_sprites().get_ruta_imagen_actual();
-		ImageIcon icono = new ImageIcon(getClass().getClassLoader().getResource(ruta_imagen));
+		ImageIcon icono = new ImageIcon(ruta_imagen);
 		setIcon(icono);
 	}
 	
 	protected void actualizar_posicion_tamano() {
-		int x = AdaptadorPosicionPixel.transformar_x(entidad_observada.get_pos_x());
-		int y = AdaptadorPosicionPixel.transformar_y(entidad_observada.get_pos_x());
+		int x = (int) AdaptadorPosicionPixel.transformar_x(entidad_observada.get_pos_x());
+		int y = (int) AdaptadorPosicionPixel.transformar_y(entidad_observada.get_pos_y());
 		int ancho = this.getIcon().getIconWidth();
 		int alto = this.getIcon().getIconHeight();
 		setBounds(x, y, ancho, alto);

@@ -1,9 +1,9 @@
-package src.Juego;
+package Juego;
 
 import java.util.List;
 
-import src.Juego.nivel.GeneradorNivel;
-import src.entidades_juego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import Juego.nivel.GeneradorNivel;
 
 public abstract class ModoDeJuego {
 

@@ -1,14 +1,13 @@
-package src.Juego;
+package Juego;
 
-import src.Grafica.Observer;
-import src.entidades_juego.PowerUp.PowerUp;
+import EntidadesJuego.PowerUp.PowerUp;
+import Grafica.Observer;
 
 public interface EntidadJugador extends EntidadLogica {
     public void moverJugador(float dx, float dy);
-    public PuntajeJugador getPuntaje();
+    public int getPuntaje();
     public void agregarObserver(Observer o);
     public void eliminarObserver(Observer o);
     public void notificarObserver();
-    public void recibirOrdenPorTeclado(EntradaTeclado e);
     public void recogerItem(PowerUp p);
 }

@@ -1,8 +1,8 @@
-package src.Grafica;
+package Grafica;
 
-import src.Juego.ControladorJuego;
-import src.Juego.EntidadJugador;
-import src.Juego.EntidadLogica;
+import Juego.ControladorJuego;
+import Juego.EntidadJugador;
+import Juego.EntidadLogica;
 
 public interface ControladorGrafica {
 	public void registrar_controlador_juego(ControladorJuego controlador_juego);

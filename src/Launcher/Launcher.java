@@ -1,10 +1,10 @@
-package src.Launcher;
+package Launcher;
 
 import java.awt.EventQueue;
 
-import src.Grafica.ControladorGrafica;
-import src.Grafica.GUI;
-import src.Juego.Juego;
+import Grafica.ControladorGrafica;
+import Grafica.GUI;
+import Juego.Juego;
 
 public class Launcher {
 	
@@ -13,7 +13,7 @@ public class Launcher {
 			public void run() {
 				try {
 					ControladorGrafica controlador_grafica = new GUI();
-					Juego juego = new Juego();
+					Juego juego = new Juego(controlador_grafica);
 					controlador_grafica.registrar_controlador_juego(juego);
 					juego.configurar();
 				} catch (Exception e) {

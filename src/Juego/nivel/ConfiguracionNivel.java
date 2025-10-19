@@ -1,4 +1,4 @@
-package src.Juego.nivel;
+package Juego.nivel;
 
 import java.time.Duration;
 

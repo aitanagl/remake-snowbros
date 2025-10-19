@@ -1,0 +1,263 @@
+package EntidadesJuego.Personaje;
+
+import Fabricas.Sprite;
+import Grafica.Observer;
+import Grafica.ObserverMuerte;
+import Juego.EntidadJugador;
+import CapaLogica.Direccion;
+import CapaLogica.Strategies.*;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
+import java.util.LinkedList;
+
+//CLASE INCOMPLETA! TO DO
+public class Jugador extends Personaje implements EntidadJugador  {
+//ATRIBUTOS
+    protected int fuerza;
+    protected int puntaje;
+    protected Direccion direccionActual;
+    protected float pos[];
+    protected static Jugador instancia;
+    protected CaminarStrategy estrategiaCaminar;
+    protected SaltarStrategy estrategiaSaltar;
+    protected DispararStrategy estrategiaDisparar;
+    protected CaerStrategy estrategiaCaer;
+
+    protected LinkedList<ObserverMuerte> observadoresMuerte;
+
+
+    public Jugador() { //privado porque jugador es un singleton
+        this.vidas = 3;
+        this.fuerza = 10;
+        this.puntaje = 0;
+        this.pos = new float[2];
+        this.direccionActual = Direccion.DERECHA;
+        this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
+        this.estrategiaSaltar = new SaltarNormalStrategy();
+        this.estrategiaDisparar = new DispararNormalStrategy();
+        this.estrategiaCaer = new CaerNormalStrategy();
+    }
+
+//METODOS
+
+    public int getFuerza() {
+        return fuerza;
+    }
+
+    public void setFuerza(int fuerza) {
+        this.fuerza = fuerza;
+    }
+
+    public int getPuntaje() {
+        return puntaje;
+    }
+
+    public void setPuntaje(int puntaje) {
+        this.puntaje = puntaje;
+    }
+
+    public Direccion getDireccionActual() {
+        return direccionActual;
+    }
+
+    public void setDireccionActual(Direccion direccionActual) {
+        this.direccionActual = direccionActual;
+    }
+
+    public float[] getPos() {
+        return pos;
+    }
+
+    public void setPos(float[] pos) {
+        this.pos = pos;
+    }
+
+    public float getPosX() {
+        return pos[0];
+    }
+
+    public void setPosX(float newPos) {
+        pos[0] = newPos;
+    }
+
+    public float getPosY() {
+        return pos[1];
+    }
+    public void setPosY(float newPos) {
+        pos[1] = newPos;
+    }
+
+    public static void setInstancia(Jugador instancia) {
+        Jugador.instancia = instancia;
+    }
+
+    public CaminarStrategy getEstrategiaCaminar() {
+        return estrategiaCaminar;
+    }
+
+    public void setEstrategiaCaminar(CaminarStrategy estrategiaCaminar) {
+        this.estrategiaCaminar = estrategiaCaminar;
+    }
+
+    public SaltarStrategy getEstrategiaSaltar() {
+        return estrategiaSaltar;
+    }
+
+    public void setEstrategiaSaltar(SaltarStrategy estrategiaSaltar) {
+        this.estrategiaSaltar = estrategiaSaltar;
+    }
+
+    public DispararStrategy getEstrategiaDisparar() {
+        return estrategiaDisparar;
+    }
+
+    public void setEstrategiaDisparar(DispararStrategy estrategiaDisparar) {
+        this.estrategiaDisparar = estrategiaDisparar;
+    }
+
+    public CaerStrategy getEstrategiaCaer() {
+        return estrategiaCaer;
+    }
+
+    public void setEstrategiaCaer(CaerStrategy estrategiaCaer) {
+        this.estrategiaCaer = estrategiaCaer;
+    }
+
+    public void agregarObserverMuerte(ObserverMuerte obsmuerte) {
+        observadoresMuerte.add(obsmuerte);
+    }
+
+    public void eliminarObserverMuerte(ObserverMuerte obsmuerte) {
+        observadoresMuerte.remove(obsmuerte);
+    }
+
+//Metodos
+
+    public void caminar(Direccion direccion) {
+        estrategiaCaminar.ejecutar(this, direccion);
+        
+    }
+
+    public void saltar() {
+        estrategiaSaltar.ejecutar(this);
+    }
+
+    public void caer() {
+        estrategiaCaer.ejecutar(this);
+    }
+
+    public void disparar() {
+        estrategiaDisparar.ejecutar(this);
+    }
+
+    public void perderUnaVida() {
+        vidas--;
+        if(vidas==0) morir();
+    }
+
+    private void morir() {
+        for(ObserverMuerte obsmuerte : observadoresMuerte) {
+            obsmuerte.muereJugador(this);
+        }
+    }
+
+    public void actualizar(float deltaTime) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    }
+
+    @Override
+    public void moverJugador(float dx, float dy) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'moverJugador'");
+    }
+
+    @Override
+    public void agregarObserver(Observer o) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
+    }
+
+    @Override
+    public void eliminarObserver(Observer o) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'eliminarObserver'");
+    }
+
+    @Override
+    public void notificarObserver() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
+    }
+
+    @Override
+    public void notificarObservers() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
+    }
+    public void recogerItem(PowerUp p) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'recogerItem'");
+    }
+    
+    @Override
+    public void aceptarImpacto(Proyectil proyectil) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'aceptarImpacto'");
+    }
+
+
+    public static Jugador getInstancia() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getInstancia'");
+    }
+
+
+    /*
+    todavia colisiones no
+    
+    @Override
+    public void colisionarCon(Jugador j) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+    @Override
+    public void colisionarCon(Enemigo e) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+    public void colisionarCon(PowerUp p) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+    public void colisionarCon(Plataforma p) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+    public void colisionarCon(Obstaculo o) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+    @Override
+    public void colisionarCon(Proyectil p) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+*/
+
+    @Override
+    public void actualizar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    }
+    @Override
+    public Sprite get_sprites() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
+    }
+    @Override
+    public float get_pos_x() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
+    }
+}

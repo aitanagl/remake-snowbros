@@ -1,4 +1,4 @@
-package src.Juego;
+package Juego;
 
 public class PuntajeJugador {
 
