@@ -1,7 +1,9 @@
-package Juego;
+package Interfaces;
+
+import java.util.List;
 
 import Fabricas.Sprite;
-import Grafica.Observer;
+import Observers.Observer;
 
 public interface EntidadLogica{
   public void actualizar();

@@ -10,6 +10,7 @@ import Grafica.ControladorGrafica;
 import Juego.nivel.Nivel;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.Proyectil;
+import Interfaces.ControladorGrafica;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Enemigo.EstadoEnemigo;
 import EntidadesJuego.PowerUp.PowerUp;

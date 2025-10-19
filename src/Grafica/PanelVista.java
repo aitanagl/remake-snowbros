@@ -7,6 +7,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import Interfaces.ControladorVistas;
+
 public abstract class PanelVista extends JPanel {
     protected ControladorVistas controlador_vistas;
     protected JLabel imagen_fondo;

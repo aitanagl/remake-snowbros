@@ -1,9 +1,9 @@
 package EntidadesJuego.Personaje;
 
 import Fabricas.Sprite;
-import Grafica.Observer;
-import Grafica.ObserverMuerte;
-import Juego.EntidadJugador;
+import Interfaces.EntidadJugador;
+import Observers.Observer;
+import Observers.ObserverMuerte;
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
 import EntidadesJuego.PowerUp.PowerUp;

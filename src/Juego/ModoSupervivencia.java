@@ -1,9 +1,8 @@
 package Juego;
 
-import java.util.List;
-
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.nivel.Nivel;
+import java.util.List;
 
 public class ModoSupervivencia extends ModoDeJuego{
   protected int puntajeObjetivo;
@@ -29,19 +28,19 @@ public class ModoSupervivencia extends ModoDeJuego{
   }
 
   @Override
-  protected float[] obtenerPosicionInicial() {
+  public float[] obtenerPosicionInicial() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'obtenerPosicionInicial'");
   }
 
   @Override
-  protected List<Enemigo> obtenerEnemigosNivelActual() {
+  public List<Enemigo> obtenerEnemigosNivelActual() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'obtenerEnemigosNivelActual'");
   }
 
   @Override
-  protected int getNumeroNivelActual() {
+  public int getNumeroNivelActual() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'getNumeroNivelActual'");
   }

@@ -2,16 +2,11 @@ package EntidadesJuego.Estructura;
 
 import java.util.List;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-import src.entidades_juego.Personaje.Jugador;
-import src.entidades_juego.Personaje.Proyectil;
-import src.entidades_juego.Personaje.Enemigo.Enemigo;
-import src.entidades_juego.PowerUp.PowerUp;
-import src.entidades_juego.Estructura.Plataforma;
-import src.entidades_juego.Estructura.Obstaculo;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 
 public class Plataforma extends Estructura{
     public Plataforma(float x, float y) {
@@ -46,20 +41,19 @@ public class Plataforma extends Estructura{
     public void actualizar(){
 
     }
-    public Object get_sprites(){
-        return sprites;
+    
+    @Override
+    public Sprite get_sprites() {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
     }
-    public int get_pos_x(){
+    public float get_pos_x(){
         return get_pos_x();
     }
 
     @Override
-    public int get_pos_y() {
+    public float get_pos_y() {
         return get_pos_y();
-    }
-
-    @Override
-    public void colisionarCon(src.Juego.Obstaculo o) {
     }
 
 }
