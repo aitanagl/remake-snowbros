@@ -96,10 +96,6 @@ public abstract class Enemigo extends EntidadJuego {
         //ENEMIGOBOLA ME GOLPEA
     }
     
-    //abstract public void setDireccionActual(Direccion direccion);
-
-    abstract public void cambiarDireccion();
-    
     public void actualizar(float deltaTime) {
     }
     
@@ -108,7 +104,9 @@ public abstract class Enemigo extends EntidadJuego {
     //}
 
     abstract public void colisionarConPlataforma(Plataforma plataforma);
+    abstract public void colisionarConPlataforma(Plataforma plataforma);
 
+    abstract public void colisionarConJugador(Jugador jugador);
     abstract public void colisionarConJugador(Jugador jugador);
 
     abstract public void colisionarConEnemigo(Enemigo otroEnemigo);

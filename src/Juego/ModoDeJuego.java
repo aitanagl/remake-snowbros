@@ -1,19 +1,28 @@
 package Juego;
 
-import java.util.List;
-
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.nivel.GeneradorNivel;
+import java.util.List;
+import java.util.Map;
 
 public abstract class ModoDeJuego {
 
   protected GeneradorNivel nivel;
+  protected int nivelActual;
+  protected Map<Integer,String> rutaNiveles;
   //protected Ranking rank;
 
   public abstract boolean verificarFin();
   public abstract void iniciar(/*n Nivel*/);
-  protected abstract void cargarNivel(int i);
-  protected abstract float[] obtenerPosicionInicial();
-  protected abstract List<Enemigo> obtenerEnemigosNivelActual();
-  protected abstract int getNumeroNivelActual();
+  public abstract void cargarNivel(int i);
+  public abstract float[] obtenerPosicionInicial();
+  public abstract List<Enemigo> obtenerEnemigosNivelActual();
+  public abstract int getNumeroNivelActual();
+
+    public void setNivelActual(int nivelActual) {
+        this.nivelActual = nivelActual;
+    }
+  public String getRutaNivel(int nivel){
+    return rutaNiveles.get(nivel);
+  }
 }
