@@ -1,21 +1,18 @@
 package EntidadesJuego.PowerUp;
 
-import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Observers.Observer;
+import EntidadesJuego.Personaje.Jugador;
 
-public class PowerUp extends EntidadJuego{
+public abstract class PowerUp extends EntidadJuego{
+  protected float tiempoDesaparicion;
+
+  public abstract void visitarJugador(Jugador jugador);
 
   @Override
   public void actualizar() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
-  }
-
-  @Override
-  public Sprite get_sprites() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
   }
 
   @Override
