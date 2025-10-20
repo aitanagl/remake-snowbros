@@ -1,7 +1,7 @@
 package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Juego.nivel.Nivel;
+import Juego.Nivel.Nivel;
 import java.util.List;
 
 public class ModoSupervivencia extends ModoDeJuego{

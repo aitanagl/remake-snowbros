@@ -6,10 +6,10 @@ import java.util.Map;
 
 import CapaLogica.Direccion;
 import CapaLogica.Commands.*;
-import Juego.nivel.Nivel;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.Proyectil;
 import Interfaces.ControladorGrafica;
+import Juego.Nivel.Nivel;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Enemigo.EstadoEnemigo;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -133,8 +133,8 @@ public class Juego implements ControladorJuego {
 
         Jugador jugador= Jugador.getInstance();
         float[] posInicial= modoJuego.obtenerPosicionInicial();
-        jugador.set_pos_x(posInicial[0]);
-        jugador.set_pos_y(posInicial[1]);
+        jugador.setPosX(posInicial[0]);
+        jugador.setPosY(posInicial[1]);
     }
 
     @Override
@@ -164,8 +164,8 @@ public class Juego implements ControladorJuego {
     public float[] obtenerPosicionJugador() {
         Jugador jugador=Jugador.getInstance();
         float[] pos= new float[2];
-        pos[0]=jugador.get_pos_x();
-        pos[1]=jugador.get_pos_y();
+        pos[0]=jugador.getPosX();
+        pos[1]=jugador.getPosY();
         return pos;
         
     }

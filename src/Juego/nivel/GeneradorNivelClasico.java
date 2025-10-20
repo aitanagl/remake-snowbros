@@ -1,4 +1,4 @@
-package Juego.nivel;
+package Juego.Nivel;
 
 import Fabricas.FabricaEntidades;
 import Juego.EntidadJuego;

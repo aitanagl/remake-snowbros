@@ -1,4 +1,4 @@
-package Juego.nivel;
+package Juego.Nivel;
 
 import Juego.ModoDeJuego;
 

@@ -7,7 +7,6 @@ import EntidadesJuego.Personaje.Jugador;
 //import src.entidades_juego.Personaje.Jugador;
 //import src.entidades_juego.Personaje.Personaje;
 //import src.entidades_juego.Personaje.Proyectil;
-import EntidadesJuego.Personaje.Personaje;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
@@ -70,11 +69,6 @@ public abstract class Enemigo extends EntidadJuego {
     public void setCantidadNieveActual(int cantidadNieveActual) {
         this.cantidadNieveActual = cantidadNieveActual;
     }
-
-    public float get_pos_y(){
-        return posY; 
-    }
-
 
 //Metodos
     public void aumentarNieve(int fuerza) {

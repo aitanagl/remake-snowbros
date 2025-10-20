@@ -5,6 +5,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+import EntidadesJuego.Estructura.Obstaculo;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Observers.Observer;
@@ -61,13 +62,12 @@ public abstract class Jefe extends Enemigo{
     }
 
     @Override
-    public void colisionarCon(Obstaculo o) {
-      throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
     public void colisionarCon(Proyectil p) {
         throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    public void colisionarCon(Obstaculo o) {
+      throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
@@ -80,21 +80,4 @@ public abstract class Jefe extends Enemigo{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
     }
-
-    @Override
-    public Sprite get_sprites() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
-    }
-
-    @Override
-    public float get_pos_x() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
-    }
-
-    public float get_pos_y(){
-        return 0;
-    }
-
 }

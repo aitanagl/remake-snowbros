@@ -1,8 +1,9 @@
 package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Juego.nivel.GeneradorNivel;
-import Juego.nivel.Nivel;
+import Juego.Nivel.GeneradorNivel;
+import Juego.Nivel.Nivel;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
