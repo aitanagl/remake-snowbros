@@ -10,41 +10,42 @@ import javax.swing.JPanel;
 import Interfaces.ControladorVistas;
 
 public class PanelRanking  extends PanelVista{
-    protected JPanel panelRanking;
-    protected JButton botonInicio;
+	protected JPanel panelRanking;
+	protected JButton botonInicio;
 
-    public PanelRanking(ControladorVistas controlador_vistas){
-        super(controlador_vistas);
-        setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
+	public PanelRanking(ControladorVistas controlador_vistas){
+		super(controlador_vistas);
+		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo("Assets/Sprites/pantalla_inicio.jpg");
 		agregarBotonIniciar();
-    }
+		this.setComponentZOrder(imagenFondo, this.getComponentCount() - 1);
+	}
 
-    protected void agregarBotonIniciar(){
-      botonInicio =  new JButton();
-			decorarBotonInicio();
-			registrarOyenteBotonIniciiar();
-			this.add(botonInicio);
-    }
+	protected void agregarBotonIniciar(){
+		botonInicio =  new JButton();
+		decorarBotonInicio();
+		registrarOyenteBotonIniciiar();
+		this.add(botonInicio);
+	}
 
 
-    protected void decorarBotonInicio() {
-		//transparentarBoton(botonInicio);
-			botonInicio.setBackground(Color.RED);
-			botonInicio.setBorderPainted(getFocusTraversalKeysEnabled());
-			botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
-		}
+	protected void decorarBotonInicio() {
+	//transparentarBoton(botonInicio);
+		botonInicio.setBackground(Color.RED);
+		botonInicio.setBorderPainted(getFocusTraversalKeysEnabled());
+		botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
+	}
 
-    protected void registrarOyenteBotonIniciiar() {
-			botonInicio.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			controladorVistas.accionarInicioJuego();
+	protected void registrarOyenteBotonIniciiar() {
+		botonInicio.addActionListener(new ActionListener() {
+		public void actionPerformed(ActionEvent e) {
+		controladorVistas.accionarInicioJuego();
 		}
 		});
 	}
 
-    protected void transparentarBoton(JButton boton) {
+	protected void transparentarBoton(JButton boton) {
 		boton.setOpaque(false);
 		boton.setContentAreaFilled(false);
 		boton.setBorderPainted(false);

@@ -5,7 +5,6 @@ import java.util.List;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
-import Juego.Nivel.Nivel;
 
 public interface ControladorJuego {
 

@@ -178,7 +178,8 @@ public class Juego implements ControladorJuego {
         return modoJuego.getNumeroNivelActual(); 
     }
 
-     private void cargarEntidadesDelModo() {
+    @SuppressWarnings("unused")
+    private void cargarEntidadesDelModo() {
         for(Enemigo e : modoJuego.obtenerEnemigosNivelActual()) {
             enemigos.add(e);
         }
