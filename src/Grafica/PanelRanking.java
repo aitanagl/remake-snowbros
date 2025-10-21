@@ -22,14 +22,14 @@ public class PanelRanking  extends PanelVista{
     }
 
     protected void agregar_boton_iniciar(){
-        botonInicio =  new JButton();
-		decorar_boton_iniciar();
-		registrar_oyente_boton_iniciar();
-		this.add(botonInicio);
+      botonInicio =  new JButton();
+			decorar_boton_iniciar();
+			registrar_oyente_boton_iniciar();
+			this.add(botonInicio);
     }
 
 
-        protected void decorar_boton_iniciar() {
+    protected void decorar_boton_iniciar() {
 		transparentar_boton(botonInicio);
 		botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
 	}

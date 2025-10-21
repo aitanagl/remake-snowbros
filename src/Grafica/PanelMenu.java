@@ -16,8 +16,8 @@ import Interfaces.ControladorVistas;
 public class PanelMenu extends PanelVista {
 	
 	private static final long serialVersionUID = -3884090044789061650L;
-	private JButton boton_iniciar;
-	private JButton boton_puntajes;
+	private JButton botonIniciar;
+	private JButton botonPuntajes;
 
 	public PanelMenu(ControladorVistas controlador_vistas) {
 		super(controlador_vistas);
@@ -29,34 +29,37 @@ public class PanelMenu extends PanelVista {
 	}
 	
 	protected void agregar_boton_iniciar() {
-		boton_iniciar = new JButton("Iniciar Juego");
+		botonIniciar = new JButton("Iniciar Juego");
 		decorar_boton_iniciar();
 		registrar_oyente_boton_iniciar();
-		this.add(boton_iniciar);
+		this.add(botonIniciar);
 	}
 	
 	protected void agregar_boton_puntaje() {
-		boton_puntajes = new JButton("Ranking");
+		botonPuntajes = new JButton("Ranking");
 		decorar_boton_puntajes();
 		registrar_oyente_boton_puntajes();
-		this.add(boton_puntajes);
+		this.add(botonPuntajes);
 	}
 	
 	protected void decorar_boton_iniciar() {
 		//transparentar_boton(boton_iniciar);
-        boton_iniciar.setOpaque(true);
-        boton_iniciar.setBackground(Color.decode("#ab0b0bff"));
-				boton_iniciar.setBorderPainted(getFocusTraversalKeysEnabled());
-		boton_iniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
+    botonIniciar.setOpaque(true);
+    botonIniciar.setBackground(Color.RED);
+		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
+		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
 	}
 	
 	protected void decorar_boton_puntajes() {
-		transparentar_boton(boton_puntajes);
-		boton_puntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 130 ,ConstantesVistas.PANEL_ALTO - 90, 260 , 50);
+		//transparentar_boton(boton_puntajes);
+		botonIniciar.setOpaque(true);
+    botonIniciar.setBackground(Color.RED);
+		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
+		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 130 ,ConstantesVistas.PANEL_ALTO - 90, 260 , 50);
 	}
 	
 	protected void registrar_oyente_boton_iniciar() {
-		boton_iniciar.addActionListener(new ActionListener() {
+		botonIniciar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
 				controlador_vistas.accionar_inicio_juego();
@@ -65,7 +68,7 @@ public class PanelMenu extends PanelVista {
 	}
 	
 	protected void registrar_oyente_boton_puntajes() {
-		boton_puntajes.addActionListener(new ActionListener() {
+		botonPuntajes.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				controlador_vistas.accionar_pantalla_puntajes();
