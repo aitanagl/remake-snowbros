@@ -57,7 +57,7 @@ public class Juego implements ControladorJuego {
         powerUps.clear();
         cargarNivel(1);
         controladorGrafica.mostrarPantallaJugable();
-        
+        controladorGrafica.registrarJugador(jugador);
 
         estado=EstadoJuego.EN_CURSO;
         //to-do
