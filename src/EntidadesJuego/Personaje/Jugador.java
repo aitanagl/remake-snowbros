@@ -1,8 +1,7 @@
 package EntidadesJuego.Personaje;
 
 import Interfaces.EntidadJugador;
-import Observers.Observer;
-import Observers.ObserverMuerte;
+import Observers.*;
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -25,6 +24,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected Sprite miSprite;
 
     protected LinkedList<ObserverMuerte> observadoresMuerte;
+    protected LinkedList<ObserverGrafico> observadoresGrafico;
 
 
     public Jugador(float[] posiciones) { //privado porque jugador es un singleton
@@ -44,6 +44,15 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
 //METODOS
+
+    public void setSpriteActual(Sprite s) {
+        miSprite = s;
+        notificarObserverGrafico();
+    }
+
+    public Sprite getSpriteActual() {
+        return miSprite;
+    }
 
     public int getFuerza() {
         return fuerza;
@@ -209,6 +218,16 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
     @Override
+    public void agregarObserverGrafico(ObserverGrafico o) {
+        observadoresGrafico.add(o);
+    }
+
+    @Override
+    public void eliminarObserverGrafico(ObserverGrafico o) {
+        observadoresGrafico.remove(o);
+    }
+
+    @Override
     public void notificarObserver() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
@@ -284,5 +303,12 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public void actualizar() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    }
+
+    @Override
+    public void notificarObserverGrafico() {
+        for (Observer o : observadoresGrafico) {
+        o.actualizar();
+        }
     }
 }

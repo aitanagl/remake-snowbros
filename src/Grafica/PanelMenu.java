@@ -86,4 +86,5 @@ public class PanelMenu extends PanelVista {
 		boton.setContentAreaFilled(false);
 		boton.setBorderPainted(false);
 	}
+
 }
