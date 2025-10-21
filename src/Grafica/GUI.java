@@ -110,7 +110,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
 
   @Override
-  public void accionar_pantalla_puntajes() {
+  public void accionarPantallaPuntajes() {
     mostrar_pantalla_ranking();
   }
 
@@ -132,7 +132,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
   
   public void accionarRanking(){
-    accionar_pantalla_puntajes();
+    accionarPantallaPuntajes();
   }
 
 //Implementacion de KeyListener
