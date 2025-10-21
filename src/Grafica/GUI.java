@@ -102,7 +102,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   // Métodos de ControladorVistas
   @Override
-  public void accionar_inicio_juego() {
+  public void accionarInicioJuego() {
     if(controladorJuego != null) {
       mostrar_pantalla_jugable();
       controladorJuego.iniciarPartida();
@@ -128,7 +128,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   // Métodos auxiliares (mantener compatibilidad con código anterior)
   public void accionarJuego(){
-    accionar_inicio_juego();
+    accionarInicioJuego();
   }
   
   public void accionarRanking(){

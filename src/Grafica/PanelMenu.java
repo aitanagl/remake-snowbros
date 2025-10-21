@@ -1,15 +1,10 @@
 package Grafica;
 
 import java.awt.Color;
-import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 
 import Interfaces.ControladorVistas;
 
@@ -23,7 +18,7 @@ public class PanelMenu extends PanelVista {
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregar_imagen_fondo("Assets/Sprites/pantalla_inicio.jpg");
+		agregarImagenFondo("Assets/Sprites/pantalla_inicio.jpg");
 		agregar_boton_iniciar();
 		agregar_boton_puntaje();
 	}
@@ -62,7 +57,7 @@ public class PanelMenu extends PanelVista {
 		botonIniciar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-				controlador_vistas.accionar_inicio_juego();
+				controladorVistas.accionarInicioJuego();
             }
         });
 	}
@@ -71,7 +66,7 @@ public class PanelMenu extends PanelVista {
 		botonPuntajes.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				controlador_vistas.accionar_pantalla_puntajes();
+				controladorVistas.accionar_pantalla_puntajes();
 			}
 		});
 	}

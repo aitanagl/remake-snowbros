@@ -23,7 +23,7 @@ public class PanelJugable extends PanelVista {
     observadores = new ArrayList<>();
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null); // Layout absoluto para posicionamiento manual
-    agregar_imagen_fondo("Assets/Sprites/niveles_fondo.png");
+    agregarImagenFondo("Assets/Sprites/niveles_fondo.png");
     iniciarTimerActualizacion();
   }
 
