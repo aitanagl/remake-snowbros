@@ -16,13 +16,13 @@ public class PanelRanking  extends PanelVista{
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregarImagenFondo("Assets/Sprites/Botones/boton_ranking.png");
+		agregarImagenFondo("Assets/Sprites/pantalla_inicio.png");
 		agregarBotonInicio();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
 	}
 
 	protected void agregarBotonInicio(){
-		botonInicio =  new JButton("Volver");
+		botonInicio =  new JButton("Inicio");
 		decorarBotonInicio();
 		registrarOyenteBotonIniciiar();
 		this.add(botonInicio);
@@ -31,16 +31,16 @@ public class PanelRanking  extends PanelVista{
 
 	protected void decorarBotonInicio() {
 	//transparentarBoton(botonInicio);
-		botonInicio.setOpaque(true);
-		botonInicio.setBackground(Color.black);
+
+		botonInicio.setBackground(Color.RED);
 		botonInicio.setBorderPainted(getFocusTraversalKeysEnabled());
-		botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 100, 200 , 50);
+		botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
 	}
 
 	protected void registrarOyenteBotonIniciiar() {
 		botonInicio.addActionListener(new ActionListener() {
 		public void actionPerformed(ActionEvent e) {
-			controladorVistas.accionarPantallaMenu();
+		controladorVistas.accionarInicioJuego();
 		}
 		});
 	}
