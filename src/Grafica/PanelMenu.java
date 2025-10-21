@@ -25,7 +25,7 @@ public class PanelMenu extends PanelVista {
 		botonPuntajesImagen = new ImageIcon("");
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
-		this.setComponentZOrder(imagenFondo, this.getComponentCount() - 1);
+		this.setComponentZOrder(imagenFondo, 0);
 	}
 	
 	protected void agregarBotonIniciar() {

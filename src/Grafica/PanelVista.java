@@ -28,6 +28,6 @@ public abstract class PanelVista extends JPanel {
 		imagenFondo.setIcon(inconoImagenEscalado);
 		imagenFondo.setBounds(0,0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		this.add(imagenFondo);
-		this.setComponentZOrder(imagenFondo, this.getComponentCount() - 1);
+		this.setComponentZOrder(imagenFondo, 0);
 	}
 }

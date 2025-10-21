@@ -7,30 +7,34 @@ import javax.swing.JLabel;
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
-	protected EntidadLogica entidad_observada;
+	protected EntidadLogica entidadObservada;
 	protected AdaptadorPosicionPixel adaptador;
 	
-	public ObserverGrafico(EntidadLogica entidad_observada) {
+	public ObserverGrafico(EntidadLogica entidadObservada) {
 		super();
-		this.entidad_observada = entidad_observada;
+		this.entidadObservada = entidadObservada;
 		adaptador=new AdaptadorPosicionPixel();
 		actualizar();
 	}
 	
 	public void actualizar() {
-		actualizar_imagen();
-		actualizar_posicion_tamano();
+		actualizarImagen();
+		actualizarPosicionTamano();
 	}
 	
-	protected void actualizar_imagen() {
-		String ruta = entidad_observada.getSpriteActual().getRuta();
-		ImageIcon icono = new ImageIcon(ruta);
-		setIcon(icono);
+	protected void actualizarImagen() {
+		String ruta = entidadObservada.getSpriteActual().getRuta();
+		java.net.URL url = getClass().getClassLoader().getResource(ruta);
+    if (url != null) {
+        setIcon(new ImageIcon(url));
+    } else {
+        System.err.println("No se encontró la imagen: " + ruta);
+			}
 	}
 	
-	protected void actualizar_posicion_tamano() {
-		float x =  adaptador.transformar_xAGrafica(entidad_observada.getPosX());
-		float y =  adaptador.transformar_yAGrafica(entidad_observada.getPosY());
+	protected void actualizarPosicionTamano() {
+		float x =  adaptador.transformar_xAGrafica(entidadObservada.getPosX());
+		float y =  adaptador.transformar_yAGrafica(entidadObservada.getPosY());
 		int ancho = this.getIcon().getIconWidth();
 		int alto = this.getIcon().getIconHeight();
 		setBounds((int)x,(int) y, ancho, alto);
