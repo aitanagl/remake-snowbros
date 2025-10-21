@@ -8,13 +8,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.DemonioRojo;
-import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
-import Fabricas.FabricaEntidades;
-import Interfaces.EntidadLogica;
-
 public class GeneradorNivelClasico extends GeneradorNivel {
   protected final int cellSizePorDefecto=32;
 
@@ -56,7 +49,7 @@ public class GeneradorNivelClasico extends GeneradorNivel {
         }
     return nivel;
   }
-  /*private List<String> leerArchivo(String ruta) {
+  private List<String> leerArchivo(String ruta) {
     List<String> lineas = new ArrayList<>();
         
     try{
@@ -74,8 +67,8 @@ public class GeneradorNivelClasico extends GeneradorNivel {
     }    
     return lineas;
   }
-*/
-public List<EntidadLogica> leerArchivo(String rutaArchivo) {
+
+/*public List<EntidadLogica> leerArchivo(String rutaArchivo) {
     FabricaEntidades fabricaEntidades = FabricaEntidades.getfabricaentidades();
 
         try (BufferedReader br = new BufferedReader(new FileReader(rutaArchivo))) {
@@ -126,7 +119,7 @@ public List<EntidadLogica> leerArchivo(String rutaArchivo) {
         }
         return entidades;
     }
-
+*/
 
   private int obtenerAnchoMaximo(List<String> lineas){
     int maxAncho = 0;
