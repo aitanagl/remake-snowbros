@@ -25,7 +25,7 @@ public class PanelJugable extends PanelVista {
     setLayout(null); // Layout absoluto para posicionamiento manual
     agregarImagenFondo("Assets/Sprites/fondo_nivel_1.png");
     iniciarTimerActualizacion();
-    this.setComponentZOrder(imagenFondo, 0);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
   }
 
   private void iniciarTimerActualizacion() {
@@ -51,6 +51,7 @@ public class PanelJugable extends PanelVista {
     repaint();
     entidadLogica.agregarObserver(observer);
     entidadLogica.agregarObserverGrafico(observer);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 
@@ -62,6 +63,7 @@ public class PanelJugable extends PanelVista {
     repaint();
     entidadJugador.agregarObserver(observer);
     entidadJugador.agregarObserverGrafico(observer);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 
@@ -73,6 +75,7 @@ public class PanelJugable extends PanelVista {
     repaint();
     silueta.agregarObserver(observer);
     silueta.agregarObserverGrafico(observer);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 
