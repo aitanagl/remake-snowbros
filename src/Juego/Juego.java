@@ -110,18 +110,32 @@ public class Juego implements ControladorJuego {
     }
 
     @Override
+    
     public void cargarNivel(int numero) {
-        enemigos.clear();
-        proyectiles.clear();
-        powerUps.clear();
-        nivelActual=(Nivel) modoJuego.cargarNivel(numero);
-        cargarEntidadesDelModo();
+        System.out.println("=== CARGAR NIVEL ===");
+        System.out.println("modoJuego: " + modoJuego);
+        if (modoJuego != null)
+            System.out.println("modoJuego.cargarNivel -> " + modoJuego.getClass().getSimpleName());
 
-        Jugador jugador= Jugador.getInstance();
-        float[] posInicial= modoJuego.obtenerPosicionInicial();
-        jugador.setPosX(posInicial[0]);
-        jugador.setPosY(posInicial[1]);
-    }
+        Nivel aux = null;
+        try {
+            aux = (Nivel) modoJuego.cargarNivel(numero);
+            System.out.println("nivel devuelto: " + aux);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        nivelActual = aux;
+        if (nivelActual == null) {
+            System.err.println("nivelActual es NULL -> no se cargó correctamente el nivel");
+            return;
+        }
+
+        cargarEntidadesDelModo();
+    
+}
+
+    
 
     @Override
     public float convertirXLogicaAGrafica(float posLogica) {
