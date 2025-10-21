@@ -8,7 +8,7 @@ public interface ControladorJuego {
 
     public void iniciarPartida();
     public void pausar();
-    public void reaundar();
+    public void reanudar();
     public void finalizarPartida();
     public void cargarNivel(int numero); //lo delega a modo de juego
 
