@@ -176,7 +176,7 @@ public class Juego implements ControladorJuego {
     }
     
     @Override
-    public Nivel obtenerNivelActual() {
+    public int obtenerNivelActual() {
         return modoJuego.getNumeroNivelActual(); 
     }
 

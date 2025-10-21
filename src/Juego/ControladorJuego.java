@@ -28,7 +28,7 @@ public interface ControladorJuego {
     public List<PowerUp> obtenerPowerUps();
     public int obtenerVidasJugador();
     public int obtenerPuntuacion(); 
-    public Nivel obtenerNivelActual();
+    public int obtenerNivelActual();
     public void teclaPresionada(int keycode);
     
 }
