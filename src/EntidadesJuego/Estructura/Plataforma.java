@@ -9,7 +9,6 @@ public class Plataforma extends Estructura{
     public Plataforma(float[] posiciones) {
         super(posiciones);
         solido=true;
-        this.sprites = list;
     }
 
 //Metodos

@@ -10,7 +10,6 @@ public class Obstaculo extends Estructura {
     public Obstaculo(float[] posiciones, String ruta) {
         super(posiciones);
         this.destructible = true;
-        this.sprite = sprite;
     }
 
     @Override
