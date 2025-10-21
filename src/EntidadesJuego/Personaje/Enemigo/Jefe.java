@@ -1,13 +1,10 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import EntidadesJuego.Estructura.Obstaculo;
-import Fabricas.Sprite;
-import Juego.EntidadJuego;
 import Observers.Observer;
 
 /*    public Kamakichi/moghera(float x, float y, int vidaMaxima, float velocidad, EstadoEnemigo estado, int puntosCongelar, int umbral, int puntosMuerte, Direccion direccion){
@@ -24,17 +21,13 @@ import Observers.Observer;
     }
  */
 
-public abstract class Jefe extends Enemigo{
+public abstract class Jefe extends Enemigo {
 
-    @Override
-    public void atacarJugador(Jugador jugador) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public Jefe(int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
+    int cantidadNieveActual, int puntosAlCongelar) {
+        super(umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
-
-    @Override
-    public void aceptarImpacto(Proyectil p) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    
 
     @Override
     public void notificarObservers() {

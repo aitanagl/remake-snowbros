@@ -2,11 +2,6 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
-//import src.capa_logica.Direccion;
-//import src.entidades_juego.Estructura.Plataforma;
-//import src.entidades_juego.Personaje.Jugador;
-//import src.entidades_juego.Personaje.Personaje;
-//import src.entidades_juego.Personaje.Proyectil;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
@@ -22,7 +17,7 @@ public abstract class Enemigo extends EntidadJuego {
     protected int puntosAlEliminar;
     protected int cantidadNieveActual;
     protected int puntosAlCongelar;
-    protected int umbral;
+    protected int umbralEstadoEnemigo;
     protected float velocidadMovimiento;
     //protected List<ObservadorMuerteEnemigo> obsMuerte;
     
@@ -30,11 +25,15 @@ public abstract class Enemigo extends EntidadJuego {
     //Falta implementar CaminarStrategy
     //private CaminarStrategy estrategiaCaminar;
     
-    abstract public void aceptarImpacto(Proyectil p);
-    
-    abstract public void aumentarNieve();
-    
-    abstract public void convertirEnBola();
+    protected Enemigo(int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
+    int cantidadNieveActual, int puntosAlCongelar) {
+        this.umbralEstadoEnemigo = umbralEstadoEnemigo;
+        this.estado = estado;
+        this.puntosAlEliminar = puntosAlEliminar;
+        this.puntosAlCongelar = puntosAlCongelar;
+        
+        this.cantidadNieveActual = 0;
+    }
 
 //Getters y setters
 
@@ -71,6 +70,12 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
 //Metodos
+    abstract public void convertirEnBola();
+
+    public void aceptarImpacto(Proyectil p) {
+        p.impactarEnemigo(this);
+    }
+
     public void aumentarNieve(int fuerza) {
         cantidadNieveActual += fuerza;
         //si el jugador tomo una pocion azul, la bola de nieve aumenta mas nieve
@@ -99,9 +104,6 @@ public abstract class Enemigo extends EntidadJuego {
     abstract public void colisionarConEnemigo(Enemigo otroEnemigo);
 
     abstract public void colisionarConProyectil(Proyectil proyectil);
-    
-    //depende del enemigo
-    public  abstract void atacarJugador(Jugador jugador);
 
     public void colisionarCon(Proyectil p) {
         // TODO Auto-generated method stub

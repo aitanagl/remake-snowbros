@@ -1,6 +1,9 @@
 package Fabricas;
 
-import EntidadesJuego.*;
+import EntidadesJuego.Personaje.*;
+import EntidadesJuego.Estructura.*;
+import EntidadesJuego.PowerUp.*;
+import EntidadesJuego.Proyectil.*;
 
 public class FabricaEntidades {
     protected FabricaSprites fabricaSprites;
