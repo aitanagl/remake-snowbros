@@ -29,14 +29,14 @@ public class PanelMenu extends PanelVista {
 	}
 	
 	protected void agregar_boton_iniciar() {
-		boton_iniciar = new JButton("Iniciar");
+		boton_iniciar = new JButton("Iniciar Juego");
 		decorar_boton_iniciar();
 		registrar_oyente_boton_iniciar();
 		this.add(boton_iniciar);
 	}
 	
 	protected void agregar_boton_puntaje() {
-		boton_puntajes = new JButton();
+		boton_puntajes = new JButton("Ranking");
 		decorar_boton_puntajes();
 		registrar_oyente_boton_puntajes();
 		this.add(boton_puntajes);
@@ -45,7 +45,8 @@ public class PanelMenu extends PanelVista {
 	protected void decorar_boton_iniciar() {
 		//transparentar_boton(boton_iniciar);
         boton_iniciar.setOpaque(true);
-        boton_iniciar.setBackground(Color.decode("#33bd53ff"));
+        boton_iniciar.setBackground(Color.decode("#ab0b0bff"));
+				boton_iniciar.setBorderPainted(getFocusTraversalKeysEnabled());
 		boton_iniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
 	}
 	
