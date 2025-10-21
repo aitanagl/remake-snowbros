@@ -18,14 +18,14 @@ public class PanelJugable extends PanelVista {
   private ControladorJuego controladorJuego;
   private Timer timerActualizacion;
 
-  protected PanelJugable(ControladorVistas controlador_vistas) {
-    super(controlador_vistas);
+  protected PanelJugable(ControladorVistas controladorVistas) {
+    super(controladorVistas);
     observadores = new ArrayList<>();
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null); // Layout absoluto para posicionamiento manual
     agregarImagenFondo("Assets/Sprites/fondo_nivel_1.png");
     iniciarTimerActualizacion();
-    this.setComponentZOrder(imagenFondo, this.getComponentCount() - 1);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
   }
 
   private void iniciarTimerActualizacion() {
@@ -43,19 +43,27 @@ public class PanelJugable extends PanelVista {
     }
   }
 
-  public Observer agregarElemento(EntidadLogica entidad_logica) {
-    ObserverGrafico observer = new ObserverGrafico(entidad_logica);
+  public Observer agregarElemento(EntidadLogica entidadLogica) {
+    ObserverGrafico observer = new ObserverGrafico(entidadLogica);
     observadores.add(observer);
     add(observer); // Agregar al panel para que sea visible
-    entidad_logica.agregarObserverGrafico(observer);
+    observer.repaint();
+    repaint();
+    entidadLogica.agregarObserver(observer);
+    entidadLogica.agregarObserverGrafico(observer);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 
-  public Observer agregarJugador(EntidadJugador entidad_jugador) {
-    ObserverGrafico observer = new ObserverGrafico(entidad_jugador);
+  public Observer agregarJugador(EntidadJugador entidadJugador) {
+    ObserverGrafico observer = new ObserverGrafico(entidadJugador);
     observadores.add(observer);
     add(observer);
-    entidad_jugador.agregarObserverGrafico(observer);
+    observer.repaint();
+    repaint();
+    entidadJugador.agregarObserver(observer);
+    entidadJugador.agregarObserverGrafico(observer);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 
@@ -63,7 +71,11 @@ public class PanelJugable extends PanelVista {
     ObserverGrafico observer = new ObserverGrafico(silueta);
     observadores.add(observer);
     add(observer);
+    observer.repaint();
+    repaint();
+    silueta.agregarObserver(observer);
     silueta.agregarObserverGrafico(observer);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 

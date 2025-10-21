@@ -73,9 +73,7 @@ public class Juego implements ControladorJuego {
             return;
         }
         Jugador.getInstance().actualizar(deltaTime);
-        //actualizar enemigos
-        //verificar colisiones 
-        //etc
+        
     }
 
     @Override
