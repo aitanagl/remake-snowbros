@@ -2,9 +2,15 @@ package Fabricas;
 
 public class FabricaSprites {
     protected String rutaACarpeta;
-
-    public FabricaSprites(String ruta) {
-        rutaACarpeta = ruta;
+    private static FabricaSprites fabricasprites;
+    
+    private FabricaSprites() {}
+    
+    public static synchronized FabricaSprites getfabricasprites() {
+        if (fabricasprites == null) {
+            fabricasprites = new FabricaSprites();
+        }
+        return fabricasprites;
     }
 
     public Sprite crearJugador() {

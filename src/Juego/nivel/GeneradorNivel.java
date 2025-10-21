@@ -5,7 +5,6 @@ import Fabricas.FabricaEntidades;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
 
-import java.io.IOException;
 import java.util.Map;
 
 import EntidadesJuego.Personaje.Jugador;
@@ -26,7 +25,7 @@ public abstract class GeneradorNivel{
         return nuevapos;
     }
 
-  public abstract Nivel crearNivel(int nroNivel, ModoDeJuego modo) throws IOException;
+  public abstract Nivel crearNivel(int nroNivel, ModoDeJuego modo);
   protected EntidadJuego crearEntidad(int tipo, float x, float y){
     switch (tipo) {
         case 0: return null;
