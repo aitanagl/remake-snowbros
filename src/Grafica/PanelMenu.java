@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
@@ -21,7 +22,7 @@ public class PanelMenu extends PanelVista {
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregarImagenFondo("Assets/Sprites/pantalla de inicio.jpg");
+		agregarImagenFondo("Assets/Sprites/pantalla_inicio.png");
 		botonIniciarImagen = new ImageIcon("");
 		botonPuntajesImagen = new ImageIcon("");
 		agregarBotonIniciar();
@@ -45,9 +46,13 @@ public class PanelMenu extends PanelVista {
 	
 	protected void decorarBotonIniciar() {
 		//transparentar_boton(boton_iniciar);
-    botonIniciar.setOpaque(true);
-    botonIniciar.setBackground(Color.MAGENTA);
-		botonIniciar.setIcon(botonIniciarImagen);
+    	botonIniciar.setOpaque(true);
+		Icon icon = new ImageIcon("Assets/Sprites/Botones/boton_arcade.png");
+		botonIniciar.setIcon(icon);
+		
+    	//botonIniciar.setBackground(Color.BLACK);
+		
+		
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
 	}

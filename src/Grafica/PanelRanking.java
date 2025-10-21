@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
@@ -17,7 +19,7 @@ public class PanelRanking  extends PanelVista{
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregarImagenFondo("Assets/Sprites/pantalla_inicio.jpg");
+		agregarImagenFondo("Assets/Sprites/pantalla_inicio.png");
 		agregarBotonInicio();
 		this.setComponentZOrder(imagenFondo, this.getComponentCount() - 1);
 	}
@@ -32,6 +34,7 @@ public class PanelRanking  extends PanelVista{
 
 	protected void decorarBotonInicio() {
 	//transparentarBoton(botonInicio);
+
 		botonInicio.setBackground(Color.RED);
 		botonInicio.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
