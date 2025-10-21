@@ -7,7 +7,7 @@ public class Sprite {
     public Sprite(String path){
         ruta = path;
     }
-    public String get_ruta_imagen_actual(){
+    public String getRutaImagenActual(){
         return ruta;
     }
 }

@@ -3,8 +3,6 @@ package Grafica;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
-import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
@@ -57,7 +55,7 @@ public class PanelMenu extends PanelVista {
 	protected void decorarBotonPuntajes() {
 		//transparentarBoton(botonPuntajes);
 		botonIniciar.setOpaque(true);
-    botonIniciar.setBackground(Color.MAGENTA);
+    botonIniciar.setBackground(Color.black);
 		botonPuntajes.setIcon(botonPuntajesImagen);
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 100, 200 , 50);
