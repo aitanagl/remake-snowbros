@@ -50,6 +50,7 @@ public class PanelJugable extends PanelVista {
     observer.repaint();
     repaint();
     entidadLogica.agregarObserver(observer);
+    entidadLogica.agregarObserverGrafico(observer);
     return observer;
   }
 
@@ -60,6 +61,7 @@ public class PanelJugable extends PanelVista {
     observer.repaint();
     repaint();
     entidadJugador.agregarObserver(observer);
+    entidadJugador.agregarObserverGrafico(observer);
     return observer;
   }
 
@@ -70,6 +72,7 @@ public class PanelJugable extends PanelVista {
     observer.repaint();
     repaint();
     silueta.agregarObserver(observer);
+    silueta.agregarObserverGrafico(observer);
     return observer;
   }
 

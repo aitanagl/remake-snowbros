@@ -6,7 +6,7 @@ import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
-import java.util.LinkedList;
+import java.util.List;
 import Fabricas.Sprite;
 
 //CLASE INCOMPLETA! TO DO
@@ -23,14 +23,22 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected CaerStrategy estrategiaCaer;
     protected Sprite miSprite;
 
-    protected LinkedList<ObserverMuerte> observadoresMuerte;
-    protected LinkedList<ObserverGrafico> observadoresGrafico;
+    protected List<ObserverMuerte> observadoresMuerte;
+    protected List<ObserverGrafico> observadoresGrafico;
 
 
     public Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
 
         if(instancia==null){
+            inicializarAtributos();
+        }
+       
+    }
+
+//METODOS
+
+    private void inicializarAtributos() {
             this.vidas = 3;
             this.fuerza = 10;
             this.puntaje = 0;
@@ -39,11 +47,8 @@ public class Jugador extends Personaje implements EntidadJugador  {
             this.estrategiaSaltar = new SaltarNormalStrategy();
             this.estrategiaDisparar = new DispararNormalStrategy();
             this.estrategiaCaer = new CaerNormalStrategy();
-        }
-       
+            observadoresGrafico.add(new ObserverGrafico(this));
     }
-
-//METODOS
 
     public void setSpriteActual(Sprite s) {
         miSprite = s;
@@ -228,6 +233,13 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
     @Override
+    public void notificarObserverGrafico() {
+        for (ObserverGrafico o : observadoresGrafico) {
+        o.actualizar();
+        }
+    }
+
+    @Override
     public void notificarObserver() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
@@ -305,10 +317,4 @@ public class Jugador extends Personaje implements EntidadJugador  {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
-    public void notificarObserverGrafico() {
-        for (Observer o : observadoresGrafico) {
-        o.actualizar();
-        }
-    }
 }

@@ -1,11 +1,13 @@
 package EntidadesJuego.Estructura;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.awt.Rectangle;
 
 
 import Juego.EntidadJuego;
 import Observers.Observer;
+import Observers.ObserverGrafico;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -15,6 +17,8 @@ public abstract class Estructura extends EntidadJuego {
     protected boolean solido;
     protected boolean destructible;
     protected float x,y;
+    
+    protected List<ObserverGrafico> observadoresGrafico;
 
     public Estructura(float[] posiciones) {
         super(posiciones);
@@ -51,6 +55,23 @@ public abstract class Estructura extends EntidadJuego {
     }
     public void agregarObserver(Observer obs){
         this.obs.add(obs);
+    }
+
+    @Override
+    public void agregarObserverGrafico(ObserverGrafico o) {
+        observadoresGrafico.add(o);
+    }
+
+    @Override
+    public void eliminarObserverGrafico(ObserverGrafico o) {
+        observadoresGrafico.remove(o);
+    }
+
+    @Override
+    public void notificarObserverGrafico() {
+        for (ObserverGrafico o : observadoresGrafico) {
+        o.actualizar();
+        }
     }
 
     public abstract void colisionarCon(Jugador j);

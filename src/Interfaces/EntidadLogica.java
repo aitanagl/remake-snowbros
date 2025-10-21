@@ -4,6 +4,7 @@ import java.util.List;
 
 import Fabricas.Sprite;
 import Observers.Observer;
+import Observers.ObserverGrafico;
 
 public interface EntidadLogica{
   public void actualizar();
@@ -17,4 +18,7 @@ public interface EntidadLogica{
   public float getPosY();
   public void setPosX(float x);
   public void setPosY(float y);
+  public void agregarObserverGrafico(ObserverGrafico o);
+  public void eliminarObserverGrafico(ObserverGrafico o);
+  public void notificarObserverGrafico();
 }

@@ -1,10 +1,13 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import java.util.List;
+
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
+import Observers.ObserverGrafico;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -19,6 +22,8 @@ public abstract class Enemigo extends EntidadJuego {
     protected int puntosAlCongelar;
     protected int umbralEstadoEnemigo;
     protected float velocidadMovimiento;
+    
+    protected List<ObserverGrafico> observadoresGrafico;
     //protected List<ObservadorMuerteEnemigo> obsMuerte;
     
     //protected Direccion direccionActual;
@@ -108,6 +113,24 @@ public abstract class Enemigo extends EntidadJuego {
     //private void aplicarGravedad() {
     //    posY += 2; 
     //}
+
+    @Override
+    public void agregarObserverGrafico(ObserverGrafico o) {
+        observadoresGrafico.add(o);
+    }
+
+    @Override
+    public void eliminarObserverGrafico(ObserverGrafico o) {
+        observadoresGrafico.remove(o);
+    }
+    
+    @Override
+    public void notificarObserverGrafico() {
+        for (ObserverGrafico o : observadoresGrafico) {
+        o.actualizar();
+        }
+    }
+
     abstract public void colisionarConEnemigo(Enemigo otroEnemigo);
 
     abstract public void colisionarConProyectil(Proyectil proyectil);
