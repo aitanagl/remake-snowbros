@@ -45,7 +45,7 @@ public class PanelMenu extends PanelVista {
 	protected void decorarBotonIniciar() {
 		//transparentar_boton(boton_iniciar);
     	botonIniciar.setOpaque(true);
-		botonIniciar.setBackground(Color.BLACK);
+		botonIniciar.setBackground(Color.black);
 		botonIniciar.setIcon(botonIniciarImagen);
 		botonIniciar.setBorder(null);
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());

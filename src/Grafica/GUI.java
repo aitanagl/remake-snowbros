@@ -107,6 +107,11 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
 
   //accionar paneles
+
+  public void accionarPantallaMenu() {
+    mostrarPantallaMenu();
+  }
+
   @Override
   public void accionarInicioJuego() {
     if(controladorJuego != null) {
