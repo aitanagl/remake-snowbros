@@ -13,17 +13,21 @@ public abstract class PanelVista extends JPanel {
 	protected ControladorVistas controladorVistas;
 	protected JLabel imagenFondo;
 
-	protected PanelVista (ControladorVistas controlador_vistas){
-		this.controladorVistas = controlador_vistas;
+	protected PanelVista (ControladorVistas controladorVistas){
+		this.controladorVistas = controladorVistas;
 	}
 
 	protected void agregarImagenFondo(String ruta) {
 		imagenFondo = new JLabel();
-		ImageIcon icono_imagen = new ImageIcon(ruta);
-		Image imagen_escalada = icono_imagen.getImage().getScaledInstance(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, Image.SCALE_SMOOTH);
-		Icon icono_imagen_escalado = new ImageIcon(imagen_escalada);
-		imagenFondo.setIcon(icono_imagen_escalado);
+		ImageIcon iconoImagen = new ImageIcon(ruta);
+		Image imagenEscalada = iconoImagen.getImage().getScaledInstance(
+			ConstantesVistas.PANEL_ANCHO, 
+			ConstantesVistas.PANEL_ALTO, 
+			Image.SCALE_SMOOTH);
+		Icon inconoImagenEscalado = new ImageIcon(imagenEscalada);
+		imagenFondo.setIcon(inconoImagenEscalado);
 		imagenFondo.setBounds(0,0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		this.add(imagenFondo);
+		this.setComponentZOrder(imagenFondo, this.getComponentCount() - 1);
 	}
 }

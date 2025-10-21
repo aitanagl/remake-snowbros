@@ -21,6 +21,7 @@ public class PanelMenu extends PanelVista {
 		agregarImagenFondo("Assets/Sprites/pantalla_inicio.jpg");
 		agregar_boton_iniciar();
 		agregar_boton_puntaje();
+		 this.setComponentZOrder(imagenFondo, this.getComponentCount() - 1);
 	}
 	
 	protected void agregar_boton_iniciar() {

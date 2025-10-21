@@ -25,6 +25,7 @@ public class PanelJugable extends PanelVista {
     setLayout(null); // Layout absoluto para posicionamiento manual
     agregarImagenFondo("Assets/Sprites/niveles_fondo.png");
     iniciarTimerActualizacion();
+    this.setComponentZOrder(imagenFondo, this.getComponentCount() - 1);
   }
 
   private void iniciarTimerActualizacion() {
