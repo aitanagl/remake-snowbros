@@ -49,7 +49,7 @@ public class PanelMenu extends PanelVista {
 		botonIniciar.setIcon(botonIniciarImagen);
 		
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
-		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
+		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 200, 200 , 50);
 	}
 	
 	protected void decorarBotonPuntajes() {
@@ -58,7 +58,7 @@ public class PanelMenu extends PanelVista {
     botonIniciar.setBackground(Color.black);
 		botonPuntajes.setIcon(botonPuntajesImagen);
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
-		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 80, 200 , 50);
+		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
 	}
 	
 	protected void registrarOyenteBotonIniciar() {
