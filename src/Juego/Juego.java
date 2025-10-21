@@ -56,7 +56,7 @@ public class Juego implements ControladorJuego {
         proyectiles.clear();
         powerUps.clear();
         cargarNivel(1);
-        controladorGrafica.mostrar_pantalla_jugable();
+        controladorGrafica.mostrarPantallaJugable();
         
 
         estado=EstadoJuego.EN_CURSO;
@@ -65,7 +65,7 @@ public class Juego implements ControladorJuego {
    
 
     public void configurar(){
-        controladorGrafica.mostrar_pantalla_menu();
+        controladorGrafica.mostrarPantallaMenu();
     }
     @Override
     public void actualizar(float deltaTime) {

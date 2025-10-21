@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
 import Interfaces.ControladorVistas;
@@ -13,26 +14,30 @@ public class PanelMenu extends PanelVista {
 	private static final long serialVersionUID = -3884090044789061650L;
 	private JButton botonIniciar;
 	private JButton botonPuntajes;
+	private ImageIcon botonIniciarImagen;
+	private ImageIcon botonPuntajesImagen;
 
 	public PanelMenu(ControladorVistas controlador_vistas) {
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregarImagenFondo("Assets/Sprites/pantalla_inicio.jpg");
+		agregarImagenFondo("Assets/Sprites/pantalla de inicio.jpg");
+		botonIniciarImagen = new ImageIcon("");
+		botonPuntajesImagen = new ImageIcon("");
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
-		this.setComponentZOrder(imagenFondo, this.getComponentCount() - 2);
+		this.setComponentZOrder(imagenFondo, this.getComponentCount() - 1);
 	}
 	
 	protected void agregarBotonIniciar() {
-		botonIniciar = new JButton("Iniciar Juego");
+		botonIniciar = new JButton("INICIAR JUEGO");
 		decorarBotonIniciar();
 		registrarOyenteBotonIniciar();
 		this.add(botonIniciar);
 	}
 	
 	protected void agregarBotonPuntaje() {
-		botonPuntajes = new JButton("Ranking");
+		botonPuntajes = new JButton("RANKING");
 		decorarBotonPuntajes();
 		registrarOyenteBotonPuntajes();
 		this.add(botonPuntajes);
@@ -41,7 +46,8 @@ public class PanelMenu extends PanelVista {
 	protected void decorarBotonIniciar() {
 		//transparentar_boton(boton_iniciar);
     botonIniciar.setOpaque(true);
-    botonIniciar.setBackground(Color.RED);
+    botonIniciar.setBackground(Color.MAGENTA);
+		botonIniciar.setIcon(botonIniciarImagen);
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
 	}
@@ -49,9 +55,10 @@ public class PanelMenu extends PanelVista {
 	protected void decorarBotonPuntajes() {
 		//transparentarBoton(botonPuntajes);
 		botonIniciar.setOpaque(true);
-    botonIniciar.setBackground(Color.RED);
+    botonIniciar.setBackground(Color.MAGENTA);
+		botonPuntajes.setIcon(botonPuntajesImagen);
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
-		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
+		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 100, 200 , 50);
 	}
 	
 	protected void registrarOyenteBotonIniciar() {
