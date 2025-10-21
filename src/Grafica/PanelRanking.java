@@ -18,12 +18,12 @@ public class PanelRanking  extends PanelVista{
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo("Assets/Sprites/pantalla_inicio.jpg");
-		agregarBotonIniciar();
+		agregarBotonInicio();
 		this.setComponentZOrder(imagenFondo, this.getComponentCount() - 1);
 	}
 
-	protected void agregarBotonIniciar(){
-		botonInicio =  new JButton();
+	protected void agregarBotonInicio(){
+		botonInicio =  new JButton("Inicio");
 		decorarBotonInicio();
 		registrarOyenteBotonIniciiar();
 		this.add(botonInicio);
