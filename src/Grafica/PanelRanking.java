@@ -31,16 +31,16 @@ public class PanelRanking  extends PanelVista{
 
 	protected void decorarBotonInicio() {
 	//transparentarBoton(botonInicio);
-
-		botonInicio.setBackground(Color.RED);
+		botonInicio.setOpaque(isOpaque());
+		botonInicio.setBackground(Color.black);
 		botonInicio.setBorderPainted(getFocusTraversalKeysEnabled());
-		botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
+		botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 100, 200 , 50);
 	}
 
 	protected void registrarOyenteBotonIniciiar() {
 		botonInicio.addActionListener(new ActionListener() {
 		public void actionPerformed(ActionEvent e) {
-		controladorVistas.accionarInicioJuego();
+		controladorVistas.accionarPantallaMenu();
 		}
 		});
 	}
