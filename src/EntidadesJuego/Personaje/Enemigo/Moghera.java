@@ -1,6 +1,7 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 
 public class Moghera extends Jefe {
 
@@ -14,6 +15,11 @@ public class Moghera extends Jefe {
         super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
 
+    @Override
+    public Sprite getSpriteActual() {
+        // TODO Auto-generated method stub
+        return spriteActual;
+    }
 
     @Override
     public void convertirEnBola() {

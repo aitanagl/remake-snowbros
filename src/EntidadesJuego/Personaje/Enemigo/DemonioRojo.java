@@ -1,9 +1,11 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 import Observers.Observer;
 
 public class DemonioRojo extends Enemigo {
+    protected Sprite spriteActual = new Sprite("Assets/Sprites/DemonioRojo/demonio rojo quieto.png");
 
     public DemonioRojo(float[] posiciones) {
         super(posiciones);
@@ -14,9 +16,13 @@ public class DemonioRojo extends Enemigo {
 
         super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
-    
 
 //Metodos
+    public Sprite getSpriteActual() {
+        return this.spriteActual;
+    }
+
+
     public void colisionarConEnemigo(Enemigo otroEnemigo) {
 
     }

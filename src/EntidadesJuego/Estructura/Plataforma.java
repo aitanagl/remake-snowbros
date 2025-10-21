@@ -4,11 +4,19 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 
 public class Plataforma extends Estructura{
+    protected Sprite spriteActual = new Sprite("Assets/Sprites/Estructuras/plataforma.png");
     public Plataforma(float[] posiciones) {
         super(posiciones);
         solido=true;
+    }
+
+    @Override
+    public Sprite getSpriteActual() {
+        // TODO Auto-generated method stub
+        return spriteActual;
     }
 
 //Metodos

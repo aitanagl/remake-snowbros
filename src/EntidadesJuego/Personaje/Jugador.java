@@ -23,8 +23,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected SaltarStrategy estrategiaSaltar;
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
-    protected Sprite miSprite;
-
+    protected Sprite miSprite = new Sprite("Assets/Sprites/Jugador/jugador quieto derecha.png");
     protected List<ObserverMuerte> observadoresMuerte;
     protected List<ObserverGrafico> observadoresGrafico;
 

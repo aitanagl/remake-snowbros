@@ -1,9 +1,11 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 import Observers.Observer;
 
 public class Calabaza extends Enemigo {
+    protected Sprite spriteActual = new Sprite("Assets/Sprites/Calabaza/carabaza quieta.png");
 
     public Calabaza(float[] posiciones) {
         super(posiciones);
@@ -15,6 +17,9 @@ public class Calabaza extends Enemigo {
         super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
     
+    public Sprite getSpriteActual() {
+        return this.spriteActual;
+    }
 //Metodos
     public void colisionarConEnemigo(Enemigo otroEnemigo) {
 

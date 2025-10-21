@@ -1,9 +1,11 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 import Observers.Observer;
 
 public class RanaDeFuego extends Enemigo {
+    protected Sprite spriteActual = new Sprite("Assets/Sprites/RanaDeFuego/rana de fuego quieta.png");
 
     public RanaDeFuego(float[] posiciones) {
         super(posiciones);
@@ -15,6 +17,11 @@ public class RanaDeFuego extends Enemigo {
         super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
     
+    @Override
+    public Sprite getSpriteActual() {
+        // TODO Auto-generated method stub
+        return spriteActual;
+    }
 
 //Metodos
     public void colisionarConEnemigo(Enemigo otroEnemigo) {

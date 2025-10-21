@@ -4,8 +4,10 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 
 public class Pared extends Estructura{
+    protected Sprite spriteActual = new Sprite("Assets/Sprites/Estructuras/pared.png");
 
     public Pared(float[] posiciones){
         super(posiciones);
@@ -13,6 +15,12 @@ public class Pared extends Estructura{
         destructible=false;
     }
     
+    @Override
+    public Sprite getSpriteActual() {
+        // TODO Auto-generated method stub
+        return spriteActual;
+    }
+
 //Metodos
     @Override
     public void actualizar() {

@@ -1,9 +1,11 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 import Observers.Observer;
 
 public class TrollAmarillo extends Enemigo {
+    protected Sprite spriteActual = new Sprite("Assets/Sprites/TrollAmarillo/troll amarillo quieto.png");
 
     public TrollAmarillo(float[] posiciones) {
         super(posiciones);
@@ -15,6 +17,12 @@ public class TrollAmarillo extends Enemigo {
         super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
     
+    @Override
+    public Sprite getSpriteActual() {
+        // TODO Auto-generated method stub
+        return spriteActual;
+    }
+
 //Metodos
     public void colisionarConEnemigo(Enemigo otroEnemigo) {
 

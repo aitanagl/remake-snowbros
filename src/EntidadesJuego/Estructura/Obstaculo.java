@@ -4,12 +4,20 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 
 public class Obstaculo extends Estructura {
+    protected Sprite spriteActual = new Sprite("Assets/Sprites/Estructuras/obstaculo.png");
 
     public Obstaculo(float[] posiciones, String ruta) {
         super(posiciones);
         this.destructible = true;
+    }
+
+    @Override
+    public Sprite getSpriteActual() {
+        // TODO Auto-generated method stub
+        return spriteActual;
     }
 
     @Override

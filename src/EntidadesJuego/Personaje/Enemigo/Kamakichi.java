@@ -1,8 +1,10 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 
 public class Kamakichi extends Jefe {
+    protected Sprite spriteActual = new Sprite("Assets/Sprites/Kamakichi/kamakichi quieto.png");
 
     public Kamakichi(float[] posiciones) {
         super(posiciones);
@@ -12,6 +14,12 @@ public class Kamakichi extends Jefe {
     int cantidadNieveActual, int puntosAlCongelar) {
 
         super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
+    }
+
+    @Override
+    public Sprite getSpriteActual() {
+        // TODO Auto-generated method stub
+        return spriteActual;
     }
 
     @Override
