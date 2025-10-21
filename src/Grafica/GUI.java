@@ -13,6 +13,9 @@ import java.awt.event.KeyListener;
 import java.awt.event.KeyEvent;
 
 import Juego.ControladorJuego;
+import Juego.ModoClasico;
+import Juego.ModoDeJuego;
+import Juego.Nivel.GeneradorNivelClasico;
 import Observers.Observer;
 import Observers.ObserverMuerte;
 
@@ -23,8 +26,12 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected PanelMenu panelMenu;
   protected JFrame pantalla;
   protected ControladorJuego controladorJuego;
+  protected GeneradorNivelClasico controlador;
+  protected ModoDeJuego modoDeJuego = new ModoClasico();
 
   public GUI(){
+    
+    controlador = new GeneradorNivelClasico(modoDeJuego);
     panelMenu = new PanelMenu(this);
     panelJugable = new PanelJugable(this);
     panelRanking = new PanelRanking(this);
@@ -32,7 +39,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
 
   protected void configurarPantalla(){
-    pantalla = new JFrame("SNOW BROS: Comision 1");
+    pantalla = new JFrame("SNOW BROS: Comision 01");
     pantalla.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     pantalla.setResizable(false);
     pantalla.setSize(ConstantesVistas.PANEL_ANCHO,ConstantesVistas.PANEL_ALTO);
