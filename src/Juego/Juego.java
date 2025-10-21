@@ -175,6 +175,7 @@ public class Juego implements ControladorJuego {
             for(EntidadJuego entidad:e){
                 controladorGrafica.registrarEntidad(entidad);
                 controladorGrafica.registrarSilueta(entidad);
+                
             }
         }
     }

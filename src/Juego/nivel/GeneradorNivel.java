@@ -6,6 +6,7 @@ import EntidadesJuego.Personaje.Enemigo.RanaDeFuego;
 import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.FabricaEntidades;
+import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
 
@@ -28,18 +29,50 @@ public abstract class GeneradorNivel{
     return entidad;
   }
   public abstract Nivel crearNivel(int nroNivel, ModoDeJuego modo);
-  protected EntidadJuego crearEntidad(int tipo, float x, float y){
+ protected EntidadJuego crearEntidad(int tipo, float x, float y) {
+    EntidadJuego entidad = null;
+    String rutaSprite = null;
+
     switch (tipo) {
-        case 0: return null;
-        case 1: return new Jugador(nuevaPos(x, y));
-        case 2: return new Plataforma(nuevaPos(x, y));
-        case 3: return new DemonioRojo(nuevaPos(x, y));
-        case 4: return new TrollAmarillo(nuevaPos(x, y));
-        case 5: return new RanaDeFuego(nuevaPos(x, y));
+        case 0:
+            return null;
+
+        case 1: // Jugador
+            entidad = new Jugador(nuevaPos(x, y));
+            rutaSprite = "Assets/Sprites/Jugador/nick_quieto.png";
+            break;
+
+        case 2: // Plataforma
+            entidad = new Plataforma(nuevaPos(x, y));
+            rutaSprite = "Assets/Sprites/Plataforma/plataforma.png";
+            break;
+
+        case 3: // Demonio rojo
+            entidad = new DemonioRojo(nuevaPos(x, y));
+            rutaSprite = "Assets/Sprites/DemonioRojo/demonio rojo quieto.png";
+            break;
+
+        case 4: // Troll amarillo
+            entidad = new TrollAmarillo(nuevaPos(x, y));
+            rutaSprite = "Assets/Sprites/TrollAmarillo/troll amarillo quieto.png";
+            break;
+
+        case 5: // Rana de fuego
+            entidad = new RanaDeFuego(nuevaPos(x, y));
+            rutaSprite = "Assets/Sprites/RanaDeFuego/rana de fuego quieta.png";
+            break;
+
         default:
             System.err.println("Tipo de entidad desconocido: " + tipo);
             return null;
     }
-  }
 
+    // Si se creó correctamente la entidad, le seteamos su sprite
+    if (entidad != null && rutaSprite != null) {
+        Sprite sprite = new Sprite(rutaSprite);
+        entidad.setSpriteActual(sprite);
+    }
+
+    return entidad;
+}
 }
