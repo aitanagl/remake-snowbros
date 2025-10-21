@@ -7,11 +7,13 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class Pared extends Estructura{
 
-    public Pared(float x, float y){
-        super(x, y);
+    public Pared(float[] posiciones){
+        super(posiciones);
         solido=true;
         destructible=false;
     }
+    
+//Metodos
     @Override
     public void actualizar() {
     }

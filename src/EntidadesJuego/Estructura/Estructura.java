@@ -16,9 +16,8 @@ public abstract class Estructura extends EntidadJuego {
     protected boolean destructible;
     protected float x,y;
 
-    public Estructura(float x, float y){
-        this.x = x;
-        this.y = y;
+    public Estructura(float[] posiciones) {
+        super(posiciones);
         this.activo = true;
         this.solido = true;
         this.destructible = false;

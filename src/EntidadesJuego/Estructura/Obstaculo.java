@@ -7,8 +7,8 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class Obstaculo extends Estructura {
 
-    public Obstaculo(float x, float y, String ruta) {
-        super(x, y);
+    public Obstaculo(float[] posiciones, String ruta) {
+        super(posiciones);
         this.destructible = true;
     }
 

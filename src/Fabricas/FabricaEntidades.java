@@ -4,6 +4,7 @@ import EntidadesJuego.Personaje.*;
 import EntidadesJuego.Estructura.*;
 import EntidadesJuego.PowerUp.*;
 import EntidadesJuego.Proyectil.*;
+import EntidadesJuego.Personaje.Enemigo.*;
 
 public class FabricaEntidades {
     protected FabricaSprites fabricaSprites;
@@ -12,95 +13,147 @@ public class FabricaEntidades {
         this.fabricaSprites = fabricaSprites;
     }
 
-    public Jugador crearJugador(int x, int y) {
-        return new Jugador(fabricaSprites.crearJugador(), x, y);
+    private float[] nuevaPos(float x, float y) {
+        float[] nuevapos = new float[2];
+        nuevapos[0] = x;
+        nuevapos[1] = y;
+        return nuevapos;
     }
 
-    public TrollAmarillo crearTrollAmarillo(int x, int y) {
-        return new TrollAmarillo(fabricaSprites.crearTrollAmarillo(), x, y);
+    public Jugador crearJugador(float x, float y) {
+        Jugador jugador = new Jugador(nuevaPos(x, y));
+        jugador.setSpriteActual(fabricaSprites.crearJugador());
+        return jugador;
     }
 
-    public DemonioRojo crearDemonioRojo(int x, int y) {
-        return new DemonioRojo(fabricaSprites.crearDemonioRojo(), x, y);
+    public TrollAmarillo crearTrollAmarillo(float x, float y) {
+        TrollAmarillo trollamarillo = new TrollAmarillo(nuevaPos(x, y));
+        .setSpriteActual(fabricaSprites.crearTrollAmarillo());
+        return ;
     }
 
-    public RanaDeFuego crearRanaDeFuego(int x, int y) {
-        return new RanaDeFuego(fabricaSprites.crearRanaDeFuego(), x, y);
+    public DemonioRojo crearDemonioRojo(float x, float y) {
+        DemonioRojo demoniorojo = new DemonioRojo(nuevaPos(x, y));
+        demoniorojo.setSpriteActual(fabricaSprites.crearDemonioRojo());
+        return demoniorojo;
     }
 
-    public Calabaza crearCalabaza(int x, int y) {
-        return new Calabaza(fabricaSprites.crearCalabaza(), x, y);
+    public RanaDeFuego crearRanaDeFuego(float x, float y) {
+        RanaDeFuego ranadefuego = new RanaDeFuego(nuevaPos(x, y));
+        ranadefuego.setSpriteActual(fabricaSprites.crearRanaDeFuego());
+        return ranadefuego;
+    }
+    public Calabaza crearCalabaza(float x, float y) {
+        Calabaza calabaza = new Calabaza(nuevaPos(x, y));
+        calabaza.setSpriteActual(fabricaSprites.crearCalabaza());
+        return calabaza;
     }
 
-    public Fantasma crearFantasma(int x, int y) {
-        return new Fantasma(fabricaSprites.crearFantasma(), x, y);
+    public Fantasma crearFantasma(float x, float y) {
+        Fantasma fantasma = new Fantasma(nuevaPos(x, y));
+        fantasma.setSpriteActual(fabricaSprites.crearFantasma());
+        return fantasma;
     }
 
-    public Kamakichi crearKamakichi(int x, int y) {
-        return new Kamakichi(fabricaSprites.crearKamakichi(), x, y);
+    public Kamakichi crearKamakichi(float x, float y) {
+        Kamakichi kamakichi = new Kamakichi(nuevaPos(x, y));
+        kamakichi.setSpriteActual(fabricaSprites.crearKamakichi());
+        return kamakichi;
     }
 
-    public Moghera crearMoghera(int x, int y) {
-        return new Moghera(fabricaSprites.crearMoghera(), x, y);
+    public Moghera crearMoghera(float x, float y) {
+        Moghera moghera = new Moghera(nuevaPos(x, y));
+        moghera.setSpriteActual(fabricaSprites.crearMoghera());
+        return moghera;
     }
 
-    public PocionAzul crearPocionAzul(int x, int y) {
-        return new PocionAzul(fabricaSprites.crearPocionAzul(), x, y);
+    public PocionAzul crearPocionAzul(float x, float y) {
+        PocionAzul pocionazul = new PocionAzul(nuevaPos(x, y));
+        pocionazul.setSpriteActual(fabricaSprites.crearPocionAzul());
+        return pocionazul;
     }
 
-    public PocionVerde crearPocionVerde(int x, int y) {
-        return new PocionVerde(fabricaSprites.crearPocionVerde(), x, y);
+    public PocionVerde crearPocionVerde(float x, float y) {
+        PocionVerde pocionverde = new PocionVerde(nuevaPos(x, y));
+        pocionverde.setSpriteActual(fabricaSprites.crearPocionVerde());
+        return pocionverde;
     }
 
-    public PocionRoja crearPocionRoja(int x, int y) {
-        return new PocionRoja(fabricaSprites.crearPocionRoja(), x, y);
+    public PocionRoja crearPocionRoja(float x, float y) {
+        PocionRoja pocionroja = new PocionRoja(nuevaPos(x, y));
+        pocionroja.setSpriteActual(fabricaSprites.crearPocionRoja());
+        return pocionroja;
     }
 
-    public Vida crearVida(int x, int y) {
-        return new Vida(fabricaSprites.crearVida(), x, y);
+    public Vida crearVida(float x, float y) {
+        Vida vida = new Vida(nuevaPos(x, y));
+        vida.setSpriteActual(fabricaSprites.crearVida());
+        return vida;
     }
 
-    public BolaDeNieve crearBolaDeNieve(int x, int y) {
-        return new BolaDeNieve(fabricaSprites.crearBolaDeNieve(), x, y);
+    public BolaDeNieve crearBolaDeNieve(float x, float y) {
+        BolaDeNieve boladenieve = new BolaDeNieve(nuevaPos(x, y));
+        boladenieve.setSpriteActual(fabricaSprites.crearBolaDeNieve());
+        return boladenieve;
     }
 
-    public Fuego crearFuego(int x, int y) {
-        return new Fuego(fabricaSprites.crearFuego(), x, y);
+    public Fuego crearFuego(float x, float y) {
+        Fuego fuego = new Fuego(nuevaPos(x, y));
+        fuego.setSpriteActual(fabricaSprites.crearFuego());
+        return fuego;
     }
 
-    public Bomba crearBomba(int x, int y) {
-        return new Bomba(fabricaSprites.crearBomba(), x, y);
+    public Bomba crearBomba(float x, float y) {
+        Bomba bomba = new Bomba(nuevaPos(x, y));
+        bomba.setSpriteActual(fabricaSprites.crearBomba());
+        return bomba;
     }
 
-    public EnemigoBola crearEnemigoBola(int x, int y) {
-        return new EnemigoBola(fabricaSprites.crearEnemigoBola(), x, y);
+    public EnemigoBola crearEnemigoBola(float x, float y) {
+        EnemigoBola enemigobola = new EnemigoBola(nuevaPos(x, y));
+        enemigobola.setSpriteActual(fabricaSprites.crearEnemigoBola());
+        return enemigobola;
     }
 
-    public Plataforma crearPlataforma(int x, int y) {
-        return new Plataforma(fabricaSprites.crearPlataforma(), x, y);
+    public Plataforma crearPlataforma(float x, float y) {
+        Plataforma plataforma = new Plataforma(nuevaPos(x, y));
+        plataforma.setSpriteActual(fabricaSprites.crearPlataforma());
+        return plataforma;
     }
 
-    public PlataformaMovil crearPlataformaMovil(int x, int y) {
-        return new PlataformaMovil(fabricaSprites.crearPlataformaMovil(), x, y);
+    public PlataformaMovil crearPlataformaMovil(float x, float y) {
+        PlataformaMovil plataformamovil = new PlataformaMovil(nuevaPos(x, y));
+        plataformamovil.setSpriteActual(fabricaSprites.crearPlataformaMovil());
+        return plataformamovil;
     }
 
-    public PlataformaQuebradiza crearPlataformaQuebradiza(int x, int y) {
-        return new PlataformaQuebradiza(fabricaSprites.crearPlataformaQuebradiza(), x, y);
+    public PlataformaQuebradiza crearPlataformaQuebradiza(float x, float y) {
+        PlataformaQuebradiza plataformaquebradiza = new PlataformaQuebradiza(nuevaPos(x, y));
+        plataformaquebradiza.setSpriteActual(fabricaSprites.crearPlataformaQuebradiza());
+        return plataformaquebradiza;
     }
 
-    public PlataformaTrampa crearPlataformaTrampa(int x, int y) {
-        return new PlataformaTrampa(fabricaSprites.crearPlataformaTrampa(), x, y);
+    public PlataformaTrampa crearPlataformaTrampa(float x, float y) {
+        PlataformaTrampa plataformatrampa = new PlataformaTrampa(nuevaPos(x, y));
+        plataformatrampa.setSpriteActual(fabricaSprites.crearPlataformaTrampa());
+        return plataformatrampa;
     }
 
-    public PlataformaResbaladiza crearPlataformaResbaladiza(int x, int y) {
-        return new PlataformaResbaladiza(fabricaSprites.crearPlataformaResbaladiza(), x, y);
+    public PlataformaResbaladiza crearPlataformaResbaladiza(float x, float y) {
+        PlataformaResbaladiza plataformaresbaladiza = new PlataformaResbaladiza(nuevaPos(x, y));
+        plataformaresbaladiza.setSpriteActual(fabricaSprites.crearPlataformaResbaladiza());
+        return plataformaresbaladiza;
     }
 
-    public Escalera crearEscalera(int x, int y) {
-        return new Escalera(fabricaSprites.crearEscalera(), x, y);
+    public Escalera crearEscalera(float x, float y) {
+        Escalera escalera = new Escalera(nuevaPos(x, y));
+        escalera.setSpriteActual(fabricaSprites.crearEscalera());
+        return escalera;
     }
 
-    public Pared crearPared(int x, int y) {
-        return new Pared(fabricaSprites.crearPared(), x, y);
+    public Pared crearPared(float x, float y) {
+        Pared pared = new Pared(nuevaPos(x, y));
+        pared.setSpriteActual(fabricaSprites.crearPared());
+        return pared;
     }
 }

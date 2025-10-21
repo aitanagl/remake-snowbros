@@ -6,11 +6,12 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 
 public class Plataforma extends Estructura{
-    public Plataforma(float x, float y) {
-        super(x,y);
+    public Plataforma(float[] posiciones) {
+        super(posiciones);
         solido=true;
     }
-    
+
+//Metodos
     public void colisionarCon(Jugador j){
 
     }

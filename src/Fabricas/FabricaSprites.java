@@ -12,7 +12,7 @@ public class FabricaSprites {
         return new Sprite(rutaCompleta);
     }
 
-    public Sprite crearTrollAmarillo() {
+    public Sprite crearTrollAmarillo(float x) {
         String rutaCompleta = rutaACarpeta + "/Assests/Sprites/TrollAmarillo/";
         return new Sprite(rutaCompleta);
     }
