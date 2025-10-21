@@ -11,6 +11,8 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
+import Interfaces.ControladorVistas;
+
 public class PanelMenu extends PanelVista {
 	
 	private static final long serialVersionUID = -3884090044789061650L;

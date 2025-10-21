@@ -2,9 +2,10 @@ package EntidadesJuego.Estructura;
 
 
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Proyectil.*;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.*;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 
 public class Pared extends Estructura{
 
@@ -18,8 +19,9 @@ public class Pared extends Estructura{
     }
 
     @Override
-    public Object get_sprites() {
-        return sprites;
+    public Sprite get_sprites() {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
     }
 
     @Override
@@ -55,5 +57,4 @@ public class Pared extends Estructura{
     @Override
     public void colisionarCon(Proyectil p) {
     }
-    
 }

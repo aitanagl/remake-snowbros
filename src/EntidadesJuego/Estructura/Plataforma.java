@@ -3,16 +3,11 @@ package EntidadesJuego.Estructura;
 import java.util.List;
 import Fabricas.Sprite;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Proyectil.*;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.*;
-import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Estructura.Obstaculo;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 
 public class Plataforma extends Estructura{
     public Plataforma(float x, float y, List<Sprite> list) {
@@ -48,15 +43,20 @@ public class Plataforma extends Estructura{
     public void actualizar(){
 
     }
-    public List<Sprite> get_sprites(){
-        return this.sprites;
+    public Object get_sprites(){
+        return sprites;
     }
-    public float get_pos_x(){
-        return posX;
+    public int get_pos_x(){
+        return get_pos_x();
     }
 
     @Override
-    public float get_pos_y() {
-        return posY;
+    public int get_pos_y() {
+        return get_pos_y();
     }
+
+    @Override
+    public void colisionarCon(src.Juego.Obstaculo o) {
+    }
+
 }

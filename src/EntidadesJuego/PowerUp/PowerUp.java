@@ -1,10 +1,10 @@
 package EntidadesJuego.PowerUp;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+import Fabricas.Sprite;
+import Juego.EntidadJuego;
+import Observers.Observer;
 
+public class PowerUp extends EntidadJuego{
 
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.*;
@@ -12,11 +12,11 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.*;
 //import src.entidades_juego.Estructura.Obstaculo;
 
-class Obstaculo extends Estructura {
-    public Obstaculo(float x, float y) {
-        super(x, y);
-        this.destructible = true;
-    }
+  @Override
+  public Sprite get_sprites() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
+  }
 
     @Override
     public void actualizar() {
@@ -65,4 +65,10 @@ class Obstaculo extends Estructura {
     public void colisionarCon(src.Juego.Obstaculo o) {
     }
 
+  @Override
+  public void agregarObserver(Observer obs) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
+  }
+  
 }

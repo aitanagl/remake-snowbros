@@ -1,4 +1,4 @@
-package Grafica;
+package Interfaces;
 
 public interface ControladorVistas {
 	public void accionar_inicio_juego();

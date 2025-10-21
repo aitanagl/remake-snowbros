@@ -1,9 +1,10 @@
-package Grafica;
+package Observers;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 
-import Juego.EntidadLogica;
+import Grafica.AdaptadorPosicionPixel;
+import Interfaces.EntidadLogica;
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;

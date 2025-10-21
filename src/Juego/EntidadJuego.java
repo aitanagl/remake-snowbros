@@ -4,7 +4,8 @@ import java.awt.Rectangle;
 import java.util.List;
 
 import Fabricas.Sprite;
-import Grafica.Observer;
+import Interfaces.EntidadLogica;
+import Observers.Observer;
 
 public abstract class EntidadJuego implements EntidadLogica {
     protected float posX;

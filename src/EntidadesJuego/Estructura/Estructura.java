@@ -3,12 +3,13 @@ package EntidadesJuego.Estructura;
 import java.util.ArrayList;
 import java.awt.Rectangle;
 
-import Grafica.Observer;
+
 import Juego.EntidadJuego;
+import Observers.Observer;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Proyectil.*;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.*;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
 
 public abstract class Estructura extends EntidadJuego{
     protected boolean solido;
