@@ -36,7 +36,7 @@ public class Juego implements ControladorJuego {
         proyectiles=new ArrayList<>();
         powerUps= new ArrayList<>();
         estado=EstadoJuego.MENU_INICIAL;
-        modoJuego=null;
+        modoJuego= new ModoClasico();
         mapeoTeclasAceptadasYSusComandos=new HashMap<>();
         inicializarMapeo();
         adaptador=new AdaptadorPosicionPixel();
@@ -114,7 +114,7 @@ public class Juego implements ControladorJuego {
         enemigos.clear();
         proyectiles.clear();
         powerUps.clear();
-        
+
         nivelActual=(Nivel) modoJuego.cargarNivel(numero);
         cargarEntidadesDelModo();
 
