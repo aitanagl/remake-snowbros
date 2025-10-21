@@ -32,14 +32,14 @@ public class Juego implements ControladorJuego {
     public Juego(ControladorGrafica contgrafica) {
         controladorGrafica = contgrafica;
         //jugador= new Jugador(); Resposabilidad de generador nivel
-        enemigos=new ArrayList<>();
-        proyectiles=new ArrayList<>();
-        powerUps= new ArrayList<>();
-        estado=EstadoJuego.MENU_INICIAL;
-        modoJuego=null;
-        mapeoTeclasAceptadasYSusComandos=new HashMap<>();
+        enemigos = new ArrayList<>();
+        proyectiles = new ArrayList<>();
+        powerUps = new ArrayList<>();
+        estado = EstadoJuego.MENU_INICIAL;
+        modoJuego = new ModoClasico();
+        mapeoTeclasAceptadasYSusComandos = new HashMap<>();
         inicializarMapeo();
-        adaptador=new AdaptadorPosicionPixel();
+        adaptador = new AdaptadorPosicionPixel();
     }
 
 //SERVICIOS
@@ -82,7 +82,7 @@ public class Juego implements ControladorJuego {
     }
 
     @Override
-    public void reaundar() {
+    public void reanudar() {
         //TO DO
     }
 

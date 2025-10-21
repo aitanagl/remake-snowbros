@@ -4,20 +4,27 @@ import Juego.EntidadJuego;
 import Observers.Observer;
 import Observers.ObserverGrafico;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import EntidadesJuego.Personaje.Jugador;
 
 public abstract class PowerUp extends EntidadJuego{
   protected List<ObserverGrafico> observadoresGrafico;
-  
+  protected float tiempoDesaparicion;
+
   public PowerUp(float[] posiciones) {
     super(posiciones);
+    inicializarAtributos();
     //TODO Auto-generated constructor stub
   }
 
 //Metodos
-  protected float tiempoDesaparicion;
+  
+
+  private void inicializarAtributos() {
+            observadoresGrafico = new ArrayList<>();
+    }
 
   public abstract void visitarJugador(Jugador jugador);
 

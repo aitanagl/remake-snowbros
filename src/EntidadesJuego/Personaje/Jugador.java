@@ -6,6 +6,8 @@ import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+
+import java.util.ArrayList;
 import java.util.List;
 import Fabricas.Sprite;
 
@@ -47,7 +49,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
             this.estrategiaSaltar = new SaltarNormalStrategy();
             this.estrategiaDisparar = new DispararNormalStrategy();
             this.estrategiaCaer = new CaerNormalStrategy();
-            observadoresGrafico.add(new ObserverGrafico(this));
+            observadoresGrafico = new ArrayList<>();
     }
 
     public void setSpriteActual(Sprite s) {

@@ -34,8 +34,10 @@ public class ModoClasico extends ModoDeJuego{
 
   @Override
   public Nivel cargarNivel(int i) {
-    Nivel nivel=generadorNivel.crearNivel(i, this);
-    return nivel;
+    if(i!=0){
+      Nivel nivel=generadorNivel.crearNivel(i, this);
+      return nivel;
+    } else throw new IllegalArgumentException("El numero de nivel no puede ser 0");
   }
 
   @Override
