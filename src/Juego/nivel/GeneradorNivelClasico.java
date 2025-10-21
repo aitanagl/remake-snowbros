@@ -1,6 +1,5 @@
 package Juego.Nivel;
 
-import Fabricas.FabricaEntidades;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
 import java.io.BufferedReader;
@@ -12,10 +11,9 @@ import java.util.List;
 public class GeneradorNivelClasico extends GeneradorNivel {
   protected final int cellSizePorDefecto=32;
 
-  public GeneradorNivelClasico(ModoDeJuego modo, FabricaEntidades fabrica){
+  public GeneradorNivelClasico(ModoDeJuego modo){
     modoJuego=modo;
     nivelActual=modoJuego.getNumeroNivelActual();
-    entidad=fabrica;
 
   }
   @Override
