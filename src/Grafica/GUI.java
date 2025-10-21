@@ -30,8 +30,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected ModoDeJuego modoDeJuego = new ModoClasico();
 
   public GUI(){
-    
-    controlador = new GeneradorNivelClasico(modoDeJuego);
+    controlador = new GeneradorNivelClasico();
     panelMenu = new PanelMenu(this);
     panelJugable = new PanelJugable(this);
     panelRanking = new PanelRanking(this);

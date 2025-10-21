@@ -13,7 +13,7 @@ public class ModoClasico extends ModoDeJuego{
 
   public ModoClasico(){
     fabrica= FabricaEntidades.getfabricaentidades();
-    generadorNivel=new GeneradorNivelClasico(this);
+    generadorNivel=new GeneradorNivelClasico();
     nivelActual=1;
     rutaNiveles=new HashMap<>();
     rutaNiveles.put(1, "Niveles/PrimerNivelClasico.txt");
