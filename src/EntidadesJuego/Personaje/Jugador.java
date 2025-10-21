@@ -8,6 +8,7 @@ import CapaLogica.Strategies.*;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import java.util.LinkedList;
+import Fabricas.Sprite;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje implements EntidadJugador  {
@@ -21,6 +22,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected SaltarStrategy estrategiaSaltar;
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
+    protected Sprite miSprite;
 
     protected LinkedList<ObserverMuerte> observadoresMuerte;
 
