@@ -26,7 +26,7 @@ public class PanelJugable extends PanelVista {
     setLayout(null); // Layout absoluto para posicionamiento manual
     agregarImagenFondo("Assets/Sprites/fondo_nivel_1.png");
     iniciarTimerActualizacion();
-    this.setComponentZOrder(imagenFondo, 0);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
   }
 
   private void iniciarTimerActualizacion() {
@@ -44,17 +44,17 @@ public class PanelJugable extends PanelVista {
     }
   }
 
-    public Observer agregarElemento(EntidadLogica entidadLogica) {
-      ObserverGrafico observer = new ObserverGrafico(entidadLogica);
-      observadores.add(observer);
-      add(observer); // Agregar al panel para que sea visible
-      System.out.println("Se agregó un observer al panel: " + observer + " en pos X:" + entidadLogica.getPosX() + " Y:" + entidadLogica.getPosY());
-      observer.repaint();
-      repaint();
-      entidadLogica.agregarObserver(observer);
-      entidadLogica.agregarObserverGrafico(observer);
-      return observer;
-    }
+  public Observer agregarElemento(EntidadLogica entidadLogica) {
+    ObserverGrafico observer = new ObserverGrafico(entidadLogica);
+    observadores.add(observer);
+    add(observer); // Agregar al panel para que sea visible
+    observer.repaint();
+    repaint();
+    entidadLogica.agregarObserver(observer);
+    entidadLogica.agregarObserverGrafico(observer);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
+    return observer;
+  }
 
   public Observer agregarJugador(EntidadJugador entidadJugador) {
     ObserverGrafico observer = new ObserverGrafico(entidadJugador);
@@ -64,6 +64,7 @@ public class PanelJugable extends PanelVista {
     repaint();
     entidadJugador.agregarObserver(observer);
     entidadJugador.agregarObserverGrafico(observer);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 
@@ -75,6 +76,7 @@ public class PanelJugable extends PanelVista {
     repaint();
     silueta.agregarObserver(observer);
     silueta.agregarObserverGrafico(observer);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 
