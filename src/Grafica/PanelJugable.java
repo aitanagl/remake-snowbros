@@ -47,7 +47,7 @@ public class PanelJugable extends PanelVista {
     ObserverGrafico observer = new ObserverGrafico(entidad_logica);
     observadores.add(observer);
     add(observer); // Agregar al panel para que sea visible
-    entidad_logica.agregarObserver(observer);
+    entidad_logica.agregarObserverGrafico(observer);
     return observer;
   }
 
@@ -55,7 +55,7 @@ public class PanelJugable extends PanelVista {
     ObserverGrafico observer = new ObserverGrafico(entidad_jugador);
     observadores.add(observer);
     add(observer);
-    entidad_jugador.agregarObserver(observer);
+    entidad_jugador.agregarObserverGrafico(observer);
     return observer;
   }
 
@@ -63,7 +63,7 @@ public class PanelJugable extends PanelVista {
     ObserverGrafico observer = new ObserverGrafico(silueta);
     observadores.add(observer);
     add(observer);
-    silueta.agregarObserver(observer);
+    silueta.agregarObserverGrafico(observer);
     return observer;
   }
 
