@@ -4,7 +4,6 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.FabricaEntidades;
 import Juego.Nivel.GeneradorNivelClasico;
 import Juego.Nivel.Nivel;
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 
@@ -14,7 +13,7 @@ public class ModoClasico extends ModoDeJuego{
 
   public ModoClasico(){
     fabrica= FabricaEntidades.getfabricaentidades();
-    generadorNivel=new GeneradorNivelClasico(this,fabrica);
+    generadorNivel=new GeneradorNivelClasico(this);
     nivelActual=1;
     rutaNiveles=new HashMap<>();
     rutaNiveles.put(1, "Niveles/PrimerNivelClasico.txt");

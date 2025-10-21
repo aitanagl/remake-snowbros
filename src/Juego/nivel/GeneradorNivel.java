@@ -1,16 +1,13 @@
 package Juego.Nivel;
 
 import EntidadesJuego.Estructura.Plataforma;
-import Fabricas.FabricaEntidades;
-import Juego.EntidadJuego;
-import Juego.ModoDeJuego;
-
-import java.util.Map;
-
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.DemonioRojo;
 import EntidadesJuego.Personaje.Enemigo.RanaDeFuego;
 import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
+import EntidadesJuego.Personaje.Jugador;
+import Fabricas.FabricaEntidades;
+import Juego.EntidadJuego;
+import Juego.ModoDeJuego;
 
 
 public abstract class GeneradorNivel{
@@ -24,7 +21,12 @@ public abstract class GeneradorNivel{
         nuevapos[1] = y;
         return nuevapos;
     }
-
+  public void setFabricaEntidades(FabricaEntidades e){
+    entidad=e;
+  }
+  public FabricaEntidades getFabricaEntidades(){
+    return entidad;
+  }
   public abstract Nivel crearNivel(int nroNivel, ModoDeJuego modo);
   protected EntidadJuego crearEntidad(int tipo, float x, float y){
     switch (tipo) {
