@@ -17,51 +17,57 @@ public class GeneradorNivelClasico extends GeneradorNivel {
 
   }
   @Override
- public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
-    String ruta = "Niveles/PrimerNivelClasico.txt"; // modo.getRuta()
-    nivelActual = nroNivel;
+
+public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
+    System.out.println("Creando nivel " + nroNivel + " en GeneradorNivelClasico...");
+    String ruta = "Niveles/PrimerNivelClasico.txt";
 
     List<String> lineas = leerArchivo(ruta);
+    System.out.println("Lineas leídas: " + lineas.size());
+    if (lineas.isEmpty()) {
+        System.err.println("❌ No se pudieron leer las líneas del archivo: " + ruta);
+    }
+
     int alto = lineas.size();
     int ancho = obtenerAnchoMaximo(lineas);
+    System.out.println("Dimensiones: ancho=" + ancho + ", alto=" + alto);
 
-    Nivel nivel = new Nivel(ancho, alto, cellSizePorDefecto, nroNivel); 
+    Nivel nivel = new Nivel(ancho, alto, cellSizePorDefecto, nroNivel);
 
-    // Parsear cada línea y crear entidades
     for (int y = 0; y < lineas.size(); y++) {
         String linea = lineas.get(y);
         String[] valores = linea.trim().split("\\s+");
-
         for (int x = 0; x < valores.length; x++) {
             try {
                 int tipo = Integer.parseInt(valores[x]);
-                int px = x * cellSizePorDefecto;
-                int py = y * cellSizePorDefecto;
-
-                EntidadJuego entidad = crearEntidad(tipo, px, py);
-
+                float posX = x * cellSizePorDefecto;
+                float posY = y * cellSizePorDefecto;
+                EntidadJuego entidad = crearEntidad(tipo, posX, posY);
                 if (entidad != null) {
+                    System.out.println("Entidad creada tipo " + tipo + " en (" + posX + ", " + posY + ")");
                     nivel.agregarEntidad(entidad);
-                    System.out.println("Entidad creada tipo " + tipo + " en (" + px + ", " + py + ")");
                 }
-
-            } catch (NumberFormatException e) {
-                System.err.println("Error parseando valor en (" + x + "," + y + "): " + valores[x]);
+            } catch (Exception e) {
+                System.err.println("Error parseando valor (" + x + "," + y + "): " + valores[x]);
+                e.printStackTrace();
             }
         }
     }
 
+    System.out.println("Nivel creado: " + nivel);
     return nivel;
-  }
+}
+
   
     private List<String> leerArchivo(String ruta) {
     List<String> lineas = new ArrayList<>();
 
     try (InputStream is = getClass().getClassLoader().getResourceAsStream(ruta)) {
         if (is == null) {
-            System.err.println("No se encontró el archivo: " + ruta);
+            System.err.println("❌ No se encontró el archivo en classpath: " + ruta);
             return lineas;
         }
+
         try (BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
             String linea;
             while ((linea = br.readLine()) != null) {
@@ -77,6 +83,7 @@ public class GeneradorNivelClasico extends GeneradorNivel {
 
     return lineas;
 }
+
 
   
 
