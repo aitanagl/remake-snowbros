@@ -11,7 +11,6 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Interfaces.ControladorGrafica;
 import Juego.Nivel.Nivel;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.Personaje.Enemigo.EstadoEnemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 
 import java.awt.event.KeyEvent;
@@ -24,7 +23,7 @@ public class Juego implements ControladorJuego {
     protected Map<Integer, Command> mapeoTeclasAceptadasYSusComandos;
     protected EstadoJuego estado;
     protected Jugador jugador;
-    protected List<EstadoEnemigo> enemigos;
+    protected List<Enemigo> enemigos;
     protected List<Proyectil> proyectiles;
     protected List<PowerUp> powerUps;
     protected Nivel nivelActual;
@@ -181,7 +180,9 @@ public class Juego implements ControladorJuego {
     }
 
      private void cargarEntidadesDelModo() {
-        enemigos.addAll(this.modoJuego.obtenerEnemigosNivelActual());
+        for(Enemigo e : modoJuego.obtenerEnemigosNivelActual()) {
+            enemigos.add(e);
+        }
     }
 
     @Override
