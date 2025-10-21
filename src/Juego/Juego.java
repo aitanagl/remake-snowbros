@@ -62,7 +62,6 @@ public class Juego implements ControladorJuego {
         enemigos.clear();
         proyectiles.clear();
         powerUps.clear();
-
         cargarNivel(1);
         controladorGrafica.mostrar_pantalla_jugable();
         
