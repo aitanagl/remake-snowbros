@@ -22,7 +22,7 @@ public class PanelMenu extends PanelVista {
 		setLayout(null);
 		agregarImagenFondo("Assets/Sprites/pantalla_inicio.png");
 		botonIniciarImagen = new ImageIcon("Assets/Sprites/Botones/boton_arcade.png");
-		botonPuntajesImagen = new ImageIcon("");
+		botonPuntajesImagen = new ImageIcon("Assets/Sprites/Botones/boton_ranking.png");
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
@@ -55,7 +55,7 @@ public class PanelMenu extends PanelVista {
 	protected void decorarBotonPuntajes() {
 		//transparentarBoton(botonPuntajes);
 		botonIniciar.setOpaque(true);
-    botonIniciar.setBackground(Color.black);
+   		botonIniciar.setBackground(Color.BLACK);
 		botonPuntajes.setIcon(botonPuntajesImagen);
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
