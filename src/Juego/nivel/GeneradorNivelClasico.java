@@ -16,48 +16,45 @@ public class GeneradorNivelClasico extends GeneradorNivel {
 
   }
   @Override
-  public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
-    String ruta="Niveles/PrimerNivelClasico.txt"; //modo.getRuta()
-    nivelActual=nroNivel;
-    List<String> lineas= leerArchivo(ruta);
-    int alto=lineas.size();
-    int ancho=obtenerAnchoMaximo(lineas);
+ public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
+    String ruta = "Niveles/PrimerNivelClasico.txt"; // modo.getRuta()
+    nivelActual = nroNivel;
 
-    Nivel nivel=new Nivel(ancho, alto, cellSizePorDefecto, nroNivel); 
+    List<String> lineas = leerArchivo(ruta);
+    int alto = lineas.size();
+    int ancho = obtenerAnchoMaximo(lineas);
+
+    Nivel nivel = new Nivel(ancho, alto, cellSizePorDefecto, nroNivel); 
 
     // Parsear cada línea y crear entidades
-      for (int y = 0; y < lineas.size(); y++) {
-    String linea = lineas.get(y);
-    String[] valores = linea.trim().split("\\s+");
-    
-    for (int x = 0; x < valores.length; x++) {
-        try {
-            int tipo = Integer.parseInt(valores[x]);
-            
-            for (int x = 0; x < valores.length; x++) {
-                try {
-                    int tipo = Integer.parseInt(valores[x]);
-                    // Convertir coordenadas de grid a posición en píxeles
-                    //float[] pos = new float[]{x * cellSizePorDefecto, y * cellSizePorDefecto};
-                    int px = x * cellSizePorDefecto;
-                    int py = y * cellSizePorDefecto;
-                    EntidadJuego entidad = crearEntidad(tipo, px, py);
-                    
-                    if (entidad != null) {
-                        nivel.agregarEntidad(entidad);
-                    }
-                } catch (NumberFormatException e) {
-                    System.err.println("Error parseando valor en (" + x + "," + y + "): " + valores[x]);
+    for (int y = 0; y < lineas.size(); y++) {
+        String linea = lineas.get(y);
+        String[] valores = linea.trim().split("\\s+");
+
+        for (int x = 0; x < valores.length; x++) {
+            try {
+                int tipo = Integer.parseInt(valores[x]);
+
+                int px = x * cellSizePorDefecto;
+                int py = y * cellSizePorDefecto;
+
+                EntidadJuego entidad = crearEntidad(tipo, px, py);
+
+                if (entidad != null) {
+                    nivel.agregarEntidad(entidad);
+                    System.out.println("Entidad creada tipo " + tipo + " en (" + px + ", " + py + ")");
                 }
+
+            } catch (NumberFormatException e) {
+                System.err.println("Error parseando valor en (" + x + "," + y + "): " + valores[x]);
             }
-        } catch (NumberFormatException e) {
-            System.err.println("Error parseando valor en (" + x + "," + y + "): " + valores[x]);
         }
     }
-}
+
     return nivel;
-  }
-  private List<String> leerArchivo(String ruta) {
+}
+
+private List<String> leerArchivo(String ruta) {
     List<String> lineas = new ArrayList<>();
         
     try{
