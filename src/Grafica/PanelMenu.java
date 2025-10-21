@@ -63,11 +63,11 @@ public class PanelMenu extends PanelVista {
 	
 	protected void registrarOyenteBotonIniciar() {
 		botonIniciar.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-				controladorVistas.accionarInicioJuego();
-            }
-        });
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			controladorVistas.accionarInicioJuego();
+		}
+		});
 	}
 	
 	protected void registrarOyenteBotonPuntajes() {
