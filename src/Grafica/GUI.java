@@ -24,7 +24,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected JFrame pantalla;
   protected ControladorJuego controladorJuego;
 
-
   public GUI(){
     panelMenu = new PanelMenu(this);
     panelJugable = new PanelJugable(this);
@@ -40,99 +39,86 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     pantalla.setLocationRelativeTo(null);
     pantalla.setVisible(true);
     pantalla.setFocusable(true);
-    mostrar_pantalla_menu();
+    mostrarPantalla(panelMenu);
   }
 
-  protected void registrarOyentesVentana(){}
+  public void mostrarPantalla(JPanel panel){
+    pantalla.setContentPane(panel);
+    pantalla.revalidate();
+    pantalla.repaint();
+    if(panel == panelJugable){
+    }
+  }
 
-  public void mostrar_pantalla_menu(){
+  public void mostrarPantallaMenu(){
     pantalla.setContentPane(panelMenu);
     pantalla.revalidate();
     pantalla.repaint();
   }
-
-  public void mostrar_pantalla_jugable(){
+  public void mostrarPantallaJugable(){
     pantalla.setContentPane(panelJugable);
     pantalla.revalidate();
     pantalla.repaint();
     panelJugable.requestFocusInWindow();
   }
-
-  public void mostrar_pantalla_ranking(){
+  public void mostrarPantallaRanking(){
     pantalla.setContentPane(panelRanking);
     pantalla.revalidate();
     pantalla.repaint();
   }
+   public void mostrarPantallaFinJuego() {}
 
+  //registros
   @Override
-  public void registrar_controlador_juego(ControladorJuego controlador_juego) {
-    this.controladorJuego = controlador_juego;
-    panelJugable.registrarControladorJuego(controlador_juego);
+  public void registrarControladorJuego(ControladorJuego controladorJuego) {
+    this.controladorJuego = controladorJuego;
+    panelJugable.registrarControladorJuego(controladorJuego);
   }
-
- public void mostrar_pantalla_fin_juego() {
-    // crear un panel de fin de juego o volver al menú
-    mostrar_pantalla_menu();
-  }
-
-
  @Override
-  public Observer registrar_entidad(EntidadLogica entidad_logica){
-    Observer obs= panelJugable.agregarElemento(entidad_logica);
+  public Observer registrarEntidad(EntidadLogica entidadLogica){
+    Observer obs= panelJugable.agregarElemento(entidadLogica);
     pantalla.revalidate();
     pantalla.repaint();
     return obs;
   }
-
   @Override
-  public Observer registrar_jugador(EntidadJugador entidad_jugador) {
-    Observer obs = panelJugable.agregarJugador(entidad_jugador);
+  public Observer registrarJugador(EntidadJugador entidadJugador) {
+    Observer obs = panelJugable.agregarJugador(entidadJugador);
     pantalla.revalidate();
     pantalla.repaint();
     return obs;
   }
-
   @Override
-  public Observer registrar_silueta(EntidadLogica silueta) {
+  public Observer registrarSilueta(EntidadLogica silueta) {
     Observer obs = panelJugable.agregarSilueta(silueta);
     pantalla.revalidate();
     pantalla.repaint();
     return obs;
   }
+  protected void registrarOyentesVentana(){}
 
-  // Métodos de ControladorVistas
+
+  //accionar paneles
   @Override
   public void accionarInicioJuego() {
     if(controladorJuego != null) {
-      mostrar_pantalla_jugable();
+      mostrarPantallaJugable();
       controladorJuego.iniciarPartida();
     }
   }
-
-  @Override
-  public void accionar_pantalla_puntajes() {
-    mostrar_pantalla_ranking();
+    @Override
+  public void accionarPantallaPuntajes() {
+    mostrarPantallaRanking();
   }
-
   @Override
-  public void accionar_pantalla_modo_juego() {
-    // Implementar si tienes un panel de selección de modo
+  public void accionarPantallaModoJuego() {
+    // Implementar
     System.out.println("Accionar pantalla modo de juego");
   }
-
   @Override
-  public void cambiar_modo_juego(int modo) {
-    // Implementar cambio de modo si es necesario
+  public void cambiarModoJuego(int modo) {
+    // Implementar cambio de modo
     System.out.println("Cambiar modo de juego: " + modo);
-  }
-
-  // Métodos auxiliares (mantener compatibilidad con código anterior)
-  public void accionarJuego(){
-    accionarInicioJuego();
-  }
-  
-  public void accionarRanking(){
-    accionar_pantalla_puntajes();
   }
 
 //Implementacion de KeyListener
@@ -140,12 +126,10 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   public void keyPressed(KeyEvent keyevent) {
     controladorJuego.teclaPresionada(keyevent.getKeyCode());
   }
-
   @Override
   public void keyTyped(KeyEvent keyevent) {
     //TO DO?
   }
-
   @Override
   public void keyReleased(KeyEvent keyevent) {
     //TO DO
