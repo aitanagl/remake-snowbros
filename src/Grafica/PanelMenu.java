@@ -45,7 +45,7 @@ public class PanelMenu extends PanelVista {
 	protected void decorarBotonIniciar() {
 		//transparentar_boton(boton_iniciar);
     	botonIniciar.setOpaque(true);
-		botonIniciar.setBackground(Color.BLACK);
+		botonIniciar.setBackground(Color.black);
 		botonIniciar.setIcon(botonIniciarImagen);
 		
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
@@ -54,8 +54,8 @@ public class PanelMenu extends PanelVista {
 	
 	protected void decorarBotonPuntajes() {
 		//transparentarBoton(botonPuntajes);
-		botonIniciar.setOpaque(true);
-   		botonIniciar.setBackground(Color.BLACK);
+		botonPuntajes.setOpaque(true);
+   	botonPuntajes.setBackground(Color.black);
 		botonPuntajes.setIcon(botonPuntajesImagen);
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
