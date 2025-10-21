@@ -11,9 +11,8 @@ import java.util.List;
 public class GeneradorNivelClasico extends GeneradorNivel {
   protected final int cellSizePorDefecto=32;
 
-  public GeneradorNivelClasico(ModoDeJuego modo){
-    modoJuego=modo;
-    nivelActual=modoJuego.getNumeroNivelActual();
+  public GeneradorNivelClasico(){
+    nivelActual=1;
 
   }
   @Override
