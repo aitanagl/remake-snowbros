@@ -1,4 +1,5 @@
 package EntidadesJuego.Proyectil;
+import java.util.ArrayList;
 import java.util.List;
 
 import EntidadesJuego.Personaje.Jugador;
@@ -17,6 +18,11 @@ public abstract class Proyectil extends EntidadJuego {
 
     public Proyectil(float[] posiciones) {
         super(posiciones);
+        inicializarAtributos();
+    }
+
+    private void inicializarAtributos() {
+            observadoresGrafico = new ArrayList<>();
     }
 
     protected abstract void impactarJugador(Jugador jugador);

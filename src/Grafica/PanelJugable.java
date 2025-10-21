@@ -1,6 +1,7 @@
 package Grafica;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.Timer;
@@ -43,16 +44,17 @@ public class PanelJugable extends PanelVista {
     }
   }
 
-  public Observer agregarElemento(EntidadLogica entidadLogica) {
-    ObserverGrafico observer = new ObserverGrafico(entidadLogica);
-    observadores.add(observer);
-    add(observer); // Agregar al panel para que sea visible
-    observer.repaint();
-    repaint();
-    entidadLogica.agregarObserver(observer);
-    entidadLogica.agregarObserverGrafico(observer);
-    return observer;
-  }
+    public Observer agregarElemento(EntidadLogica entidadLogica) {
+      ObserverGrafico observer = new ObserverGrafico(entidadLogica);
+      observadores.add(observer);
+      add(observer); // Agregar al panel para que sea visible
+      System.out.println("Se agregó un observer al panel: " + observer + " en pos X:" + entidadLogica.getPosX() + " Y:" + entidadLogica.getPosY());
+      observer.repaint();
+      repaint();
+      entidadLogica.agregarObserver(observer);
+      entidadLogica.agregarObserverGrafico(observer);
+      return observer;
+    }
 
   public Observer agregarJugador(EntidadJugador entidadJugador) {
     ObserverGrafico observer = new ObserverGrafico(entidadJugador);

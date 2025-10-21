@@ -1,5 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import EntidadesJuego.Estructura.Plataforma;
@@ -32,6 +33,7 @@ public abstract class Enemigo extends EntidadJuego {
     
     public Enemigo(float[] posiciones) {
         super(posiciones);
+        inicializarAtributos();
     }
     
     protected Enemigo(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
@@ -48,6 +50,10 @@ public abstract class Enemigo extends EntidadJuego {
     
 
 //Getters y setters
+
+    private void inicializarAtributos() {
+            observadoresGrafico = new ArrayList<>();
+    }
 
     public EstadoEnemigo getEstado() {
         return estado;
