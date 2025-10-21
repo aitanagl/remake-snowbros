@@ -114,7 +114,6 @@ public class Juego implements ControladorJuego {
         enemigos.clear();
         proyectiles.clear();
         powerUps.clear();
-
         nivelActual=(Nivel) modoJuego.cargarNivel(numero);
         cargarEntidadesDelModo();
 
