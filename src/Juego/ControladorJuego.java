@@ -1,10 +1,8 @@
 package Juego;
 
-import java.util.List;
-
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
-import Juego.Nivel.Nivel;
+import java.util.List;
 
 public interface ControladorJuego {
 
@@ -14,8 +12,10 @@ public interface ControladorJuego {
     public void finalizarPartida();
     public void cargarNivel(int numero); //lo delega a modo de juego
 
-    float[] convertirLogicaAGrafica(float[] posLogica);
-    public float[] convertirGraficaALogica(float[] posGrafica);
+    float convertirXLogicaAGrafica(float posLogica);
+    float convertirYLogicaAGrafica(float posLogica);
+    public float convertirXGraficaALogica(float posGrafica);
+    public float convertirYGraficaALogica(float posGrafica);
     
     public void actualizar(float deltaTime); //deltaTime tiempre entre frames
     
