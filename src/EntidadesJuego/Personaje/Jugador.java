@@ -31,6 +31,14 @@ public class Jugador extends Personaje implements EntidadJugador  {
         super(posiciones);
 
         if(instancia==null){
+            inicializarAtributos();
+        }
+       
+    }
+
+//METODOS
+
+    private void inicializarAtributos() {
             this.vidas = 3;
             this.fuerza = 10;
             this.puntaje = 0;
@@ -39,11 +47,8 @@ public class Jugador extends Personaje implements EntidadJugador  {
             this.estrategiaSaltar = new SaltarNormalStrategy();
             this.estrategiaDisparar = new DispararNormalStrategy();
             this.estrategiaCaer = new CaerNormalStrategy();
-        }
-       
+            observadoresGrafico.add(new ObserverGrafico(this));
     }
-
-//METODOS
 
     public void setSpriteActual(Sprite s) {
         miSprite = s;
