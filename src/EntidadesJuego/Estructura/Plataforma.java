@@ -1,21 +1,18 @@
 package EntidadesJuego.Estructura;
 
-import java.util.List;
-import Fabricas.Sprite;
-
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
 
 public class Plataforma extends Estructura{
-    public Plataforma(float x, float y, List<Sprite> list) {
-        super(x,y);
+    public Plataforma(float[] posiciones) {
+        super(posiciones);
         solido=true;
         this.sprites = list;
     }
-    
+
+//Metodos
     public void colisionarCon(Jugador j){
 
     }
@@ -43,20 +40,4 @@ public class Plataforma extends Estructura{
     public void actualizar(){
 
     }
-    public Object get_sprites(){
-        return sprites;
-    }
-    public int get_pos_x(){
-        return get_pos_x();
-    }
-
-    @Override
-    public int get_pos_y() {
-        return get_pos_y();
-    }
-
-    @Override
-    public void colisionarCon(src.Juego.Obstaculo o) {
-    }
-
 }

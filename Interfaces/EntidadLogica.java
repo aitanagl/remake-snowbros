@@ -9,7 +9,12 @@ public interface EntidadLogica{
   public void actualizar();
   public void agregarObserver(Observer obs);
   public void notificarObservers();
-  public Sprite get_sprites();
-  public float get_pos_x();
-  public float get_pos_y();
+  public List<Sprite> getSprites();
+  public void setSprites(List<Sprite> sprites);
+  public Sprite getSpriteActual();
+  public void setSpriteActual(Sprite sprite);
+  public float getPosX();
+  public float getPosY();
+  public void setPosX(float x);
+  public void setPosY(float y);
 }

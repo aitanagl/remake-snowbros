@@ -11,13 +11,13 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 
-public abstract class Estructura extends EntidadJuego{
+public abstract class Estructura extends EntidadJuego {
     protected boolean solido;
     protected boolean destructible;
+    protected float x,y;
 
-    public Estructura(float x, float y){
-        this.posX = x;
-        this.posY = y;
+    public Estructura(float[] posiciones) {
+        super(posiciones);
         this.activo = true;
         this.solido = true;
         this.destructible = false;
@@ -25,6 +25,26 @@ public abstract class Estructura extends EntidadJuego{
         this.sprites = new ArrayList<>();
         this.hitbox = new Rectangle((int)x, (int)y);
     }
+
+//Getters y setters
+    public float getPosX() {
+        return x;
+    }
+
+    public float getPosY() {
+        return y;
+    }
+
+    public void setPosX(float newx) {
+        x = newx;
+    }
+
+    public void setPosY(float newy) {
+        y = newy;
+    }
+
+//Metodos
+
     public void notificarObservers(){
         for(Observer obser: obs)
             obser.actualizar();

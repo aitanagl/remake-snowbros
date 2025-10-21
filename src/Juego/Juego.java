@@ -9,11 +9,13 @@ import CapaLogica.Commands.*;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.Proyectil;
 import Interfaces.ControladorGrafica;
+import Juego.Nivel.Nivel;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Enemigo.EstadoEnemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 
 import java.awt.event.KeyEvent;
+import java.io.IOException;
 
 public class Juego implements ControladorJuego {
 //ATRIBUTOS
@@ -25,6 +27,7 @@ public class Juego implements ControladorJuego {
     protected List<EstadoEnemigo> enemigos;
     protected List<Proyectil> proyectiles;
     protected List<PowerUp> powerUps;
+    protected Nivel nivelActual;
 // ===== CONSTANTES DE CONVERSIÓN =====
     public static final float ANCHO_LOGICO = 320.0f;
     public static final float ALTO_LOGICO = 240.0f;
@@ -37,7 +40,7 @@ public class Juego implements ControladorJuego {
 //CONSTRUCTOR
     public Juego(ControladorGrafica contgrafica) {
         controladorGrafica = contgrafica;
-        jugador= new Jugador();
+        //jugador= new Jugador(); Resposabilidad de generador nivel
         enemigos=new ArrayList<>();
         proyectiles=new ArrayList<>();
         powerUps= new ArrayList<>();
@@ -78,7 +81,7 @@ public class Juego implements ControladorJuego {
         if(estado!=EstadoJuego.EN_CURSO){
             return;
         }
-        Jugador.getInstancia().actualizar(deltaTime);
+        Jugador.getInstance().actualizar(deltaTime);
         //actualizar enemigos
         //verificar colisiones 
         //etc
@@ -120,17 +123,18 @@ public class Juego implements ControladorJuego {
     }
 
     @Override
-    public void cargarNivel(int numero) {
+    public void cargarNivel(int numero) throws IOException {
         enemigos.clear();
         proyectiles.clear();
         powerUps.clear();
         
-        modoJuego.cargarNivel(numero);
+        nivelActual=modoJuego.cargarNivel(numero);
 
-        Jugador jugador= Jugador.getInstancia();
+
+        Jugador jugador= Jugador.getInstance();
         float[] posInicial= modoJuego.obtenerPosicionInicial();
-        jugador.set_pos_x(posInicial[0]);
-        jugador.set_pos_y(posInicial[1]);
+        jugador.setPosX(posInicial[0]);
+        jugador.setPosY(posInicial[1]);
     }
 
     @Override
@@ -158,10 +162,10 @@ public class Juego implements ControladorJuego {
 
     @Override
     public float[] obtenerPosicionJugador() {
-        Jugador jugador=Jugador.getInstancia();
+        Jugador jugador=Jugador.getInstance();
         float[] pos= new float[2];
-        pos[0]=jugador.get_pos_x();
-        pos[1]=jugador.get_pos_y();
+        pos[0]=jugador.getPosX();
+        pos[1]=jugador.getPosY();
         return pos;
         
     }
@@ -172,7 +176,7 @@ public class Juego implements ControladorJuego {
     }
     
     @Override
-    public int obtenerNivelActual() {
+    public Nivel obtenerNivelActual() {
         return modoJuego.getNumeroNivelActual(); 
     }
 

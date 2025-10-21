@@ -5,6 +5,8 @@ import java.awt.EventQueue;
 import Interfaces.ControladorGrafica;
 import Grafica.GUI;
 import Juego.Juego;
+import Juego.ModoClasico;
+import Juego.ModoDeJuego;
 
 public class Launcher {
 	
@@ -16,6 +18,7 @@ public class Launcher {
 					Juego juego = new Juego(controlador_grafica);
 					controlador_grafica.registrar_controlador_juego(juego);
 					juego.configurar();
+					
 				} catch (Exception e) {
 					e.printStackTrace();
 				}

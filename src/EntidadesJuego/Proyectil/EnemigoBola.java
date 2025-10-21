@@ -1,7 +1,7 @@
 package EntidadesJuego.Proyectil;
 
-import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import Observers.Observer;
 import EntidadesJuego.Personaje.Jugador;
 
 public class EnemigoBola extends Proyectil {
@@ -11,12 +11,8 @@ public class EnemigoBola extends Proyectil {
     //habria que discutir por que necesito conocer un enemigo,
     //o llevar la cuenta de cuantos enemigos golpee
 
-    public EnemigoBola() {
-
-    }
-
-    public void EnemigoBola(Enemigo enemigo) {
-
+    public EnemigoBola(float[] posiciones) {
+        super(posiciones);
     }
 
     public void impactarJugador(Jugador jugador) {
@@ -26,6 +22,24 @@ public class EnemigoBola extends Proyectil {
 
     public void impactarEnemigo(Enemigo enemigo) {
         enemigo.morir();
+    }
+
+    @Override
+    public void actualizar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    }
+
+    @Override
+    public void notificarObservers() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
+    }
+
+    @Override
+    public void agregarObserver(Observer obs) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
     }
 
     /*

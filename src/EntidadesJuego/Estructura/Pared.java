@@ -1,37 +1,21 @@
 package EntidadesJuego.Estructura;
 
-
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
 
 public class Pared extends Estructura{
 
-    public Pared(float x, float y){
-        super(x, y);
+    public Pared(float[] posiciones){
+        super(posiciones);
         solido=true;
         destructible=false;
     }
+    
+//Metodos
     @Override
     public void actualizar() {
-    }
-
-    @Override
-    public Sprite get_sprites() {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
-    }
-
-    @Override
-    public float get_pos_x() {
-       return posX;
-    }
-
-    @Override
-    public float get_pos_y() {
-       return posY;
     }
 
     @Override

@@ -8,5 +8,5 @@ public interface EntidadJugador extends EntidadLogica {
     public void agregarObserver(Observer o);
     public void eliminarObserver(Observer o);
     public void notificarObserver();
-    public void recogerItem(PowerUp p);
+    public void recogerPowerUp(PowerUp p);
 }

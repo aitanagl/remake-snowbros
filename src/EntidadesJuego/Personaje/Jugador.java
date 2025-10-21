@@ -1,6 +1,5 @@
 package EntidadesJuego.Personaje;
 
-import Fabricas.Sprite;
 import Interfaces.EntidadJugador;
 import Observers.Observer;
 import Observers.ObserverMuerte;
@@ -9,6 +8,7 @@ import CapaLogica.Strategies.*;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import java.util.LinkedList;
+import Fabricas.Sprite;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje implements EntidadJugador  {
@@ -22,16 +22,18 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected SaltarStrategy estrategiaSaltar;
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
+    protected Sprite miSprite;
 
     protected LinkedList<ObserverMuerte> observadoresMuerte;
 
 
-    public Jugador(float[] pos) { //privado porque jugador es un singleton
+    public Jugador(float[] posiciones) { //privado porque jugador es un singleton
+        super(posiciones);
+
         if(instancia==null){
             this.vidas = 3;
             this.fuerza = 10;
             this.puntaje = 0;
-            this.pos = pos;
             this.direccionActual = Direccion.DERECHA;
             this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
             this.estrategiaSaltar = new SaltarNormalStrategy();
@@ -173,6 +175,10 @@ public class Jugador extends Personaje implements EntidadJugador  {
         if(vidas==0) morir();
     }
 
+    public void ganarUnaVida() { //hasta ahora solo Fruta invoca esto
+        vidas++;
+    }
+
     private void morir() {
         for(ObserverMuerte obsmuerte : observadoresMuerte) {
             obsmuerte.muereJugador(this);
@@ -213,10 +219,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
     }
-    public void recogerItem(PowerUp p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'recogerItem'");
-    }
     
     @Override
     public void aceptarImpacto(Proyectil proyectil) {
@@ -224,8 +226,26 @@ public class Jugador extends Personaje implements EntidadJugador  {
         throw new UnsupportedOperationException("Unimplemented method 'aceptarImpacto'");
     }
 
+    public void recogerPowerUp(PowerUp powerup) {
+        powerup.visitarJugador(this);
+    }
 
-  
+    public void aumentarPuntaje(int aumento) {
+        puntaje += aumento;
+    }
+    
+    public void aplicarPocionVerde() {}
+    
+    public void aplicarPocionRoja(int incrementoFuerza) {
+        fuerza += incrementoFuerza;
+    }
+    
+    public void aplicarPocionAzul(float incrementoVelocidad) {
+        velocidadMovimiento += incrementoVelocidad;
+        //TODO falta modelar que pasado un tiempo, se deshaga el efecto
+        //quiza para eso, cada pocion deberia mandar por parametro su tiempoEfecto
+    }
+ 
 
 
     /*
@@ -264,15 +284,5 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public void actualizar() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
-    }
-    @Override
-    public Sprite get_sprites() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
-    }
-    @Override
-    public float get_pos_x() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
     }
 }

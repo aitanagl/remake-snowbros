@@ -1,12 +1,10 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
-import Juego.EntidadJuego;
+import EntidadesJuego.Estructura.Obstaculo;
 import Observers.Observer;
 
 /*    public Kamakichi/moghera(float x, float y, int vidaMaxima, float velocidad, EstadoEnemigo estado, int puntosCongelar, int umbral, int puntosMuerte, Direccion direccion){
@@ -23,17 +21,18 @@ import Observers.Observer;
     }
  */
 
-public abstract class Jefe extends Enemigo{
+public abstract class Jefe extends Enemigo {
 
-    @Override
-    public void atacarJugador(Jugador jugador) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public Jefe(float[] posiciones) {
+        super(posiciones);
     }
 
-    @Override
-    public void aceptarImpacto(Proyectil p) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public Jefe(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
+    int cantidadNieveActual, int puntosAlCongelar) {
+
+        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
+
 
     @Override
     public void notificarObservers() {
@@ -61,13 +60,12 @@ public abstract class Jefe extends Enemigo{
     }
 
     @Override
-    public void colisionarCon(Obstaculo o) {
-      throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
     public void colisionarCon(Proyectil p) {
         throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    public void colisionarCon(Obstaculo o) {
+      throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
@@ -80,21 +78,4 @@ public abstract class Jefe extends Enemigo{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
     }
-
-    @Override
-    public Sprite get_sprites() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
-    }
-
-    @Override
-    public float get_pos_x() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'get_pos_x'");
-    }
-
-    public float get_pos_y(){
-        return 0;
-    }
-
 }

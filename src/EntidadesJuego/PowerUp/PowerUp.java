@@ -1,10 +1,20 @@
 package EntidadesJuego.PowerUp;
 
-import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Observers.Observer;
+import EntidadesJuego.Personaje.Jugador;
 
-public class PowerUp extends EntidadJuego{
+public abstract class PowerUp extends EntidadJuego{
+  
+  public PowerUp(float[] posiciones) {
+    super(posiciones);
+    //TODO Auto-generated constructor stub
+  }
+
+//Metodos
+  protected float tiempoDesaparicion;
+
+  public abstract void visitarJugador(Jugador jugador);
 
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.*;
@@ -13,57 +23,10 @@ import EntidadesJuego.PowerUp.*;
 //import src.entidades_juego.Estructura.Obstaculo;
 
   @Override
-  public Sprite get_sprites() {
+  public void notificarObservers() {
     // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'get_sprites'");
+    throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
   }
-
-    @Override
-    public void actualizar() {
-        
-    }
-
-    @Override
-    public Object get_sprites() {
-        return sprites;
-    }
-
-    @Override
-    public float get_pos_x() {
-        return get_pos_x();
-    }
-    @Override
-    public int get_pos_y() {
-        return get_pos_y();
-    }
-
-    @Override
-    public void colisionarCon(Jugador j) {
-    }
-
-    @Override
-    public void colisionarCon(Enemigo e) {
-    }
-
-    @Override
-    public void colisionarCon(PowerUp p) {
-    }
-
-    @Override
-    public void colisionarCon(Plataforma p) {
-    }
-
-    @Override
-    public void colisionarCon(Obstaculo o) {
-    }
-
-    @Override
-    public void colisionarCon(Proyectil p) {
-    }
-
-    @Override
-    public void colisionarCon(src.Juego.Obstaculo o) {
-    }
 
   @Override
   public void agregarObserver(Observer obs) {

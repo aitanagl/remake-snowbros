@@ -1,8 +1,8 @@
 package Juego;
 
-import java.util.List;
-
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import Juego.Nivel.Nivel;
+import java.util.List;
 
 public class ModoContrarreloj extends ModoDeJuego{
   protected float tiempoLimite;
@@ -25,7 +25,7 @@ public class ModoContrarreloj extends ModoDeJuego{
   }
 
   @Override
-  public void cargarNivel(int i) {
+  public Nivel cargarNivel(int i) {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'cargarNivel'");
   }

@@ -1,19 +1,14 @@
 package EntidadesJuego.Estructura;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
 
-class Obstaculo extends Estructura {
-    Sprite sprite;
-    public Obstaculo(float x, float y, String ruta, Sprite sprite) {
-        super(x, y);
+public class Obstaculo extends Estructura {
+
+    public Obstaculo(float[] posiciones, String ruta) {
+        super(posiciones);
         this.destructible = true;
         this.sprite = sprite;
     }
@@ -21,20 +16,6 @@ class Obstaculo extends Estructura {
     @Override
     public void actualizar() {
         
-    }
-
-    @Override
-    public float get_pos_x() {
-        return posX;
-    }
-    @Override
-    public float get_pos_y() {
-        return posY;
-    }
-
-    @Override
-    public Sprite get_sprites() {
-        return sprite;
     }
 
     @Override
