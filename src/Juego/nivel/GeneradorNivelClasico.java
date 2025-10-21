@@ -34,7 +34,6 @@ public class GeneradorNivelClasico extends GeneradorNivel {
         for (int x = 0; x < valores.length; x++) {
             try {
                 int tipo = Integer.parseInt(valores[x]);
-
                 int px = x * cellSizePorDefecto;
                 int py = y * cellSizePorDefecto;
 
