@@ -16,8 +16,11 @@ public abstract class EntidadJuego implements EntidadLogica {
     protected List<Observer> obs; 
     protected boolean activo;
 
-    //TODO constructor de EntidadJuego, aunque sea abstracta
-    //para que las clases que la extienden puedan hacer super()
+    public EntidadJuego(float[] posiciones) {
+        this.posX = posiciones[0];
+        this.posY = posiciones[1];
+        //TODO Auto-generated constructor stub
+    }
     
     public float getPosX() {
         return posX;

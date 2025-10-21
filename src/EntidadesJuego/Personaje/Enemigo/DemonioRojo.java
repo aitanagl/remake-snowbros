@@ -5,10 +5,14 @@ import Observers.Observer;
 
 public class DemonioRojo extends Enemigo {
 
-    public DemonioRojo(int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
+    public DemonioRojo(float[] posiciones) {
+        super(posiciones);
+    }
+
+    public DemonioRojo(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
     int cantidadNieveActual, int puntosAlCongelar) {
 
-        super(umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
+        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
     
 

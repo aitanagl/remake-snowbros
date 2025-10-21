@@ -37,8 +37,10 @@ public class GeneradorNivelClasico extends GeneradorNivel {
                 try {
                     int tipo = Integer.parseInt(valores[x]);
                     // Convertir coordenadas de grid a posición en píxeles
-                    float[] pos = new float[]{x * cellSizePorDefecto, y * cellSizePorDefecto};
-                    EntidadJuego entidad = crearEntidad(tipo, pos);
+                    //float[] pos = new float[]{x * cellSizePorDefecto, y * cellSizePorDefecto};
+                    x = x * cellSizePorDefecto;
+                    y = y * cellSizePorDefecto;
+                    EntidadJuego entidad = crearEntidad(tipo, x, y);
                     
                     if (entidad != null) {
                         nivel.agregarEntidad(entidad);

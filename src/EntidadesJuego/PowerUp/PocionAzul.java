@@ -5,8 +5,10 @@ import EntidadesJuego.Personaje.Jugador;
 public class PocionAzul extends Pocion {
     protected float incrementoVelocidad;
 
-    public PocionAzul(float x, float y, float incrementoVelocidad) {
-        this.incrementoVelocidad = incrementoVelocidad;
+    public PocionAzul(float[] posiciones) {
+        super(posiciones);
+        //this.incrementoVelocidad = incrementoVelocidad;
+        //como lo saque del parametro, no se donde pasar ese atributo incrementovelocidad..
     }
 
     @Override

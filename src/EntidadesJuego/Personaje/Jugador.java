@@ -27,12 +27,13 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected LinkedList<ObserverMuerte> observadoresMuerte;
 
 
-    public Jugador(float[] pos) { //privado porque jugador es un singleton
+    public Jugador(float[] posiciones) { //privado porque jugador es un singleton
+        super(posiciones);
+
         if(instancia==null){
             this.vidas = 3;
             this.fuerza = 10;
             this.puntaje = 0;
-            this.pos = pos;
             this.direccionActual = Direccion.DERECHA;
             this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
             this.estrategiaSaltar = new SaltarNormalStrategy();

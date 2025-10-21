@@ -5,10 +5,14 @@ import Observers.Observer;
 
 public class RanaDeFuego extends Enemigo {
 
-    public RanaDeFuego(int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
+    public RanaDeFuego(float[] posiciones) {
+        super(posiciones);
+    }
+
+    public RanaDeFuego(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
     int cantidadNieveActual, int puntosAlCongelar) {
-        
-        super(umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
+
+        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
     
 

@@ -4,9 +4,14 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class Moghera extends Jefe {
 
-    public Moghera(int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
+    public Moghera(float[] posiciones) {
+        super(posiciones);
+    }
+
+    public Moghera(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
     int cantidadNieveActual, int puntosAlCongelar) {
-        super(umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
+
+        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
 
 

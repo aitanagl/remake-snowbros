@@ -25,8 +25,13 @@ public abstract class Enemigo extends EntidadJuego {
     //Falta implementar CaminarStrategy
     //private CaminarStrategy estrategiaCaminar;
     
-    protected Enemigo(int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
+    public Enemigo(float[] posiciones) {
+        super(posiciones);
+    }
+    
+    protected Enemigo(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
     int cantidadNieveActual, int puntosAlCongelar) {
+        super(posiciones);
         this.umbralEstadoEnemigo = umbralEstadoEnemigo;
         this.estado = estado;
         this.puntosAlEliminar = puntosAlEliminar;
@@ -34,6 +39,8 @@ public abstract class Enemigo extends EntidadJuego {
         
         this.cantidadNieveActual = 0;
     }
+
+    
 
 //Getters y setters
 

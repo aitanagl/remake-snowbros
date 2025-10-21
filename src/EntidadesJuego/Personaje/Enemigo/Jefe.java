@@ -23,11 +23,16 @@ import Observers.Observer;
 
 public abstract class Jefe extends Enemigo {
 
-    public Jefe(int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
-    int cantidadNieveActual, int puntosAlCongelar) {
-        super(umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
+    public Jefe(float[] posiciones) {
+        super(posiciones);
     }
-    
+
+    public Jefe(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
+    int cantidadNieveActual, int puntosAlCongelar) {
+
+        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
+    }
+
 
     @Override
     public void notificarObservers() {

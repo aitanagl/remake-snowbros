@@ -5,6 +5,13 @@ import Observers.Observer;
 import EntidadesJuego.Personaje.Jugador;
 
 public abstract class PowerUp extends EntidadJuego{
+  
+  public PowerUp(float[] posiciones) {
+    super(posiciones);
+    //TODO Auto-generated constructor stub
+  }
+
+//Metodos
   protected float tiempoDesaparicion;
 
   public abstract void visitarJugador(Jugador jugador);

@@ -4,8 +4,8 @@ import EntidadesJuego.Personaje.Jugador;
 
 public class PocionVerde extends Pocion {
 
-    public PocionVerde(float x, float y) {
-        
+    public PocionVerde(float[] posiciones) {
+        super(posiciones);
     }
 
     @Override

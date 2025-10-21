@@ -5,10 +5,14 @@ import Observers.Observer;
 
 public class Calabaza extends Enemigo {
 
-    public Calabaza(int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
+    public Calabaza(float[] posiciones) {
+        super(posiciones);
+    }
+
+    public Calabaza(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
     int cantidadNieveActual, int puntosAlCongelar) {
-        
-        super(umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
+
+        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
     
 //Metodos

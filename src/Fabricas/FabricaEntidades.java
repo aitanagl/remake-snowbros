@@ -28,8 +28,8 @@ public class FabricaEntidades {
 
     public TrollAmarillo crearTrollAmarillo(float x, float y) {
         TrollAmarillo trollamarillo = new TrollAmarillo(nuevaPos(x, y));
-        .setSpriteActual(fabricaSprites.crearTrollAmarillo());
-        return ;
+        trollamarillo.setSpriteActual(fabricaSprites.crearTrollAmarillo());
+        return trollamarillo;
     }
 
     public DemonioRojo crearDemonioRojo(float x, float y) {
