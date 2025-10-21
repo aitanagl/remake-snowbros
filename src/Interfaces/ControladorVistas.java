@@ -3,6 +3,6 @@ package Interfaces;
 public interface ControladorVistas {
 	public void accionarInicioJuego();
 	public void accionarPantallaPuntajes();
-	public void accionar_pantalla_modo_juego();
-	public void cambiar_modo_juego(int modo);
+	public void accionarPantallaModoJuego();
+	public void cambiarModoJuego(int modo);
 }

@@ -1,4 +1,4 @@
-package Capalogica;
+package CapaLogica;
 
 public class AdaptadorPosicionPixel {
     // ===== CONSTANTES DE CONVERSIÓN =====
