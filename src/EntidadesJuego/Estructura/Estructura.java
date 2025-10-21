@@ -22,15 +22,23 @@ public abstract class Estructura extends EntidadJuego {
 
     public Estructura(float[] posiciones) {
         super(posiciones);
+        inicializarAtributos();
+    }
+
+//Getters y setters
+
+    private void inicializarAtributos() {
         this.activo = true;
         this.solido = true;
         this.destructible = false;
         this.obs = new ArrayList<>();
         this.sprites = new ArrayList<>();
         this.hitbox = new Rectangle((int)x, (int)y);
+        
+        observadoresGrafico = new ArrayList<>();
+        observadoresGrafico.add(new ObserverGrafico(this));
     }
 
-//Getters y setters
     public float getPosX() {
         return x;
     }

@@ -17,7 +17,7 @@ public class GeneradorNivelClasico extends GeneradorNivel {
   }
   @Override
   public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
-    String ruta=modo.getRutaNivel(nroNivel);
+    String ruta="Niveles/PrimerNivelClasico.txt"; //modo.getRuta()
     nivelActual=nroNivel;
     List<String> lineas= leerArchivo(ruta);
     int alto=lineas.size();
@@ -26,18 +26,22 @@ public class GeneradorNivelClasico extends GeneradorNivel {
     Nivel nivel=new Nivel(ancho, alto, cellSizePorDefecto, nroNivel); 
 
     // Parsear cada línea y crear entidades
-        for (int y = 0; y < lineas.size(); y++) {
-            String linea = lineas.get(y);
-            String[] valores = linea.trim().split("\\s+");
+      for (int y = 0; y < lineas.size(); y++) {
+    String linea = lineas.get(y);
+    String[] valores = linea.trim().split("\\s+");
+    
+    for (int x = 0; x < valores.length; x++) {
+        try {
+            int tipo = Integer.parseInt(valores[x]);
             
             for (int x = 0; x < valores.length; x++) {
                 try {
                     int tipo = Integer.parseInt(valores[x]);
                     // Convertir coordenadas de grid a posición en píxeles
                     //float[] pos = new float[]{x * cellSizePorDefecto, y * cellSizePorDefecto};
-                    x = x * cellSizePorDefecto;
-                    y = y * cellSizePorDefecto;
-                    EntidadJuego entidad = crearEntidad(tipo, x, y);
+                    int px = x * cellSizePorDefecto;
+                    int py = y * cellSizePorDefecto;
+                    EntidadJuego entidad = crearEntidad(tipo, px, py);
                     
                     if (entidad != null) {
                         nivel.agregarEntidad(entidad);
@@ -46,7 +50,11 @@ public class GeneradorNivelClasico extends GeneradorNivel {
                     System.err.println("Error parseando valor en (" + x + "," + y + "): " + valores[x]);
                 }
             }
+        } catch (NumberFormatException e) {
+            System.err.println("Error parseando valor en (" + x + "," + y + "): " + valores[x]);
         }
+    }
+}
     return nivel;
   }
   private List<String> leerArchivo(String ruta) {
