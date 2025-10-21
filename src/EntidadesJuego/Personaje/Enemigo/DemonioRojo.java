@@ -10,7 +10,7 @@ public class DemonioRojo extends Enemigo {
     }
 
     public DemonioRojo(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
-    int cantidadNieveActual, int puntosAlCongelar) {
+    int cantidadNieveActual, int puntosAlCongelar) { //?????
 
         super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }

@@ -96,8 +96,6 @@ public class Juego implements ControladorJuego {
 
     public void seleccionarModo(ModoDeJuego modo) {
         modoJuego=modo;
-        modo.iniciar();
-        
     }
 
     public void seleccionarDominio() {
@@ -120,7 +118,7 @@ public class Juego implements ControladorJuego {
         powerUps.clear();
         
         nivelActual=(Nivel) modoJuego.cargarNivel(numero);
-
+        cargarEntidadesDelModo();
 
         Jugador jugador= Jugador.getInstance();
         float[] posInicial= modoJuego.obtenerPosicionInicial();
@@ -171,10 +169,13 @@ public class Juego implements ControladorJuego {
         return modoJuego.getNumeroNivelActual(); 
     }
 
-    @SuppressWarnings("unused")
+
     private void cargarEntidadesDelModo() {
-        for(Enemigo e : modoJuego.obtenerEnemigosNivelActual()) {
-            enemigos.add(e);
+        for(List<EntidadJuego> e:nivelActual.obtenerMapeo().obtenerEntidades()){
+            for(EntidadJuego entidad:e){
+                controladorGrafica.registrarEntidad(entidad);
+                controladorGrafica.registrarSilueta(entidad);
+            }
         }
     }
 

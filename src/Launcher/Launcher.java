@@ -13,9 +13,9 @@ public class Launcher {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					ControladorGrafica controlador_grafica = new GUI();
-					Juego juego = new Juego(controlador_grafica);
-					controlador_grafica.registrarControladorJuego(juego);
+					ControladorGrafica controladorGrafica = new GUI();
+					Juego juego = new Juego(controladorGrafica);
+					controladorGrafica.registrarControladorJuego(juego);
 					juego.configurar();
 					
 				} catch (Exception e) {

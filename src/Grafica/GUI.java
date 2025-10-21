@@ -1,17 +1,10 @@
 package Grafica;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-
 import EntidadesJuego.Personaje.Jugador;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
 import Interfaces.EntidadJugador;
 import Interfaces.EntidadLogica;
-
-import java.awt.event.KeyListener;
-import java.awt.event.KeyEvent;
-
 import Juego.ControladorJuego;
 import Juego.Juego;
 import Juego.ModoClasico;
@@ -19,6 +12,10 @@ import Juego.ModoDeJuego;
 import Juego.Nivel.GeneradorNivelClasico;
 import Observers.Observer;
 import Observers.ObserverMuerte;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
 
 public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener{
   protected PanelRanking panelRanking;

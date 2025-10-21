@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Set;
 
 import Juego.EntidadJuego;
+import java.util.Collection;
 
 
 
@@ -94,5 +95,7 @@ public class MapeoPosiciones {
     entidades.clear();
    }
     
-
+   public Collection<List<EntidadJuego>> obtenerEntidades(){
+        return entidades.values();
+   }
 }

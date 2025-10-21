@@ -39,5 +39,8 @@ public class Nivel {
         config=n;
     }
     //public void generarPowerUps(){}
+    public MapeoPosiciones obtenerMapeo(){
+        return mapeoEntidades;
+    }
 
 }
