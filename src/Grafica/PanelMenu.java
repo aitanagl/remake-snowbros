@@ -47,17 +47,18 @@ public class PanelMenu extends PanelVista {
     	botonIniciar.setOpaque(true);
 		botonIniciar.setBackground(Color.BLACK);
 		botonIniciar.setIcon(botonIniciarImagen);
-		
+		botonIniciar.setBorder(null);
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 200, 200 , 50);
 	}
 	
 	protected void decorarBotonPuntajes() {
 		//transparentarBoton(botonPuntajes);
-		botonIniciar.setOpaque(true);
-   		botonIniciar.setBackground(Color.BLACK);
+		botonPuntajes.setOpaque(true);
+   		botonPuntajes.setBackground(Color.BLACK);
 		botonPuntajes.setIcon(botonPuntajesImagen);
-		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
+		botonPuntajes.setBorderPainted(getFocusTraversalKeysEnabled());
+		botonPuntajes.setBorder(null);
 		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
 	}
 	
