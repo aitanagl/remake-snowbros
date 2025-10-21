@@ -169,7 +169,7 @@ public class Juego implements ControladorJuego {
 
 
     private void cargarEntidadesDelModo() {
-        ystem.out.println("==== CARGANDO ENTIDADES DEL MODO ====");
+        System.out.println("==== CARGANDO ENTIDADES DEL MODO ====");
     if (nivelActual == null) {
         System.err.println("nivelActual es NULL");
         return;
