@@ -3,8 +3,9 @@ package Juego.Nivel;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,24 +50,32 @@ public class GeneradorNivelClasico extends GeneradorNivel {
 }
     return nivel;
   }
-  private List<String> leerArchivo(String ruta) {
+  
+    private List<String> leerArchivo(String ruta) {
     List<String> lineas = new ArrayList<>();
-        
-    try{
-      try (BufferedReader br = new BufferedReader(new FileReader(ruta))) {
-        String linea;
-        while ((linea = br.readLine()) != null) {
-          if (!linea.trim().isEmpty()) {
-            lineas.add(linea);
-          }
+
+    try (InputStream is = getClass().getClassLoader().getResourceAsStream(ruta)) {
+        if (is == null) {
+            System.err.println("No se encontró el archivo: " + ruta);
+            return lineas;
         }
-      }
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                if (!linea.trim().isEmpty()) {
+                    lineas.add(linea);
+                }
+            }
+        }
+    } catch (IOException e) {
+        System.err.println("Error leyendo archivo: " + ruta);
+        e.printStackTrace();
     }
-    catch(IOException e) {
-      System.err.println("IOException sucedio");
-    }    
+
     return lineas;
-  }
+}
+
+  
 
 /*public List<EntidadLogica> leerArchivo(String rutaArchivo) {
     FabricaEntidades fabricaEntidades = FabricaEntidades.getfabricaentidades();
