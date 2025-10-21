@@ -1,17 +1,19 @@
 package Observers;
 
+import CapaLogica.AdaptadorPosicionPixel;
+import Interfaces.EntidadLogica;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
-
-import Interfaces.EntidadLogica;
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
 	protected EntidadLogica entidad_observada;
+	protected AdaptadorPosicionPixel adaptador;
 	
 	public ObserverGrafico(EntidadLogica entidad_observada) {
 		super();
 		this.entidad_observada = entidad_observada;
+		adaptador=new AdaptadorPosicionPixel();
 		actualizar();
 	}
 	
@@ -27,10 +29,10 @@ public class ObserverGrafico extends JLabel implements Observer{
 	}
 	
 	protected void actualizar_posicion_tamano() {
-		int x = (int) AdaptadorPosicionPixel.transformar_x(entidad_observada.getPosX());
-		int y = (int) AdaptadorPosicionPixel.transformar_y(entidad_observada.getPosY());
+		float x =  adaptador.transformar_xAGrafica(entidad_observada.getPosX());
+		float y =  adaptador.transformar_yAGrafica(entidad_observada.getPosY());
 		int ancho = this.getIcon().getIconWidth();
 		int alto = this.getIcon().getIconHeight();
-		setBounds(x, y, ancho, alto);
+		setBounds((int)x,(int) y, ancho, alto);
 	}
 }

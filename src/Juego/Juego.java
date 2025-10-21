@@ -1,20 +1,18 @@
 package Juego;
+import CapaLogica.AdaptadorPosicionPixel;
+import CapaLogica.Commands.*;
+import CapaLogica.Direccion;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
+import Interfaces.ControladorGrafica;
+import Juego.Nivel.Nivel;
+import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import CapaLogica.Direccion;
-import CapaLogica.Commands.*;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Proyectil.Proyectil;
-import Interfaces.ControladorGrafica;
-import Juego.Nivel.Nivel;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
-
-import java.awt.event.KeyEvent;
-import java.io.IOException;
 
 public class Juego implements ControladorJuego {
 //ATRIBUTOS
@@ -27,14 +25,8 @@ public class Juego implements ControladorJuego {
     protected List<Proyectil> proyectiles;
     protected List<PowerUp> powerUps;
     protected Nivel nivelActual;
-// ===== CONSTANTES DE CONVERSIÓN =====
-    public static final float ANCHO_LOGICO = 320.0f;
-    public static final float ALTO_LOGICO = 240.0f;
-    public static final float ANCHO_GRAFICO = 960.0f;
-    public static final float ALTO_GRAFICO = 720.0f;
-    
-    private static final float ESCALA_X = ANCHO_GRAFICO / ANCHO_LOGICO;  // 3.0
-    private static final float ESCALA_Y = ALTO_GRAFICO / ALTO_LOGICO;    // 3.0
+    protected AdaptadorPosicionPixel adaptador;
+
 
 //CONSTRUCTOR
     public Juego(ControladorGrafica contgrafica) {
@@ -47,6 +39,7 @@ public class Juego implements ControladorJuego {
         modoJuego=null;
         mapeoTeclasAceptadasYSusComandos=new HashMap<>();
         inicializarMapeo();
+        adaptador=new AdaptadorPosicionPixel();
     }
 
 //SERVICIOS
@@ -126,7 +119,7 @@ public class Juego implements ControladorJuego {
         proyectiles.clear();
         powerUps.clear();
         
-        nivelActual=modoJuego.cargarNivel(numero);
+        nivelActual=(Nivel) modoJuego.cargarNivel(numero);
 
 
         Jugador jugador= Jugador.getInstance();
@@ -136,19 +129,19 @@ public class Juego implements ControladorJuego {
     }
 
     @Override
-    public float[] convertirLogicaAGrafica(float[] posLogica) {
-        return new float[]{
-            posLogica[0] * ESCALA_X,
-            posLogica[1] * ESCALA_Y
-        };
+    public float convertirXLogicaAGrafica(float posLogica) {
+        return adaptador.transformar_xAGrafica(posLogica);
     }
 
     @Override
-    public float[] convertirGraficaALogica(float[] posGrafica) {
-        return new float[]{
-            posGrafica[0] / ESCALA_X,
-            posGrafica[1] / ESCALA_Y
-        };
+    public float convertirXGraficaALogica(float posGrafica) {
+        return adaptador.transformar_xALogica(posGrafica);
+    }
+    public float convertirYGraficaALogica(float posGrafica){
+        return adaptador.transformar_yALogica(posGrafica);
+    }
+    public float convertirYLogicaAGrafica(float posLogica){
+        return adaptador.transformar_yAGrafica(posLogica);
     }
 
     
