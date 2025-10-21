@@ -13,7 +13,7 @@ public class ModoClasico extends ModoDeJuego{
   protected FabricaEntidades fabrica;
 
   public ModoClasico(){
-    fabrica=new FabricaEntidades();
+    fabrica= FabricaEntidades.getfabricaentidades();
     generadorNivel=new GeneradorNivelClasico(this,fabrica);
     nivelActual=1;
     rutaNiveles=new HashMap<>();
@@ -34,7 +34,7 @@ public class ModoClasico extends ModoDeJuego{
   }
 
   @Override
-  public Nivel cargarNivel(int i) throws IOException {
+  public Nivel cargarNivel(int i) {
     Nivel nivel=generadorNivel.crearNivel(i, this);
     return nivel;
   }

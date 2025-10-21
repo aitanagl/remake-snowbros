@@ -121,7 +121,7 @@ public class Juego implements ControladorJuego {
     }
 
     @Override
-    public void cargarNivel(int numero) throws IOException {
+    public void cargarNivel(int numero) {
         enemigos.clear();
         proyectiles.clear();
         powerUps.clear();
