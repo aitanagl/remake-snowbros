@@ -13,6 +13,7 @@ import java.awt.event.KeyListener;
 import java.awt.event.KeyEvent;
 
 import Juego.ControladorJuego;
+import Juego.Juego;
 import Juego.ModoClasico;
 import Juego.ModoDeJuego;
 import Juego.Nivel.GeneradorNivelClasico;
@@ -28,9 +29,12 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected ControladorJuego controladorJuego;
   protected GeneradorNivelClasico controlador;
   protected ModoDeJuego modoDeJuego = new ModoClasico();
+  protected Juego juego;
 
   public GUI(){
     controlador = new GeneradorNivelClasico();
+    controladorJuego = new Juego(this);
+    controladorJuego.seleccionarModo(modoDeJuego);
     panelMenu = new PanelMenu(this);
     panelJugable = new PanelJugable(this);
     panelRanking = new PanelRanking(this);
@@ -74,6 +78,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
    public void mostrarPantallaFinJuego() {}
 
+
   //registros
   @Override
   public void registrarControladorJuego(ControladorJuego controladorJuego) {
@@ -111,6 +116,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
       mostrarPantallaJugable();
       controladorJuego.iniciarPartida();
     }
+    
   }
     @Override
   public void accionarPantallaPuntajes() {
