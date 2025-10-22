@@ -5,6 +5,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import CapaLogica.SoundManager;
 
 import Interfaces.ControladorVistas;
 
@@ -26,6 +27,7 @@ public class PanelMenu extends PanelVista {
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
+		SoundManager.playSound("01 Start.wav");
 	}
 	
 	protected void agregarBotonIniciar() {
@@ -64,6 +66,7 @@ public class PanelMenu extends PanelVista {
 	
 	protected void registrarOyenteBotonIniciar() {
 		botonIniciar.addActionListener(new ActionListener() {
+			
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			controladorVistas.accionarInicioJuego();
