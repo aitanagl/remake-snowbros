@@ -5,6 +5,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import CapaLogica.SoundManager;
 
 import Interfaces.ControladorVistas;
 
@@ -21,11 +22,12 @@ public class PanelMenu extends PanelVista {
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo("Assets/Sprites/pantalla_inicio.png");
-		botonIniciarImagen = new ImageIcon("Assets/Sprites/Botones/boton_arcade.png");
+		botonIniciarImagen = new ImageIcon("Assets/Sprites/Botones/boton_clasico.png");
 		botonPuntajesImagen = new ImageIcon("Assets/Sprites/Botones/boton_ranking.png");
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
+		SoundManager.playSound("menu", "01 Start.wav");
 	}
 	
 	protected void agregarBotonIniciar() {
@@ -49,7 +51,7 @@ public class PanelMenu extends PanelVista {
 		botonIniciar.setIcon(botonIniciarImagen);
 		botonIniciar.setBorder(null);
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
-		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 200, 200 , 50);
+		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 320, 200 , 50);
 	}
 	
 	protected void decorarBotonPuntajes() {
@@ -59,11 +61,12 @@ public class PanelMenu extends PanelVista {
 		botonPuntajes.setIcon(botonPuntajesImagen);
 		botonPuntajes.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonPuntajes.setBorder(null);
-		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
+		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 270, 200 , 50);
 	}
 	
 	protected void registrarOyenteBotonIniciar() {
 		botonIniciar.addActionListener(new ActionListener() {
+			
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			controladorVistas.accionarInicioJuego();

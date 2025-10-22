@@ -19,7 +19,6 @@ public abstract class EntidadJuego implements EntidadLogica {
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
-        //TODO Auto-generated constructor stub
     }
     
     public float getPosX() {

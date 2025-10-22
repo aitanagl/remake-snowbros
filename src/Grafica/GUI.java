@@ -17,6 +17,8 @@ import java.awt.event.KeyListener;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import CapaLogica.SoundManager;
+
 public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener{
   protected PanelRanking panelRanking;
   protected PanelJugable panelJugable;
@@ -114,11 +116,11 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void accionarInicioJuego() {
+    SoundManager.playSound("juego", "02 Yukidama-Ondo (Stage 1, 3).wav");
     if(controladorJuego != null) {
       mostrarPantallaJugable();
       controladorJuego.iniciarPartida();
     }
-    
   }
     @Override
   public void accionarPantallaPuntajes() {

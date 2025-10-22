@@ -6,6 +6,7 @@ import java.util.List;
 
 import javax.swing.Timer;
 
+import CapaLogica.SoundManager;
 import Interfaces.ControladorVistas;
 import Interfaces.EntidadJugador;
 import Interfaces.EntidadLogica;
@@ -27,6 +28,7 @@ public class PanelJugable extends PanelVista {
     agregarImagenFondo("Assets/Sprites/fondo_nivel_1.png");
     iniciarTimerActualizacion();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
+    
   }
 
   private void iniciarTimerActualizacion() {
