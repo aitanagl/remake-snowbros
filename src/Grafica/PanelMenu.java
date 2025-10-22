@@ -27,7 +27,7 @@ public class PanelMenu extends PanelVista {
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
-		SoundManager.playSound("01 Start.wav");
+		SoundManager.playSound("menu", "01 Start.wav");
 	}
 	
 	protected void agregarBotonIniciar() {

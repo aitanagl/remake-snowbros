@@ -28,7 +28,7 @@ public class PanelJugable extends PanelVista {
     agregarImagenFondo("Assets/Sprites/fondo_nivel_1.png");
     iniciarTimerActualizacion();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
-    SoundManager.playSound("02 Yukidama-Ondo (Stage 1, 3).wav");
+    
   }
 
   private void iniciarTimerActualizacion() {
