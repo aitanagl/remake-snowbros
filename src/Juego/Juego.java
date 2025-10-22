@@ -119,7 +119,7 @@ public class Juego implements ControladorJuego {
 
         Nivel aux = null;
         try {
-            aux = (Nivel) modoJuego.cargarNivel(numero);
+            aux =  modoJuego.cargarNivel(numero);
             System.out.println("nivel devuelto: " + aux);
         } catch (Exception e) {
             e.printStackTrace();

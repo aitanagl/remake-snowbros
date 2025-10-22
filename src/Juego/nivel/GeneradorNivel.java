@@ -39,27 +39,28 @@ public abstract class GeneradorNivel{
 
         case 1: // Jugador
             entidad = new Jugador(nuevaPos(x, y));
-            rutaSprite = "Assets/Sprites/Jugador/nick_quieto.png";
+            //rutaSprite = "Assets/Sprites/Jugador/nick_quieto.png";
             break;
 
         case 2: // Plataforma
             entidad = new Plataforma(nuevaPos(x, y));
-            rutaSprite = "Assets/Sprites/Plataforma/plataforma.png";
+            System.out.println(entidad);
+            //rutaSprite = "Assets/Sprites/Plataforma/plataforma.png";
             break;
 
         case 3: // Demonio rojo
             entidad = new DemonioRojo(nuevaPos(x, y));
-            rutaSprite = "Assets/Sprites/DemonioRojo/demonio rojo quieto.png";
+            //rutaSprite = "Assets/Sprites/DemonioRojo/demonio rojo quieto.png";
             break;
 
         case 4: // Troll amarillo
             entidad = new TrollAmarillo(nuevaPos(x, y));
-            rutaSprite = "Assets/Sprites/TrollAmarillo/troll amarillo quieto.png";
+            //rutaSprite = "Assets/Sprites/TrollAmarillo/troll amarillo quieto.png";
             break;
 
         case 5: // Rana de fuego
             entidad = new RanaDeFuego(nuevaPos(x, y));
-            rutaSprite = "Assets/Sprites/RanaDeFuego/rana de fuego quieta.png";
+            //rutaSprite = "Assets/Sprites/RanaDeFuego/rana de fuego quieta.png";
             break;
 
         default:
