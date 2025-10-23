@@ -3,6 +3,9 @@ package Grafica;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineEvent;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import CapaLogica.SoundManager;
@@ -27,7 +30,7 @@ public class PanelMenu extends PanelVista {
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
-		SoundManager.playSound("menu", "01 Start.wav");
+
 	}
 	
 	protected void agregarBotonIniciar() {
@@ -65,14 +68,23 @@ public class PanelMenu extends PanelVista {
 	}
 	
 	protected void registrarOyenteBotonIniciar() {
-		botonIniciar.addActionListener(new ActionListener() {
-			
-		@Override
-		public void actionPerformed(ActionEvent e) {
-			controladorVistas.accionarInicioJuego();
-		}
-		});
-	}
+    botonIniciar.addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            // Reproduce el sonido de inicio
+            Clip startClip = SoundManager.playSound("start", "01 Start.wav");
+
+            // Espera a que termine y luego cambia de pantalla
+            if (startClip != null) {
+                startClip.addLineListener(event -> {
+                    if (event.getType() == LineEvent.Type.STOP) {
+                        controladorVistas.accionarInicioJuego();
+                    }
+                });
+            }
+        }
+    });
+}
 	
 	protected void registrarOyenteBotonPuntajes() {
 		botonPuntajes.addActionListener(new ActionListener() {
