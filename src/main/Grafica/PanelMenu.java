@@ -21,9 +21,9 @@ public class PanelMenu extends PanelVista {
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregarImagenFondo("resources/Assets/Sprites/pantalla_inicio.png");
-		botonIniciarImagen = new ImageIcon("resources/Assets/Sprites/Botones/boton_arcade.png");
-		botonPuntajesImagen = new ImageIcon("resources/Assets/Sprites/Botones/boton_ranking.png");
+		agregarImagenFondo("Assets/Sprites/pantalla_inicio.png");
+		botonIniciarImagen = new ImageIcon("Assets/Sprites/Botones/boton_clasico.png");
+		botonPuntajesImagen = new ImageIcon("Assets/Sprites/Botones/boton_ranking.png");
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
@@ -51,7 +51,7 @@ public class PanelMenu extends PanelVista {
 		botonIniciar.setIcon(botonIniciarImagen);
 		botonIniciar.setBorder(null);
 		botonIniciar.setBorderPainted(getFocusTraversalKeysEnabled());
-		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 200, 200 , 50);
+		botonIniciar.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 300, 200 , 50);
 	}
 	
 	protected void decorarBotonPuntajes() {
@@ -61,7 +61,7 @@ public class PanelMenu extends PanelVista {
 		botonPuntajes.setIcon(botonPuntajesImagen);
 		botonPuntajes.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonPuntajes.setBorder(null);
-		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
+		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 250, 200 , 50);
 	}
 	
 	protected void registrarOyenteBotonIniciar() {

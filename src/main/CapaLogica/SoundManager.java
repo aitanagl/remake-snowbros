@@ -7,7 +7,7 @@ import java.util.HashMap;
 
 public class SoundManager {
 
-    private static final String SOUND_FOLDER = "resources/Assets/Sonido";
+    private static final String SOUND_FOLDER = "Assets/Sonido";
     private static final HashMap<String, Clip> clips = new HashMap<>();
 
     public static void playSound(String id, String fileName) {
