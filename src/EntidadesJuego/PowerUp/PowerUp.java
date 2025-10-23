@@ -1,7 +1,6 @@
 package EntidadesJuego.PowerUp;
 
 import Juego.EntidadJuego;
-import Observers.Observer;
 import Observers.ObserverGrafico;
 
 import java.util.ArrayList;
@@ -10,7 +9,6 @@ import java.util.List;
 import EntidadesJuego.Personaje.Jugador;
 
 public abstract class PowerUp extends EntidadJuego{
-  protected List<ObserverGrafico> observadoresGrafico;
   protected float tiempoDesaparicion;
 
   public PowerUp(float[] posiciones) {
@@ -23,12 +21,11 @@ public abstract class PowerUp extends EntidadJuego{
   
 
   private void inicializarAtributos() {
-            observadoresGrafico = new ArrayList<>();
     }
 
   public abstract void visitarJugador(Jugador jugador);
 
-  @Override
+  /*@Override
   public void notificarObservers() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
@@ -39,10 +36,11 @@ public abstract class PowerUp extends EntidadJuego{
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
   }
+    */
 
   @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
-        observadoresGrafico.add(o);
+         observadoresGrafico.add(o);;
     }
 
     @Override

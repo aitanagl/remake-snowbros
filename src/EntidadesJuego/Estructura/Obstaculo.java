@@ -7,7 +7,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 
 public class Obstaculo extends Estructura {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/Estructuras/obstaculo.png");
+    protected Sprite spriteActual;
 
     public Obstaculo(float[] posiciones, String ruta) {
         super(posiciones);
@@ -16,7 +16,6 @@ public class Obstaculo extends Estructura {
 
     @Override
     public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
         return spriteActual;
     }
 

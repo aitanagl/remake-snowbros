@@ -19,112 +19,112 @@ public class FabricaSprites {
     }
 
     public Sprite crearTrollAmarillo() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/TrollAmarillo/";
+        String rutaCompleta = "/Assets/Sprites/TrollAmarillo/troll_amarillo_quieto.png";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearDemonioRojo() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/DemonioRojo/";
+        String rutaCompleta = "/Assets/Sprites/DemonioRojo/demonio_rojo_quieto.png";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearRanaDeFuego() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/RanaDeFuego/";
+        String rutaCompleta = "/Assets/Sprites/RanaDeFuego/rana_de_fuego_quieta.png";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearCalabaza() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/Calabaza/";
+        String rutaCompleta = "/Assets/Sprites/Calabaza/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearFantasma() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/Fantasma/";
+        String rutaCompleta = "/Assets/Sprites/Fantasma/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearKamakichi() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/Kamakichi/";
+        String rutaCompleta = "/Assets/Sprites/Kamakichi/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearMoghera() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/Moghera/";
+        String rutaCompleta = "/Assets/Sprites/Moghera/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPocionAzul() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/PocionAzul/";
+        String rutaCompleta = "/Assets/Sprites/PocionAzul/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPocionVerde() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/PocionVerde/";
+        String rutaCompleta = "/Assets/Sprites/PocionVerde/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPocionRoja() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/PocionRoja/";
+        String rutaCompleta = "/Assets/Sprites/PocionRoja/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearVida() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/Vida/";
+        String rutaCompleta = "/Assets/Sprites/Vida/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearBolaDeNieve() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/BolaDeNieve/";
+        String rutaCompleta = "/Assets/Sprites/BolaDeNieve/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearFuego() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/Fuego/";
+        String rutaCompleta = "/Assets/Sprites/Fuego/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearBomba() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/Bomba/";
+        String rutaCompleta = "/Assets/Sprites/Bomba/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearEnemigoBola() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/EnemigoBola/";
+        String rutaCompleta = "/Assets/Sprites/EnemigoBola/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPlataforma() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/Plataforma/";
+        String rutaCompleta = "/Assets/Sprites/Plataforma/plataforma.png";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPlataformaMovil() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/PlataformaMovil/";
+        String rutaCompleta = "/Assets/Sprites/PlataformaMovil/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPlataformaQuebradiza() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/PlataformaQuebradiza/";
+        String rutaCompleta = "/Assets/Sprites/PlataformaQuebradiza/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPlataformaTrampa() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/PlataformaTrampa/";
+        String rutaCompleta = "/Assets/Sprites/PlataformaTrampa/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPlataformaResbaladiza() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/PlataformaResbaladiza/";
+        String rutaCompleta = "/Assets/Sprites/PlataformaResbaladiza/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearEscalera() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/Escalera/";
+        String rutaCompleta = "/Assets/Sprites/Escalera/";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPared() {
-        String rutaCompleta = rutaACarpeta + "/Assets/Sprites/Pared/";
+        String rutaCompleta = "/Assets/Sprites/Pared/pared.png";
         return new Sprite(rutaCompleta);
     }
 }

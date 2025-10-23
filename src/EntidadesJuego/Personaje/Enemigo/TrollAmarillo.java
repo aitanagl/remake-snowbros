@@ -2,13 +2,16 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
-import Observers.Observer;
+import Observers.ObserverGrafico;
 
 public class TrollAmarillo extends Enemigo {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/TrollAmarillo/troll amarillo quieto.png");
+    protected Sprite spriteActual;
 
     public TrollAmarillo(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearTrollAmarillo();
+         
+
     }
 
     public TrollAmarillo(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
@@ -38,7 +41,7 @@ public class TrollAmarillo extends Enemigo {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
+    /*@Override
     public void notificarObservers() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
@@ -49,6 +52,7 @@ public class TrollAmarillo extends Enemigo {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
     }
+        */
 
     public void convertirEnBola() {}
 }

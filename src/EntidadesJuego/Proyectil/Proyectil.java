@@ -3,7 +3,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Personaje;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
@@ -12,9 +11,7 @@ public abstract class Proyectil extends EntidadJuego {
     protected int danio;
     protected float velocidad;
     protected float tiempoVida;
-    protected Personaje duenio;
-
-    protected List<ObserverGrafico> observadoresGrafico;
+    protected EntidadJuego duenio;
 
     public Proyectil(float[] posiciones) {
         super(posiciones);
@@ -22,7 +19,6 @@ public abstract class Proyectil extends EntidadJuego {
     }
 
     private void inicializarAtributos() {
-            observadoresGrafico = new ArrayList<>();
     }
 
     protected abstract void impactarJugador(Jugador jugador);
@@ -31,7 +27,7 @@ public abstract class Proyectil extends EntidadJuego {
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
-        observadoresGrafico.add(o);
+         observadoresGrafico.add(o);;
     }
 
     @Override

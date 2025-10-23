@@ -2,13 +2,15 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
-import Observers.Observer;
+import Observers.ObserverGrafico;
 
 public class Fantasma extends Enemigo {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/Fantasma/fantasma quieto.png");
+    protected Sprite spriteActual;
 
     public Fantasma(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearFantasma();
+         
     }
 
     public Fantasma(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
@@ -37,7 +39,7 @@ public class Fantasma extends Enemigo {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
+    /*@Override
     public void notificarObservers() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
@@ -47,7 +49,7 @@ public class Fantasma extends Enemigo {
     public void agregarObserver(Observer obs) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
+    }*/
 
     public void convertirEnBola() {}
 }

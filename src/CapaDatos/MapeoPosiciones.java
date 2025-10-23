@@ -51,10 +51,15 @@ public class MapeoPosiciones {
         entidades.get(key).add(e);
     }
 
-    public void eliminarEntidad(EntidadJuego e){
-        long key= hash(e.getPosX(),e.getPosY());
-        entidades.get(key).remove(e);
+    public void eliminarEntidad(EntidadJuego e) {
+        long key = hash(e.getPosX(), e.getPosY());
+        List<EntidadJuego> lista = entidades.get(key);
+        if (lista != null) {
+            lista.remove(e);
+            if (lista.isEmpty()) entidades.remove(key);
+        }
     }
+
 
     public List<EntidadJuego> obtenerEntidadesEn(float x, float y){
         return entidades.get(hash(x,y));
@@ -68,9 +73,11 @@ public class MapeoPosiciones {
         int celdaFinalY=obtenerCelda(y+alto);
 
         //caso especia: una celda
-        if(celdaInicioX==celdaFinalX && celdaInicioY==celdaFinalY){
-            List<EntidadJuego> celda= entidades.get(hash(x,y));
+        if (celdaInicioX == celdaFinalX && celdaInicioY == celdaFinalY) {
+            List<EntidadJuego> celda = entidades.get(hash(x, y));
+            return celda != null ? new ArrayList<>(celda) : new ArrayList<>();
         }
+
         //celdas multiples, set para evitar duplicados
         Set<EntidadJuego> resultado= new HashSet<>();
 

@@ -11,18 +11,15 @@ import Interfaces.ControladorVistas;
 import Interfaces.EntidadJugador;
 import Interfaces.EntidadLogica;
 import Juego.ControladorJuego;
-import Observers.Observer;
 import Observers.ObserverGrafico;
 
 public class PanelJugable extends PanelVista {
   
-  private List<ObserverGrafico> observadores;
   private ControladorJuego controladorJuego;
   private Timer timerActualizacion;
 
   protected PanelJugable(ControladorVistas controladorVistas) {
     super(controladorVistas);
-    observadores = new ArrayList<>();
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null); // Layout absoluto para posicionamiento manual
     agregarImagenFondo("Assets/Sprites/fondo_nivel_1.png");
@@ -46,47 +43,40 @@ public class PanelJugable extends PanelVista {
     }
   }
 
-  public Observer agregarElemento(EntidadLogica entidadLogica) {
+  public ObserverGrafico agregarElemento(EntidadLogica entidadLogica) {
     ObserverGrafico observer = new ObserverGrafico(entidadLogica);
-    observadores.add(observer);
-    add(observer); // Agregar al panel para que sea visible
+    this.add(observer); // Agregar al panel para que sea visible
     observer.repaint();
     repaint();
-    entidadLogica.agregarObserver(observer);
+    //entidadLogica.agregarObserver(observer);
     entidadLogica.agregarObserverGrafico(observer);
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 
-  public Observer agregarJugador(EntidadJugador entidadJugador) {
+  public ObserverGrafico agregarJugador(EntidadJugador entidadJugador) {
     ObserverGrafico observer = new ObserverGrafico(entidadJugador);
-    observadores.add(observer);
-    add(observer);
+    this.add(observer);
     observer.repaint();
     repaint();
-    entidadJugador.agregarObserver(observer);
-    entidadJugador.agregarObserverGrafico(observer);
+    //entidadJugador.agregarObserver(observer);
+    //entidadJugador.agregarObserverGrafico(observer);
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 
-  public Observer agregarSilueta(EntidadLogica silueta) {
+  public ObserverGrafico agregarSilueta(EntidadLogica silueta) {
     ObserverGrafico observer = new ObserverGrafico(silueta);
-    observadores.add(observer);
-    add(observer);
+    this.add(observer);
     observer.repaint();
     repaint();
-    silueta.agregarObserver(observer);
+    //silueta.agregarObserver(observer);
     silueta.agregarObserverGrafico(observer);
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
 
   public void limpiar() {
-    for(ObserverGrafico obs : observadores) {
-      remove(obs);
-    }
-    observadores.clear();
     repaint();
   }
 

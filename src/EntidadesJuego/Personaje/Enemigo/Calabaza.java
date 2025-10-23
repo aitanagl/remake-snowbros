@@ -2,13 +2,15 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
-import Observers.Observer;
+import Observers.ObserverGrafico;
 
 public class Calabaza extends Enemigo {
     protected Sprite spriteActual = new Sprite("Assets/Sprites/Calabaza/carabaza quieta.png");
 
     public Calabaza(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearCalabaza();
+         
     }
 
     public Calabaza(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
@@ -35,7 +37,7 @@ public class Calabaza extends Enemigo {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
+    /*@Override
     public void notificarObservers() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
@@ -46,6 +48,6 @@ public class Calabaza extends Enemigo {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
     }
-
+*/
     public void convertirEnBola() {}
 }

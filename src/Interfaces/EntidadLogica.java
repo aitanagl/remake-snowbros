@@ -2,14 +2,15 @@ package Interfaces;
 
 import java.util.List;
 
+import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
-import Observers.Observer;
+
 import Observers.ObserverGrafico;
 
 public interface EntidadLogica{
   public void actualizar();
-  public void agregarObserver(Observer obs);
-  public void notificarObservers();
+  //public void agregarObserver(Observer obs);
+  //public void notificarObservers();
   public List<Sprite> getSprites();
   public void setSprites(List<Sprite> sprites);
   public Sprite getSpriteActual();

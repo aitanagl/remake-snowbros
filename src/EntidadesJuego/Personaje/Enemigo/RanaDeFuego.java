@@ -2,13 +2,16 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
-import Observers.Observer;
+import Observers.ObserverGrafico;
+
 
 public class RanaDeFuego extends Enemigo {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/RanaDeFuego/rana de fuego quieta.png");
+    protected Sprite spriteActual;
 
     public RanaDeFuego(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearRanaDeFuego();
+         
     }
 
     public RanaDeFuego(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
@@ -38,7 +41,7 @@ public class RanaDeFuego extends Enemigo {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
+   /*@Override
     public void notificarObservers() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
@@ -49,6 +52,7 @@ public class RanaDeFuego extends Enemigo {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
     }
+        */
 
     public void convertirEnBola() {}
 }

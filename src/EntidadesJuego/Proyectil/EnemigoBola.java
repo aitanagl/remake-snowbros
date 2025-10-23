@@ -1,7 +1,7 @@
 package EntidadesJuego.Proyectil;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Observers.Observer;
+
 import EntidadesJuego.Personaje.Jugador;
 
 public class EnemigoBola extends Proyectil {
@@ -30,17 +30,18 @@ public class EnemigoBola extends Proyectil {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
-    public void notificarObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
-    }
+    /*@Override
+  public void notificarObservers() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
+  }
 
-    @Override
-    public void agregarObserver(Observer obs) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
+  @Override
+  public void agregarObserver(Observer obs) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
+  }
+    */
 
     /*
     public void impactarParedDestructible(ParedDestructible paredDestructible) {

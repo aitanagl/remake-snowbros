@@ -5,12 +5,17 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Observers.ObserverGrafico;
 
 public class Plataforma extends Estructura{
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/Estructuras/plataforma.png");
+    protected Sprite spriteActual;
     public Plataforma(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearPlataforma();
+         
+        
         solido=true;
+        
     }
 
     @Override

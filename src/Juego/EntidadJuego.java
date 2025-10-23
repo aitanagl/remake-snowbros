@@ -2,10 +2,12 @@ package Juego;
 
 import java.awt.Rectangle;
 import java.util.List;
+import java.util.ArrayList;
 
+import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Interfaces.EntidadLogica;
-import Observers.Observer;
+import Observers.ObserverGrafico;
 
 public abstract class EntidadJuego implements EntidadLogica {
     protected float posX;
@@ -13,12 +15,16 @@ public abstract class EntidadJuego implements EntidadLogica {
     protected List<Sprite> sprites;
     protected Sprite spriteActual;
     protected Rectangle hitbox; 
-    protected List<Observer> obs; 
+    protected List<ObserverGrafico> observadoresGrafico; 
     protected boolean activo;
+    protected FabricaSprites fabricasprites;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
+        
+        observadoresGrafico = new ArrayList<ObserverGrafico>();
+        fabricasprites = FabricaSprites.getfabricasprites();
     }
     
     public float getPosX() {
@@ -56,11 +62,11 @@ public abstract class EntidadJuego implements EntidadLogica {
         this.hitbox = hitbox;
     }
 
-    public List<Observer> getObs() {
-        return obs;
+    public List<ObserverGrafico> getObs() {
+        return observadoresGrafico;
     }
-    public void setObs(List<Observer> obs) {
-        this.obs = obs;
+    public void setObs(List<ObserverGrafico> obs) {
+        this.observadoresGrafico = obs;
     }
 
     public boolean isActivo() {
@@ -72,8 +78,9 @@ public abstract class EntidadJuego implements EntidadLogica {
     
     //abstractos
 
-    public abstract void notificarObservers();
+    /*public abstract void notificarObservers();
     public abstract void agregarObserver(Observer obs);
+    */
 
 /*  todavia no nos preocupamos por colisiones..
 

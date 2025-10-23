@@ -2,11 +2,14 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Observers.ObserverGrafico;
 
 public class Moghera extends Jefe {
 
     public Moghera(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearMoghera();
+         
     }
 
     public Moghera(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,

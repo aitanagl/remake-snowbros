@@ -2,13 +2,14 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
-import Observers.Observer;
+import Observers.ObserverGrafico;
 
 public class DemonioRojo extends Enemigo {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/DemonioRojo/demonio rojo quieto.png");
+    protected Sprite spriteActual;
 
     public DemonioRojo(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearDemonioRojo();
     }
 
     public DemonioRojo(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
@@ -37,7 +38,7 @@ public class DemonioRojo extends Enemigo {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
+    /*@Override
     public void notificarObservers() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
@@ -47,7 +48,7 @@ public class DemonioRojo extends Enemigo {
     public void agregarObserver(Observer obs) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
+    }*/
 
     public void convertirEnBola() {}
 }

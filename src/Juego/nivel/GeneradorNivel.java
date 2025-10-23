@@ -29,37 +29,39 @@ public abstract class GeneradorNivel{
     return entidad;
   }
   public abstract Nivel crearNivel(int nroNivel, ModoDeJuego modo);
- protected EntidadJuego crearEntidad(int tipo, float x, float y) {
-    EntidadJuego entidad = null;
-    String rutaSprite = null;
+
+  protected EntidadJuego crearEntidad(int tipo, float x, float y) {
+    FabricaEntidades fabricaentidades = FabricaEntidades.getfabricaentidades();
+    EntidadJuego entidad;
+    String rutaSprite;
 
     switch (tipo) {
         case 0:
             return null;
 
         case 1: // Jugador
-            entidad = new Jugador(nuevaPos(x, y));
+            entidad = fabricaentidades.crearJugador(x,y);
             rutaSprite = "Assets/Sprites/Jugador/nick_quieto.png";
             break;
 
         case 2: // Plataforma
-            entidad = new Plataforma(nuevaPos(x, y));
+            entidad = fabricaentidades.crearPlataforma(x,y);
             rutaSprite = "Assets/Sprites/Plataforma/plataforma.png";
             break;
 
         case 3: // Demonio rojo
-            entidad = new DemonioRojo(nuevaPos(x, y));
-            rutaSprite = "Assets/Sprites/DemonioRojo/demonio rojo quieto.png";
+            entidad = fabricaentidades.crearDemonioRojo(x,y);
+            rutaSprite = "Assets/Sprites/DemonioRojo/demonio_rojo_quieto.png";
             break;
 
         case 4: // Troll amarillo
-            entidad = new TrollAmarillo(nuevaPos(x, y));
-            rutaSprite = "Assets/Sprites/TrollAmarillo/troll amarillo quieto.png";
+            entidad = fabricaentidades.crearTrollAmarillo(x,y);
+            rutaSprite = "Assets/Sprites/TrollAmarillo/troll_amarillo_quieto.png";
             break;
 
         case 5: // Rana de fuego
-            entidad = new RanaDeFuego(nuevaPos(x, y));
-            rutaSprite = "Assets/Sprites/RanaDeFuego/rana de fuego quieta.png";
+            entidad = fabricaentidades.crearRanaDeFuego(x,y);
+            rutaSprite = "Assets/Sprites/RanaDeFuego/rana_de_fuego_quieta.png";
             break;
 
         default:

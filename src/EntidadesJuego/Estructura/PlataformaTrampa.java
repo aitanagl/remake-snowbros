@@ -1,13 +1,15 @@
 package EntidadesJuego.Estructura;
 
 import Fabricas.Sprite;
+import Observers.ObserverGrafico;
 
 public class PlataformaTrampa extends Plataforma {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/Estructuras/plataforma_trampa.png");
+    protected Sprite spriteActual;
 
     public PlataformaTrampa(float[] posiciones) {
         super(posiciones);
-        //TODO Auto-generated constructor stub
+        spriteActual = fabricasprites.crearPlataformaTrampa();
+         
     }
 
     @Override

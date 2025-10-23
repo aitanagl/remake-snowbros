@@ -42,7 +42,10 @@ public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
                 int tipo = Integer.parseInt(valores[x]);
                 float posX = x * cellSizePorDefecto;
                 float posY = y * cellSizePorDefecto;
-                EntidadJuego entidad = crearEntidad(tipo, posX, posY);
+                EntidadJuego entidad = null;
+                if(tipo!=0) {
+                    entidad = crearEntidad(tipo, posX, posY);
+                }
                 if (entidad != null) {
                     System.out.println("Entidad creada tipo " + tipo + " en (" + posX + ", " + posY + ")");
                     nivel.agregarEntidad(entidad);

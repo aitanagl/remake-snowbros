@@ -5,7 +5,18 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import EntidadesJuego.Estructura.Obstaculo;
-import Observers.Observer;
+
+public abstract class Jefe extends Enemigo {
+
+    public Jefe(float[] posiciones) {
+        super(posiciones);
+    }
+
+    public Jefe(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
+    int cantidadNieveActual, int puntosAlCongelar) {
+
+        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
+    }
 
 /*    public Kamakichi/moghera(float x, float y, int vidaMaxima, float velocidad, EstadoEnemigo estado, int puntosCongelar, int umbral, int puntosMuerte, Direccion direccion){
         this.posX = x;
@@ -20,24 +31,7 @@ import Observers.Observer;
         //this.direccionActual = direccion;
     }
  */
-
-public abstract class Jefe extends Enemigo {
-
-    public Jefe(float[] posiciones) {
-        super(posiciones);
-    }
-
-    public Jefe(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
-    int cantidadNieveActual, int puntosAlCongelar) {
-
-        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
-    }
-
-
-    @Override
-    public void notificarObservers() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    
 
     @Override
     public void colisionarCon(Jugador j) {
@@ -73,9 +67,15 @@ public abstract class Jefe extends Enemigo {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    @Override
+    /*@Override
     public void agregarObserver(Observer obs) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
     }
+
+    @Override
+    public void notificarObservers() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+        */
 }

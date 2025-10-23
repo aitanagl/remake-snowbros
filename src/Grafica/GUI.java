@@ -10,8 +10,7 @@ import Juego.Juego;
 import Juego.ModoClasico;
 import Juego.ModoDeJuego;
 import Juego.Nivel.GeneradorNivelClasico;
-import Observers.Observer;
-import Observers.ObserverMuerte;
+import Observers.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import javax.swing.JFrame;
@@ -85,22 +84,22 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     panelJugable.registrarControladorJuego(controladorJuego);
   }
  @Override
-  public Observer registrarEntidad(EntidadLogica entidadLogica){
-    Observer obs= panelJugable.agregarElemento(entidadLogica);
+  public ObserverGrafico registrarEntidad(EntidadLogica entidadLogica){
+    ObserverGrafico obs= panelJugable.agregarElemento(entidadLogica);
     pantalla.revalidate();
     pantalla.repaint();
     return obs;
   }
   @Override
-  public Observer registrarJugador(EntidadJugador entidadJugador) {
-    Observer obs = panelJugable.agregarJugador(entidadJugador);
+  public ObserverGrafico registrarJugador(EntidadJugador entidadJugador) {
+    ObserverGrafico obs = panelJugable.agregarJugador(entidadJugador);
     pantalla.revalidate();
     pantalla.repaint();
     return obs;
   }
   @Override
-  public Observer registrarSilueta(EntidadLogica silueta) {
-    Observer obs = panelJugable.agregarSilueta(silueta);
+  public ObserverGrafico registrarSilueta(EntidadLogica silueta) {
+    ObserverGrafico obs = panelJugable.agregarSilueta(silueta);
     pantalla.revalidate();
     pantalla.repaint();
     return obs;

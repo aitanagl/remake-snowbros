@@ -5,12 +5,16 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Observers.ObserverGrafico;
 
 public class Pared extends Estructura{
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/Estructuras/pared.png");
+    protected Sprite spriteActual;
 
     public Pared(float[] posiciones){
         super(posiciones);
+        spriteActual = fabricasprites.crearPared();
+         
+        
         solido=true;
         destructible=false;
     }

@@ -1,18 +1,19 @@
 package EntidadesJuego.Estructura;
 
 import Fabricas.Sprite;
+import Observers.ObserverGrafico;
 
 public class PlataformaMovil extends Plataforma {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/Estructuras/plataforma_movil.png");
+    protected Sprite spriteActual;
 
     public PlataformaMovil(float[] posiciones) {
         super(posiciones);
-        //TODO Auto-generated constructor stub
+        spriteActual = fabricasprites.crearPlataformaMovil();
+         
     }
 
     @Override
     public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
         return spriteActual;
     }
     

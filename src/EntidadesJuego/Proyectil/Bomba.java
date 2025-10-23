@@ -2,7 +2,7 @@ package EntidadesJuego.Proyectil;
 
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Observers.Observer;
+
 
 public class Bomba extends Proyectil {
     protected int radio;
@@ -28,16 +28,17 @@ public class Bomba extends Proyectil {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
-    public void notificarObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
-    }
+    /*@Override
+  public void notificarObservers() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
+  }
 
-    @Override
-    public void agregarObserver(Observer obs) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
+  @Override
+  public void agregarObserver(Observer obs) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
+  }
+    */
     
 }

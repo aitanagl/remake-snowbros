@@ -7,6 +7,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
@@ -24,7 +25,6 @@ public abstract class Enemigo extends EntidadJuego {
     protected int umbralEstadoEnemigo;
     protected float velocidadMovimiento;
     
-    protected List<ObserverGrafico> observadoresGrafico;
     //protected List<ObservadorMuerteEnemigo> obsMuerte;
     
     //protected Direccion direccionActual;
@@ -52,7 +52,6 @@ public abstract class Enemigo extends EntidadJuego {
 //Getters y setters
 
     private void inicializarAtributos() {
-            observadoresGrafico = new ArrayList<>();
     }
 
     public EstadoEnemigo getEstado() {
@@ -122,7 +121,7 @@ public abstract class Enemigo extends EntidadJuego {
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
-        observadoresGrafico.add(o);
+         observadoresGrafico.add(o);;
     }
 
     @Override

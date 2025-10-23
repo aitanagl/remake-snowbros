@@ -6,19 +6,18 @@ import java.awt.Rectangle;
 
 
 import Juego.EntidadJuego;
-import Observers.Observer;
 import Observers.ObserverGrafico;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 
 public abstract class Estructura extends EntidadJuego {
     protected boolean solido;
     protected boolean destructible;
     protected float x,y;
     
-    protected List<ObserverGrafico> observadoresGrafico;
 
     public Estructura(float[] posiciones) {
         super(posiciones);
@@ -31,12 +30,9 @@ public abstract class Estructura extends EntidadJuego {
         this.activo = true;
         this.solido = true;
         this.destructible = false;
-        this.obs = new ArrayList<>();
+        this.observadoresGrafico = new ArrayList<>();
         this.sprites = new ArrayList<>();
         this.hitbox = new Rectangle((int)x, (int)y);
-        
-        observadoresGrafico = new ArrayList<>();
-        observadoresGrafico.add(new ObserverGrafico(this));
     }
 
     public float getPosX() {
@@ -57,17 +53,25 @@ public abstract class Estructura extends EntidadJuego {
 
 //Metodos
 
-    public void notificarObservers(){
-        for(Observer obser: obs)
+    /*public void notificarObservers(){
+        for(Observer obser: observadoresGrafico)
             obser.actualizar();
     }
-    public void agregarObserver(Observer obs){
-        this.obs.add(obs);
+    @Override
+    public void agregarObserver(Observer o) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
     }
 
     @Override
+    public void eliminarObserver(Observer o) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'eliminarObserver'");
+    } */
+
+    @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
-        observadoresGrafico.add(o);
+         observadoresGrafico.add(o);;
     }
 
     @Override

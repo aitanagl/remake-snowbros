@@ -2,12 +2,15 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Observers.ObserverGrafico;
 
 public class Kamakichi extends Jefe {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/Kamakichi/kamakichi quieto.png");
+    protected Sprite spriteActual;
 
     public Kamakichi(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearKamakichi();
+         
     }
 
     public Kamakichi(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,

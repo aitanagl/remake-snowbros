@@ -5,18 +5,19 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Observers.ObserverGrafico;
 
 public class Escalera extends Estructura {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/Estructuras/escalera.png");
+    protected Sprite spriteActual;
 
     public Escalera(float[] posiciones) {
         super(posiciones);
-        //TODO Auto-generated constructor stub
+        spriteActual = fabricasprites.crearEscalera();
+         
     }
 
     @Override
     public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
         return spriteActual;
     }
 

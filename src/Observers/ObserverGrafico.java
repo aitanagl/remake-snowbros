@@ -18,29 +18,45 @@ public class ObserverGrafico extends JLabel implements Observer{
 	}
 	
 	public void actualizar() {
-		actualizarImagen();
-		actualizarPosicionTamano();
+		if(entidadObservada!=null) {
+			actualizarImagen();
+			actualizarPosicionTamano();
+		}
 	}
 	
 	protected void actualizarImagen() {
-		String ruta = entidadObservada.getSpriteActual().getRuta();
-		java.net.URL url = getClass().getClassLoader().getResource(ruta);
-    if (url != null) {
-        setIcon(new ImageIcon(url));
-    } else {
-        System.err.println("No se encontró la imagen: " + ruta);
+		String ruta = "ruta nula";
+		String rutaCompleta = "C:/Users/glait/p-comision-01" + ruta;
+		if(entidadObservada!=null) {
+			ruta = entidadObservada.getSpriteActual().getRuta();
+			/*java.net.URL url = getClass().getClassLoader().getResource(ruta);
+			if (url != null) {
+				setIcon(new ImageIcon(url));
+			}*/
+			setIcon(new ImageIcon(rutaCompleta));
+			System.out.println("Entre al if!! lalala");
+
+			System.out.println("La ruta icono ahora es: " + rutaCompleta);
+	}else {
+        System.err.println("No se encontró la imagen: " + rutaCompleta);
 			}
+			
 	}
 	
 	protected void actualizarPosicionTamano() {
 		float x =  adaptador.transformar_xAGrafica(entidadObservada.getPosX());
 		float y =  adaptador.transformar_yAGrafica(entidadObservada.getPosY());
-		 if (getIcon() == null) {
+		 if (entidadObservada.getSpriteActual().getIcon() == null) {
         System.err.println("⚠️ Icono no cargado para " + entidadObservada.getClass().getSimpleName());
         return;
     }
-		int ancho = this.getIcon().getIconWidth();
-		int alto = this.getIcon().getIconHeight();
-		setBounds((int)x,(int) y, ancho, alto);
+		ImageIcon icon = (ImageIcon) getIcon();
+		int ancho = icon.getIconWidth();
+		int alto = icon.getIconHeight();
+		
+		if (icon != null) {
+			setBounds((int)x, (int)y, ancho, alto);
+		}
+
 	}
 }

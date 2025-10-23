@@ -1,13 +1,15 @@
 package EntidadesJuego.Estructura;
 
 import Fabricas.Sprite;
+import Observers.ObserverGrafico;
 
 public class PlataformaQuebradiza extends Plataforma {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/Estructuras/plataforma_quebradiza.png");
+    protected Sprite spriteActual;
 
     public PlataformaQuebradiza(float[] posiciones) {
         super(posiciones);
-        //TODO Auto-generated constructor stub
+        spriteActual = fabricasprites.crearPlataformaQuebradiza();
+         
     }
     
     @Override

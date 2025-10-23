@@ -9,11 +9,22 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
+import java.awt.Rectangle;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje implements EntidadJugador  {
 //ATRIBUTOS
+protected float posX;
+    protected float posY;
+    protected List<Sprite> sprites;
+    protected Sprite spriteActual;
+    protected Rectangle hitbox; 
+    protected List<ObserverGrafico> observadoresGrafico; 
+    protected boolean activo;
+    protected FabricaSprites fabricasprites;
     protected int fuerza;
     protected int puntaje;
     protected Direccion direccionActual;
@@ -23,9 +34,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected SaltarStrategy estrategiaSaltar;
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
-    protected Sprite miSprite = new Sprite("Assets/Sprites/Jugador/jugador quieto derecha.png");
     protected List<ObserverMuerte> observadoresMuerte;
-    protected List<ObserverGrafico> observadoresGrafico;
 
 
     public Jugador(float[] posiciones) { //privado porque jugador es un singleton
@@ -40,24 +49,27 @@ public class Jugador extends Personaje implements EntidadJugador  {
 //METODOS
 
     private void inicializarAtributos() {
-            this.vidas = 3;
-            this.fuerza = 10;
-            this.puntaje = 0;
-            this.direccionActual = Direccion.DERECHA;
-            this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
-            this.estrategiaSaltar = new SaltarNormalStrategy();
-            this.estrategiaDisparar = new DispararNormalStrategy();
-            this.estrategiaCaer = new CaerNormalStrategy();
-            observadoresGrafico = new ArrayList<>();
+        this.pos = new float[2];
+        fabricasprites = FabricaSprites.getfabricasprites();
+        this.vidas = 3;
+        this.fuerza = 10;
+        this.puntaje = 0;
+        this.direccionActual = Direccion.DERECHA;
+        this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
+        this.estrategiaSaltar = new SaltarNormalStrategy();
+        this.estrategiaDisparar = new DispararNormalStrategy();
+        this.estrategiaCaer = new CaerNormalStrategy();
+        spriteActual = fabricasprites.crearJugador();
+         
     }
 
     public void setSpriteActual(Sprite s) {
-        miSprite = s;
+        spriteActual = s;
         notificarObserverGrafico();
     }
 
     public Sprite getSpriteActual() {
-        return miSprite;
+        return spriteActual;
     }
 
     public int getFuerza() {
@@ -200,9 +212,8 @@ public class Jugador extends Personaje implements EntidadJugador  {
         }
     }
 
-    public void actualizar(float deltaTime) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    public void actualizar(float deltaTime) {   
+        System.out.println("Actualizar con deltatime, en clase: " + spriteActual.getRuta());
     }
 
     @Override
@@ -211,7 +222,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
         throw new UnsupportedOperationException("Unimplemented method 'moverJugador'");
     }
 
-    @Override
+    /*@Override
     public void agregarObserver(Observer o) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
@@ -221,7 +232,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public void eliminarObserver(Observer o) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'eliminarObserver'");
-    }
+    } */
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
@@ -240,7 +251,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
         }
     }
 
-    @Override
+    /*@Override
     public void notificarObserver() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
@@ -250,7 +261,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public void notificarObservers() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
-    }
+    }*/
     
     @Override
     public void aceptarImpacto(Proyectil proyectil) {
