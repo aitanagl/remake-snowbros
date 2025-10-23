@@ -21,9 +21,9 @@ public class PanelMenu extends PanelVista {
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregarImagenFondo("Assets/Sprites/pantalla_inicio.png");
-		botonIniciarImagen = new ImageIcon("Assets/Sprites/Botones/boton_arcade.png");
-		botonPuntajesImagen = new ImageIcon("Assets/Sprites/Botones/boton_ranking.png");
+		agregarImagenFondo("resources/Assets/Sprites/pantalla_inicio.png");
+		botonIniciarImagen = new ImageIcon("resources/Assets/Sprites/Botones/boton_arcade.png");
+		botonPuntajesImagen = new ImageIcon("resources/Assets/Sprites/Botones/boton_ranking.png");
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);

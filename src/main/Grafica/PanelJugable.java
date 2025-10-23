@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import javax.swing.ImageIcon;
 import javax.swing.Timer;
 
 import CapaLogica.SoundManager;
@@ -22,7 +23,8 @@ public class PanelJugable extends PanelVista {
     super(controladorVistas);
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null); // Layout absoluto para posicionamiento manual
-    agregarImagenFondo("Assets/Sprites/fondo_nivel_1.png");
+
+    agregarImagenFondo("resources/Assets/Sprites/fondo_nivel_1.png");
     iniciarTimerActualizacion();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     

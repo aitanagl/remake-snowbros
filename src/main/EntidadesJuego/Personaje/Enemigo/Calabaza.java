@@ -5,7 +5,7 @@ import Fabricas.Sprite;
 import Observers.ObserverGrafico;
 
 public class Calabaza extends Enemigo {
-    protected Sprite spriteActual = new Sprite("Assets/Sprites/Calabaza/carabaza quieta.png");
+    protected Sprite spriteActual = new Sprite("resources/Assets/Sprites/Calabaza/carabaza quieta.png");
 
     public Calabaza(float[] posiciones) {
         super(posiciones);

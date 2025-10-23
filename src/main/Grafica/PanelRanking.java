@@ -16,7 +16,7 @@ public class PanelRanking  extends PanelVista{
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregarImagenFondo("Assets/Sprites/pantalla_inicio.png");
+		agregarImagenFondo("resources/Assets/Sprites/pantalla_inicio.png");
 		agregarBotonInicio();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
 	}
