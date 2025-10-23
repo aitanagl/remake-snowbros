@@ -24,7 +24,7 @@ public class PanelJugable extends PanelVista {
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null); // Layout absoluto para posicionamiento manual
 
-    agregarImagenFondo("resources/Assets/Sprites/fondo_nivel_1.png");
+    agregarImagenFondo("Assets/Sprites/fondo_niveles_sin_plataformas.png");
     iniciarTimerActualizacion();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     
