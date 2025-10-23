@@ -1,12 +1,6 @@
 package Juego.Nivel;
 
-import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Enemigo.DemonioRojo;
-import EntidadesJuego.Personaje.Enemigo.RanaDeFuego;
-import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
-import EntidadesJuego.Personaje.Jugador;
 import Fabricas.FabricaEntidades;
-import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
 
@@ -14,7 +8,7 @@ import Juego.ModoDeJuego;
 public abstract class GeneradorNivel{
   protected int nivelActual;
   protected ModoDeJuego modoJuego;
-  protected FabricaEntidades entidad; 
+  protected FabricaEntidades fabricaEntidades; 
   
   private float[] nuevaPos(float x, float y) {
         float[] nuevapos = new float[2];
@@ -23,57 +17,45 @@ public abstract class GeneradorNivel{
         return nuevapos;
     }
   public void setFabricaEntidades(FabricaEntidades e){
-    entidad=e;
+    fabricaEntidades=e;
   }
   public FabricaEntidades getFabricaEntidades(){
-    return entidad;
+    return fabricaEntidades;
   }
   public abstract Nivel crearNivel(int nroNivel, ModoDeJuego modo);
  protected EntidadJuego crearEntidad(int tipo, float x, float y) {
     EntidadJuego entidad = null;
-    String rutaSprite = null;
+  
 
     switch (tipo) {
         case 0:
-            return null;
+            entidad=null;
+            break;
 
         case 1: // Jugador
-            entidad = new Jugador(nuevaPos(x, y));
-            //rutaSprite = "Assets/Sprites/Jugador/nick_quieto.png";
+            entidad = fabricaEntidades.crearJugador(x, y);
             break;
 
         case 2: // Plataforma
-            entidad = new Plataforma(nuevaPos(x, y));
-            System.out.println(entidad);
-            //rutaSprite = "Assets/Sprites/Plataforma/plataforma.png";
+           entidad = fabricaEntidades.crearPlataforma(x, y);
             break;
 
         case 3: // Demonio rojo
-            entidad = new DemonioRojo(nuevaPos(x, y));
-            //rutaSprite = "Assets/Sprites/DemonioRojo/demonio rojo quieto.png";
+            entidad = fabricaEntidades.crearDemonioRojo(x, y);
             break;
 
         case 4: // Troll amarillo
-            entidad = new TrollAmarillo(nuevaPos(x, y));
-            //rutaSprite = "Assets/Sprites/TrollAmarillo/troll amarillo quieto.png";
+            entidad = fabricaEntidades.crearTrollAmarillo(x, y);
             break;
 
         case 5: // Rana de fuego
-            entidad = new RanaDeFuego(nuevaPos(x, y));
-            //rutaSprite = "Assets/Sprites/RanaDeFuego/rana de fuego quieta.png";
+            entidad = fabricaEntidades.crearRanaDeFuego(x, y);
             break;
 
         default:
             System.err.println("Tipo de entidad desconocido: " + tipo);
             return null;
     }
-
-    // Si se creó correctamente la entidad, le seteamos su sprite
-    if (entidad != null && rutaSprite != null) {
-        Sprite sprite = new Sprite(rutaSprite);
-        entidad.setSpriteActual(sprite);
-    }
-
     return entidad;
-}
+ }
 }

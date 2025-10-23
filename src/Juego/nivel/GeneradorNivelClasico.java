@@ -1,5 +1,6 @@
 package Juego.Nivel;
 
+import Fabricas.FabricaEntidades;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
 import java.io.BufferedReader;
@@ -20,6 +21,7 @@ public class GeneradorNivelClasico extends GeneradorNivel {
 
 public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
     EntidadJuego entidad=null;
+    fabricaEntidades=FabricaEntidades.getfabricaentidades();
     System.out.println("Creando nivel " + nroNivel + " en GeneradorNivelClasico...");
     String ruta = "Niveles/PrimerNivelClasico.txt";
 
