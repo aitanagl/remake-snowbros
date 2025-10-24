@@ -60,6 +60,7 @@ protected float posX;
         this.estrategiaDisparar = new DispararNormalStrategy();
         this.estrategiaCaer = new CaerNormalStrategy();
         spriteActual = fabricasprites.crearJugador();
+        hitbox = new Rectangle((int)pos[0], (int)pos[1], spriteActual.getAncho(), spriteActual.getAlto());
          
     }
 
@@ -117,6 +118,10 @@ protected float posX;
     }
     public void setPosY(float newPos) {
         pos[1] = newPos;
+    }
+
+    public Rectangle getHitbox() {
+      return super.getHitbox();
     }
 
     public static void resetInstancia() {
