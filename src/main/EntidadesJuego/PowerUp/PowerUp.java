@@ -58,5 +58,9 @@ public abstract class PowerUp extends EntidadJuego{
   public void actualizar() {
     //TODO
   }
+
+  public void colisionarCon(EntidadJuego j) {
+    //TODO
+  }
   
 }

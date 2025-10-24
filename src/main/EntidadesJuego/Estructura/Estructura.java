@@ -1,17 +1,11 @@
 package EntidadesJuego.Estructura;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.awt.Rectangle;
 
 
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
 
 public abstract class Estructura extends EntidadJuego {
     protected boolean solido;
@@ -86,12 +80,6 @@ public abstract class Estructura extends EntidadJuego {
         }
     }
 
-    public abstract void colisionarCon(Jugador j);
-    public abstract void colisionarCon(Enemigo e);
-    public abstract void colisionarCon(PowerUp p);
-    public abstract void colisionarCon(Plataforma p);
-    public abstract void colisionarCon(Obstaculo o);
-    public abstract void colisionarCon(Proyectil p);
 
     public boolean isSolido() {
         return solido;

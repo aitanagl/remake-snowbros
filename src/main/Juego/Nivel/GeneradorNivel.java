@@ -36,27 +36,27 @@ public abstract class GeneradorNivel{
 
         case 1: // Jugador
             entidad = fabricaentidades.crearJugador(x,y);
-            rutaSprite = "resources/Assets/Sprites/Jugador/nick_quieto.png";
+            rutaSprite = "src/Assets/Sprites/Jugador/nick_quieto.png";
             break;
 
         case 2: // Plataforma
             entidad = fabricaentidades.crearPlataforma(x,y);
-            rutaSprite = "resources/Assets/Sprites/Plataforma/plataforma.png";
+            rutaSprite = "src/Assets/Sprites/Plataforma/plataforma.png";
             break;
 
         case 3: // Demonio rojo
             entidad = fabricaentidades.crearDemonioRojo(x,y);
-            rutaSprite = "resources/Assets/Sprites/DemonioRojo/demonio_rojo_quieto.png";
+            rutaSprite = "src/Assets/Sprites/DemonioRojo/demonio_rojo_quieto.png";
             break;
 
         case 4: // Troll amarillo
             entidad = fabricaentidades.crearTrollAmarillo(x,y);
-            rutaSprite = "resources/Assets/Sprites/TrollAmarillo/troll_amarillo_quieto.png";
+            rutaSprite = "src/Assets/Sprites/TrollAmarillo/troll_amarillo_quieto.png";
             break;
 
         case 5: // Rana de fuego
             entidad = fabricaentidades.crearRanaDeFuego(x,y);
-            rutaSprite = "resources/Assets/Sprites/RanaDeFuego/rana_de_fuego_quieta.png";
+            rutaSprite = "src/Assets/Sprites/RanaDeFuego/rana_de_fuego_quieta.png";
             break;
 
         default:

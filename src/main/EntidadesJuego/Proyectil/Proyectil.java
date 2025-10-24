@@ -42,5 +42,13 @@ public abstract class Proyectil extends EntidadJuego {
         }
     }
 
+    public void actualizar() {
+        //TODO
+    }
+
+    public void colisionarCon(EntidadJuego e) {
+        //TODO
+    }
+
     //public abstract void ImpactarParedDestructible(ParedDestructible pareddestructible);
 }
