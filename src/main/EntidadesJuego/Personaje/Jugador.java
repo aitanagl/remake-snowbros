@@ -1,6 +1,7 @@
 package EntidadesJuego.Personaje;
 
 import Interfaces.EntidadJugador;
+import Juego.EntidadJuego;
 import Observers.*;
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
@@ -22,6 +23,9 @@ protected float posX;
     protected List<Sprite> sprites;
     protected Sprite spriteActual;
     protected Rectangle hitbox; 
+    protected int vidas;
+    protected int alto;
+    protected int ancho;
     protected List<ObserverGrafico> observadoresGrafico; 
     protected boolean activo;
     protected FabricaSprites fabricasprites;
@@ -60,7 +64,7 @@ protected float posX;
         this.estrategiaDisparar = new DispararNormalStrategy();
         this.estrategiaCaer = new CaerNormalStrategy();
         spriteActual = fabricasprites.crearJugador();
-        hitbox = new Rectangle((int)pos[0], (int)pos[1], spriteActual.getAncho(), spriteActual.getAlto());
+        hitbox = new Rectangle((int)pos[0], (int)pos[1], ancho, alto);
          
     }
 
@@ -332,6 +336,12 @@ protected float posX;
     public void actualizar() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    }
+
+    @Override
+    public void colisionarCon(EntidadJuego j) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
 
 }

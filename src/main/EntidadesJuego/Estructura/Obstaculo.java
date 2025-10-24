@@ -5,6 +5,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Juego.EntidadJuego;
 
 public class Obstaculo extends Estructura {
     protected Sprite spriteActual;
@@ -46,6 +47,12 @@ public class Obstaculo extends Estructura {
 
     @Override
     public void colisionarCon(Proyectil p) {
+    }
+
+    @Override
+    public void colisionarCon(EntidadJuego j) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
 }
 

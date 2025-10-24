@@ -1,6 +1,7 @@
 package EntidadesJuego.PowerUp;
 
 import EntidadesJuego.Personaje.Jugador;
+import Juego.EntidadJuego;
 
 public class Vida extends PowerUp {
     
@@ -12,6 +13,12 @@ public class Vida extends PowerUp {
     @Override
     public void visitarJugador(Jugador jugador) {
         jugador.ganarUnaVida();
+    }
+
+    @Override
+    public void colisionarCon(EntidadJuego j) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
     
 }

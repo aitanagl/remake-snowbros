@@ -1,6 +1,7 @@
 package EntidadesJuego.PowerUp;
 
 import EntidadesJuego.Personaje.Jugador;
+import Juego.EntidadJuego;
 
 public class PocionAzul extends Pocion {
     protected float incrementoVelocidad;
@@ -14,6 +15,12 @@ public class PocionAzul extends Pocion {
     @Override
     public void visitarJugador(Jugador jugador) {
         jugador.aplicarPocionAzul(incrementoVelocidad);    
+    }
+
+    @Override
+    public void colisionarCon(EntidadJuego j) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
     
 }

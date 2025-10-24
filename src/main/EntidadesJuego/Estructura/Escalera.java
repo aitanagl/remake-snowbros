@@ -5,6 +5,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
 public class Escalera extends Estructura {
@@ -60,6 +61,12 @@ public class Escalera extends Estructura {
 
     @Override
     public void colisionarCon(Proyectil p) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
+    @Override
+    public void colisionarCon(EntidadJuego j) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }

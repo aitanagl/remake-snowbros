@@ -2,6 +2,7 @@ package EntidadesJuego.Proyectil;
 
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import Juego.EntidadJuego;
 
 
 public class Fuego extends Proyectil {
@@ -36,5 +37,10 @@ public class Fuego extends Proyectil {
     throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
   }
     */
+    @Override
+    public void colisionarCon(EntidadJuego j) {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
     
 }

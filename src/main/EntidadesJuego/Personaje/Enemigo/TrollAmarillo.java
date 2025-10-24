@@ -2,6 +2,7 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
 public class TrollAmarillo extends Enemigo {
@@ -55,4 +56,10 @@ public class TrollAmarillo extends Enemigo {
         */
 
     public void convertirEnBola() {}
+
+    @Override
+    public void colisionarCon(EntidadJuego j) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
 }

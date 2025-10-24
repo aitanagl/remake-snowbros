@@ -1,5 +1,6 @@
 package Interfaces;
 
+import java.awt.Rectangle;
 import java.util.List;
 
 import Fabricas.FabricaSprites;
@@ -22,4 +23,5 @@ public interface EntidadLogica{
   public void agregarObserverGrafico(ObserverGrafico o);
   public void eliminarObserverGrafico(ObserverGrafico o);
   public void notificarObserverGrafico();
+  public Rectangle getHitbox();
 }

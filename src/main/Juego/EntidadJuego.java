@@ -2,6 +2,14 @@ package Juego;
 
 import java.awt.Rectangle;
 import java.util.List;
+
+import EntidadesJuego.Estructura.Obstaculo;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
+
 import java.util.ArrayList;
 
 import Fabricas.FabricaSprites;
@@ -15,6 +23,8 @@ public abstract class EntidadJuego implements EntidadLogica {
     protected List<Sprite> sprites;
     protected Sprite spriteActual;
     protected Rectangle hitbox; 
+    protected int alto;
+    protected int ancho;
     protected List<ObserverGrafico> observadoresGrafico; 
     protected boolean activo;
     protected FabricaSprites fabricasprites;
@@ -25,6 +35,8 @@ public abstract class EntidadJuego implements EntidadLogica {
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         fabricasprites = FabricaSprites.getfabricasprites();
+
+        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
     
     public float getPosX() {
@@ -75,20 +87,20 @@ public abstract class EntidadJuego implements EntidadLogica {
     public void setActivo(boolean activo) {
         this.activo = activo;
     }
+
+    public float getAncho(){
+        return ancho;
+    }
+
+    public float getAlto(){
+        return alto;
+    }
     
     //abstractos
 
     /*public abstract void notificarObservers();
     public abstract void agregarObserver(Observer obs);
     */
-
-/*  todavia no nos preocupamos por colisiones..
-
-    public abstract void colisionarCon(Jugador j);
-    public abstract void colisionarCon(Enemigo e);
-    public abstract void colisionarCon(PowerUp p);
-    public abstract void colisionarCon(Plataforma p);
-    public abstract void colisionarCon(Obstaculo o);
-    public abstract void colisionarCon(Proyectil p);
-*/
+    
+    public abstract void colisionarCon(EntidadJuego j);
 }

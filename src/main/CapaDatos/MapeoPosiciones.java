@@ -14,7 +14,7 @@ import java.util.Collection;
 
 
 public class MapeoPosiciones {
-    private HashMap<Long,List<EntidadJuego>> entidades;
+    protected HashMap<Long,List<EntidadJuego>> entidades;
     float tamañoCelda;
     int anchoGrilla;
     int altoGrilla;

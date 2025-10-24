@@ -5,6 +5,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
 public class Plataforma extends Estructura{
@@ -51,5 +52,11 @@ public class Plataforma extends Estructura{
     
     public void actualizar(){
 
+    }
+
+    @Override
+    public void colisionarCon(EntidadJuego j) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
 }
