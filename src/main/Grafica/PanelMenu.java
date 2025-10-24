@@ -24,8 +24,8 @@ public class PanelMenu extends PanelVista {
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregarImagenFondo("Assets/Sprites/pantalla_inicio.png");
-		botonIniciarImagen = new ImageIcon("Assets/Sprites/Botones/boton_clasico.png");
+		agregarImagenFondo("src/Assets/Sprites/pantalla_inicio.png");
+		botonIniciarImagen = new ImageIcon("src/Assets/Sprites/Botones/boton_clasico.png");
 		botonPuntajesImagen = new ImageIcon("Assets/Sprites/Botones/boton_ranking.png");
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
@@ -69,20 +69,18 @@ public class PanelMenu extends PanelVista {
 	
 	protected void registrarOyenteBotonIniciar() {
     botonIniciar.addActionListener(new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            // Reproduce el sonido de inicio
-            Clip startClip = SoundManager.playSound("start", "01 Start.wav");
-
-            // Espera a que termine y luego cambia de pantalla
-            if (startClip != null) {
-                startClip.addLineListener(event -> {
-                    if (event.getType() == LineEvent.Type.STOP) {
-                        controladorVistas.accionarInicioJuego();
-                    }
-                });
-            }
-        }
+    	@Override
+      public void actionPerformed(ActionEvent e) {
+        // Reproduce el sonido de inicio
+        //Clip startClip = SoundManager.playSound("start", "Assets/Sonido/01 Start.wav");
+        //if (startClip != null) {
+          //startClip.addLineListener(event -> {
+						//if (event.getType() == LineEvent.Type.STOP) {
+							controladorVistas.accionarInicioJuego();
+						}
+        	//});
+      	//}
+      //}
     });
 }
 	
