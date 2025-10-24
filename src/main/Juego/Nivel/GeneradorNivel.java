@@ -35,25 +35,6 @@ public abstract class GeneradorNivel{
             break;
 
         case 1: // Jugador
-<<<<<<< HEAD:src/Juego/nivel/GeneradorNivel.java
-            entidad = fabricaEntidades.crearJugador(x, y);
-            break;
-
-        case 2: // Plataforma
-           entidad = fabricaEntidades.crearPlataforma(x, y);
-            break;
-
-        case 3: // Demonio rojo
-            entidad = fabricaEntidades.crearDemonioRojo(x, y);
-            break;
-
-        case 4: // Troll amarillo
-            entidad = fabricaEntidades.crearTrollAmarillo(x, y);
-            break;
-
-        case 5: // Rana de fuego
-            entidad = fabricaEntidades.crearRanaDeFuego(x, y);
-=======
             entidad = fabricaentidades.crearJugador(x,y);
             rutaSprite = "resources/Assets/Sprites/Jugador/nick_quieto.png";
             break;
@@ -76,7 +57,6 @@ public abstract class GeneradorNivel{
         case 5: // Rana de fuego
             entidad = fabricaentidades.crearRanaDeFuego(x,y);
             rutaSprite = "resources/Assets/Sprites/RanaDeFuego/rana_de_fuego_quieta.png";
->>>>>>> origin/rama-SE-VEN-LOS-SPRITES:src/main/Juego/Nivel/GeneradorNivel.java
             break;
 
         default:

@@ -64,11 +64,7 @@ public class PanelMenu extends PanelVista {
 		botonPuntajes.setIcon(botonPuntajesImagen);
 		botonPuntajes.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonPuntajes.setBorder(null);
-<<<<<<< HEAD:src/Grafica/PanelMenu.java
-		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 270, 200 , 50);
-=======
 		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 250, 200 , 50);
->>>>>>> origin/rama-SE-VEN-LOS-SPRITES:src/main/Grafica/PanelMenu.java
 	}
 	
 	protected void registrarOyenteBotonIniciar() {
