@@ -3,6 +3,8 @@ package Grafica;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
@@ -11,12 +13,14 @@ import Interfaces.ControladorVistas;
 public class PanelRanking  extends PanelVista{
 	protected JPanel panelRanking;
 	protected JButton botonInicio;
+	protected ImageIcon botonInicioImagen;
 
 	public PanelRanking(ControladorVistas controlador_vistas){
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregarImagenFondo("resources/Assets/Sprites/pantalla_inicio.png");
+		agregarImagenFondo("src/resources/Assets/Sprites/pantalla_inicio.png");
+		botonInicioImagen = new ImageIcon("");
 		agregarBotonInicio();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
 	}

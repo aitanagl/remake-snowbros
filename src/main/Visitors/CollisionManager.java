@@ -1,15 +1,11 @@
 package Visitors;
 
-import CapaLogica.Direccion;
-import EntidadesJuego.Personaje.Jugador;
-import Interfaces.EntidadLogica;
 import Juego.EntidadJuego;
 
-import java.awt.Rectangle;
 import CapaDatos.MapeoPosiciones;
 import java.util.List;
 
-public class CollisionManager {
+public class CollisionManager{
     private MapeoPosiciones grid;
 
     public CollisionManager(int PANEL_ANCHO, int PANEL_ALTO, float tamañoCelda) {

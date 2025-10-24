@@ -2,11 +2,13 @@ package Juego.Nivel;
 
 import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
+import Visitors.CollisionManager;
+
 import java.util.List;
 
 public class Nivel {
     protected MapeoPosiciones mapeoEntidades;
-    protected ColisionManager colisionManager;
+    protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
     protected float[] puntoInicial;
     protected int numeroNivel;

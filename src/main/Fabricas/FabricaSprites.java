@@ -5,7 +5,7 @@ public class FabricaSprites {
     private static FabricaSprites fabricasprites;
     
     private FabricaSprites() {
-        rutaACarpeta = "Assets/Sprites/";
+        rutaACarpeta = "resources/Assets/Sprites/";
     }
     
     public static synchronized FabricaSprites getfabricasprites() {
