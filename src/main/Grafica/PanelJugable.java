@@ -1,18 +1,11 @@
 package Grafica;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-import javax.swing.ImageIcon;
-import javax.swing.Timer;
-
-import CapaLogica.SoundManager;
 import Interfaces.ControladorVistas;
 import Interfaces.EntidadJugador;
 import Interfaces.EntidadLogica;
 import Juego.ControladorJuego;
 import Observers.ObserverGrafico;
+import javax.swing.Timer;
 
 public class PanelJugable extends PanelVista {
   
@@ -24,7 +17,7 @@ public class PanelJugable extends PanelVista {
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null); // Layout absoluto para posicionamiento manual
 
-    agregarImagenFondo("src/resources/Assets/Sprites/fondo_niveles.png");
+    agregarImagenFondo("src/main/resources/Assets/Sprites/fondo_niveles.png");
     iniciarTimerActualizacion();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     

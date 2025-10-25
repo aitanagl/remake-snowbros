@@ -24,8 +24,8 @@ public class PanelMenu extends PanelVista {
 		super(controlador_vistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
-		agregarImagenFondo("src/resources/Assets/Sprites/pantalla_inicio.png");
-		botonIniciarImagen = new ImageIcon("src/resources/Assets/Sprites/Botones/boton_clasico.png");
+		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
+		botonIniciarImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_clasico.png");
 		botonPuntajesImagen = new ImageIcon("Assets/Sprites/Botones/boton_ranking.png"); //DONDE ESTA ESTE BOTOOOOON
 		agregarBotonIniciar();
 		agregarBotonPuntaje();

@@ -1,6 +1,7 @@
 package Juego.Nivel;
 
 import Fabricas.FabricaEntidades;
+import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
 import java.io.BufferedReader;
@@ -33,8 +34,12 @@ public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
     int alto = lineas.size();
     int ancho = obtenerAnchoMaximo(lineas);
     System.out.println("Dimensiones: ancho=" + ancho + ", alto=" + alto);
+    int anchoPantalla=ConstantesVistas.PANEL_ANCHO;
+    int altoPantalla=ConstantesVistas.PANEL_ALTO;
 
-    Nivel nivel = new Nivel(ancho, alto, cellSizePorDefecto, nroNivel);
+    int cellSize = Math.min(anchoPantalla /ancho,altoPantalla /alto);
+
+    Nivel nivel = new Nivel(ancho, alto, cellSize, nroNivel);
 
     for (int y = 0; y < lineas.size(); y++) {
         String linea = lineas.get(y);
@@ -42,8 +47,8 @@ public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
         for (int x = 0; x < valores.length; x++) {
             try {
                 int tipo = Integer.parseInt(valores[x]);
-                float posX = x * cellSizePorDefecto;
-                float posY = y * cellSizePorDefecto;
+                float posX = x * cellSize;
+                float posY = y * cellSize;
                 EntidadJuego entidad = null;
                 if(tipo!=0) {
                     entidad = crearEntidad(tipo, posX, posY);
