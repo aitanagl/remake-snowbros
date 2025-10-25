@@ -22,7 +22,7 @@ public class GeneradorNivelClasico extends GeneradorNivel {
 public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
     fabricaEntidades=FabricaEntidades.getfabricaentidades();
     System.out.println("Creando nivel " + nroNivel + " en GeneradorNivelClasico...");
-    String ruta = "Niveles/PrimerNivelClasico.txt";
+    String ruta = modo.getRutaNivel(nroNivel);
 
     List<String> lineas = leerArchivo(ruta);
     System.out.println("Lineas leídas: " + lineas.size());
