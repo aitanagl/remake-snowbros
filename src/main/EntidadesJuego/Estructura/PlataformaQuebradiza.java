@@ -1,11 +1,11 @@
 package EntidadesJuego.Estructura;
 
+import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
-import Observers.ObserverGrafico;
 
 public class PlataformaQuebradiza extends Plataforma {
     protected Sprite spriteActual;
-
+    protected float tiempoHastaDesaparecer;
     public PlataformaQuebradiza(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearPlataformaQuebradiza();
@@ -16,5 +16,14 @@ public class PlataformaQuebradiza extends Plataforma {
     public Sprite getSpriteActual() {
         // TODO Auto-generated method stub
         return spriteActual;
+    }
+    public void desaparecer(){
+        //si paso cierto tiempo, despues de ser pisado, desaparece
+        solido=false;
+    }
+    public void aplicarEfecto(Jugador j){
+        j.setPosY(posY-j.getAlto());
+        desaparecer();
+        //cambiar estado jugador
     }
 }

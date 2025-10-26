@@ -1,7 +1,7 @@
 package EntidadesJuego.Estructura;
 
+import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
-import Observers.ObserverGrafico;
 
 public class PlataformaMovil extends Plataforma {
     protected Sprite spriteActual;
@@ -15,6 +15,11 @@ public class PlataformaMovil extends Plataforma {
     @Override
     public Sprite getSpriteActual() {
         return spriteActual;
+    }
+    public void aplicarEfecto(Jugador j){
+        j.setPosX(posX-j.getAncho());
+        j.setPosY(posY-j.getAlto());
+        //estado caida falso
     }
     
 }

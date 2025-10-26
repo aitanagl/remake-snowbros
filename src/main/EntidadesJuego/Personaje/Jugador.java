@@ -304,9 +304,7 @@ protected float posX;
         recogerPowerUp(p);
     }
     public void colisionarCon(Plataforma p) {
-        posY=p.getPosY()-alto; //alto jugador
-        //estado cambia a dejar de caer (corta el thread de caida)
-        p.setSoportaEntidades(true);
+        p.aplicarEfecto(this);
         
     }
     
@@ -317,7 +315,6 @@ protected float posX;
         posX=p.getPosX()-ancho; 
     }
     
-
 
     @Override
     public void actualizar() {
