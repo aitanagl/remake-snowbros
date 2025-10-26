@@ -3,11 +3,6 @@ package Juego;
 import java.awt.Rectangle;
 import java.util.List;
 
-import EntidadesJuego.Estructura.Obstaculo;
-import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 
 import java.util.ArrayList;
@@ -103,4 +98,6 @@ public abstract class EntidadJuego implements EntidadLogica {
     */
     
     public abstract void colisionarCon(EntidadJuego j);
+
+   
 }

@@ -9,6 +9,7 @@ public abstract class Estructura extends EntidadJuego {
     protected boolean solido;
     protected boolean destructible;
     protected float x,y;
+    protected boolean soportaEntidades;
     
 
     public Estructura(float[] posiciones) {
@@ -25,6 +26,7 @@ public abstract class Estructura extends EntidadJuego {
         this.observadoresGrafico = new ArrayList<>();
         this.sprites = new ArrayList<>();
         this.hitbox = new Rectangle((int)x, (int)y);
+        this.soportaEntidades=false;
     }
 
     public float getPosX() {
@@ -93,5 +95,13 @@ public abstract class Estructura extends EntidadJuego {
     
     public void setDestructible(boolean destructible) {
         this.destructible = destructible;
+    }
+
+    public boolean isSoportaEntidades() {
+        return soportaEntidades;
+    }
+
+    public void setSoportaEntidades(boolean soportaEntidades) {
+        this.soportaEntidades = soportaEntidades;
     }
 }

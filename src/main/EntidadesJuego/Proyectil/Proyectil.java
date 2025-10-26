@@ -1,9 +1,5 @@
 package EntidadesJuego.Proyectil;
-import java.util.ArrayList;
-import java.util.List;
-
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
@@ -21,9 +17,6 @@ public abstract class Proyectil extends EntidadJuego {
     private void inicializarAtributos() {
     }
 
-    protected abstract void impactarJugador(Jugador jugador);
-
-    public abstract void impactarEnemigo(Enemigo enemigo);
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
@@ -47,7 +40,14 @@ public abstract class Proyectil extends EntidadJuego {
     }
 
     public void colisionarCon(EntidadJuego e) {
-        //TODO
+        e.colisionarCon(this);
+    }
+    public void impactarJugador(Jugador j){
+        j.perderUnaVida();
+        desaparecer();
+    }
+    public void desaparecer(){
+        tiempoVida=0; //alguien tiene q verificar tiempo de vida para desaparecer proyectil
     }
 
     //public abstract void ImpactarParedDestructible(ParedDestructible pareddestructible);

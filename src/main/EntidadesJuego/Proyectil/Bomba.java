@@ -1,7 +1,6 @@
 package EntidadesJuego.Proyectil;
 
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.EntidadJuego;
 
 
@@ -13,15 +12,11 @@ public class Bomba extends Proyectil {
         super(posiciones);
     }
     
-    @Override
-    protected void impactarJugador(Jugador jugador) {
+   
+    public void impactarJugador(Jugador jugador) {
         jugador.perderUnaVida();    
     }
 
-    @Override
-    public void impactarEnemigo(Enemigo enemigo) {
-        //no afecta a los enemigos    
-    }
 
     @Override
     public void actualizar() {
