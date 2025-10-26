@@ -95,14 +95,18 @@ public class MapeoPosiciones {
 
         return new ArrayList<>(resultado);
     }
-   public void actualizarEntidad(){
-    //  TO-DO   
-   }
-   public void clear(){
-    entidades.clear();
-   }
+    public void actualizarEntidad(){
+        //  TO-DO   
+    }
+    public void clear(){
+        entidades.clear();
+    }
     
-   public Collection<List<EntidadJuego>> obtenerEntidades(){
-        return entidades.values();
-   }
+    public List<EntidadJuego> obtenerTodasLasEntidades() {
+        List<EntidadJuego> resultado = new ArrayList<>();
+        for (List<EntidadJuego> lista : entidades.values()) {
+            resultado.addAll(lista);
+        }
+    return resultado;
+    }
 }

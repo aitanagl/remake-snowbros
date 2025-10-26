@@ -1,11 +1,10 @@
 package Fabricas;
 
-import EntidadesJuego.Personaje.*;
 import EntidadesJuego.Estructura.*;
+import EntidadesJuego.Personaje.*;
+import EntidadesJuego.Personaje.Enemigo.*;
 import EntidadesJuego.PowerUp.*;
 import EntidadesJuego.Proyectil.*;
-import Observers.ObserverGrafico;
-import EntidadesJuego.Personaje.Enemigo.*;
 
 public class FabricaEntidades {
     private static FabricaEntidades fabricaentidades;
@@ -30,8 +29,9 @@ public class FabricaEntidades {
     }
 
     public Jugador crearJugador(float x, float y) {
-        Jugador jugador = new Jugador(nuevaPos(x, y));
+        Jugador jugador = Jugador.getInstance();
         jugador.setSpriteActual(fabricasprites.crearJugador());
+        jugador.setPos(new float[]{x,y});
         //jugador.agregarObserverGrafico(new ObserverGrafico(jugador));
         return jugador;
     }

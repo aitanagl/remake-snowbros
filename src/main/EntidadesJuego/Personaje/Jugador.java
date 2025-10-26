@@ -1,19 +1,17 @@
 package EntidadesJuego.Personaje;
 
-import Interfaces.EntidadJugador;
-import Juego.EntidadJuego;
-import Observers.*;
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
-
-import java.util.ArrayList;
-import java.util.List;
-
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
+import Interfaces.EntidadJugador;
+import Juego.EntidadJuego;
+import Observers.*;
 import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.List;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje implements EntidadJugador  {
@@ -41,7 +39,7 @@ protected float posX;
     protected List<ObserverMuerte> observadoresMuerte;
 
 
-    public Jugador(float[] posiciones) { //privado porque jugador es un singleton
+    private Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
 
         if(instancia==null){
@@ -65,7 +63,7 @@ protected float posX;
         this.estrategiaCaer = new CaerNormalStrategy();
         spriteActual = fabricasprites.crearJugador();
         hitbox = new Rectangle((int)pos[0], (int)pos[1], ancho, alto);
-         
+        observadoresGrafico=new ArrayList<>();
     }
 
     public void setSpriteActual(Sprite s) {

@@ -1,11 +1,9 @@
 package EntidadesJuego.Estructura;
 
-import java.util.ArrayList;
-import java.awt.Rectangle;
-
-
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
+import java.awt.Rectangle;
+import java.util.ArrayList;
 
 public abstract class Estructura extends EntidadJuego {
     protected boolean solido;
@@ -65,7 +63,7 @@ public abstract class Estructura extends EntidadJuego {
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
-         observadoresGrafico.add(o);;
+         observadoresGrafico.add(o);
     }
 
     @Override

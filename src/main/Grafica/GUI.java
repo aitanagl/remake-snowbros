@@ -1,5 +1,6 @@
 package Grafica;
 
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
@@ -15,8 +16,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-
-import CapaLogica.SoundManager;
 
 public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener{
   protected PanelRanking panelRanking;
@@ -86,6 +85,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
  @Override
   public ObserverGrafico registrarEntidad(EntidadLogica entidadLogica){
     ObserverGrafico obs= panelJugable.agregarElemento(entidadLogica);
+    obs.actualizar();
     pantalla.revalidate();
     pantalla.repaint();
     return obs;
@@ -93,6 +93,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public ObserverGrafico registrarJugador(EntidadJugador entidadJugador) {
     ObserverGrafico obs = panelJugable.agregarJugador(entidadJugador);
+    obs.actualizar();
     pantalla.revalidate();
     pantalla.repaint();
     return obs;
@@ -100,6 +101,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public ObserverGrafico registrarSilueta(EntidadLogica silueta) {
     ObserverGrafico obs = panelJugable.agregarSilueta(silueta);
+    obs.actualizar();
     pantalla.revalidate();
     pantalla.repaint();
     return obs;

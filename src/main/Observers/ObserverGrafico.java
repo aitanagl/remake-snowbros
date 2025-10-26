@@ -5,7 +5,6 @@ import Fabricas.FabricaSprites;
 import Interfaces.EntidadLogica;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
-import java.net.URL;
 
 public class ObserverGrafico extends JLabel implements Observer{
 	
@@ -67,8 +66,8 @@ public class ObserverGrafico extends JLabel implements Observer{
 				setIcon(new ImageIcon(url));
 				// Opcional: ajustar tamaño del JLabel al icono
 				ImageIcon icon = (ImageIcon) getIcon();
-				setBounds((int)adaptador.transformar_xAGrafica(entidadObservada.getPosX()),
-						(int)adaptador.transformar_yAGrafica(entidadObservada.getPosY()),
+				setBounds((int)(entidadObservada.getPosX()),
+						(int)(entidadObservada.getPosY()),
 						icon.getIconWidth(), icon.getIconHeight());
 			} else {
 				System.err.println("No se encontró la imagen: " + ruta);
@@ -78,12 +77,12 @@ public class ObserverGrafico extends JLabel implements Observer{
 
 	
 	protected void actualizarPosicionTamano() {
-		float x =  adaptador.transformar_xAGrafica(entidadObservada.getPosX());
-		float y =  adaptador.transformar_yAGrafica(entidadObservada.getPosY());
-		 if (entidadObservada.getSpriteActual().getIcon() == null) {
-        System.err.println("⚠️ Icono no cargado para " + entidadObservada.getClass().getSimpleName());
-        return;
-    }
+		float x =  (entidadObservada.getPosX());
+		float y =  (entidadObservada.getPosY());
+		if (entidadObservada.getSpriteActual().getIcon() == null) {
+        	System.err.println("⚠️ Icono no cargado para " + entidadObservada.getClass().getSimpleName());
+        	return;
+    	}
 		ImageIcon icon = (ImageIcon) getIcon();
 		int ancho = icon.getIconWidth();
 		int alto = icon.getIconHeight();

@@ -191,26 +191,26 @@ public class Juego implements ControladorJuego {
             System.err.println("Mapeo de nivel es NULL");
             return;
         }
-        if (nivelActual.obtenerMapeo().obtenerEntidades() == null) {
+        if (nivelActual.obtenerMapeo().obtenerTodasLasEntidades() == null) {
             System.err.println("La lista de entidades del mapeo es NULL");
             return;
         }
 
         int total = 0;
-        for (List<EntidadJuego> fila : nivelActual.obtenerMapeo().obtenerEntidades()) {
-            for (EntidadJuego entidad : fila) {
-                if (entidad == null) {
-                    System.err.println("Entidad nula detectada");
-                    continue;
-                }
-                System.out.println("Registrando entidad: " + entidad.getClass().getSimpleName() +
+        for (EntidadJuego entidad : nivelActual.obtenerMapeo().obtenerTodasLasEntidades()) {
+            
+            if (entidad == null) {
+                System.err.println("Entidad nula detectada");
+                continue;
+            }
+            System.out.println("Registrando entidad: " + entidad.getClass().getSimpleName() +
                                 " sprite=" + (entidad.getSpriteActual() == null ? "null" : entidad.getSpriteActual().getRuta()) +
                                 " pos=(" + entidad.getPosX() + "," + entidad.getPosY() + ")");
-                controladorGrafica.registrarEntidad(entidad);
-                controladorGrafica.registrarSilueta(entidad);
-                total++;
+            controladorGrafica.registrarEntidad(entidad);
+            controladorGrafica.registrarSilueta(entidad);
+            total++;
             }
-        }
+        
         System.out.println("Total de entidades registradas: " + total);
     }
 

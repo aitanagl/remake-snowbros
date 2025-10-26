@@ -1,18 +1,20 @@
 package Fabricas;
 
-import java.awt.Image;
-
-import javax.swing.Icon;
+import java.net.URL;
 import javax.swing.ImageIcon;
-import java.awt.Graphics;
 
 public class Sprite {
     protected String ruta;
     protected ImageIcon imagen;
 
     public Sprite(String path){
-        ruta = path;
-        imagen = new ImageIcon(ruta); // carga la imagen
+        this.ruta = path;
+        URL url = getClass().getClassLoader().getResource(path);
+        if (url != null) {
+            imagen = new ImageIcon(url);
+        } else {
+            System.err.println(" No se encontró sprite: " + path);
+        }
     }
 
     /*public void dibujar(Graphics g, float x, float y) {
