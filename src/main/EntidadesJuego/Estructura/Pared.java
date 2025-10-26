@@ -2,7 +2,6 @@ package EntidadesJuego.Estructura;
 
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import Observers.ObserverGrafico;
 
 public class Pared extends Estructura{
     protected Sprite spriteActual;
@@ -30,7 +29,6 @@ public class Pared extends Estructura{
 
     @Override
     public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        j.colisionarCon(this);
     }
 }

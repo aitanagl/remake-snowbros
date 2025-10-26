@@ -1,9 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
-import Juego.EntidadJuego;
-import Observers.ObserverGrafico;
 
 public class Moghera extends Jefe {
 
@@ -31,22 +28,5 @@ public class Moghera extends Jefe {
         throw new UnsupportedOperationException("Unimplemented method 'convertirEnBola'");
     }
 
-    @Override
-    public void colisionarConEnemigo(Enemigo otroEnemigo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarConEnemigo'");
-    }
-
-    @Override
-    public void colisionarConProyectil(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarConProyectil'");
-    }
-
-    @Override
-    public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-
+  
 }

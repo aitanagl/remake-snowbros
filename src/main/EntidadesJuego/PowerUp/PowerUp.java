@@ -1,12 +1,8 @@
 package EntidadesJuego.PowerUp;
 
+import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import EntidadesJuego.Personaje.Jugador;
 
 public abstract class PowerUp extends EntidadJuego{
   protected float tiempoDesaparicion;
@@ -59,8 +55,8 @@ public abstract class PowerUp extends EntidadJuego{
     //TODO
   }
 
-  public void colisionarCon(EntidadJuego j) {
-    //TODO
+  public void colisionarCon(EntidadJuego e){
+    e.colisionarCon(this);
   }
   
 }
