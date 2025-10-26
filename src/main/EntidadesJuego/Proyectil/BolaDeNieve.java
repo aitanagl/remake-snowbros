@@ -9,6 +9,8 @@ public class BolaDeNieve extends Proyectil {
 
     public BolaDeNieve(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearBolaDeNieve();
+        notificarObserverGrafico();
     }
 
     public void impactarEnemigo(Enemigo enemigo) {

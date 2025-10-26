@@ -76,7 +76,7 @@ public class FabricaSprites {
     }
 
     public Sprite crearBolaDeNieve() {
-        String rutaCompleta = rutaACarpeta + "BolaDeNieve/";
+        String rutaCompleta = rutaACarpeta + "BolaDeNieve/bola_de_nieve.png";
         return new Sprite(rutaCompleta);
     }
 

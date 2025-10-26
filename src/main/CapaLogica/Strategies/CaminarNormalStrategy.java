@@ -18,7 +18,8 @@ public class CaminarNormalStrategy implements CaminarStrategy {
             multiplicadorDireccion = -1;
         }
 
-        desplazamiento = (multiplicadorDireccion * jugador.getVelocidadMovimiento());
+        //desplazamiento = (multiplicadorDireccion * jugador.getVelocidadMovimiento());
+        desplazamiento = (multiplicadorDireccion * 3);
 
         jugador.setPosX(jugador.getPosX() + desplazamiento);
     }

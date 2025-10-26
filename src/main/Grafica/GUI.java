@@ -46,6 +46,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     pantalla.setLocationRelativeTo(null);
     pantalla.setVisible(true);
     pantalla.setFocusable(true);
+    pantalla.addKeyListener(this);
     mostrarPantalla(panelMenu);
   }
 
@@ -58,16 +59,21 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
 
   public void mostrarPantallaMenu(){
-    pantalla.setContentPane(panelMenu);
+    pantalla.setContentPane(panelMenu);   
     pantalla.revalidate();
     pantalla.repaint();
   }
-  public void mostrarPantallaJugable(){
+  public void mostrarPantallaJugable() {
     pantalla.setContentPane(panelJugable);
     pantalla.revalidate();
     pantalla.repaint();
+
+    panelJugable.setFocusable(true);
     panelJugable.requestFocusInWindow();
+    panelJugable.addKeyListener(this);
   }
+
+
   public void mostrarPantallaRanking(){
     pantalla.setContentPane(panelRanking);
     pantalla.revalidate();
@@ -145,7 +151,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
   @Override
   public void keyTyped(KeyEvent keyevent) {
-    //TO DO?
   }
   @Override
   public void keyReleased(KeyEvent keyevent) {

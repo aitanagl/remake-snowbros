@@ -76,6 +76,10 @@ public class Juego implements ControladorJuego {
         
     }
 
+    public void setMiJugador() { 
+        jugador = Jugador.getInstance();
+    }
+
     @Override
     public void pausar() {
         //TO DO
@@ -98,11 +102,12 @@ public class Juego implements ControladorJuego {
 
     public void seleccionarDominio() {
         //TO DO
-    }
+    } 
 
     @Override
     public void teclaPresionada(int keycode) {
         Command comando = mapeoTeclasAceptadasYSusComandos.get(keycode);
+        if(jugador==null) {setMiJugador();}
 
         if(comando!=null) {
             comando.execute(jugador);

@@ -77,19 +77,19 @@ public class ObserverGrafico extends JLabel implements Observer{
 
 	
 	protected void actualizarPosicionTamano() {
-		float x =  (entidadObservada.getPosX());
-		float y =  (entidadObservada.getPosY());
-		if (entidadObservada.getSpriteActual().getIcon() == null) {
-        	System.err.println("⚠️ Icono no cargado para " + entidadObservada.getClass().getSimpleName());
-        	return;
-    	}
-		ImageIcon icon = (ImageIcon) getIcon();
-		int ancho = icon.getIconWidth();
-		int alto = icon.getIconHeight();
-		
-		if (icon != null) {
-			setBounds((int)x, (int)y, ancho, alto);
-		}
+    float x = entidadObservada.getPosX();
+    float y = entidadObservada.getPosY();
 
-	}
+    ImageIcon icon = (ImageIcon) getIcon();
+    if (icon == null) {
+        System.err.println("⚠️ Icono no cargado para " + entidadObservada.getClass().getSimpleName());
+        return;
+    }
+
+    int ancho = icon.getIconWidth();
+    int alto = icon.getIconHeight();
+
+    setBounds((int)x, (int)y, ancho, alto);
+}
+
 }

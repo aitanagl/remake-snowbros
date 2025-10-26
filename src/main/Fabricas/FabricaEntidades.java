@@ -34,6 +34,7 @@ public class FabricaEntidades {
         jugador.setPosX(x);
         jugador.setPosY(y);
         //jugador.agregarObserverGrafico(new ObserverGrafico(jugador));
+        
         return jugador;
     }
 
