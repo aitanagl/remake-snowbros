@@ -4,7 +4,6 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
-import EntidadesJuego.Estructura.Obstaculo;
 
 public abstract class Jefe extends Enemigo {
 
@@ -58,9 +57,7 @@ public abstract class Jefe extends Enemigo {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public void colisionarCon(Obstaculo o) {
-      throw new UnsupportedOperationException("Not supported yet.");
-    }
+   
 
     @Override
     public void actualizar() {

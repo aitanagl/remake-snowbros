@@ -31,7 +31,8 @@ public class FabricaEntidades {
     public Jugador crearJugador(float x, float y) {
         Jugador jugador = Jugador.getInstance();
         jugador.setSpriteActual(fabricasprites.crearJugador());
-        jugador.setPos(new float[]{x,y});
+        jugador.setPosX(x);
+        jugador.setPosY(y);
         //jugador.agregarObserverGrafico(new ObserverGrafico(jugador));
         return jugador;
     }

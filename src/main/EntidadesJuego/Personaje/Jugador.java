@@ -2,7 +2,7 @@ package EntidadesJuego.Personaje;
 
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
-import EntidadesJuego.Estructura.Obstaculo;
+import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -33,7 +33,7 @@ protected float posX;
     protected int fuerza;
     protected int puntaje;
     protected Direccion direccionActual;
-    protected float pos[];
+    
     protected static Jugador instancia;
     protected CaminarStrategy estrategiaCaminar;
     protected SaltarStrategy estrategiaSaltar;
@@ -54,7 +54,7 @@ protected float posX;
 //METODOS
 
     private void inicializarAtributos() {
-        this.pos = new float[2];
+        
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
         this.fuerza = 10;
@@ -65,7 +65,7 @@ protected float posX;
         this.estrategiaDisparar = new DispararNormalStrategy();
         this.estrategiaCaer = new CaerNormalStrategy();
         spriteActual = fabricasprites.crearJugador();
-        hitbox = new Rectangle((int)pos[0], (int)pos[1], ancho, alto);
+        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         observadoresGrafico=new ArrayList<>();
     }
 
@@ -102,27 +102,19 @@ protected float posX;
         this.direccionActual = direccionActual;
     }
 
-    public float[] getPos() {
-        return pos;
-    }
-
-    public void setPos(float[] pos) {
-        this.pos = pos;
-    }
-
     public float getPosX() {
-        return pos[0];
+        return posX;
     }
 
     public void setPosX(float newPos) {
-        pos[0] = newPos;
+        posX = newPos;
     }
 
     public float getPosY() {
-        return pos[1];
+        return posY;
     }
     public void setPosY(float newPos) {
-        pos[1] = newPos;
+        posY = newPos;
     }
 
     public Rectangle getHitbox() {
@@ -275,8 +267,7 @@ protected float posX;
     
     @Override
     public void aceptarImpacto(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aceptarImpacto'");
+        proyectil.impactarJugador(this);
     }
 
     public void recogerPowerUp(PowerUp powerup) {
@@ -287,7 +278,9 @@ protected float posX;
         puntaje += aumento;
     }
     
-    public void aplicarPocionVerde() {}
+    public void aplicarPocionVerde() {
+        //detener enemigos en pantalla ?
+    }
     
     public void aplicarPocionRoja(int incrementoFuerza) {
         fuerza += incrementoFuerza;
@@ -298,6 +291,7 @@ protected float posX;
         //TODO falta modelar que pasado un tiempo, se deshaga el efecto
         //quiza para eso, cada pocion deberia mandar por parametro su tiempoEfecto
     }
+    
     @Override
     public void colisionarCon(EntidadJuego e) {
         e.colisionarCon(this);
@@ -310,18 +304,19 @@ protected float posX;
         recogerPowerUp(p);
     }
     public void colisionarCon(Plataforma p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-    public void colisionarCon(Obstaculo o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        posY=p.getPosY()-alto; //alto jugador
+        //estado cambia a dejar de caer (corta el thread de caida)
+        p.setSoportaEntidades(true);
+        
     }
     
     public void colisionarCon(Proyectil p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        aceptarImpacto(p);
     }
+    public void colisionarCon(Pared p){
+        posX=p.getPosX()-ancho; 
+    }
+    
 
 
     @Override
