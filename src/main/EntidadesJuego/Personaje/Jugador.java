@@ -40,6 +40,7 @@ protected float posX;
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
     protected List<ObserverMuerte> observadoresMuerte;
+    protected boolean enSuelo;
 
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
@@ -54,6 +55,7 @@ protected float posX;
 //METODOS
 
     private void inicializarAtributos() {
+        enSuelo = true;
         this.pos = new float[2];
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
@@ -76,6 +78,14 @@ protected float posX;
 
     public Sprite getSpriteActual() {
         return spriteActual;
+    }
+
+    public void toggleEnSuelo() {
+        enSuelo = !enSuelo; 
+    }
+
+    public boolean isEnSuelo() {
+        return enSuelo;
     }
 
     public int getFuerza() {
@@ -116,13 +126,16 @@ protected float posX;
 
     public void setPosX(float newPos) {
         pos[0] = newPos;
+        notificarObserverGrafico();
     }
 
     public float getPosY() {
         return pos[1];
     }
+
     public void setPosY(float newPos) {
         pos[1] = newPos;
+        notificarObserverGrafico();
     }
 
     public Rectangle getHitbox() {
@@ -192,19 +205,23 @@ protected float posX;
 
     public void caminar(Direccion direccion) {
         estrategiaCaminar.ejecutar(this, direccion);
+        notificarObserverGrafico();
         
     }
 
     public void saltar() {
         estrategiaSaltar.ejecutar(this);
+        notificarObserverGrafico();
     }
 
     public void caer() {
         estrategiaCaer.ejecutar(this);
+        notificarObserverGrafico();
     }
 
     public void disparar() {
         estrategiaDisparar.ejecutar(this);
+        notificarObserverGrafico();
     }
 
     public void perderUnaVida() {

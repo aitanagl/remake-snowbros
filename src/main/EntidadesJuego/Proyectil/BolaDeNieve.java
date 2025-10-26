@@ -8,6 +8,8 @@ public class BolaDeNieve extends Proyectil {
 
     public BolaDeNieve(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearBolaDeNieve();
+        notificarObserverGrafico();
     }
 
     @Override
@@ -30,19 +32,5 @@ public class BolaDeNieve extends Proyectil {
     public void colisionarCon(EntidadJuego j) {
       // TODO Auto-generated method stub
       throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-
-    /*@Override
-  public void notificarObservers() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
-  }
-
-  @Override
-  public void agregarObserver(Observer obs) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-  }
-    */
-    
+    }    
 }
