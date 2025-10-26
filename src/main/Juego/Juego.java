@@ -208,8 +208,10 @@ public class Juego implements ControladorJuego {
                 System.err.println("Entidad nula detectada");
                 continue;
             }
-            System.out.println("Registrando entidad: " + entidad.getClass().getSimpleName() +
-                                " sprite=" + (entidad.getSpriteActual() == null ? "null" : entidad.getSpriteActual().getRuta()) +
+            //aca llega como 0
+            float x= entidad.getPosX();
+            float y= entidad.getPosY();
+            System.out.println("Registrando entidad: " + entidad.getClass().getSimpleName()  +
                                 " pos=(" + entidad.getPosX() + "," + entidad.getPosY() + ")");
             controladorGrafica.registrarEntidad(entidad);
             controladorGrafica.registrarSilueta(entidad);

@@ -70,8 +70,15 @@ public class Jugador extends Personaje implements EntidadJugador  {
         observadoresGrafico=new ArrayList<>();
     }
 
-    public void setSpriteActual(Sprite s) {
-        spriteActual = s;
+    public void setSpriteActual(Sprite sprite) {
+        spriteActual = sprite;
+         this.spriteActual = sprite;
+
+    if (sprite != null && sprite.getIcon() != null) {
+        this.ancho = sprite.getIcon().getIconWidth();
+        this.alto = sprite.getIcon().getIconHeight();
+        this.hitbox.setSize(ancho, alto);
+    }
         notificarObserverGrafico();
     }
 
@@ -231,7 +238,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
     public void actualizar(float deltaTime) {   
-        System.out.println("Actualizar con deltatime, en clase: " + spriteActual.getRuta());
+        //System.out.println("Actualizar con deltatime, en clase: " + spriteActual.getRuta());
     }
 
     @Override
