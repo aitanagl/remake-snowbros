@@ -127,4 +127,9 @@ public abstract class Personaje extends EntidadJuego {
 
     public abstract void aceptarImpacto(Proyectil proyectil);
 
+    public void colisionarCon(Proyectil p) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
 }

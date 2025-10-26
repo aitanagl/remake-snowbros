@@ -17,7 +17,6 @@ public class Plataforma extends Estructura{
 
     @Override
     public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
         return spriteActual;
     }
     
@@ -27,7 +26,6 @@ public class Plataforma extends Estructura{
 
     @Override
     public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        j.colisionarCon(this);
     }
 }

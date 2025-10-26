@@ -2,6 +2,9 @@ package EntidadesJuego.Personaje;
 
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.*;
+import EntidadesJuego.Estructura.Obstaculo;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
@@ -295,25 +298,16 @@ protected float posX;
         //TODO falta modelar que pasado un tiempo, se deshaga el efecto
         //quiza para eso, cada pocion deberia mandar por parametro su tiempoEfecto
     }
- 
-
-
-    /*
-    todavia colisiones no
-    
     @Override
-    public void colisionarCon(Jugador j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    public void colisionarCon(EntidadJuego e) {
+        e.colisionarCon(this);
     }
-    @Override
+    
     public void colisionarCon(Enemigo e) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        perderUnaVida();
     }
     public void colisionarCon(PowerUp p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        recogerPowerUp(p);
     }
     public void colisionarCon(Plataforma p) {
         // TODO Auto-generated method stub
@@ -323,12 +317,12 @@ protected float posX;
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
-    @Override
+    
     public void colisionarCon(Proyectil p) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
-*/
+
 
     @Override
     public void actualizar() {
@@ -336,10 +330,7 @@ protected float posX;
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
-    public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
+    
 
+    
 }
