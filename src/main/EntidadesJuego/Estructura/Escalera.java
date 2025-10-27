@@ -1,9 +1,9 @@
 package EntidadesJuego.Estructura;
 
 
+import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import Observers.ObserverGrafico;
 
 public class Escalera extends Estructura {
     protected Sprite spriteActual;
@@ -28,8 +28,10 @@ public class Escalera extends Estructura {
 
     @Override
     public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+       j.colisionarCon(this);
+    }
+    public void colisionarCon(Jugador j){
+        //completa el nivel y hace animacion que pasa a otro nivel
     }
     
 }

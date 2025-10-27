@@ -1,6 +1,8 @@
 package EntidadesJuego.Proyectil;
 
+import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 
 public class BolaDeNieve extends Proyectil {
@@ -14,6 +16,9 @@ public class BolaDeNieve extends Proyectil {
     public void impactarEnemigo(Enemigo enemigo) {
         enemigo.aumentarNieve(danio);
     }
+    public void impactarJugador(Jugador j){
+      
+    }
 
     @Override
     public void actualizar() {
@@ -23,7 +28,23 @@ public class BolaDeNieve extends Proyectil {
 
     @Override
     public void colisionarCon(EntidadJuego j) {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }    
+      j.colisionarCon(this);
+    }
+    public void colisionarCon(Pared p){
+      desaparecer();
+    }
+
+    /*@Override
+  public void notificarObservers() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
+  }
+
+  @Override
+  public void agregarObserver(Observer obs) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
+  }
+    */
+    
 }

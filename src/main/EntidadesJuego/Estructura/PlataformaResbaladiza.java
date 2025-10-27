@@ -1,7 +1,7 @@
 package EntidadesJuego.Estructura;
 
+import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
-import Observers.ObserverGrafico;
 
 public class PlataformaResbaladiza extends Plataforma {
 
@@ -18,4 +18,9 @@ public class PlataformaResbaladiza extends Plataforma {
         // TODO Auto-generated method stub
         return spriteActual;
     }
+    public void aplicarEfecto(Jugador j){
+        float velocidad= j.getVelocidadMovimiento();
+        j.setVelocidadMovimiento(velocidad-5); //harcodeado
+    }
+
 }

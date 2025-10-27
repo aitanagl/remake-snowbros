@@ -1,4 +1,5 @@
 package EntidadesJuego.Proyectil;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
@@ -49,6 +50,8 @@ public abstract class Proyectil extends EntidadJuego {
     public void desaparecer(){
         tiempoVida=0; //alguien tiene q verificar tiempo de vida para desaparecer proyectil
     }
+
+    public abstract void impactarEnemigo(Enemigo enemigo);
 
     //public abstract void ImpactarParedDestructible(ParedDestructible pareddestructible);
 }

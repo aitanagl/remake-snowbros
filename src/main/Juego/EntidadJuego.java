@@ -30,6 +30,8 @@ public abstract class EntidadJuego implements EntidadLogica {
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         fabricasprites = FabricaSprites.getfabricasprites();
+        System.out.println("EntidadJuego creada con pos (" + posX + "," + posY + "), ancho=" + ancho + ", alto=" + alto);
+
 
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
@@ -59,7 +61,13 @@ public abstract class EntidadJuego implements EntidadLogica {
         return spriteActual;
     }
     public void setSpriteActual(Sprite sprite) {
-        spriteActual = sprite;
+         this.spriteActual = sprite;
+
+    if (sprite != null && sprite.getIcon() != null) {
+        this.ancho = sprite.getIcon().getIconWidth();
+        this.alto = sprite.getIcon().getIconHeight();
+        this.hitbox.setSize(ancho, alto);
+    }
     }
 
     public Rectangle getHitbox() {

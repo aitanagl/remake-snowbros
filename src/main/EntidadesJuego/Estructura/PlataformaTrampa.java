@@ -1,7 +1,7 @@
 package EntidadesJuego.Estructura;
 
+import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
-import Observers.ObserverGrafico;
 
 public class PlataformaTrampa extends Plataforma {
     protected Sprite spriteActual;
@@ -16,6 +16,11 @@ public class PlataformaTrampa extends Plataforma {
     public Sprite getSpriteActual() {
         // TODO Auto-generated method stub
         return spriteActual;
+    }
+
+    public void aplicarEfecto(Jugador j) {
+        j.setPosY(posY-j.getAlto());
+        j.perderUnaVida();
     }
     
 }

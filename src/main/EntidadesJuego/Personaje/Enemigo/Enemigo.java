@@ -1,13 +1,9 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
@@ -135,35 +131,30 @@ public abstract class Enemigo extends EntidadJuego {
         o.actualizar();
         }
     }
+    public void colisionarCon(EntidadJuego e){
+        e.colisionarCon(this);
+    }
+    public void colisionarCon(Enemigo otroEnemigo){
+        //si enemigo es bola->falta modelar estado bola, umbral 
+        morir();
+    }
 
-    abstract public void colisionarConEnemigo(Enemigo otroEnemigo);
-
-    abstract public void colisionarConProyectil(Proyectil proyectil);
-
-    public void colisionarCon(Proyectil p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    public void colisionarCon(Proyectil proyectil){
+        proyectil.impactarEnemigo(this);
     }
 
     public void colisionarCon(Plataforma p) {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-
-    public void colisionarCon(PowerUp p) {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-
-    public void colisionarCon(Enemigo e) {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        setPosY(p.getPosY()-alto);
     }
 
     public void colisionarCon(Jugador j) {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        j.colisionarCon(this);
     }
+    public void colisionarCon(ParedDestructible p){
+        //si enemigo es una bola
+        p.desaparecer();
+    }
+    
     
    /*  public CaminarStrategy getEstrategiaCaminar() {
         return estrategiaCaminar;

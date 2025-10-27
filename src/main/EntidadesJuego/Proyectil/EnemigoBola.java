@@ -1,7 +1,6 @@
 package EntidadesJuego.Proyectil;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Juego.EntidadJuego;
 import EntidadesJuego.Personaje.Jugador;
 
 public class EnemigoBola extends Proyectil {
@@ -30,11 +29,6 @@ public class EnemigoBola extends Proyectil {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
-    public void colisionarCon(EntidadJuego j) {
-      // TODO Auto-generated method stub
-      throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
 
     /*@Override
   public void notificarObservers() {
@@ -49,9 +43,4 @@ public class EnemigoBola extends Proyectil {
   }
     */
 
-    /*
-    public void impactarParedDestructible(ParedDestructible paredDestructible) {
-        //TODO
-    }
-    */
 }

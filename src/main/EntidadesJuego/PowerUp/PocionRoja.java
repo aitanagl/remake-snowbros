@@ -1,7 +1,6 @@
 package EntidadesJuego.PowerUp;
 
 import EntidadesJuego.Personaje.Jugador;
-import Juego.EntidadJuego;
 
 public class PocionRoja extends Pocion {
     protected int incrementoFuerza;
@@ -17,10 +16,6 @@ public class PocionRoja extends Pocion {
         jugador.aplicarPocionRoja(incrementoFuerza);    
     }
 
-    @Override
-    public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
+   
     
 }

@@ -1,9 +1,7 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import Observers.ObserverGrafico;
 
 public class Fantasma extends Enemigo {
     protected Sprite spriteActual;
@@ -26,14 +24,6 @@ public class Fantasma extends Enemigo {
         return spriteActual;
     }
 //Metodos
-    public void colisionarConEnemigo(Enemigo otroEnemigo) {
-
-    }
-
-    public void colisionarConProyectil(Proyectil proyectil) {
-
-    }
-
     @Override
     public void actualizar() {
         // TODO Auto-generated method stub
@@ -56,7 +46,7 @@ public class Fantasma extends Enemigo {
 
     @Override
     public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        j.colisionarCon(this);
     }
+    
 }

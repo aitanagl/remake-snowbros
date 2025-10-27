@@ -1,10 +1,5 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.Proyectil.Proyectil;
-
 public abstract class Jefe extends Enemigo {
 
     public Jefe(float[] posiciones) {
@@ -31,34 +26,6 @@ public abstract class Jefe extends Enemigo {
     }
  */
     
-
-    @Override
-    public void colisionarCon(Jugador j) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
-    public void colisionarCon(Enemigo e) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
-    public void colisionarCon(PowerUp p) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
-    public void colisionarCon(Plataforma p) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    @Override
-    public void colisionarCon(Proyectil p) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-   
-
     @Override
     public void actualizar() {
         throw new UnsupportedOperationException("Not supported yet.");

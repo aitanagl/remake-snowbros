@@ -1,7 +1,6 @@
 package EntidadesJuego.PowerUp;
 
 import EntidadesJuego.Personaje.Jugador;
-import Juego.EntidadJuego;
 
 public class Fruta extends PowerUp {
     protected int puntos;
@@ -17,10 +16,6 @@ public class Fruta extends PowerUp {
         jugador.aumentarPuntaje(puntos);    
     }
 
-    @Override
-    public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
+
     
 }

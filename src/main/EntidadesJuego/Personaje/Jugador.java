@@ -71,8 +71,15 @@ public class Jugador extends Personaje implements EntidadJugador  {
         observadoresGrafico=new ArrayList<>();
     }
 
-    public void setSpriteActual(Sprite s) {
-        spriteActual = s;
+    public void setSpriteActual(Sprite sprite) {
+        spriteActual = sprite;
+         this.spriteActual = sprite;
+
+    if (sprite != null && sprite.getIcon() != null) {
+        this.ancho = sprite.getIcon().getIconWidth();
+        this.alto = sprite.getIcon().getIconHeight();
+        this.hitbox.setSize(ancho, alto);
+    }
         notificarObserverGrafico();
     }
 
@@ -238,7 +245,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
     public void actualizar(float deltaTime) {   
-        System.out.println("Actualizar con deltatime, en clase: " + spriteActual.getRuta());
+        //System.out.println("Actualizar con deltatime, en clase: " + spriteActual.getRuta());
     }
 
     @Override
@@ -327,9 +334,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
         recogerPowerUp(p);
     }
     public void colisionarCon(Plataforma p) {
-        posY=p.getPosY()-alto; //alto jugador
-        //estado cambia a dejar de caer (corta el thread de caida)
-        p.setSoportaEntidades(true);
+        p.aplicarEfecto(this);
         
     }
     
@@ -340,7 +345,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
         posX=p.getPosX()-ancho; 
     }
     
-
 
     @Override
     public void actualizar() {
