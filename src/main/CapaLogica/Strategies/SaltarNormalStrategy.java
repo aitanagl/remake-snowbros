@@ -2,6 +2,9 @@ package CapaLogica.Strategies;
 
 import EntidadesJuego.Personaje.Jugador;
 import javax.swing.Timer;
+
+import CapaLogica.Estados.EstadoEntidad;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -31,6 +34,8 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                     if (paso[0] <= 0) {
                         ((Timer)e.getSource()).stop(); // terminó el salto
                         jugador.toggleEnSuelo();
+
+                        jugador.spriteAutomatico(EstadoEntidad.QUIETO);
                     }
                 }
                 jugador.notificarObserverGrafico();

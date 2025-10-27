@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.HashMap;
 
 public class SoundManager {
-    private static final String SOUND_FOLDER = "Assets/Sonido";
+    private static final String SOUND_FOLDER = "src/main/resources/Assets/Sonido";
     private static final HashMap<String, Clip> clips = new HashMap<>();
 
     /**

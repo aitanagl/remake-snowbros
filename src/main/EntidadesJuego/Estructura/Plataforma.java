@@ -8,7 +8,7 @@ public class Plataforma extends Estructura{
     protected Sprite spriteActual;
     public Plataforma(float[] posiciones) {
         super(posiciones);
-        
+        spriteActual = fabricasprites.crearPlataforma();
        
 
          

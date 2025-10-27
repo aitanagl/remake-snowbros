@@ -1,6 +1,7 @@
 package EntidadesJuego.Personaje;
 
 import CapaLogica.Direccion;
+import CapaLogica.SoundManager;
 import CapaLogica.Strategies.*;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
@@ -11,10 +12,13 @@ import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Interfaces.EntidadJugador;
 import Juego.EntidadJuego;
+import Juego.EstadoJuego;
+import CapaLogica.Estados.EstadoEntidad;
 import Observers.*;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje implements EntidadJugador  {
@@ -33,6 +37,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected int fuerza;
     protected int puntaje;
     protected Direccion direccionActual;
+    protected EstadoEntidad estadoActual;
     
     protected static Jugador instancia;
     protected CaminarStrategy estrategiaCaminar;
@@ -65,6 +70,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
         this.estrategiaSaltar = new SaltarNormalStrategy();
         this.estrategiaDisparar = new DispararNormalStrategy();
         this.estrategiaCaer = new CaerNormalStrategy();
+        estadoActual = EstadoEntidad.QUIETO;
         spriteActual = fabricasprites.crearJugador();
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         observadoresGrafico=new ArrayList<>();
@@ -72,7 +78,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
 
     public void setSpriteActual(Sprite sprite) {
         spriteActual = sprite;
-         this.spriteActual = sprite;
 
     if (sprite != null && sprite.getIcon() != null) {
         this.ancho = sprite.getIcon().getIconWidth();
@@ -85,6 +90,29 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public Sprite getSpriteActual() {
         return spriteActual;
     }
+
+    public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
+    }
+    
+    public Direccion getDireccionActual() {
+        return direccionActual;
+    }
+
+    public void setDireccionActual(Direccion direccionActual) {
+        this.direccionActual = direccionActual;
+    }
+
+    public Direccion getEstadoActual() {
+        return direccionActual;
+    }
+
+    public void setEstadoActual(EstadoEntidad nuevoestado) {
+        this.estadoActual = nuevoestado;
+    }
+
 
     public void toggleEnSuelo() {
         enSuelo = !enSuelo; 
@@ -108,14 +136,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
 
     public void setPuntaje(int puntaje) {
         this.puntaje = puntaje;
-    }
-
-    public Direccion getDireccionActual() {
-        return direccionActual;
-    }
-
-    public void setDireccionActual(Direccion direccionActual) {
-        this.direccionActual = direccionActual;
     }
 
     public float getPosX() {
@@ -199,17 +219,24 @@ public class Jugador extends Personaje implements EntidadJugador  {
         observadoresMuerte.remove(obsmuerte);
     }
 
+
+
 //Metodos
 
+    public void quieto() {
+        spriteAutomatico(EstadoEntidad.QUIETO);
+    }
+
     public void caminar(Direccion direccion) {
-        estrategiaCaminar.ejecutar(this, direccion);
-        notificarObserverGrafico();
+        direccionActual = direccion;
+        spriteAutomatico(EstadoEntidad.CAMINANDO);
+        estrategiaCaminar.ejecutar(this, direccionActual);
         
     }
 
     public void saltar() {
+        spriteAutomatico(EstadoEntidad.SALTANDO);
         estrategiaSaltar.ejecutar(this);
-        notificarObserverGrafico();
     }
 
     public void caer() {
@@ -223,6 +250,39 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public void disparar() {
         estrategiaDisparar.ejecutar(this);
         notificarObserverGrafico();
+    }
+
+    public void bailar(String codigo) {
+        switch (codigo) {
+            case "Emote1": {
+                spriteAutomatico(EstadoEntidad.BAILANDO);
+                SoundManager.playSound("jetset", "jetSetEmote.wav");
+                System.out.println("sprite gif emote");
+
+                new javax.swing.Timer(2000, e -> {
+                    spriteAutomatico(EstadoEntidad.QUIETO);
+                    ((javax.swing.Timer)e.getSource()).stop();
+                    }).start();
+
+                break;
+            }
+
+            case "Guiño": {
+                spriteAutomatico(EstadoEntidad.GUIÑANDO);
+                SoundManager.playSound("wink", "wink.wav");
+                System.out.println("sprite gif guiño");
+
+                new javax.swing.Timer(850, e -> {
+                    spriteAutomatico(EstadoEntidad.QUIETO);
+                    ((javax.swing.Timer)e.getSource()).stop();
+                    }).start();
+                    
+                break;
+            }
+        
+            default:
+                break;
+        }    
     }
 
     public void perderUnaVida() {

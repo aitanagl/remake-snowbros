@@ -36,7 +36,7 @@ public abstract class GeneradorNivel{
 
         case 1: // Jugador
             entidad = fabricaentidades.crearJugador(x,y);
-            rutaSprite = "src/Assets/Sprites/Jugador/nick_quieto.png";
+            rutaSprite = "src/Assets/Sprites/Jugador/nick_quieto_der.png";
             break;
 
         case 2: // Plataforma
