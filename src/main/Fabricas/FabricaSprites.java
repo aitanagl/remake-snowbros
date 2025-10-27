@@ -1,11 +1,20 @@
 package Fabricas;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import CapaLogica.Direccion;
+import CapaLogica.Estados.EstadoEntidad;
+
 public class FabricaSprites {
     protected String rutaACarpeta;
     private static FabricaSprites fabricasprites;
+
+    protected Map<ClaveSprite, String> roperojugador;
     
     private FabricaSprites() {
         rutaACarpeta = "resources/Assets/Sprites/";
+        inicializarRoperos();
     }
     
     public static synchronized FabricaSprites getfabricasprites() {
@@ -15,9 +24,31 @@ public class FabricaSprites {
         return fabricasprites;
     }
 
+    
+    private void inicializarRoperos() {
+        inicializarRoperoJugador();
+    }
+
+    private void inicializarRoperoJugador() {
+        roperojugador = new HashMap<ClaveSprite, String>();
+        String rutajugador = rutaACarpeta + "Jugador/";
+        roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.CAMINANDO), rutajugador + "nick_caminando_der.gif");
+        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.CAMINANDO), rutajugador + "nick_caminando_izq.gif");
+        roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.QUIETO), rutajugador + "nick_quieto.png");
+        roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.BAILANDO), rutajugador + "nick_emote1.gif");
+        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.BAILANDO), rutajugador + "nick_emote1.gif");
+    }
+
+    public Sprite roperoJugador(Direccion direccion, EstadoEntidad estado) {
+        String rutaDeseada = roperojugador.get(new ClaveSprite(direccion, estado));
+        return new Sprite(rutaDeseada);
+    }
+
+
+
     public Sprite crearJugador() {
         //String rutaCompleta = rutaACarpeta + "Jugador/nick_caminando1.png";
-        return new Sprite(rutaACarpeta + "Jugador/nick_caminando1.png");
+        return new Sprite(rutaACarpeta + "Jugador/nick_quieto.png");
     }
 
     public Sprite crearTrollAmarillo() {

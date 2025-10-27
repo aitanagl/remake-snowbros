@@ -11,6 +11,8 @@ import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Interfaces.EntidadJugador;
 import Juego.EntidadJuego;
+import Juego.EstadoJuego;
+import CapaLogica.Estados.EstadoEntidad;
 import Observers.*;
 import java.awt.Rectangle;
 import java.util.ArrayList;
@@ -34,6 +36,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected int fuerza;
     protected int puntaje;
     protected Direccion direccionActual;
+    protected EstadoEntidad estadoActual;
     
     protected static Jugador instancia;
     protected CaminarStrategy estrategiaCaminar;
@@ -66,6 +69,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
         this.estrategiaSaltar = new SaltarNormalStrategy();
         this.estrategiaDisparar = new DispararNormalStrategy();
         this.estrategiaCaer = new CaerNormalStrategy();
+        estadoActual = EstadoEntidad.QUIETO;
         spriteActual = fabricasprites.crearJugador();
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         observadoresGrafico=new ArrayList<>();
@@ -86,6 +90,29 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public Sprite getSpriteActual() {
         return spriteActual;
     }
+
+    public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
+    }
+    
+    public Direccion getDireccionActual() {
+        return direccionActual;
+    }
+
+    public void setDireccionActual(Direccion direccionActual) {
+        this.direccionActual = direccionActual;
+    }
+
+    public Direccion getEstadoActual() {
+        return direccionActual;
+    }
+
+    public void setEstadoActual(EstadoEntidad nuevoestado) {
+        this.estadoActual = nuevoestado;
+    }
+
 
     public void toggleEnSuelo() {
         enSuelo = !enSuelo; 
@@ -109,14 +136,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
 
     public void setPuntaje(int puntaje) {
         this.puntaje = puntaje;
-    }
-
-    public Direccion getDireccionActual() {
-        return direccionActual;
-    }
-
-    public void setDireccionActual(Direccion direccionActual) {
-        this.direccionActual = direccionActual;
     }
 
     public float getPosX() {
