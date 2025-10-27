@@ -29,6 +29,8 @@ public interface ControladorJuego {
     public int obtenerPuntuacion(); 
     public int obtenerNivelActual();
     public void teclaPresionada(int keycode);
+    public void teclaTypeada(int keycode);
+    public void teclaSoltada(int keycode);
     public void seleccionarModo(ModoDeJuego modoDeJuego);
     
 }

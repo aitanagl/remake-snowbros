@@ -18,7 +18,9 @@ public class Juego implements ControladorJuego {
 //ATRIBUTOS
     protected ModoDeJuego modoJuego;
     protected ControladorGrafica controladorGrafica;
-    protected Map<Integer, Command> mapeoTeclasAceptadasYSusComandos;
+    protected Map<Integer, Command> mapeoTeclasPresionadasYSusComandos;
+    protected Map<Integer, Command> mapeoTeclasTypeadasYSusComandos;
+    protected Map<Integer, Command> mapeoTeclasSoltadasYSusComandos;
     protected EstadoJuego estado;
     protected Jugador jugador;
     protected List<Enemigo> enemigos;
@@ -37,18 +39,37 @@ public class Juego implements ControladorJuego {
         powerUps = new ArrayList<>();
         estado = EstadoJuego.MENU_INICIAL;
         modoJuego = new ModoClasico();
-        mapeoTeclasAceptadasYSusComandos = new HashMap<>();
-        inicializarMapeo();
+        inicializarMapeos();
         adaptador = new AdaptadorPosicionPixel();
     }
 
 //SERVICIOS
-    public void inicializarMapeo() {
-        mapeoTeclasAceptadasYSusComandos.put(KeyEvent.VK_LEFT, new CommandCaminar(Direccion.IZQUIERDA));
-        mapeoTeclasAceptadasYSusComandos.put(KeyEvent.VK_RIGHT, new CommandCaminar(Direccion.DERECHA));
-        mapeoTeclasAceptadasYSusComandos.put(KeyEvent.VK_S, new CommandSaltar());
-        mapeoTeclasAceptadasYSusComandos.put(KeyEvent.VK_D, new CommandDisparar());
-        mapeoTeclasAceptadasYSusComandos.put(KeyEvent.VK_1, new CommandEmote());
+    private void inicializarMapeos() {
+        inicializarMapeoPresionadas();
+        inicializarMapeoTypeadas();
+        inicializarMapeoSoltadas();
+    }
+
+    private void inicializarMapeoPresionadas() {
+        mapeoTeclasPresionadasYSusComandos = new HashMap<>();
+
+        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_LEFT, new CommandCaminar(Direccion.IZQUIERDA));
+        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_RIGHT, new CommandCaminar(Direccion.DERECHA));
+        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_S, new CommandSaltar());
+        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_D, new CommandDisparar());
+        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_1, new CommandEmote());
+    }
+
+    private void inicializarMapeoTypeadas() {
+        mapeoTeclasTypeadasYSusComandos = new HashMap<>();
+        
+    }
+    
+    private void inicializarMapeoSoltadas() {
+        mapeoTeclasSoltadasYSusComandos = new HashMap<>();
+
+        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_LEFT, new CommandRelease());
+        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_RIGHT, new CommandRelease());
     }
     
     @Override
@@ -107,7 +128,25 @@ public class Juego implements ControladorJuego {
 
     @Override
     public void teclaPresionada(int keycode) {
-        Command comando = mapeoTeclasAceptadasYSusComandos.get(keycode);
+        Command comando = mapeoTeclasPresionadasYSusComandos.get(keycode);
+        if(jugador==null) {setMiJugador();}
+
+        if(comando!=null) {
+            comando.execute(jugador);
+        }
+    }
+
+    public void teclaTypeada(int keycode) {
+        Command comando = mapeoTeclasTypeadasYSusComandos.get(keycode);
+        if(jugador==null) {setMiJugador();}
+
+        if(comando!=null) {
+            comando.execute(jugador);
+        }
+    }
+
+    public void teclaSoltada(int keycode) {
+        Command comando = mapeoTeclasSoltadasYSusComandos.get(keycode);
         if(jugador==null) {setMiJugador();}
 
         if(comando!=null) {

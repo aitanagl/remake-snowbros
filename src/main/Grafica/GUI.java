@@ -149,12 +149,15 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   public void keyPressed(KeyEvent keyevent) {
     controladorJuego.teclaPresionada(keyevent.getKeyCode());
   }
+
   @Override
   public void keyTyped(KeyEvent keyevent) {
+    controladorJuego.teclaTypeada(keyevent.getKeyCode());
   }
+  
   @Override
   public void keyReleased(KeyEvent keyevent) {
-    //TO DO
+    controladorJuego.teclaSoltada(keyevent.getKeyCode());
   }
 
 

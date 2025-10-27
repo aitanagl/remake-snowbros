@@ -77,7 +77,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
 
     public void setSpriteActual(Sprite sprite) {
         spriteActual = sprite;
-         this.spriteActual = sprite;
 
     if (sprite != null && sprite.getIcon() != null) {
         this.ancho = sprite.getIcon().getIconWidth();
@@ -219,17 +218,24 @@ public class Jugador extends Personaje implements EntidadJugador  {
         observadoresMuerte.remove(obsmuerte);
     }
 
+
+
 //Metodos
 
+    public void quieto() {
+        spriteAutomatico(EstadoEntidad.QUIETO);
+    }
+
     public void caminar(Direccion direccion) {
-        estrategiaCaminar.ejecutar(this, direccion);
-        notificarObserverGrafico();
+        direccionActual = direccion;
+        spriteAutomatico(EstadoEntidad.CAMINANDO);
+        estrategiaCaminar.ejecutar(this, direccionActual);
         
     }
 
     public void saltar() {
+        spriteAutomatico(EstadoEntidad.SALTANDO);
         estrategiaSaltar.ejecutar(this);
-        notificarObserverGrafico();
     }
 
     public void caer() {
