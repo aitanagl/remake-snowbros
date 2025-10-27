@@ -15,6 +15,7 @@ import Observers.*;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje implements EntidadJugador  {
@@ -213,6 +214,12 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public void disparar() {
         estrategiaDisparar.ejecutar(this);
         notificarObserverGrafico();
+    }
+
+    public void bailar() {
+            setSpriteActual(new Sprite("resources/Assets/Sprites/Jugador/nick_emote1.gif"));
+            System.out.println("sprite gif emote");
+        
     }
 
     public void perderUnaVida() {

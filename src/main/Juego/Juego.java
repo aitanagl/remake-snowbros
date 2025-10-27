@@ -48,6 +48,7 @@ public class Juego implements ControladorJuego {
         mapeoTeclasAceptadasYSusComandos.put(KeyEvent.VK_RIGHT, new CommandCaminar(Direccion.DERECHA));
         mapeoTeclasAceptadasYSusComandos.put(KeyEvent.VK_S, new CommandSaltar());
         mapeoTeclasAceptadasYSusComandos.put(KeyEvent.VK_D, new CommandDisparar());
+        mapeoTeclasAceptadasYSusComandos.put(KeyEvent.VK_1, new CommandEmote());
     }
     
     @Override

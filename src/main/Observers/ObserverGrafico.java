@@ -56,8 +56,8 @@ public class ObserverGrafico extends JLabel implements Observer{
 	protected void actualizarImagen() {
 		if(entidadObservada != null) {
 			// ruta relativa al classpath
-			String ruta = FabricaSprites.getfabricasprites()
-							.crearPathIcon(entidadObservada.getClass().getSimpleName());
+			//String ruta = FabricaSprites.getfabricasprites().crearPathIcon(entidadObservada.getClass().getSimpleName());
+			String ruta = entidadObservada.getSpriteActual().getRuta();
 
 			// carga desde classpath
 			java.net.URL url = getClass().getClassLoader().getResource(ruta);
