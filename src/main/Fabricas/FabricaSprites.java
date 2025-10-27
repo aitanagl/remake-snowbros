@@ -41,6 +41,9 @@ public class FabricaSprites {
         roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.BAILANDO), rutajugador + "nick_emote1.gif");
         roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.BAILANDO), rutajugador + "nick_emote1.gif");
         
+        roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.GUIÑANDO), rutajugador + "nick_wink_der.gif");
+        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.GUIÑANDO), rutajugador + "nick_wink_izq.gif");
+        
         roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.SALTANDO), rutajugador + "nick_saltando_der.gif");
         roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.SALTANDO), rutajugador + "nick_saltando_izq.gif");
     }

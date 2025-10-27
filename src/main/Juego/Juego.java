@@ -57,12 +57,13 @@ public class Juego implements ControladorJuego {
         mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_RIGHT, new CommandCaminar(Direccion.DERECHA));
         mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_S, new CommandSaltar());
         mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_D, new CommandDisparar());
-        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_1, new CommandEmote());
+        
+        //mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_1, new CommandEmote());
+        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_2, new CommandWink());
     }
 
     private void inicializarMapeoTypeadas() {
         mapeoTeclasTypeadasYSusComandos = new HashMap<>();
-        
     }
     
     private void inicializarMapeoSoltadas() {
