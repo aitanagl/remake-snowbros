@@ -8,7 +8,6 @@ import java.util.ArrayList;
 public abstract class Estructura extends EntidadJuego {
     protected boolean solido;
     protected boolean destructible;
-    protected float x,y;
     protected boolean soportaEntidades;
     
 
@@ -25,25 +24,11 @@ public abstract class Estructura extends EntidadJuego {
         this.destructible = false;
         this.observadoresGrafico = new ArrayList<>();
         this.sprites = new ArrayList<>();
-        this.hitbox = new Rectangle((int)x, (int)y);
+        this.hitbox = new Rectangle((int)posX,(int)posY,ancho,alto);
         this.soportaEntidades=false;
     }
 
-    public float getPosX() {
-        return x;
-    }
-
-    public float getPosY() {
-        return y;
-    }
-
-    public void setPosX(float newx) {
-        x = newx;
-    }
-
-    public void setPosY(float newy) {
-        y = newy;
-    }
+    
 
 //Metodos
 

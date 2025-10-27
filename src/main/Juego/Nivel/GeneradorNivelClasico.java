@@ -55,6 +55,7 @@ public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
                 }
                 if (entidad != null) {
                     System.out.println("Entidad creada tipo " + tipo + " en (" + posX + ", " + posY + ")");
+                    
                     nivel.agregarEntidad(entidad);
                 }
             } catch (Exception e) {

@@ -1,16 +1,12 @@
 package Juego;
 
-import java.awt.Rectangle;
-import java.util.List;
-
-import EntidadesJuego.Proyectil.Proyectil;
-
-import java.util.ArrayList;
-
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Interfaces.EntidadLogica;
 import Observers.ObserverGrafico;
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class EntidadJuego implements EntidadLogica {
     protected float posX;
@@ -30,6 +26,7 @@ public abstract class EntidadJuego implements EntidadLogica {
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         fabricasprites = FabricaSprites.getfabricasprites();
+        
         System.out.println("EntidadJuego creada con pos (" + posX + "," + posY + "), ancho=" + ancho + ", alto=" + alto);
 
 
@@ -64,8 +61,8 @@ public abstract class EntidadJuego implements EntidadLogica {
          this.spriteActual = sprite;
 
     if (sprite != null && sprite.getIcon() != null) {
-        this.ancho = sprite.getIcon().getIconWidth();
-        this.alto = sprite.getIcon().getIconHeight();
+        this.ancho = sprite.getWidth();
+        this.alto = sprite.getHeight();
         this.hitbox.setSize(ancho, alto);
     }
     }

@@ -9,9 +9,7 @@ public class Plataforma extends Estructura{
     public Plataforma(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearPlataforma();
-       
-
-         
+        
         
         solido=true;
         
@@ -36,4 +34,5 @@ public class Plataforma extends Estructura{
         //j.cambiarEstadoDeCaida
         soportaEntidades=true;
     }
+    
 }
