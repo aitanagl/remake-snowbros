@@ -4,7 +4,7 @@ import EntidadesJuego.Personaje.Jugador;
 
 public class CommandCaminar implements Command {
 //ATRIBUTOS
-    Direccion direccion;
+    protected Direccion direccion;
     
     public CommandCaminar(Direccion direccion) {
         this.direccion = direccion;

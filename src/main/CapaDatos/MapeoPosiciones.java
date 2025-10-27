@@ -15,9 +15,9 @@ import java.util.Collection;
 
 public class MapeoPosiciones {
     protected HashMap<Long,List<EntidadJuego>> entidades;
-    float tamañoCelda;
-    int anchoGrilla;
-    int altoGrilla;
+    protected float tamañoCelda;
+    protected int anchoGrilla;
+    protected int altoGrilla;
     public MapeoPosiciones(int anchoMundo, int altoMundo, float sizeCelda){
         entidades= new HashMap<Long,List<EntidadJuego>>();
         tamañoCelda=sizeCelda;
