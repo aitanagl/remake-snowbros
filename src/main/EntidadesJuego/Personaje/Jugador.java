@@ -213,8 +213,11 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
     public void caer() {
-        estrategiaCaer.ejecutar(this);
-        notificarObserverGrafico();
+       if(!enSuelo){ //cuando colisionmanager tenga thread, usar while para caer constantemente hasya colisionar
+            estrategiaCaer.ejecutar(this);
+            notificarObserverGrafico();
+       }
+        
     }
 
     public void disparar() {
