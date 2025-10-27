@@ -9,8 +9,7 @@ public class CommandEmote implements Command {
 
     @Override
     public void execute(Jugador jugador) {
-        SoundManager.playSound("jetset", "jetSetEmote.wav");
-        jugador.bailar();
+        jugador.bailar("Emote1");
     }
     
 }

@@ -1,6 +1,7 @@
 package EntidadesJuego.Personaje;
 
 import CapaLogica.Direccion;
+import CapaLogica.SoundManager;
 import CapaLogica.Strategies.*;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
@@ -248,10 +249,37 @@ public class Jugador extends Personaje implements EntidadJugador  {
         notificarObserverGrafico();
     }
 
-    public void bailar() {
-            setSpriteActual(new Sprite("resources/Assets/Sprites/Jugador/nick_emote1.gif"));
-            System.out.println("sprite gif emote");
+    public void bailar(String codigo) {
+        switch (codigo) {
+            case "Emote1": {
+                spriteAutomatico(EstadoEntidad.BAILANDO);
+                SoundManager.playSound("jetset", "jetSetEmote.wav");
+                System.out.println("sprite gif emote");
+
+                new javax.swing.Timer(2000, e -> {
+                    spriteAutomatico(EstadoEntidad.QUIETO);
+                    ((javax.swing.Timer)e.getSource()).stop();
+                    }).start();
+
+                break;
+            }
+
+            case "Guiño": {
+                spriteAutomatico(EstadoEntidad.GUIÑANDO);
+                SoundManager.playSound("wink", "wink.wav");
+                System.out.println("sprite gif guiño");
+
+                new javax.swing.Timer(850, e -> {
+                    spriteAutomatico(EstadoEntidad.QUIETO);
+                    ((javax.swing.Timer)e.getSource()).stop();
+                    }).start();
+                    
+                break;
+            }
         
+            default:
+                break;
+        }    
     }
 
     public void perderUnaVida() {
