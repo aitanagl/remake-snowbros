@@ -9,7 +9,7 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
-import Interfaces.EntidadLogica;
+ 
 import Observers.*;
 
 import java.awt.Rectangle;
@@ -18,7 +18,7 @@ import java.util.List;
 
 import CapaDatos.MapeoPosiciones;
 
-public abstract class EntidadJuego implements EntidadLogica {
+public abstract class EntidadJuego {
     protected float posX;
     protected float posY;
     protected List<Sprite> sprites;
@@ -177,7 +177,7 @@ public abstract class EntidadJuego implements EntidadLogica {
 
     public abstract void noHayColisiones();
 
-    public void colisionarCon(EntidadLogica e) {} // general, por defecto no hace nada
+    public void colisionarCon(EntidadJuego e) {} // general, por defecto no hace nada
     public abstract void colisionarCon(Jugador j);
     public abstract void colisionarCon(Plataforma p);
     public abstract void colisionarCon(Pared p);

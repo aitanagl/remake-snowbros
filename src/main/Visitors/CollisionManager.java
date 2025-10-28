@@ -3,7 +3,7 @@ package Visitors;
 import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
 import java.util.List;
-import Interfaces.EntidadLogica;
+ 
 
 public class CollisionManager {
     private MapeoPosiciones grid;
@@ -20,7 +20,7 @@ public class CollisionManager {
         grid.eliminarEntidad(e);
         grid.agregarEntidad(e);
     }
-
+/* 
     public void verificarColisiones(EntidadJuego e) {
         List<EntidadJuego> posibles = grid.obtenerEntidadesEnArea(
             e.getPosX(), e.getPosY(), e.getAncho(), e.getAlto()
@@ -32,7 +32,7 @@ public class CollisionManager {
                 manejarColision(e, otra);
             }
         }
-    }
+    } */
 
     public void checkColision(EntidadJuego e) {
        // e.actualizarHitbox();

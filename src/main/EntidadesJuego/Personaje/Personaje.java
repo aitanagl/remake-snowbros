@@ -6,7 +6,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
-import Interfaces.EntidadLogica;
+ 
 import Juego.EntidadJuego;
 
 public abstract class Personaje extends EntidadJuego {
@@ -129,7 +129,7 @@ public abstract class Personaje extends EntidadJuego {
 
     public abstract void aceptarImpacto(Proyectil proyectil);
 
-    public void colisionarCon(EntidadLogica e){
+    public void colisionarCon(EntidadJuego e){
     }
     
     public void colisionarCon(Enemigo enemigo){

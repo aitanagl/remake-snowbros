@@ -2,7 +2,7 @@ package Observers;
 
 import CapaLogica.AdaptadorPosicionPixel;
 import Fabricas.FabricaSprites;
-import Interfaces.EntidadLogica;
+ 
 import Juego.EntidadJuego;
 
 import javax.swing.ImageIcon;
@@ -11,11 +11,11 @@ import javax.swing.JLabel;
 public class Silueta extends ObserverGrafico{
 	
 	private static final long serialVersionUID = 1L;
-	protected EntidadLogica entidadObservada;
+	protected EntidadJuego entidadObservada;
 	protected AdaptadorPosicionPixel adaptador;
 	protected FabricaSprites fabricasprites;
 	
-	public Silueta(EntidadLogica entidadObservada) {
+	public Silueta(EntidadJuego entidadObservada) {
 		super();
 		this.entidadObservada = entidadObservada;
 		actualizar();

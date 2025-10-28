@@ -42,12 +42,6 @@ public class DemonioRojo extends Enemigo {
 
     }
 
-    @Override
-    public void actualizar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
-    }
-
     /*@Override
     public void notificarObservers() {
         // TODO Auto-generated method stub

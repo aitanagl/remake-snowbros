@@ -5,7 +5,7 @@ import EntidadesJuego.Personaje.Jugador;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
 import Interfaces.EntidadJugador;
-import Interfaces.EntidadLogica;
+ 
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Juego;
@@ -93,7 +93,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     return obs;
   }
   @Override
-  public ObserverGrafico registrarJugador(EntidadJugador entidadJugador) {
+  public ObserverGrafico registrarJugador(EntidadJuego entidadJugador) {
     ObserverGrafico obs = panelJugable.agregarJugador(entidadJugador);
     obs.actualizar();
     pantalla.revalidate();
@@ -101,7 +101,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     return obs;
   }
   @Override
-  public ObserverGrafico registrarSilueta(EntidadLogica entidadLogica) {
+  public ObserverGrafico registrarSilueta(EntidadJuego entidadLogica) {
     ObserverGrafico obs = panelJugable.agregarSilueta(entidadLogica);
     obs.actualizar();
     pantalla.revalidate();

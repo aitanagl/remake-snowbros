@@ -26,11 +26,6 @@ public abstract class Jefe extends Enemigo {
     }
  */
     
-    @Override
-    public void actualizar() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
     /*@Override
     public void agregarObserver(Observer obs) {
         // TODO Auto-generated method stub
