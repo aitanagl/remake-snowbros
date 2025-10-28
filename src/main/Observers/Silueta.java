@@ -22,7 +22,9 @@ public class Silueta extends ObserverGrafico{
 	}
 
     public void actualizar() {
-		actualizar(entidadObservada);
+		if(entidadObservada!=null) {
+			actualizar(entidadObservada);
+		}
     }
 	
 	public void actualizar(EntidadLogica ent) {
