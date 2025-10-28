@@ -1,7 +1,9 @@
 package EntidadesJuego.Proyectil;
 
+import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import Fabricas.Sprite;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 
@@ -24,6 +26,12 @@ public class BolaDeNieve extends Proyectil {
     public void actualizar() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    }
+
+      public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
     }
 
     @Override

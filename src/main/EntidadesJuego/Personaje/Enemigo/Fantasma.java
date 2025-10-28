@@ -1,5 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.Estados.EstadoEntidad;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 
@@ -23,6 +24,13 @@ public class Fantasma extends Enemigo {
         // TODO Auto-generated method stub
         return spriteActual;
     }
+
+    public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
+    }
+
 //Metodos
     @Override
     public void actualizar() {

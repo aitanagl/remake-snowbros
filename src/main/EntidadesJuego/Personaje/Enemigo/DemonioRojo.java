@@ -1,5 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
@@ -22,6 +23,11 @@ public class DemonioRojo extends Enemigo {
         return this.spriteActual;
     }
 
+    public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
+    }
 
     public void colisionarConEnemigo(Enemigo otroEnemigo) {
 

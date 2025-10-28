@@ -1,6 +1,8 @@
 package EntidadesJuego.PowerUp;
 
+import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.Sprite;
 import Juego.EntidadJuego;
 
 public class Vida extends PowerUp {
@@ -14,6 +16,8 @@ public class Vida extends PowerUp {
     public void visitarJugador(Jugador jugador) {
         jugador.ganarUnaVida();
     }
+
+
 
     @Override
     public void colisionarCon(EntidadJuego j) {

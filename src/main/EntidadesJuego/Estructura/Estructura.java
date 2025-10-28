@@ -5,6 +5,9 @@ import Observers.ObserverGrafico;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 
+import CapaLogica.Estados.EstadoEntidad;
+import Fabricas.Sprite;
+
 public abstract class Estructura extends EntidadJuego {
     protected boolean solido;
     protected boolean destructible;
@@ -28,7 +31,11 @@ public abstract class Estructura extends EntidadJuego {
         this.soportaEntidades=false;
     }
 
-    
+    public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoEstructura(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
+    }  
 
 //Metodos
 

@@ -253,7 +253,7 @@ public class Juego implements ControladorJuego {
             float x= entidad.getPosX();
             float y= entidad.getPosY();
             System.out.println("Registrando entidad: " + entidad.getClass().getSimpleName()  +
-                                " pos=(" + entidad.getPosX() + "," + entidad.getPosY() + ")");
+                                " pos=(" + x + "," + y + ")");
             controladorGrafica.registrarEntidad(entidad);
             controladorGrafica.registrarSilueta(entidad);
             total++;

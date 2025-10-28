@@ -1,6 +1,8 @@
 package EntidadesJuego.PowerUp;
 
+import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
@@ -17,6 +19,12 @@ public abstract class PowerUp extends EntidadJuego{
   
 
   private void inicializarAtributos() {
+    }
+
+      public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoPowerUp(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
     }
 
   public abstract void visitarJugador(Jugador jugador);

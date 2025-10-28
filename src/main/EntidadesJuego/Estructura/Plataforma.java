@@ -1,6 +1,8 @@
 package EntidadesJuego.Estructura;
 
+import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.Sprite;
 
 public class Plataforma extends Estructura{
     public Plataforma(float[] posiciones) {

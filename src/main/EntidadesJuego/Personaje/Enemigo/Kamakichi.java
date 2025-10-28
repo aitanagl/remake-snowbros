@@ -1,5 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.Estados.EstadoEntidad;
 import Fabricas.Sprite;
 
 public class Kamakichi extends Jefe {
@@ -21,6 +22,12 @@ public class Kamakichi extends Jefe {
     public Sprite getSpriteActual() {
         // TODO Auto-generated method stub
         return spriteActual;
+    }
+
+    public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
     }
 
     @Override

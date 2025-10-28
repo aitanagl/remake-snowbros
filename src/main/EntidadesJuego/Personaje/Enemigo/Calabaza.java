@@ -1,6 +1,8 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 import Juego.EntidadJuego;
 
 public class Calabaza extends Enemigo {
@@ -25,6 +27,12 @@ public class Calabaza extends Enemigo {
 
     public void colisionarConProyectil(Proyectil proyectil) {
 
+    }
+
+    public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
     }
 
     @Override

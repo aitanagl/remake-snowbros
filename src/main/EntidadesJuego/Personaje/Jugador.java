@@ -10,6 +10,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
+import Fabricas.Sprite;
 import Interfaces.EntidadJugador;
 import Observers.*;
 import java.awt.Rectangle;
@@ -342,7 +343,11 @@ public class Jugador extends Personaje implements EntidadJugador  {
        return puntaje;
     }
 
-  
+    public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
+    }
     
 
     

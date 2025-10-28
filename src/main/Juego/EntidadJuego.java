@@ -28,11 +28,11 @@ public abstract class EntidadJuego implements EntidadLogica {
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
+        this.direccionActual = Direccion.DERECHA;
+        this.estadoActual = EstadoEntidad.QUIETO;
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         fabricasprites = FabricaSprites.getfabricasprites();
-        this.direccionActual = Direccion.DERECHA;
-        this.estadoActual = EstadoEntidad.QUIETO;
         
         System.out.println("EntidadJuego creada con pos (" + posX + "," + posY + "), ancho=" + ancho + ", alto=" + alto);
 
@@ -76,11 +76,7 @@ public abstract class EntidadJuego implements EntidadLogica {
         notificarObserverGrafico();
     }
 
-    public void spriteAutomatico(EstadoEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, estadoActual);
-        setSpriteActual(nuevosprite);
-    }
+    public abstract void spriteAutomatico(EstadoEntidad estado);
 
     public Rectangle getHitbox() {
         return hitbox;

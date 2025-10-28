@@ -1,5 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
@@ -25,6 +26,12 @@ public class RanaDeFuego extends Enemigo {
     public Sprite getSpriteActual() {
         // TODO Auto-generated method stub
         return spriteActual;
+    }
+
+    public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoRanaDeFuego(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
     }
 
 //Metodos
