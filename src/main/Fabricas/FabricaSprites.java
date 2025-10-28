@@ -44,11 +44,12 @@ public class FabricaSprites {
     private void inicializarRoperoJugador() {
         roperojugador = new HashMap<ClaveSprite, String>();
         String ruta = rutaACarpeta + "Jugador/";
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.CAMINANDO), ruta + "nick_caminando_der.gif");
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.CAMINANDO), ruta + "nick_caminando_izq.gif");
 
         roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.QUIETO), ruta + "nick_quieto_der.png");
         roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.QUIETO), ruta + "nick_quieto_izq.png");
+
+        roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.CAMINANDO), ruta + "nick_caminando_der.gif");
+        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.CAMINANDO), ruta + "nick_caminando_izq.gif");
 
         roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.BAILANDO), ruta + "nick_emote1.gif");
         roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.BAILANDO), ruta + "nick_emote1.gif");
