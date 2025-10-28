@@ -1,17 +1,14 @@
 package Visitors;
 
-import Juego.EntidadJuego;
-import Observers.ObserverGrafico;
 import CapaDatos.MapeoPosiciones;
-import Interfaces.EntidadLogica;
-
+import Juego.EntidadJuego;
 import java.util.List;
 
 public class CollisionManager {
     private MapeoPosiciones grid;
 
-    public CollisionManager(int PANEL_ANCHO, int PANEL_ALTO, float tamañoCelda) {
-        grid = new MapeoPosiciones(PANEL_ANCHO, PANEL_ALTO, tamañoCelda);
+    public CollisionManager(MapeoPosiciones mapeo) {
+        grid = mapeo;
     }
 
     public void registrarEntidad(EntidadJuego e) {

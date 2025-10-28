@@ -4,7 +4,6 @@ import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 import Visitors.CollisionManager;
-
 import java.util.List;
 
 public class Nivel extends ObserverGrafico {
@@ -16,12 +15,14 @@ public class Nivel extends ObserverGrafico {
     public Nivel(int ancho, int alto,int cellSize, int numero){
         mapeoEntidades=new MapeoPosiciones(ancho, alto, cellSize);
         numeroNivel=numero;
+        collisionManager=new CollisionManager(mapeoEntidades);
     }
     public int getNumeroNivel(){
         return numeroNivel;
     }
     public void agregarEntidad(EntidadJuego e){
         mapeoEntidades.agregarEntidad(e);
+        e.agregarObserverGrafico(this);
     }
     
     public void eliminarEntidad(EntidadJuego e){
