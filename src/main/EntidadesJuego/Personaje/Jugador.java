@@ -302,7 +302,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     @Override
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar(this);
+            o.actualizar(this);
         }
     }
 
