@@ -21,7 +21,7 @@ public class CollisionManager {
         grid.agregarEntidad(e);
     }
 
-    public void verificarColisiones(EntidadLogica e) {
+    public void verificarColisiones(EntidadJuego e) {
         List<EntidadJuego> posibles = grid.obtenerEntidadesEnArea(
             e.getPosX(), e.getPosY(), e.getAncho(), e.getAlto()
         );
