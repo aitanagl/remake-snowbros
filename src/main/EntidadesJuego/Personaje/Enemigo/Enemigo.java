@@ -127,7 +127,7 @@ public abstract class Enemigo extends EntidadJuego {
         }
     }
     
-    public void colisionarCon(EntidadJuego e){
+    public void colisionarCon(EntidadLogica e){
     }
     public void colisionarCon(Enemigo otroEnemigo){
         //si enemigo es bola->falta modelar estado bola, umbral 

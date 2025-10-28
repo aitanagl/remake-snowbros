@@ -1,17 +1,15 @@
 package Visitors;
 
-import Juego.EntidadJuego;
-import Observers.ObserverGrafico;
 import CapaDatos.MapeoPosiciones;
-import Interfaces.EntidadLogica;
-
+import Juego.EntidadJuego;
 import java.util.List;
+import Interfaces.EntidadLogica;
 
 public class CollisionManager {
     private MapeoPosiciones grid;
 
-    public CollisionManager(int PANEL_ANCHO, int PANEL_ALTO, float tamañoCelda) {
-        grid = new MapeoPosiciones(PANEL_ANCHO, PANEL_ALTO, tamañoCelda);
+    public CollisionManager(MapeoPosiciones mapeo) {
+        grid = mapeo;
     }
 
     public void registrarEntidad(EntidadJuego e) {
@@ -23,7 +21,7 @@ public class CollisionManager {
         grid.agregarEntidad(e);
     }
 
-    public void verificarColisiones(EntidadJuego e) {
+    public void verificarColisiones(EntidadLogica e) {
         List<EntidadJuego> posibles = grid.obtenerEntidadesEnArea(
             e.getPosX(), e.getPosY(), e.getAncho(), e.getAlto()
         );
@@ -36,7 +34,7 @@ public class CollisionManager {
         }
     }
 
-    public void checkColision(EntidadJuego e) {
+    public void checkColision(EntidadLogica e) {
         e.actualizarHitbox();
         List<EntidadJuego> entidadesCercanas = grid.obtenerEntidadesEnArea(e.getPosX(), e.getPosY(), e.getSpriteActual().getWidth(), e.getSpriteActual().getHeight());
         
