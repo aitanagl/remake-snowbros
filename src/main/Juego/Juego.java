@@ -17,7 +17,6 @@ import java.util.Map;
 import CapaDatos.MapeoPosiciones;
 
 public class Juego implements ControladorJuego {
-//ATRIBUTOS
     protected ModoDeJuego modoJuego;
     protected ControladorGrafica controladorGrafica;
     protected Map<Integer, Command> mapeoTeclasPresionadasYSusComandos;
@@ -33,7 +32,6 @@ public class Juego implements ControladorJuego {
     protected MapeoPosiciones mapeoposiPosiciones;
 
 
-//CONSTRUCTOR
     public Juego(ControladorGrafica contgrafica) {
         controladorGrafica = contgrafica;
         //jugador= new Jugador(); Resposabilidad de generador nivel
@@ -46,7 +44,6 @@ public class Juego implements ControladorJuego {
         adaptador = new AdaptadorPosicionPixel();
     }
 
-//SERVICIOS
     private void inicializarMapeos() {
         inicializarMapeoPresionadas();
         inicializarMapeoTypeadas();
@@ -184,7 +181,6 @@ public class Juego implements ControladorJuego {
     
 }
 
-    
 
     @Override
     public float convertirXLogicaAGrafica(float posLogica) {

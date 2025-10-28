@@ -34,7 +34,6 @@ public class Bomba extends Proyectil {
 
     @Override
     public void impactarEnemigo(Enemigo enemigo) {
-      //no hace nada
     }
 
     /*@Override

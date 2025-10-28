@@ -79,7 +79,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
    public void mostrarPantallaFinJuego() {}
 
 
-  //registros
   @Override
   public void registrarControladorJuego(ControladorJuego controladorJuego) {
     this.controladorJuego = controladorJuego;
@@ -112,8 +111,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected void registrarOyentesVentana(){}
 
 
-  //accionar paneles
-
   public void accionarPantallaMenu() {
     mostrarPantallaMenu();
   }
@@ -140,6 +137,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     // Implementar cambio de modo
     System.out.println("Cambiar modo de juego: " + modo);
   }
+
+  
 
 //Implementacion de KeyListener
   @Override

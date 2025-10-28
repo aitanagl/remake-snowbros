@@ -34,7 +34,6 @@ public class PanelRanking  extends PanelVista{
 
 
 	protected void decorarBotonInicio() {
-	//transparentarBoton(botonInicio);
 		botonInicio.setOpaque(isOpaque());
 		botonInicio.setBackground(Color.black);
 		botonInicio.setBorderPainted(getFocusTraversalKeysEnabled());
