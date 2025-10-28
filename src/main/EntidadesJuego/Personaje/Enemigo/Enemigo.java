@@ -110,23 +110,6 @@ public abstract class Enemigo extends EntidadJuego {
     /*private void aplicarGravedad() {
         posY += 2; 
     }*/
-
-    @Override
-    public void agregarObserverGrafico(ObserverGrafico o) {
-         observadoresGrafico.add(o);
-    }
-
-    @Override
-    public void eliminarObserverGrafico(ObserverGrafico o) {
-        observadoresGrafico.remove(o);
-    }
-    
-    @Override
-    public void notificarObserverGrafico() {
-        for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar(this);
-        }
-    }
     
     public void colisionarCon(EntidadLogica e){
     }

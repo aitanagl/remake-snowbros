@@ -57,6 +57,7 @@ public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
                     System.out.println("Entidad creada tipo " + tipo + " en (" + posX + ", " + posY + ")"+"ancho= "+entidad.getAncho() +"alto= "+entidad.getAlto());
                     
                     nivel.agregarEntidad(entidad);
+                    entidad.agregarObserverMovimiento(nivel);
                 }
             } catch (Exception e) {
                 System.err.println("Error parseando valor (" + x + "," + y + "): " + valores[x]);

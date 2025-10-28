@@ -16,9 +16,6 @@ public class ObserverGrafico extends JLabel implements Observer{
 
 	public void actualizar() {}
 	
-	public void actualizar(EntidadLogica ent) {
-	}
-	
 	/*protected void actualizarImagen() {
 		String ruta = "ruta nula";
 		if(entidadObservada!=null) {

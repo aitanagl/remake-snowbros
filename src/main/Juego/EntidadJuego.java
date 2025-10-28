@@ -10,7 +10,8 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Interfaces.EntidadLogica;
-import Observers.ObserverGrafico;
+import Observers.*;
+
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +27,7 @@ public abstract class EntidadJuego implements EntidadLogica {
     protected int alto;
     protected int ancho;
     protected List<ObserverGrafico> observadoresGrafico; 
+    protected List<ObserverMovimiento> observadoresMovimiento;
     protected boolean activo;
     protected FabricaSprites fabricasprites;
     protected Direccion direccionActual;
@@ -39,6 +41,7 @@ public abstract class EntidadJuego implements EntidadLogica {
         this.estadoActual = EstadoEntidad.QUIETO;
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
+        observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         fabricasprites = FabricaSprites.getfabricasprites();
         
     }
@@ -150,6 +153,22 @@ public abstract class EntidadJuego implements EntidadLogica {
     
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
+        o.actualizar();
+        }
+    }
+
+    public void agregarObserverMovimiento(ObserverMovimiento o) {
+        observadoresMovimiento.add(o);
+    }
+
+    
+    public void eliminarObserverMovimiento(ObserverMovimiento o) {
+        observadoresMovimiento.remove(o);
+    }
+
+    
+    public void notificarObserverMovimiento() {
+        for (ObserverMovimiento o : observadoresMovimiento) {
         o.actualizar(this);
         }
     }

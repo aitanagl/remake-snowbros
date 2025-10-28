@@ -34,7 +34,7 @@ public class CollisionManager {
         }
     }
 
-    public void checkColision(EntidadLogica e) {
+    public void checkColision(EntidadJuego e) {
        // e.actualizarHitbox();
         List<EntidadJuego> entidadesCercanas = grid.obtenerEntidadesEnArea(e.getPosX(), e.getPosY(), e.getSpriteActual().getWidth(), e.getSpriteActual().getHeight());
         

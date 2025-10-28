@@ -4,10 +4,11 @@ import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
 import Interfaces.EntidadLogica;
 import Observers.ObserverGrafico;
+import Observers.ObserverMovimiento;
 import Visitors.CollisionManager;
 import java.util.List;
 
-public class Nivel extends ObserverGrafico {
+public class Nivel extends ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
@@ -25,7 +26,6 @@ public class Nivel extends ObserverGrafico {
     
     public void agregarEntidad(EntidadJuego e){
         mapeoEntidades.agregarEntidad(e);
-        e.agregarObserverGrafico(this);
     }
 
     public void eliminarEntidad(EntidadJuego e){
@@ -37,7 +37,7 @@ public class Nivel extends ObserverGrafico {
     }
 
     @Override
-    public void actualizar(EntidadLogica ent) {
+    public void actualizar(EntidadJuego ent) {
         collisionManager.checkColision(ent);
     }
 

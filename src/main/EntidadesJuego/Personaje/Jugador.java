@@ -185,12 +185,14 @@ public class Jugador extends Personaje implements EntidadJugador  {
         direccionActual = direccion;
         spriteAutomatico(EstadoEntidad.CAMINANDO);
         actualizarHitbox();
+        notificarObserverMovimiento();
         if(!isChocandoPared()) {estrategiaCaminar.ejecutar(this, direccionActual);}
     }
 
     public void saltar() {
         spriteAutomatico(EstadoEntidad.SALTANDO);
         actualizarHitbox();
+        notificarObserverMovimiento();
         estrategiaSaltar.ejecutar(this);
     }
 
@@ -259,63 +261,22 @@ public class Jugador extends Personaje implements EntidadJugador  {
         //System.out.println("Actualizar con deltatime, en clase: " + spriteActual.getRuta());
     }
 
-    @Override
+    /*@Override
     public void moverJugador(float dx, float dy, MapeoPosiciones mapa) {
-    float nuevaX = posX + dx;
-    float nuevaY = posY + dy;
+        float nuevaX = posX + dx;
+        float nuevaY = posY + dy;
 
-    if (!mapa.hayColision(this, nuevaX, nuevaY)) {
-        // actualizar grilla
-        mapa.eliminarEntidad(this);
-        posX = nuevaX;
-        posY = nuevaY;
-        actualizarHitbox();
-        mapa.agregarEntidad(this);
-    } else {
-        // detener o reaccionar
-        System.out.println("Colisión detectada con otra entidad");
-    }
-}
-
-    /*@Override
-    public void agregarObserver(Observer o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
-
-    @Override
-    public void eliminarObserver(Observer o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'eliminarObserver'");
-    } */
-
-    @Override
-    public void agregarObserverGrafico(ObserverGrafico o) {
-        observadoresGrafico.add(o);
-    }
-
-    @Override
-    public void eliminarObserverGrafico(ObserverGrafico o) {
-        observadoresGrafico.remove(o);
-    }
-
-    @Override
-    public void notificarObserverGrafico() {
-        for (ObserverGrafico o : observadoresGrafico) {
-            o.actualizar(this);
+        if (!mapa.hayColision(this, nuevaX, nuevaY)) {
+            // actualizar grilla
+            mapa.eliminarEntidad(this);
+            posX = nuevaX;
+            posY = nuevaY;
+            actualizarHitbox();
+            mapa.agregarEntidad(this);
+        } else {
+            // detener o reaccionar
+            System.out.println("Colisión detectada con otra entidad");
         }
-    }
-
-    /*@Override
-    public void notificarObserver() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
-    }
-
-    @Override
-    public void notificarObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
     }*/
 
     @Override

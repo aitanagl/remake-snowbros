@@ -39,24 +39,6 @@ public abstract class Estructura extends EntidadJuego {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoEstructura(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);
-    }  
-
-
-    @Override
-    public void agregarObserverGrafico(ObserverGrafico o) {
-         observadoresGrafico.add(o);
-    }
-
-    @Override
-    public void eliminarObserverGrafico(ObserverGrafico o) {
-        observadoresGrafico.remove(o);
-    }
-
-    @Override
-    public void notificarObserverGrafico() {
-        for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar(this);
-        }
     }
 
 
