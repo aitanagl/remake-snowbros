@@ -23,7 +23,6 @@ public abstract class Estructura extends EntidadJuego {
         inicializarAtributos();
     }
 
-//Getters y setters
 
     private void inicializarAtributos() {
         this.activo = true;
@@ -41,7 +40,6 @@ public abstract class Estructura extends EntidadJuego {
         setSpriteActual(nuevosprite);
     }  
 
-//Metodos
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {

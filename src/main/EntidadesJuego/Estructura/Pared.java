@@ -15,10 +15,9 @@ public class Pared extends Estructura{
     }
     
    
-
-//Metodos
     @Override
     public void actualizar() {
+        //TO-DO
     }
 
 

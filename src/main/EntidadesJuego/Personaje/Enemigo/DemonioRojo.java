@@ -24,7 +24,6 @@ public class DemonioRojo extends Enemigo {
         super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
 
-//Metodos
     public Sprite getSpriteActual() {
         return this.spriteActual;
     }

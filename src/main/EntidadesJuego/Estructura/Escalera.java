@@ -9,7 +9,6 @@ public class Escalera extends Estructura {
     }
 
 
-//Metodos
     @Override
     public void actualizar() {
         // TODO Auto-generated method stub

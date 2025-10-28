@@ -25,8 +25,7 @@ public class Calabaza extends Enemigo {
         super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
     
- 
-//Metodos
+    
     public void colisionarConEnemigo(Enemigo otroEnemigo) {
 
     }

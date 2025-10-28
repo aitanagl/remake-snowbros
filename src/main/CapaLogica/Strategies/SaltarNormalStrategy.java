@@ -11,7 +11,7 @@ import java.awt.event.ActionListener;
 
 public class SaltarNormalStrategy implements SaltarStrategy {
     public SaltarNormalStrategy() {
-
+        //TO-DO
     }
 
     public void ejecutar(Jugador jugador) {

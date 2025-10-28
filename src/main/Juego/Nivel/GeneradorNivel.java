@@ -60,6 +60,10 @@ public abstract class GeneradorNivel{
             entidad = fabricaentidades.crearRanaDeFuego(x,y);
             break;
 
+        case 7: // Pocion azul
+            entidad = fabricaentidades.crearPocionAzul(x,y);
+            break;
+
         default:
             System.err.println("Tipo de entidad desconocido: " + tipo);
             return null;

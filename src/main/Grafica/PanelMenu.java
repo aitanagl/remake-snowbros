@@ -20,13 +20,13 @@ public class PanelMenu extends PanelVista {
 	private ImageIcon botonIniciarImagen;
 	private ImageIcon botonPuntajesImagen;
 
-	public PanelMenu(ControladorVistas controlador_vistas) {
-		super(controlador_vistas);
+	public PanelMenu(ControladorVistas controladorVistas) {
+		super(controladorVistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
 		botonIniciarImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_clasico.png");
-		botonPuntajesImagen = new ImageIcon("Assets/Sprites/Botones/boton_ranking.png"); //DONDE ESTA ESTE BOTOOOOON
+		botonPuntajesImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_ranking.png");
 		agregarBotonIniciar();
 		agregarBotonPuntaje();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
@@ -49,7 +49,7 @@ public class PanelMenu extends PanelVista {
 	
 	protected void decorarBotonIniciar() {
 		//transparentar_boton(boton_iniciar);
-    	botonIniciar.setOpaque(true);
+    botonIniciar.setOpaque(true);
 		botonIniciar.setBackground(Color.black);
 		botonIniciar.setIcon(botonIniciarImagen);
 		botonIniciar.setBorder(null);
@@ -60,7 +60,7 @@ public class PanelMenu extends PanelVista {
 	protected void decorarBotonPuntajes() {
 		//transparentarBoton(botonPuntajes);
 		botonPuntajes.setOpaque(true);
-   		botonPuntajes.setBackground(Color.BLACK);
+   	botonPuntajes.setBackground(Color.BLACK);
 		botonPuntajes.setIcon(botonPuntajesImagen);
 		botonPuntajes.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonPuntajes.setBorder(null);
@@ -71,16 +71,16 @@ public class PanelMenu extends PanelVista {
     botonIniciar.addActionListener(new ActionListener() {
     	@Override
       public void actionPerformed(ActionEvent e) {
-        // Reproduce el sonido de inicio
-        //Clip startClip = SoundManager.playSound("start", "Assets/Sonido/01 Start.wav");
-        //if (startClip != null) {
-          //startClip.addLineListener(event -> {
-						//if (event.getType() == LineEvent.Type.STOP) {
+      	//Reproduce el sonido de inicio
+        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
+       	if (startClip != null) {
+        	startClip.addLineListener(event -> {
+						if (event.getType() == LineEvent.Type.STOP) {
 							controladorVistas.accionarInicioJuego();
 						}
-        	//});
-      	//}
-      //}
+        	});
+      	}
+      }
     });
 }
 	
