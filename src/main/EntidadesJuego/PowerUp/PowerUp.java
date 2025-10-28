@@ -9,6 +9,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
+import Interfaces.EntidadLogica;
 import Observers.ObserverGrafico;
 
 public abstract class PowerUp extends EntidadJuego{

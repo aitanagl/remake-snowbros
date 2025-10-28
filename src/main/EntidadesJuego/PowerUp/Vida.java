@@ -15,14 +15,5 @@ public class Vida extends PowerUp {
     @Override
     public void visitarJugador(Jugador jugador) {
         jugador.ganarUnaVida();
-    }
-
-
-
-    @Override
-    public void colisionarCon(EntidadLogica j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-    
+    }   
 }

@@ -6,6 +6,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+import Interfaces.EntidadLogica;
 import Juego.EntidadJuego;
 
 public abstract class Personaje extends EntidadJuego {

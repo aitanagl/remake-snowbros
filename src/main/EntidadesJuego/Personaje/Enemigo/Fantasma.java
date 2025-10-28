@@ -4,6 +4,7 @@ import CapaLogica.Estados.EstadoEntidad;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import java.awt.Rectangle;
+import Interfaces.EntidadLogica;
 
 public class Fantasma extends Enemigo {
     protected Sprite spriteActual;

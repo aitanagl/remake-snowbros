@@ -7,6 +7,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
+import Interfaces.EntidadLogica;
 
 public abstract class Proyectil extends EntidadJuego {
     protected int danio;
