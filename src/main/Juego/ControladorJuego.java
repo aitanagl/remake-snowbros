@@ -17,9 +17,8 @@ public interface ControladorJuego {
     public float convertirXGraficaALogica(float posGrafica);
     public float convertirYGraficaALogica(float posGrafica);
     
-    public void actualizar(float deltaTime); //deltaTime tiempre entre frames
+    public void actualizar(float deltaTime); //deltaTime tiempo entre frames
     
-    //getters utiles para la GUI, lo comentado sera util luego
     public EstadoJuego obtenerEstadoJuego();
     public float[] obtenerPosicionJugador();
     public List<Enemigo> obtenerEnemigos();

@@ -4,6 +4,7 @@ import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
+import Interfaces.EntidadLogica;
 import java.awt.Rectangle;
 
 

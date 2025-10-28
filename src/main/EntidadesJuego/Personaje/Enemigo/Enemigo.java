@@ -6,6 +6,7 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
+import Interfaces.EntidadLogica;
 
 public abstract class Enemigo extends EntidadJuego {
     

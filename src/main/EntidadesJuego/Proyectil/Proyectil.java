@@ -7,6 +7,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
+import Interfaces.EntidadLogica;
 
 public abstract class Proyectil extends EntidadJuego {
     protected int danio;
@@ -25,7 +26,7 @@ public abstract class Proyectil extends EntidadJuego {
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
-         observadoresGrafico.add(o);;
+        observadoresGrafico.add(o);;
     }
 
     @Override
@@ -48,7 +49,6 @@ public abstract class Proyectil extends EntidadJuego {
     }
 
     public void colisionarCon(PowerUp powerup){
-        //nada
     }
 
     public void colisionarCon(Plataforma p) {

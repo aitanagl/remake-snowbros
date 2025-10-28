@@ -9,6 +9,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
+import Interfaces.EntidadLogica;
 import Observers.ObserverGrafico;
 
 public abstract class PowerUp extends EntidadJuego{
@@ -19,10 +20,7 @@ public abstract class PowerUp extends EntidadJuego{
     inicializarAtributos();
     //TODO Auto-generated constructor stub
   }
-
-//Metodos
   
-
   private void inicializarAtributos() {
     }
 
@@ -73,7 +71,6 @@ public abstract class PowerUp extends EntidadJuego{
     }
 
     public void colisionarCon(PowerUp powerup){
-        //nada
     }
 
     public void colisionarCon(Plataforma p) {

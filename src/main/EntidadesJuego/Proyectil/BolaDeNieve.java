@@ -6,6 +6,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.Sprite;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
+import Interfaces.EntidadLogica;
 
 public class BolaDeNieve extends Proyectil {
 

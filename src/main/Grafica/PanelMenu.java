@@ -48,7 +48,6 @@ public class PanelMenu extends PanelVista {
 	}
 	
 	protected void decorarBotonIniciar() {
-		//transparentar_boton(boton_iniciar);
     botonIniciar.setOpaque(true);
 		botonIniciar.setBackground(Color.black);
 		botonIniciar.setIcon(botonIniciarImagen);
@@ -58,7 +57,6 @@ public class PanelMenu extends PanelVista {
 	}
 	
 	protected void decorarBotonPuntajes() {
-		//transparentarBoton(botonPuntajes);
 		botonPuntajes.setOpaque(true);
    	botonPuntajes.setBackground(Color.BLACK);
 		botonPuntajes.setIcon(botonPuntajesImagen);

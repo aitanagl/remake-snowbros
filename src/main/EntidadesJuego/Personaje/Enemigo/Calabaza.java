@@ -5,6 +5,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import java.awt.Rectangle;
+import Interfaces.EntidadLogica;
 
 public class Calabaza extends Enemigo {
 
