@@ -65,12 +65,10 @@ public class Jugador extends Personaje implements EntidadJugador  {
         this.vidas = 3;
         this.fuerza = 10;
         this.puntaje = 0;
-        this.direccionActual = Direccion.DERECHA;
         this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
         this.estrategiaSaltar = new SaltarNormalStrategy();
         this.estrategiaDisparar = new DispararNormalStrategy();
         this.estrategiaCaer = new CaerNormalStrategy();
-        estadoActual = EstadoEntidad.QUIETO;
         spriteActual = fabricasprites.crearJugador();
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         observadoresGrafico=new ArrayList<>();
@@ -91,11 +89,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
         return spriteActual;
     }
 
-    public void spriteAutomatico(EstadoEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, estadoActual);
-        setSpriteActual(nuevosprite);
-    }
     
     public Direccion getDireccionActual() {
         return direccionActual;

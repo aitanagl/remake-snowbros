@@ -1,5 +1,6 @@
 package Juego.Nivel;
 
+import CapaLogica.Estados.EstadoEntidad;
 import Fabricas.FabricaEntidades;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
@@ -27,7 +28,6 @@ public abstract class GeneradorNivel{
   protected EntidadJuego crearEntidad(int tipo, float x, float y) {
     FabricaEntidades fabricaentidades = FabricaEntidades.getfabricaentidades();
     EntidadJuego entidad;
-    String rutaSprite;
 
     switch (tipo) {
         case 0:
@@ -36,27 +36,28 @@ public abstract class GeneradorNivel{
 
         case 1: // Jugador
             entidad = fabricaentidades.crearJugador(x,y);
-            rutaSprite = "src/Assets/Sprites/Jugador/nick_quieto_der.png";
             break;
 
         case 2: // Plataforma
             entidad = fabricaentidades.crearPlataforma(x,y);
-            rutaSprite = "src/Assets/Sprites/Plataforma/plataforma.png";
+            entidad.spriteAutomatico(EstadoEntidad.QUIETO);
             break;
 
-        case 3: // Demonio rojo
+        case 3: // Pared
+            entidad = fabricaentidades.crearPlataforma(x,y);
+            entidad.spriteAutomatico(EstadoEntidad.PARED);
+            break;
+
+        case 4: // Demonio rojo
             entidad = fabricaentidades.crearDemonioRojo(x,y);
-            rutaSprite = "src/Assets/Sprites/DemonioRojo/demonio_rojo_quieto.png";
             break;
 
-        case 4: // Troll amarillo
+        case 5: // Troll amarillo
             entidad = fabricaentidades.crearTrollAmarillo(x,y);
-            rutaSprite = "src/Assets/Sprites/TrollAmarillo/troll_amarillo_quieto.png";
             break;
 
-        case 5: // Rana de fuego
+        case 6: // Rana de fuego
             entidad = fabricaentidades.crearRanaDeFuego(x,y);
-            rutaSprite = "src/Assets/Sprites/RanaDeFuego/rana_de_fuego_quieta.png";
             break;
 
         default:
