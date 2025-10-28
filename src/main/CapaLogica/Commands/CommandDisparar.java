@@ -1,8 +1,7 @@
 package CapaLogica.Commands;
 import EntidadesJuego.Personaje.Jugador;
 
-public class CommandDisparar implements Command {
-//METODOS    
+public class CommandDisparar implements Command {   
     public CommandDisparar() {
     }
 

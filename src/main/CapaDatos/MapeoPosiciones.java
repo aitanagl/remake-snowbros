@@ -86,7 +86,6 @@ public class MapeoPosiciones {
     }
     public List<EntidadJuego> obtenerEntidadesEnArea(float x, float y, float ancho, float alto){
         
-        //celdas a iterar
         int celdaInicioX=obtenerCelda(x);
         int celdaInicioY=obtenerCelda(y);
         int celdaFinalX=obtenerCelda(x+ancho);
@@ -148,7 +147,6 @@ public class MapeoPosiciones {
 
         for (EntidadJuego e : posibles) {
             if (e != entidad && nuevoRect.intersects(e.getBounds())) {
-                // avisar a ambas entidades si querés manejar respuesta
                 entidad.colisionarCon(e);
                 e.colisionarCon(entidad);
                 return true;

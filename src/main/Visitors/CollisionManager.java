@@ -17,19 +17,17 @@ public class CollisionManager{
     }
 
     public void actualizarEntidad(EntidadJuego e) {
-        // eliminar y volver a agregar (simple)
         grid.eliminarEntidad(e);
         grid.agregarEntidad(e);
     }
 
     public void verificarColisiones(EntidadJuego e) {
-        // buscar posibles colisiones en el área del hitbox
         List<EntidadJuego> posibles = grid.obtenerEntidadesEnArea(
             e.getPosX(), e.getPosY(), e.getAncho(), e.getAlto()
         );
 
         for (EntidadJuego otra : posibles) {
-            if (otra == e) continue; //consultar si se puede usar
+            if (otra == e) continue;
             if (e.getHitbox().intersects(otra.getHitbox())) {
                 manejarColision(e, otra);
             }
