@@ -14,15 +14,8 @@ public class CaminarNormalStrategy implements CaminarStrategy {
 
     public void ejecutar(Jugador jugador, Direccion direccion) {
 
-        if(direccion == Direccion.IZQUIERDA) {
-            jugador.setSpriteActual(new Sprite("resources/Assets/Sprites/Jugador/nick_quieto_izq.png"));
-            System.out.println("caminar izquierda");
-        }
-        else {
-            jugador.setSpriteActual(new Sprite("resources/Assets/Sprites/Jugador/nick_quieto_der.png"));
-            System.out.println("caminar derecha");
-        }
-
+        
+        jugador.spriteAutomatico(EstadoEntidad.CAMINANDO);
 
         float desplazamiento;
         int multiplicadorDireccion = 1;

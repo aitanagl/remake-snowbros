@@ -205,7 +205,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
             case "Guiño": {
                 spriteAutomatico(EstadoEntidad.GUIÑANDO);
                 SoundManager.playSound("wink", "wink.wav");
-                System.out.println("sprite gif guiño");
+                System.out.println("wink wink");
 
                 new javax.swing.Timer(850, e -> {
                     spriteAutomatico(EstadoEntidad.QUIETO);

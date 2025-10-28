@@ -22,7 +22,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
         Timer timer = new Timer(50, null); // 50ms por frame (~20fps)
 
         timer.addActionListener(new ActionListener() {
-            boolean subiendo = true;
+            boolean subiendo = true;    
             public void actionPerformed(ActionEvent e) {
                 if (subiendo) {
                     jugador.setPosY(jugador.getPosY() - 5); // subir
