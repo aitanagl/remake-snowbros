@@ -23,7 +23,6 @@ public abstract class Estructura extends EntidadJuego {
         inicializarAtributos();
     }
 
-//Getters y setters
 
     private void inicializarAtributos() {
         this.activo = true;
@@ -41,23 +40,6 @@ public abstract class Estructura extends EntidadJuego {
         setSpriteActual(nuevosprite);
     }  
 
-//Metodos
-
-    /*public void notificarObservers(){
-        for(Observer obser: observadoresGrafico)
-            obser.actualizar();
-    }
-    @Override
-    public void agregarObserver(Observer o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
-
-    @Override
-    public void eliminarObserver(Observer o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'eliminarObserver'");
-    } */
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
@@ -72,7 +54,7 @@ public abstract class Estructura extends EntidadJuego {
     @Override
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
+        o.actualizar(this);
         }
     }
 

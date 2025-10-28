@@ -7,11 +7,6 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
 public abstract class Enemigo extends EntidadJuego {
     
     protected EstadoEnemigo estado;
@@ -43,9 +38,6 @@ public abstract class Enemigo extends EntidadJuego {
         this.cantidadNieveActual = 0;
     }
 
-    
-
-//Getters y setters
 
     private void inicializarAtributos() {
     }
@@ -82,7 +74,6 @@ public abstract class Enemigo extends EntidadJuego {
         this.cantidadNieveActual = cantidadNieveActual;
     }
 
-//Metodos
     abstract public void convertirEnBola();
 
     public void aceptarImpacto(Proyectil p) {
@@ -115,9 +106,9 @@ public abstract class Enemigo extends EntidadJuego {
     public void actualizar(float deltaTime) {
     }
     
-    //private void aplicarGravedad() {
-    //    posY += 2; 
-    //}
+    /*private void aplicarGravedad() {
+        posY += 2; 
+    }*/
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
@@ -132,7 +123,7 @@ public abstract class Enemigo extends EntidadJuego {
     @Override
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
+        o.actualizar(this);
         }
     }
     

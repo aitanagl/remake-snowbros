@@ -1,7 +1,6 @@
 package CapaLogica.Strategies;
 
 import EntidadesJuego.Personaje.Jugador;
-import Fabricas.Sprite;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.EstadoEntidad;
 

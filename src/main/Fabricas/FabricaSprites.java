@@ -197,12 +197,12 @@ public class FabricaSprites {
     }
 
     public Sprite crearPocionAzul() {
-        String rutaCompleta = rutaACarpeta + "PocionAzul/";
+        String rutaCompleta = rutaACarpeta + "PoWerUp/PocionAzul/pocion_azul.png";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPocionVerde() {
-        String rutaCompleta = rutaACarpeta + "PocionVerde/";
+        String rutaCompleta = rutaACarpeta + "PowerUp/PocionVerde/pocion_verde.png";
         return new Sprite(rutaCompleta);
     }
 

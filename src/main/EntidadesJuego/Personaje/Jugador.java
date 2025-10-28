@@ -12,7 +12,6 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Interfaces.EntidadJugador;
-import Juego.EntidadJuego;
 import Observers.*;
 import java.awt.Rectangle;
 import java.util.ArrayList;
@@ -186,14 +185,12 @@ public class Jugador extends Personaje implements EntidadJugador  {
         direccionActual = direccion;
         spriteAutomatico(EstadoEntidad.CAMINANDO);
         actualizarHitbox();
-        checkColision();
         if(!isChocandoPared()) {estrategiaCaminar.ejecutar(this, direccionActual);}
     }
 
     public void saltar() {
         spriteAutomatico(EstadoEntidad.SALTANDO);
         actualizarHitbox();
-        checkColision();
         estrategiaSaltar.ejecutar(this);
     }
 
@@ -305,7 +302,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     @Override
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
+        o.actualizar(this);
         }
     }
 
@@ -344,7 +341,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
     
     public void aplicarPocionAzul(float incrementoVelocidad) {
         velocidadMovimiento += incrementoVelocidad;
-        //TODO falta modelar que pasado un tiempo, se deshaga el efecto
         //quiza para eso, cada pocion deberia mandar por parametro su tiempoEfecto
     }
 

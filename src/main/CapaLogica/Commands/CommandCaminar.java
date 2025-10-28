@@ -3,7 +3,6 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Jugador;
 
 public class CommandCaminar implements Command {
-//ATRIBUTOS
     protected Direccion direccion;
     
     public CommandCaminar(Direccion direccion) {

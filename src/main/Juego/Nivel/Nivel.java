@@ -2,11 +2,12 @@ package Juego.Nivel;
 
 import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
+import Observers.ObserverGrafico;
 import Visitors.CollisionManager;
 
 import java.util.List;
 
-public class Nivel {
+public class Nivel extends ObserverGrafico {
     protected MapeoPosiciones mapeoEntidades;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
@@ -22,9 +23,20 @@ public class Nivel {
     public void agregarEntidad(EntidadJuego e){
         mapeoEntidades.agregarEntidad(e);
     }
+    
     public void eliminarEntidad(EntidadJuego e){
         mapeoEntidades.eliminarEntidad(e);
     }
+
+    @Override
+    public void actualizar() {
+    }
+
+    @Override
+    public void actualizar(EntidadJuego ent) {
+        collisionManager.verificarColisiones(ent);
+    }
+
     public List<EntidadJuego> obtenerEntidadesEn(float x, float y) {
         return mapeoEntidades.obtenerEntidadesEn(x, y);
     }

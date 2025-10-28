@@ -43,9 +43,7 @@ public class SoundManager {
         }
     }
 
-    /**
-     * Reproduce un sonido en loop continuo (música de fondo, por ejemplo)
-     */
+
     public static Clip loopSound(String id, String fileName) {
         stopSound(id);
 
@@ -69,9 +67,6 @@ public class SoundManager {
         }
     }
 
-    /**
-     * Detiene un sonido específico
-     */
     public static void stopSound(String id) {
         Clip clip = clips.get(id);
         if (clip != null && clip.isRunning()) {
@@ -81,9 +76,6 @@ public class SoundManager {
         clips.remove(id);
     }
 
-    /**
-     * Detiene todos los sonidos
-     */
     public static void stopAll() {
         for (Clip c : clips.values()) {
             if (c.isRunning()) c.stop();

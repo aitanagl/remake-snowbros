@@ -11,7 +11,6 @@ import Juego.EntidadJuego;
 public abstract class Personaje extends EntidadJuego {
     public Personaje(float[] posiciones) {
         super(posiciones);
-        //TODO Auto-generated constructor stub
     }
 
     private static final int VIDA_MINIMA = 0;
@@ -24,8 +23,6 @@ public abstract class Personaje extends EntidadJuego {
     protected float tiempoSalto; // Tiempo transcurrido desde el inicio del salto
 
     
-
-//Getters y Setters
     public int getVidas() {
         return vidas;
     }
