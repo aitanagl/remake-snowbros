@@ -9,9 +9,7 @@ public class SoundManager {
     private static final String SOUND_FOLDER = "src/main/resources/Assets/Sonido";
     private static final HashMap<String, Clip> clips = new HashMap<>();
 
-    /**
-     * Reproduce un sonido y devuelve el Clip para poder escucharlo o añadirle un listener.
-     */
+   
     public static Clip playSound(String id, String fileName) {
         stopSound(id); // Detiene si ya hay un clip con ese id
 

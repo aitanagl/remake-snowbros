@@ -1,7 +1,6 @@
 package CapaLogica;
 
 public class AdaptadorPosicionPixel {
-    // ===== CONSTANTES DE CONVERSIÓN =====
     public static final float ANCHO_LOGICO = 320.0f;
     public static final float ALTO_LOGICO = 240.0f;
     public static final float ANCHO_GRAFICO = 960.0f;
