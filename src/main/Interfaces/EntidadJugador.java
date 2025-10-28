@@ -3,7 +3,9 @@ package Interfaces;
 import CapaDatos.MapeoPosiciones;
 import EntidadesJuego.PowerUp.PowerUp;
 import Observers.ObserverGrafico;
-public interface EntidadJugador extends EntidadLogica {
+import Juego.EntidadJuego;
+
+public interface EntidadJugador {
     //public void moverJugador(float dx, float dy, MapeoPosiciones mapa);
     public int getPuntaje();
     //public void agregarObserver(Observer o);

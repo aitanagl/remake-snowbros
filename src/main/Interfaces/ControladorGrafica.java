@@ -11,6 +11,6 @@ public interface ControladorGrafica {
 	public void mostrarPantallaFinJuego();
   public void mostrarPantallaJugable();
 	public ObserverGrafico registrarEntidad(EntidadJuego entidadjuego);
-	public ObserverGrafico registrarJugador(EntidadJugador entidadJugador);
-	public ObserverGrafico registrarSilueta(EntidadLogica silueta);
+	public ObserverGrafico registrarJugador(EntidadJuego entidadJugador);
+	public ObserverGrafico registrarSilueta(EntidadJuego silueta);
 }

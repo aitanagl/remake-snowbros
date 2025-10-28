@@ -12,17 +12,5 @@ public class Pared extends Estructura{
         
         solido=true;
         destructible=false;
-    }
-    
-   
-    @Override
-    public void actualizar() {
-        //TO-DO
-    }
-
-
-    
-
-
-    
+    }    
 }

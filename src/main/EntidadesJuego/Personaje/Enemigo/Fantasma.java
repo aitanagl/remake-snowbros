@@ -4,7 +4,7 @@ import CapaLogica.Estados.EstadoEntidad;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import java.awt.Rectangle;
-import Interfaces.EntidadLogica;
+ 
 
 public class Fantasma extends Enemigo {
     protected Sprite spriteActual;
@@ -39,12 +39,6 @@ public class Fantasma extends Enemigo {
     }
 
 //Metodos
-    @Override
-    public void actualizar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
-    }
-
     /*@Override
     public void notificarObservers() {
         // TODO Auto-generated method stub
@@ -60,7 +54,7 @@ public class Fantasma extends Enemigo {
     public void convertirEnBola() {}
 
     @Override
-    public void colisionarCon(EntidadLogica j) {
+    public void colisionarCon(EntidadJuego j) {
         j.colisionarCon(this);
     }
     

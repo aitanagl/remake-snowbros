@@ -3,6 +3,7 @@ package Visitors;
 import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
 import java.util.List;
+ 
 
 public class CollisionManager {
     private MapeoPosiciones grid;
