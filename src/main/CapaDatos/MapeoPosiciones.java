@@ -44,23 +44,15 @@ public class MapeoPosiciones {
         return (int) Math.floor(n/tamañoCelda);
     }
 
-    public void agregarEntidad(EntidadJuego e) {
-    int celdaInicioX = obtenerCelda(e.getPosX());
-    int celdaInicioY = obtenerCelda(e.getPosY());
-    int celdaFinalX = obtenerCelda(e.getPosX() + e.getAncho());
-    int celdaFinalY = obtenerCelda(e.getPosY() + e.getAlto());
-
-    for (int i = celdaInicioX; i <= celdaFinalX; i++) {
-        float posX = i * tamañoCelda;
-        for (int j = celdaInicioY; j <= celdaFinalY; j++) {
-            float posY = j * tamañoCelda;
-            long key = hash(posX, posY);
-            entidades.computeIfAbsent(key, k -> new ArrayList<>()).add(e);
-            }
+    public void agregarEntidad(EntidadJuego e){
+        long key=hash(e.getPosX(),e.getPosY());
+        if(!entidades.containsKey(key)){
+            entidades.put(key,new ArrayList<>());
         }
+        entidades.get(key).add(e);
     }
 
-    public void eliminarEntidad(EntidadJuego e) {
+    /* public void eliminarEntidad(EntidadJuego e) {
     int celdaInicioX = obtenerCelda(e.getPosX());
     int celdaInicioY = obtenerCelda(e.getPosY());
     int celdaFinalX = obtenerCelda(e.getPosX() + e.getAncho());
@@ -78,8 +70,11 @@ public class MapeoPosiciones {
                 }
             }
         }
+    } */
+    public void eliminarEntidad(EntidadJuego e){
+        long key= hash(e.getPosX(),e.getPosY());
+        entidades.get(key).remove(e);
     }
-
 
     public List<EntidadJuego> obtenerEntidadesEn(float x, float y){
         return entidades.get(hash(x,y));
