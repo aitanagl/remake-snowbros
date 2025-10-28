@@ -9,7 +9,16 @@ public class Sprite {
 
     public Sprite(String path){
         ruta = path;
-        imagen = new ImageIcon(ruta); // carga la imagen
+        
+        URL url = getClass().getClassLoader().getResource(path);
+
+        if (url != null) {
+            imagen = new ImageIcon(url);
+        } else {
+            System.out.println("⚠ No se encontró la imagen: " + path);
+            imagen = new ImageIcon(); // crea un icono vacío para evitar nulls
+        }
+        
     }
 
     /*public void dibujar(Graphics g, float x, float y) {

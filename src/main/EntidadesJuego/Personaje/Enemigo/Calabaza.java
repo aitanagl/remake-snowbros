@@ -4,12 +4,18 @@ import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
+import java.awt.Rectangle;
 
 public class Calabaza extends Enemigo {
 
     public Calabaza(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearCalabaza();
+        ancho=spriteActual.getWidth();
+        alto=spriteActual.getHeight();
+        posX-=ancho/2;
+        posY-=alto/2;
+        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
          
     }
 

@@ -4,12 +4,18 @@ import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
+import java.awt.Rectangle;
 
 public class DemonioRojo extends Enemigo {
 
     public DemonioRojo(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearDemonioRojo();
+        ancho=spriteActual.getWidth();
+        alto=spriteActual.getHeight();
+        posX-=ancho/2;
+        posY-=alto/2;
+        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
     public DemonioRojo(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,

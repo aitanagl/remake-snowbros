@@ -2,6 +2,7 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.Estados.EstadoEntidad;
 import Fabricas.Sprite;
+import java.awt.Rectangle;
 
 public class Kamakichi extends Jefe {
     protected Sprite spriteActual;
@@ -9,6 +10,11 @@ public class Kamakichi extends Jefe {
     public Kamakichi(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearKamakichi();
+        ancho=spriteActual.getWidth();
+        alto=spriteActual.getHeight();
+        posX-=ancho/2;
+        posY-=alto/2;
+        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
          
     }
 
