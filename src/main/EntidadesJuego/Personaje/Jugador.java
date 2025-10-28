@@ -12,10 +12,13 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Interfaces.EntidadJugador;
+import Juego.EntidadJuego;
 import Observers.*;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
+
+import CapaDatos.MapeoPosiciones;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje implements EntidadJugador  {
@@ -24,6 +27,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected int puntaje;
     protected Direccion direccionActual;
     protected EstadoEntidad estadoActual;
+    protected boolean chocarPared;
     
     protected static Jugador instancia;
     protected CaminarStrategy estrategiaCaminar;
@@ -46,6 +50,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
 
     private void inicializarAtributos() {
         enSuelo = true;
+        chocarPared = false;
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
         this.fuerza = 10;
@@ -82,10 +87,21 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
 
-    public void toggleEnSuelo() {
-        enSuelo = !enSuelo; 
+    public void setEnSuelo(boolean valor) {
+        enSuelo = valor; 
     }
 
+    public boolean isEnSuelo() {
+        return enSuelo;
+    }
+
+    public boolean isChocandoPared() {
+        return chocarPared;
+    }
+
+    public void setChocandoPared(boolean valor) {
+        chocarPared = valor; 
+    }
 
     public int getFuerza() {
         return fuerza;
@@ -169,12 +185,15 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public void caminar(Direccion direccion) {
         direccionActual = direccion;
         spriteAutomatico(EstadoEntidad.CAMINANDO);
-        estrategiaCaminar.ejecutar(this, direccionActual);
-        
+        actualizarHitbox();
+        checkColision();
+        if(!isChocandoPared()) {estrategiaCaminar.ejecutar(this, direccionActual);}
     }
 
     public void saltar() {
         spriteAutomatico(EstadoEntidad.SALTANDO);
+        actualizarHitbox();
+        checkColision();
         estrategiaSaltar.ejecutar(this);
     }
 
@@ -244,10 +263,22 @@ public class Jugador extends Personaje implements EntidadJugador  {
     }
 
     @Override
-    public void moverJugador(float dx, float dy) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'moverJugador'");
+    public void moverJugador(float dx, float dy, MapeoPosiciones mapa) {
+    float nuevaX = posX + dx;
+    float nuevaY = posY + dy;
+
+    if (!mapa.hayColision(this, nuevaX, nuevaY)) {
+        // actualizar grilla
+        mapa.eliminarEntidad(this);
+        posX = nuevaX;
+        posY = nuevaY;
+        actualizarHitbox();
+        mapa.agregarEntidad(this);
+    } else {
+        // detener o reaccionar
+        System.out.println("Colisión detectada con otra entidad");
     }
+}
 
     /*@Override
     public void agregarObserver(Observer o) {
@@ -289,7 +320,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
     }*/
-    
+
     @Override
     public void aceptarImpacto(Proyectil proyectil) {
         proyectil.impactarJugador(this);
@@ -316,25 +347,32 @@ public class Jugador extends Personaje implements EntidadJugador  {
         //TODO falta modelar que pasado un tiempo, se deshaga el efecto
         //quiza para eso, cada pocion deberia mandar por parametro su tiempoEfecto
     }
+
+    public void colisionarCon(Jugador j) {}
     
     public void colisionarCon(Enemigo e) {
-        perderUnaVida();
+        e.impactarJugador(this);
     }
     public void colisionarCon(PowerUp p) {
         recogerPowerUp(p);
     }
+    public void colisionarCon(Pared p){
+        setChocandoPared(true);
+    }
     public void colisionarCon(Plataforma p) {
+        setEnSuelo(true);
         p.aplicarEfecto(this);
         
     }
-    
     public void colisionarCon(Proyectil p) {
         aceptarImpacto(p);
     }
-    public void colisionarCon(Pared p){
-        posX=p.getPosX()-ancho; 
+
+    public void noHayColisiones() {
+        enSuelo = false;
+        chocarPared = false;
+        caer();
     }
-    
 
     @Override
     public void actualizar() {

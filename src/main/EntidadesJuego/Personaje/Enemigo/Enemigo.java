@@ -1,8 +1,8 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import EntidadesJuego.Estructura.ParedDestructible;
-import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.*;
 import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
@@ -89,6 +89,10 @@ public abstract class Enemigo extends EntidadJuego {
         p.impactarEnemigo(this);
     }
 
+    public void impactarJugador(Jugador j) {
+        j.perderUnaVida();
+    }
+
     public void aumentarNieve(int fuerza) {
         cantidadNieveActual += fuerza;
         //si el jugador tomo una pocion azul, la bola de nieve aumenta mas nieve
@@ -131,19 +135,27 @@ public abstract class Enemigo extends EntidadJuego {
         o.actualizar();
         }
     }
+    
     public void colisionarCon(EntidadJuego e){
-        e.colisionarCon(this);
     }
     public void colisionarCon(Enemigo otroEnemigo){
         //si enemigo es bola->falta modelar estado bola, umbral 
-        morir();
+        //morir();
     }
 
     public void colisionarCon(Proyectil proyectil){
         proyectil.impactarEnemigo(this);
     }
 
+    public void colisionarCon(PowerUp powerup){
+        //nada
+    }
+
     public void colisionarCon(Plataforma p) {
+        setPosY(p.getPosY()-alto);
+    }
+
+    public void colisionarCon(Pared p) {
         setPosY(p.getPosY()-alto);
     }
 
@@ -154,6 +166,8 @@ public abstract class Enemigo extends EntidadJuego {
         //si enemigo es una bola
         p.desaparecer();
     }
+
+    public void noHayColisiones() {}
     
     
    /*  public CaminarStrategy getEstrategiaCaminar() {

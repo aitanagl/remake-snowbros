@@ -6,6 +6,10 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 
 import CapaLogica.Estados.EstadoEntidad;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 
 public abstract class Estructura extends EntidadJuego {
@@ -27,7 +31,7 @@ public abstract class Estructura extends EntidadJuego {
         this.destructible = false;
         this.observadoresGrafico = new ArrayList<>();
         this.sprites = new ArrayList<>();
-        this.hitbox = new Rectangle((int)posX,(int)posY,ancho,alto);
+        actualizarHitbox();
         this.soportaEntidades=false;
     }
 
@@ -96,7 +100,29 @@ public abstract class Estructura extends EntidadJuego {
     public void setSoportaEntidades(boolean soportaEntidades) {
         this.soportaEntidades = soportaEntidades;
     }
-    public void colisionarCon(EntidadJuego j){
-        j.colisionarCon(this);
+
+    public void colisionarCon(EntidadJuego e){
     }
+    
+    public void colisionarCon(Enemigo enemigo){
+    }
+
+    public void colisionarCon(Proyectil proyectil){
+    }
+
+    public void colisionarCon(PowerUp powerup){
+    }
+
+    public void colisionarCon(Plataforma p) {
+    }
+
+    public void colisionarCon(Pared p) {
+    }
+
+    public void colisionarCon(Jugador j) {
+    }
+    public void colisionarCon(ParedDestructible p){
+    }
+
+    public void noHayColisiones() {}
 }

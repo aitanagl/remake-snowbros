@@ -1,6 +1,10 @@
 package EntidadesJuego.Personaje;
 
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 
@@ -127,8 +131,29 @@ public abstract class Personaje extends EntidadJuego {
 
     public abstract void aceptarImpacto(Proyectil proyectil);
 
-   public void colisionarCon(EntidadJuego j){
-    j.colisionarCon(this);
-   }
+    public void colisionarCon(EntidadJuego e){
+    }
+    
+    public void colisionarCon(Enemigo enemigo){
+    }
+
+    public void colisionarCon(Proyectil proyectil){
+    }
+
+    public void colisionarCon(PowerUp powerup){
+    }
+
+    public void colisionarCon(Plataforma p) {
+    }
+
+    public void colisionarCon(Pared p) {
+    }
+
+    public void colisionarCon(Jugador j) {
+    }
+    public void colisionarCon(ParedDestructible p){
+    }
+
+    public void noHayColisiones() {}
 
 }

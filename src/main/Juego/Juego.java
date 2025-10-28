@@ -14,6 +14,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import CapaDatos.MapeoPosiciones;
+
 public class Juego implements ControladorJuego {
 //ATRIBUTOS
     protected ModoDeJuego modoJuego;
@@ -28,6 +30,7 @@ public class Juego implements ControladorJuego {
     protected List<PowerUp> powerUps;
     protected Nivel nivelActual;
     protected AdaptadorPosicionPixel adaptador;
+    protected MapeoPosiciones mapeoposiPosiciones;
 
 
 //CONSTRUCTOR
@@ -256,6 +259,7 @@ public class Juego implements ControladorJuego {
                                 " pos=(" + x + "," + y + ")");
             controladorGrafica.registrarEntidad(entidad);
             controladorGrafica.registrarSilueta(entidad);
+            entidad.setMapeoPosiciones(nivelActual.obtenerMapeo());
             total++;
             }
         

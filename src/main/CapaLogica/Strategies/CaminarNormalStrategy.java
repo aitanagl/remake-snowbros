@@ -13,8 +13,6 @@ public class CaminarNormalStrategy implements CaminarStrategy {
     }
 
     public void ejecutar(Jugador jugador, Direccion direccion) {
-
-        
         jugador.spriteAutomatico(EstadoEntidad.CAMINANDO);
 
         float desplazamiento;
@@ -28,6 +26,7 @@ public class CaminarNormalStrategy implements CaminarStrategy {
         desplazamiento = (multiplicadorDireccion * 3);
 
         jugador.setPosX(jugador.getPosX() + desplazamiento);
+        
     }
 
 }

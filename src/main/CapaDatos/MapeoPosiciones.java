@@ -1,6 +1,7 @@
 
 package CapaDatos;
 
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -43,20 +44,39 @@ public class MapeoPosiciones {
         return (int) Math.floor(n/tamañoCelda);
     }
 
-    public void agregarEntidad(EntidadJuego e){
-        long key=hash(e.getPosX(),e.getPosY());
-        if(!entidades.containsKey(key)){
-            entidades.put(key,new ArrayList<>());
+    public void agregarEntidad(EntidadJuego e) {
+    int celdaInicioX = obtenerCelda(e.getPosX());
+    int celdaInicioY = obtenerCelda(e.getPosY());
+    int celdaFinalX = obtenerCelda(e.getPosX() + e.getAncho());
+    int celdaFinalY = obtenerCelda(e.getPosY() + e.getAlto());
+
+    for (int i = celdaInicioX; i <= celdaFinalX; i++) {
+        float posX = i * tamañoCelda;
+        for (int j = celdaInicioY; j <= celdaFinalY; j++) {
+            float posY = j * tamañoCelda;
+            long key = hash(posX, posY);
+            entidades.computeIfAbsent(key, k -> new ArrayList<>()).add(e);
+            }
         }
-        entidades.get(key).add(e);
     }
 
     public void eliminarEntidad(EntidadJuego e) {
-        long key = hash(e.getPosX(), e.getPosY());
-        List<EntidadJuego> lista = entidades.get(key);
-        if (lista != null) {
-            lista.remove(e);
-            if (lista.isEmpty()) entidades.remove(key);
+    int celdaInicioX = obtenerCelda(e.getPosX());
+    int celdaInicioY = obtenerCelda(e.getPosY());
+    int celdaFinalX = obtenerCelda(e.getPosX() + e.getAncho());
+    int celdaFinalY = obtenerCelda(e.getPosY() + e.getAlto());
+
+    for (int i = celdaInicioX; i <= celdaFinalX; i++) {
+        float posX = i * tamañoCelda;
+        for (int j = celdaInicioY; j <= celdaFinalY; j++) {
+            float posY = j * tamañoCelda;
+            long key = hash(posX, posY);
+            List<EntidadJuego> lista = entidades.get(key);
+            if (lista != null) {
+                lista.remove(e);
+                if (lista.isEmpty()) entidades.remove(key);
+                }
+            }
         }
     }
 
@@ -109,4 +129,32 @@ public class MapeoPosiciones {
         }
     return resultado;
     }
+
+    public boolean hayColision(EntidadJuego entidad, float nuevaX, float nuevaY) {
+        Rectangle nuevoRect = new Rectangle(
+            (int) nuevaX,
+            (int) nuevaY,
+            (int) entidad.getAncho(),
+            (int) entidad.getAlto()
+        );
+
+      // buscamos solo entidades cercanas
+        List<EntidadJuego> posibles = obtenerEntidadesEnArea(
+            nuevaX,
+            nuevaY,
+            entidad.getAncho(),
+            entidad.getAlto()
+        );
+
+        for (EntidadJuego e : posibles) {
+            if (e != entidad && nuevoRect.intersects(e.getBounds())) {
+                // avisar a ambas entidades si querés manejar respuesta
+                entidad.colisionarCon(e);
+                e.colisionarCon(entidad);
+                return true;
+            }
+        }
+        return false;
+    }
+
 }

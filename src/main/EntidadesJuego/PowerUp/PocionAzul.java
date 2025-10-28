@@ -12,6 +12,7 @@ public class PocionAzul extends Pocion {
     }
 
     @Override
+
     public void visitarJugador(Jugador jugador) {
         jugador.aplicarPocionAzul(incrementoVelocidad);    
     }

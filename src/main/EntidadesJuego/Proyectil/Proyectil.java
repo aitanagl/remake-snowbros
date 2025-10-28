@@ -1,5 +1,9 @@
 package EntidadesJuego.Proyectil;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.ParedDestructible;
+import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
@@ -40,9 +44,33 @@ public abstract class Proyectil extends EntidadJuego {
         //TODO
     }
 
-    public void colisionarCon(EntidadJuego e) {
-        e.colisionarCon(this);
+    public void colisionarCon(EntidadJuego e){
     }
+    public void colisionarCon(Enemigo enemigo){
+        enemigo.aceptarImpacto(this);
+    }
+
+    public void colisionarCon(Proyectil proyectil){
+    }
+
+    public void colisionarCon(PowerUp powerup){
+        //nada
+    }
+
+    public void colisionarCon(Plataforma p) {
+    }
+
+    public void colisionarCon(Pared p) {
+    }
+
+    public void colisionarCon(Jugador j) {
+        j.colisionarCon(this);
+    }
+    public void colisionarCon(ParedDestructible p){
+    }
+
+    public void noHayColisiones() {}
+
     public void impactarJugador(Jugador j){
         j.perderUnaVida();
         desaparecer();
