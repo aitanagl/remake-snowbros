@@ -40,7 +40,6 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                     paso[0]--;
 
                     jugador.actualizarHitbox();
-                    jugador.checkColision(); // actualiza enSuelo si tocó plataforma
 
                     if (jugador.isEnSuelo()) {
                         ((Timer)e.getSource()).stop();

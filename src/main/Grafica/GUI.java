@@ -7,6 +7,7 @@ import Interfaces.ControladorVistas;
 import Interfaces.EntidadJugador;
 import Interfaces.EntidadLogica;
 import Juego.ControladorJuego;
+import Juego.EntidadJuego;
 import Juego.Juego;
 import Observers.*;
 import java.awt.event.KeyEvent;
@@ -14,7 +15,7 @@ import java.awt.event.KeyListener;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener{
+public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener {
   protected PanelRanking panelRanking;
   protected PanelJugable panelJugable;
   protected JPanel panelPruebas;
@@ -84,8 +85,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     this.controladorJuego = controladorJuego;
     panelJugable.registrarControladorJuego(controladorJuego);
   }
- @Override
-  public ObserverGrafico registrarEntidad(EntidadLogica entidadLogica){
+ 
+  public ObserverGrafico registrarEntidad(EntidadJuego entidadLogica){
     ObserverGrafico obs= panelJugable.agregarElemento(entidadLogica);
     obs.actualizar();
     pantalla.revalidate();
@@ -101,8 +102,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     return obs;
   }
   @Override
-  public ObserverGrafico registrarSilueta(EntidadLogica silueta) {
-    ObserverGrafico obs = panelJugable.agregarSilueta(silueta);
+  public ObserverGrafico registrarSilueta(EntidadLogica entidadLogica) {
+    ObserverGrafico obs = panelJugable.agregarSilueta(entidadLogica);
     obs.actualizar();
     pantalla.revalidate();
     pantalla.repaint();

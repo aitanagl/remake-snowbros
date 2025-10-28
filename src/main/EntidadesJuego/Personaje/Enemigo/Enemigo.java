@@ -132,7 +132,7 @@ public abstract class Enemigo extends EntidadJuego {
     @Override
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
+        o.actualizar(this);
         }
     }
     

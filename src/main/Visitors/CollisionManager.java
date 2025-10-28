@@ -1,11 +1,13 @@
 package Visitors;
 
 import Juego.EntidadJuego;
-
+import Observers.ObserverGrafico;
 import CapaDatos.MapeoPosiciones;
+import Interfaces.EntidadLogica;
+
 import java.util.List;
 
-public class CollisionManager{
+public class CollisionManager {
     private MapeoPosiciones grid;
 
     public CollisionManager(int PANEL_ANCHO, int PANEL_ALTO, float tamañoCelda) {
@@ -33,6 +35,25 @@ public class CollisionManager{
             if (e.getHitbox().intersects(otra.getHitbox())) {
                 manejarColision(e, otra);
             }
+        }
+    }
+
+    public void checkColision(EntidadJuego e) {
+        e.actualizarHitbox();
+        List<EntidadJuego> entidadesCercanas = grid.obtenerEntidadesEnArea(e.getPosX(), e.getPosY(), e.getSpriteActual().getWidth(), e.getSpriteActual().getHeight());
+        
+        if(!entidadesCercanas.isEmpty()) {
+            for(EntidadJuego ent : entidadesCercanas) {
+                if(ent!=e) {
+                    if(e.getHitbox().intersects(ent.getHitbox())) {
+                        System.out.println("colisione!");
+                        ent.colisionarCon(e);
+                    }
+                }
+            }
+        }
+        else {
+            e.noHayColisiones();
         }
     }
 

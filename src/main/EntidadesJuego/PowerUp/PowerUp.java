@@ -57,12 +57,6 @@ public abstract class PowerUp extends EntidadJuego{
         observadoresGrafico.remove(o);
     }
 
-    @Override
-    public void notificarObserverGrafico() {
-        for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
-        }
-    }
 
   public void actualizar() {
     //TODO

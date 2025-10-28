@@ -4,7 +4,7 @@ import Interfaces.ControladorVistas;
 import Interfaces.EntidadJugador;
 import Interfaces.EntidadLogica;
 import Juego.ControladorJuego;
-import Observers.ObserverGrafico;
+import Observers.*;
 import javax.swing.Timer;
 
 public class PanelJugable extends PanelVista {
@@ -39,7 +39,7 @@ public class PanelJugable extends PanelVista {
   }
 
   public ObserverGrafico agregarElemento(EntidadLogica entidadLogica) {
-    ObserverGrafico observer = new ObserverGrafico(entidadLogica);
+    ObserverGrafico observer = new Silueta(entidadLogica);
     this.add(observer); // Agregar al panel para que sea visible
     observer.repaint();
     repaint();
@@ -50,7 +50,7 @@ public class PanelJugable extends PanelVista {
   }
 
   public ObserverGrafico agregarJugador(EntidadJugador entidadJugador) {
-    ObserverGrafico observer = new ObserverGrafico(entidadJugador);
+    ObserverGrafico observer = new Silueta(entidadJugador);
     this.add(observer);
     observer.repaint();
     repaint();
@@ -61,7 +61,7 @@ public class PanelJugable extends PanelVista {
   }
 
   public ObserverGrafico agregarSilueta(EntidadLogica silueta) {
-    ObserverGrafico observer = new ObserverGrafico(silueta);
+    ObserverGrafico observer = new Silueta(silueta);
     this.add(observer);
     observer.repaint();
     repaint();
