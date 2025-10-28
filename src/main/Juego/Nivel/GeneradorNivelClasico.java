@@ -28,7 +28,7 @@ public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
     List<String> lineas = leerArchivo(ruta);
     System.out.println("Lineas leídas: " + lineas.size());
     if (lineas.isEmpty()) {
-        System.err.println("❌ No se pudieron leer las líneas del archivo: " + ruta);
+        System.err.println("No se pudieron leer las líneas del archivo: " + ruta);
     }
 
     int alto = lineas.size();
@@ -75,7 +75,7 @@ public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
 
     try (InputStream is = getClass().getClassLoader().getResourceAsStream(ruta)) {
         if (is == null) {
-            System.err.println("❌ No se encontró el archivo en classpath: " + ruta);
+            System.err.println("No se encontró el archivo en classpath: " + ruta);
             return lineas;
         }
 

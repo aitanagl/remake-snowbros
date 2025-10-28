@@ -82,7 +82,7 @@ public class ObserverGrafico extends JLabel implements Observer{
 
     ImageIcon icon = (ImageIcon) getIcon();
     if (icon == null) {
-        System.err.println("⚠️ Icono no cargado para " + entidadObservada.getClass().getSimpleName());
+        System.err.println("Icono no cargado para " + entidadObservada.getClass().getSimpleName());
         return;
     }
 

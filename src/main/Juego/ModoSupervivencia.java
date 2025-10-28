@@ -7,7 +7,7 @@ import java.util.List;
 public class ModoSupervivencia extends ModoDeJuego{
   protected int puntajeObjetivo;
   protected int oleadaActual;
-  // proctected SpawnManager spawnManager;
+  //proctected SpawnManager spawnManager;
 
   @Override
   public boolean verificarFin() {

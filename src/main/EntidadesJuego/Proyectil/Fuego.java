@@ -10,24 +10,24 @@ public class Fuego extends Proyectil {
     protected float alcance;
 
     public Fuego(float[] posiciones) {
-        super(posiciones);
+      super(posiciones);
     }
     
     public void impactarJugador(Jugador jugador) {
-        jugador.aceptarImpacto(this);
+      jugador.aceptarImpacto(this);
     }
 
     
     @Override
     public void actualizar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-      public void spriteAutomatico(EstadoEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
-        setSpriteActual(nuevosprite);
+    public void spriteAutomatico(EstadoEntidad estado) {
+      estadoActual = estado;
+      Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
+      setSpriteActual(nuevosprite);
     }
 
     /*@Override
@@ -45,7 +45,6 @@ public class Fuego extends Proyectil {
    
     @Override
     public void impactarEnemigo(Enemigo enemigo) {
-      //no hace nada
     }
     
 }

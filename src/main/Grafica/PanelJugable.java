@@ -15,7 +15,7 @@ public class PanelJugable extends PanelVista {
   protected PanelJugable(ControladorVistas controladorVistas) {
     super(controladorVistas);
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
-    setLayout(null); // Layout absoluto para posicionamiento manual
+    setLayout(null);
 
     agregarImagenFondo("src/main/resources/Assets/Sprites/fondo_niveles.png");
     iniciarTimerActualizacion();
@@ -24,7 +24,7 @@ public class PanelJugable extends PanelVista {
   }
 
   private void iniciarTimerActualizacion() {
-    timerActualizacion = new Timer(16, e -> { // ~60 FPS
+    timerActualizacion = new Timer(16, e -> {
       if(controladorJuego != null) {
         controladorJuego.actualizar(0.016f);
       }
@@ -40,7 +40,7 @@ public class PanelJugable extends PanelVista {
 
   public ObserverGrafico agregarElemento(EntidadLogica entidadLogica) {
     ObserverGrafico observer = new ObserverGrafico(entidadLogica);
-    this.add(observer); // Agregar al panel para que sea visible
+    this.add(observer);
     observer.repaint();
     repaint();
     //entidadLogica.agregarObserver(observer);
