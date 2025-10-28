@@ -117,7 +117,7 @@ public abstract class Enemigo extends EntidadJuego {
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
-         observadoresGrafico.add(o);;
+         observadoresGrafico.add(o);
     }
 
     @Override

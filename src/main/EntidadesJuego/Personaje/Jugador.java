@@ -1,6 +1,7 @@
 package EntidadesJuego.Personaje;
 
 import CapaLogica.Direccion;
+import CapaLogica.Estados.EstadoEntidad;
 import CapaLogica.SoundManager;
 import CapaLogica.Strategies.*;
 import EntidadesJuego.Estructura.Pared;
@@ -12,28 +13,14 @@ import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Interfaces.EntidadJugador;
 import Juego.EntidadJuego;
-import Juego.EstadoJuego;
-import CapaLogica.Estados.EstadoEntidad;
 import Observers.*;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje implements EntidadJugador  {
 //ATRIBUTOS
-    protected float posX;
-    protected float posY;
-    protected List<Sprite> sprites;
-    protected Sprite spriteActual;
-    protected Rectangle hitbox; 
-    protected int vidas;
-    protected int alto;
-    protected int ancho;
-    protected List<ObserverGrafico> observadoresGrafico; 
-    protected boolean activo;
-    protected FabricaSprites fabricasprites;
     protected int fuerza;
     protected int puntaje;
     protected Direccion direccionActual;
@@ -45,8 +32,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
     protected List<ObserverMuerte> observadoresMuerte;
-    protected boolean enSuelo;
-
+    
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
@@ -76,20 +62,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
         observadoresGrafico=new ArrayList<>();
     }
 
-    public void setSpriteActual(Sprite sprite) {
-        spriteActual = sprite;
-
-    if (sprite != null && sprite.getIcon() != null) {
-        this.ancho = sprite.getIcon().getIconWidth();
-        this.alto = sprite.getIcon().getIconHeight();
-        this.hitbox.setSize(ancho, alto);
-    }
-        notificarObserverGrafico();
-    }
-
-    public Sprite getSpriteActual() {
-        return spriteActual;
-    }
 
     public void spriteAutomatico(EstadoEntidad estado) {
         estadoActual = estado;
@@ -118,9 +90,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
         enSuelo = !enSuelo; 
     }
 
-    public boolean isEnSuelo() {
-        return enSuelo;
-    }
 
     public int getFuerza() {
         return fuerza;
@@ -130,34 +99,8 @@ public class Jugador extends Personaje implements EntidadJugador  {
         this.fuerza = fuerza;
     }
 
-    public int getPuntaje() {
-        return puntaje;
-    }
-
     public void setPuntaje(int puntaje) {
         this.puntaje = puntaje;
-    }
-
-    public float getPosX() {
-        return posX;
-    }
-
-    public void setPosX(float newPos) {
-        posX = newPos;
-        notificarObserverGrafico();
-    }
-
-    public float getPosY() {
-        return posY;
-    }
-
-    public void setPosY(float newPos) {
-        posY = newPos;
-        notificarObserverGrafico();
-    }
-
-    public Rectangle getHitbox() {
-      return super.getHitbox();
     }
 
     public static void resetInstancia() {
@@ -406,6 +349,11 @@ public class Jugador extends Personaje implements EntidadJugador  {
     public void actualizar() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    }
+
+    @Override
+    public int getPuntaje() {
+       return puntaje;
     }
 
     

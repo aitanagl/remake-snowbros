@@ -3,10 +3,8 @@ package EntidadesJuego.Personaje.Enemigo;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import Observers.ObserverGrafico;
 
 public class DemonioRojo extends Enemigo {
-    protected Sprite spriteActual;
 
     public DemonioRojo(float[] posiciones) {
         super(posiciones);
