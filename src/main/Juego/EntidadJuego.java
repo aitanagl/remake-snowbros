@@ -150,32 +150,15 @@ public abstract class EntidadJuego implements EntidadLogica {
     
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
+        o.actualizar(this);
         }
     }
 
-    public void checkColision() {
-        actualizarHitbox();
-        List<EntidadJuego> entidadesCercanas = mapeoPosiciones.obtenerEntidadesEnArea(posX, posY+1, spriteActual.getWidth(), spriteActual.getHeight()+1);
-        
-        if(!entidadesCercanas.isEmpty()) {
-            for(EntidadJuego ent : entidadesCercanas) {
-                if(ent!=this) {
-                    if(hitbox.intersects(ent.getHitbox())) {
-                        System.out.println("colisione!");
-                        ent.colisionarCon(this);
-                    }
-                }
-            }
-        }
-        else {
-            noHayColisiones();
-        }
-    }
+    
 
     public abstract void noHayColisiones();
 
-    public void colisionarCon(EntidadJuego e) {} // general, por defecto no hace nada
+    public void colisionarCon(EntidadLogica e) {} // general, por defecto no hace nada
     public abstract void colisionarCon(Jugador j);
     public abstract void colisionarCon(Plataforma p);
     public abstract void colisionarCon(Pared p);

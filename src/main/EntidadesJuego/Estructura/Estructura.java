@@ -41,22 +41,6 @@ public abstract class Estructura extends EntidadJuego {
     }  
 
 
-    /*public void notificarObservers(){
-        for(Observer obser: observadoresGrafico)
-            obser.actualizar();
-    }
-    @Override
-    public void agregarObserver(Observer o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
-
-    @Override
-    public void eliminarObserver(Observer o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'eliminarObserver'");
-    } */
-
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
          observadoresGrafico.add(o);
@@ -70,7 +54,7 @@ public abstract class Estructura extends EntidadJuego {
     @Override
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
+        o.actualizar(this);
         }
     }
 
@@ -99,7 +83,7 @@ public abstract class Estructura extends EntidadJuego {
         this.soportaEntidades = soportaEntidades;
     }
 
-    public void colisionarCon(EntidadJuego e){
+    public void colisionarCon(EntidadLogica e){
     }
     
     public void colisionarCon(Enemigo enemigo){

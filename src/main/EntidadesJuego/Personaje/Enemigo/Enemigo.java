@@ -123,11 +123,11 @@ public abstract class Enemigo extends EntidadJuego {
     @Override
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
+        o.actualizar(this);
         }
     }
     
-    public void colisionarCon(EntidadJuego e){
+    public void colisionarCon(EntidadLogica e){
     }
     public void colisionarCon(Enemigo otroEnemigo){
         //si enemigo es bola->falta modelar estado bola, umbral 

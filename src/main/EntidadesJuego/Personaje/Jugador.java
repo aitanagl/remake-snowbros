@@ -185,14 +185,12 @@ public class Jugador extends Personaje implements EntidadJugador  {
         direccionActual = direccion;
         spriteAutomatico(EstadoEntidad.CAMINANDO);
         actualizarHitbox();
-        checkColision();
         if(!isChocandoPared()) {estrategiaCaminar.ejecutar(this, direccionActual);}
     }
 
     public void saltar() {
         spriteAutomatico(EstadoEntidad.SALTANDO);
         actualizarHitbox();
-        checkColision();
         estrategiaSaltar.ejecutar(this);
     }
 
@@ -304,7 +302,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
     @Override
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
+        o.actualizar(this);
         }
     }
 

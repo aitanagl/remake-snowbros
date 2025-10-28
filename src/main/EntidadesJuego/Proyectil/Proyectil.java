@@ -33,18 +33,12 @@ public abstract class Proyectil extends EntidadJuego {
         observadoresGrafico.remove(o);
     }
 
-    @Override
-    public void notificarObserverGrafico() {
-        for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
-        }
-    }
 
     public void actualizar() {
         //TODO
     }
 
-    public void colisionarCon(EntidadJuego e){
+    public void colisionarCon(EntidadLogica e){
     }
     public void colisionarCon(Enemigo enemigo){
         enemigo.aceptarImpacto(this);

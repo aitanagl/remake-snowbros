@@ -1,31 +1,22 @@
 package Observers;
 
-import CapaLogica.AdaptadorPosicionPixel;
-import Fabricas.FabricaSprites;
 import Interfaces.EntidadLogica;
-import javax.swing.ImageIcon;
+import Juego.EntidadJuego;
+
 import javax.swing.JLabel;
 
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
-	protected EntidadLogica entidadObservada;
-	protected AdaptadorPosicionPixel adaptador;
-	protected FabricaSprites fabricasprites;
 	
-	public ObserverGrafico(EntidadLogica entidadObservada) {
+	public ObserverGrafico() {
 		super();
-		this.entidadObservada = entidadObservada;
-		fabricasprites = FabricaSprites.getfabricasprites();
-		adaptador=new AdaptadorPosicionPixel();
 		actualizar();
 	}
+
+	public void actualizar() {}
 	
-	public void actualizar() {
-		if(entidadObservada!=null) {
-			actualizarImagen();
-			actualizarPosicionTamano();
-		}
+	public void actualizar(EntidadLogica ent) {
 	}
 	
 	/*protected void actualizarImagen() {
@@ -52,44 +43,5 @@ public class ObserverGrafico extends JLabel implements Observer{
 			}
 			
 	}*/
-
-	protected void actualizarImagen() {
-		if(entidadObservada != null) {
-			// ruta relativa al classpath
-			//String ruta = FabricaSprites.getfabricasprites().crearPathIcon(entidadObservada.getClass().getSimpleName());
-			String ruta = entidadObservada.getSpriteActual().getRuta();
-
-			// carga desde classpath
-			java.net.URL url = getClass().getClassLoader().getResource(ruta);
-
-			if(url != null) {
-				setIcon(new ImageIcon(url));
-				// Opcional: ajustar tamaño del JLabel al icono
-				ImageIcon icon = (ImageIcon) getIcon();
-				setBounds((int)(entidadObservada.getPosX()),
-						(int)(entidadObservada.getPosY()),
-						icon.getIconWidth(), icon.getIconHeight());
-			} else {
-				System.err.println("No se encontró la imagen: " + ruta);
-			}
-		}
-	}
-
-	
-	protected void actualizarPosicionTamano() {
-    float x = entidadObservada.getPosX();
-    float y = entidadObservada.getPosY();
-
-    ImageIcon icon = (ImageIcon) getIcon();
-    if (icon == null) {
-        System.err.println("Icono no cargado para " + entidadObservada.getClass().getSimpleName());
-        return;
-    }
-
-    int ancho = icon.getIconWidth();
-    int alto = icon.getIconHeight();
-
-    setBounds((int)x, (int)y, ancho, alto);
-}
 
 }
