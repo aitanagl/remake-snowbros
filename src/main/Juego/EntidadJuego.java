@@ -8,6 +8,9 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 
+import CapaLogica.Direccion;
+import CapaLogica.Estados.EstadoEntidad;
+
 public abstract class EntidadJuego implements EntidadLogica {
     protected float posX;
     protected float posY;
@@ -19,6 +22,8 @@ public abstract class EntidadJuego implements EntidadLogica {
     protected List<ObserverGrafico> observadoresGrafico; 
     protected boolean activo;
     protected FabricaSprites fabricasprites;
+    protected Direccion direccionActual;
+    protected EstadoEntidad estadoActual;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
@@ -26,6 +31,8 @@ public abstract class EntidadJuego implements EntidadLogica {
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         fabricasprites = FabricaSprites.getfabricasprites();
+        this.direccionActual = Direccion.DERECHA;
+        this.estadoActual = EstadoEntidad.QUIETO;
         
         System.out.println("EntidadJuego creada con pos (" + posX + "," + posY + "), ancho=" + ancho + ", alto=" + alto);
 
@@ -60,11 +67,19 @@ public abstract class EntidadJuego implements EntidadLogica {
     public void setSpriteActual(Sprite sprite) {
          this.spriteActual = sprite;
 
-    if (sprite != null && sprite.getIcon() != null) {
-        this.ancho = sprite.getWidth();
-        this.alto = sprite.getHeight();
-        this.hitbox.setSize(ancho, alto);
+        if (sprite != null && sprite.getIcon() != null) {
+            this.ancho = sprite.getWidth();
+            this.alto = sprite.getHeight();
+            this.hitbox.setSize(ancho, alto);
+        }
+
+        notificarObserverGrafico();
     }
+
+    public void spriteAutomatico(EstadoEntidad estado) {
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, estadoActual);
+        setSpriteActual(nuevosprite);
     }
 
     public Rectangle getHitbox() {
@@ -101,6 +116,22 @@ public abstract class EntidadJuego implements EntidadLogica {
     /*public abstract void notificarObservers();
     public abstract void agregarObserver(Observer obs);
     */
+    
+    public void agregarObserverGrafico(ObserverGrafico o) {
+        observadoresGrafico.add(o);
+    }
+
+    
+    public void eliminarObserverGrafico(ObserverGrafico o) {
+        observadoresGrafico.remove(o);
+    }
+
+    
+    public void notificarObserverGrafico() {
+        for (ObserverGrafico o : observadoresGrafico) {
+        o.actualizar();
+        }
+    }
     
     public abstract void colisionarCon(EntidadJuego j);
 

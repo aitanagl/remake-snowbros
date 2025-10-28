@@ -1,7 +1,6 @@
 package CapaLogica.Commands;
 
 import EntidadesJuego.Personaje.Jugador;
-import CapaLogica.SoundManager;
 
 public class CommandEmote implements Command {
 
