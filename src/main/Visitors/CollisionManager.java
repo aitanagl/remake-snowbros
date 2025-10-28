@@ -23,7 +23,7 @@ public class CollisionManager {
         grid.agregarEntidad(e);
     }
 
-    public void verificarColisiones(EntidadJuego e) {
+    public void verificarColisiones(EntidadLogica e) {
         List<EntidadJuego> posibles = grid.obtenerEntidadesEnArea(
             e.getPosX(), e.getPosY(), e.getAncho(), e.getAlto()
         );
@@ -36,7 +36,7 @@ public class CollisionManager {
         }
     }
 
-    public void checkColision(EntidadJuego e) {
+    public void checkColision(EntidadLogica e) {
         e.actualizarHitbox();
         List<EntidadJuego> entidadesCercanas = grid.obtenerEntidadesEnArea(e.getPosX(), e.getPosY(), e.getSpriteActual().getWidth(), e.getSpriteActual().getHeight());
         

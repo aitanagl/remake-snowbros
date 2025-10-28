@@ -35,7 +35,7 @@ public class BolaDeNieve extends Proyectil {
     }
 
     @Override
-    public void colisionarCon(EntidadJuego j) {
+    public void colisionarCon(EntidadLogica j) {
       j.colisionarCon(this);
     }
     public void colisionarCon(Pared p){

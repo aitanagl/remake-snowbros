@@ -70,7 +70,7 @@ public class TrollAmarillo extends Enemigo {
     public void convertirEnBola() {}
 
     @Override
-    public void colisionarCon(EntidadJuego j) {
+    public void colisionarCon(EntidadLogica j) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }

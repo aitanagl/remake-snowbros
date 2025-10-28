@@ -86,8 +86,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     panelJugable.registrarControladorJuego(controladorJuego);
   }
  
-  public ObserverGrafico registrarEntidad(EntidadJuego entidadLogica){
-    ObserverGrafico obs= panelJugable.agregarElemento(entidadLogica);
+  public ObserverGrafico registrarEntidad(EntidadJuego entidadJuego){
+    ObserverGrafico obs= panelJugable.agregarElemento(entidadJuego);
     obs.actualizar();
     pantalla.revalidate();
     pantalla.repaint();

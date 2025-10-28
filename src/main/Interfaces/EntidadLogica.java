@@ -24,4 +24,7 @@ public interface EntidadLogica{
   public void eliminarObserverGrafico(ObserverGrafico o);
   public void notificarObserverGrafico();
   public Rectangle getHitbox();
+  public void actualizarHitbox();
+  public void colisionarCon(EntidadLogica ent);
+  public void noHayColisiones();
 }
