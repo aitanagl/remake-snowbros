@@ -128,7 +128,7 @@ public abstract class Personaje extends EntidadJuego {
 
     public abstract void aceptarImpacto(Proyectil proyectil);
 
-    public void colisionarCon(EntidadJuego e){
+    public void colisionarCon(EntidadLogica e){
     }
     
     public void colisionarCon(Enemigo enemigo){

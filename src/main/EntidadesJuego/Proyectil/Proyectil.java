@@ -38,7 +38,7 @@ public abstract class Proyectil extends EntidadJuego {
         //TODO
     }
 
-    public void colisionarCon(EntidadJuego e){
+    public void colisionarCon(EntidadLogica e){
     }
     public void colisionarCon(Enemigo enemigo){
         enemigo.aceptarImpacto(this);

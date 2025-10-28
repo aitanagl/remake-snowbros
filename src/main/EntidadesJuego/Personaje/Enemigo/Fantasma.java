@@ -59,7 +59,7 @@ public class Fantasma extends Enemigo {
     public void convertirEnBola() {}
 
     @Override
-    public void colisionarCon(EntidadJuego j) {
+    public void colisionarCon(EntidadLogica j) {
         j.colisionarCon(this);
     }
     

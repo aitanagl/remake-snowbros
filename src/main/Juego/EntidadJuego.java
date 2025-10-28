@@ -158,7 +158,7 @@ public abstract class EntidadJuego implements EntidadLogica {
 
     public abstract void noHayColisiones();
 
-    public void colisionarCon(EntidadJuego e) {} // general, por defecto no hace nada
+    public void colisionarCon(EntidadLogica e) {} // general, por defecto no hace nada
     public abstract void colisionarCon(Jugador j);
     public abstract void colisionarCon(Plataforma p);
     public abstract void colisionarCon(Pared p);
