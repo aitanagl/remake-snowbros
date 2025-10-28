@@ -10,9 +10,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
-import Fabricas.Sprite;
 import Interfaces.EntidadJugador;
-import Juego.EntidadJuego;
 import Observers.*;
 import java.awt.Rectangle;
 import java.util.ArrayList;
@@ -314,11 +312,6 @@ public class Jugador extends Personaje implements EntidadJugador  {
         //quiza para eso, cada pocion deberia mandar por parametro su tiempoEfecto
     }
     
-    @Override
-    public void colisionarCon(EntidadJuego e) {
-        e.colisionarCon(this);
-    }
-    
     public void colisionarCon(Enemigo e) {
         perderUnaVida();
     }
@@ -349,6 +342,7 @@ public class Jugador extends Personaje implements EntidadJugador  {
        return puntaje;
     }
 
+  
     
 
     

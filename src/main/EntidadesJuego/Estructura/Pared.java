@@ -1,10 +1,6 @@
 package EntidadesJuego.Estructura;
 
-import Fabricas.Sprite;
-import Juego.EntidadJuego;
-
 public class Pared extends Estructura{
-    protected Sprite spriteActual;
 
     public Pared(float[] posiciones){
         super(posiciones);
@@ -15,11 +11,7 @@ public class Pared extends Estructura{
         destructible=false;
     }
     
-    @Override
-    public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
-        return spriteActual;
-    }
+   
 
 //Metodos
     @Override
@@ -27,8 +19,9 @@ public class Pared extends Estructura{
     }
 
 
-    @Override
-    public void colisionarCon(EntidadJuego j) {
-        j.colisionarCon(this);
-    }
+
+    
+
+
+    
 }

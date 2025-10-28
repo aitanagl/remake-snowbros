@@ -1,10 +1,8 @@
 package EntidadesJuego.Estructura;
 
 import EntidadesJuego.Personaje.Jugador;
-import Fabricas.Sprite;
 
 public class PlataformaTrampa extends Plataforma {
-    protected Sprite spriteActual;
 
     public PlataformaTrampa(float[] posiciones) {
         super(posiciones);
@@ -12,11 +10,6 @@ public class PlataformaTrampa extends Plataforma {
          
     }
 
-    @Override
-    public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
-        return spriteActual;
-    }
 
     public void aplicarEfecto(Jugador j) {
         j.setPosY(posY-j.getAlto());
