@@ -5,7 +5,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import java.awt.Rectangle;
-import Interfaces.EntidadLogica;
+ 
 
 public class Calabaza extends Enemigo {
 
@@ -41,12 +41,6 @@ public class Calabaza extends Enemigo {
         setSpriteActual(nuevosprite);
     }
 
-    @Override
-    public void actualizar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
-    }
-
     /*@Override
     public void notificarObservers() {
         // TODO Auto-generated method stub
@@ -62,7 +56,7 @@ public class Calabaza extends Enemigo {
     
 
     @Override
-    public void colisionarCon(EntidadLogica j) {
+    public void colisionarCon(EntidadJuego j) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }

@@ -4,7 +4,7 @@ import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import Interfaces.EntidadLogica;
+ 
 import java.awt.Rectangle;
 
 
@@ -49,11 +49,6 @@ public class RanaDeFuego extends Enemigo {
 
     }
 
-    @Override
-    public void actualizar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
-    }
 
    /*@Override
     public void notificarObservers() {
@@ -71,7 +66,7 @@ public class RanaDeFuego extends Enemigo {
     public void convertirEnBola() {}
 
     @Override
-    public void colisionarCon(EntidadLogica j) {
+    public void colisionarCon(EntidadJuego j) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }

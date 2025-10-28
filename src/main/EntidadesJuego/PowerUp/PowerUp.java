@@ -9,7 +9,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import Interfaces.EntidadLogica;
+ 
 import Observers.ObserverGrafico;
 
 public abstract class PowerUp extends EntidadJuego{
@@ -60,7 +60,7 @@ public abstract class PowerUp extends EntidadJuego{
     //TODO
   }
 
-  public void colisionarCon(EntidadLogica e){
+  public void colisionarCon(EntidadJuego e){
     }
     public void colisionarCon(Enemigo otroEnemigo){
         //si enemigo es bola->falta modelar estado bola, umbral 

@@ -6,7 +6,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.Sprite;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
-import Interfaces.EntidadLogica;
+ 
 
 public class BolaDeNieve extends Proyectil {
 
@@ -36,7 +36,7 @@ public class BolaDeNieve extends Proyectil {
     }
 
     @Override
-    public void colisionarCon(EntidadLogica j) {
+    public void colisionarCon(EntidadJuego j) {
       j.colisionarCon(this);
     }
     public void colisionarCon(Pared p){

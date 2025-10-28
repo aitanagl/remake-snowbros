@@ -7,7 +7,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
-import Interfaces.EntidadLogica;
+ 
 
 public abstract class Proyectil extends EntidadJuego {
     protected int danio;
@@ -39,7 +39,7 @@ public abstract class Proyectil extends EntidadJuego {
         //TODO
     }
 
-    public void colisionarCon(EntidadLogica e){
+    public void colisionarCon(EntidadJuego e){
     }
     public void colisionarCon(Enemigo enemigo){
         enemigo.aceptarImpacto(this);

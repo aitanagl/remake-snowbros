@@ -2,8 +2,9 @@ package Grafica;
 
 import Interfaces.ControladorVistas;
 import Interfaces.EntidadJugador;
-import Interfaces.EntidadLogica;
+ 
 import Juego.ControladorJuego;
+import Juego.EntidadJuego;
 import Observers.*;
 import javax.swing.Timer;
 
@@ -38,7 +39,7 @@ public class PanelJugable extends PanelVista {
     }
   }
 
-  public ObserverGrafico agregarElemento(EntidadLogica entidadLogica) {
+  public ObserverGrafico agregarElemento(EntidadJuego entidadLogica) {
     ObserverGrafico observer = new Silueta(entidadLogica);
     this.add(observer); // Agregar al panel para que sea visible
     observer.repaint();
@@ -49,7 +50,7 @@ public class PanelJugable extends PanelVista {
     return observer;
   }
 
-  public ObserverGrafico agregarJugador(EntidadJugador entidadJugador) {
+  public ObserverGrafico agregarJugador(EntidadJuego entidadJugador) {
     ObserverGrafico observer = new Silueta(entidadJugador);
     this.add(observer);
     observer.repaint();
@@ -60,7 +61,7 @@ public class PanelJugable extends PanelVista {
     return observer;
   }
 
-  public ObserverGrafico agregarSilueta(EntidadLogica silueta) {
+  public ObserverGrafico agregarSilueta(EntidadJuego silueta) {
     ObserverGrafico observer = new Silueta(silueta);
     this.add(observer);
     observer.repaint();

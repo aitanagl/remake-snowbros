@@ -20,7 +20,7 @@ import java.util.List;
 import CapaDatos.MapeoPosiciones;
 
 //CLASE INCOMPLETA! TO DO
-public class Jugador extends Personaje implements EntidadJugador  {
+public class Jugador extends Personaje {
 //ATRIBUTOS
     protected int fuerza;
     protected int puntaje;
@@ -331,13 +331,13 @@ public class Jugador extends Personaje implements EntidadJugador  {
         caer();
     }
 
-    @Override
+    
     public void actualizar() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-    @Override
+    
     public int getPuntaje() {
        return puntaje;
     }

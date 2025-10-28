@@ -1,6 +1,6 @@
 package Observers;
 
-import Interfaces.EntidadLogica;
+ 
 import Juego.EntidadJuego;
 
 import javax.swing.JLabel;
