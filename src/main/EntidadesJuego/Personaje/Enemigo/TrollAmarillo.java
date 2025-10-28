@@ -4,7 +4,7 @@ import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import Observers.ObserverGrafico;
+import java.awt.Rectangle;
 
 public class TrollAmarillo extends Enemigo {
     protected Sprite spriteActual;
@@ -12,6 +12,11 @@ public class TrollAmarillo extends Enemigo {
     public TrollAmarillo(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearTrollAmarillo();
+        ancho=spriteActual.getWidth();
+        alto=spriteActual.getHeight();
+        posX-=ancho/2;
+        posY-=alto/2;
+        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
          
 
     }

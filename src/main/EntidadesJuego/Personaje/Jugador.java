@@ -55,6 +55,10 @@ public class Jugador extends Personaje implements EntidadJugador  {
         this.estrategiaDisparar = new DispararNormalStrategy();
         this.estrategiaCaer = new CaerNormalStrategy();
         spriteActual = fabricasprites.crearJugador();
+        ancho=spriteActual.getWidth();
+        alto=spriteActual.getHeight();
+        posX-=ancho/2;
+        posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         observadoresGrafico=new ArrayList<>();
     }

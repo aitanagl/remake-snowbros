@@ -2,12 +2,18 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.Estados.EstadoEntidad;
 import Fabricas.Sprite;
+import java.awt.Rectangle;
 
 public class Moghera extends Jefe {
 
     public Moghera(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearMoghera();
+        ancho=spriteActual.getWidth();
+        alto=spriteActual.getHeight();
+        posX-=ancho/2;
+        posY-=alto/2;
+        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
          
     }
 

@@ -1,5 +1,7 @@
 package Juego;
 
+import CapaLogica.Direccion;
+import CapaLogica.Estados.EstadoEntidad;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Interfaces.EntidadLogica;
@@ -7,9 +9,6 @@ import Observers.ObserverGrafico;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-
-import CapaLogica.Direccion;
-import CapaLogica.Estados.EstadoEntidad;
 
 public abstract class EntidadJuego implements EntidadLogica {
     protected float posX;
@@ -34,10 +33,6 @@ public abstract class EntidadJuego implements EntidadLogica {
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         fabricasprites = FabricaSprites.getfabricasprites();
         
-        System.out.println("EntidadJuego creada con pos (" + posX + "," + posY + "), ancho=" + ancho + ", alto=" + alto);
-
-
-        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
     
     public float getPosX() {
