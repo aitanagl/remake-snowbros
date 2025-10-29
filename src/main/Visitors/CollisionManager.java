@@ -44,6 +44,7 @@ public class CollisionManager {
                     if(e.getHitbox().intersects(ent.getHitbox())) {
                         System.out.println("colisione!");
                         ent.colisionarCon(e);
+                        e.colisionarCon(ent);
                     }
                 }
             }
