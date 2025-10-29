@@ -33,6 +33,7 @@ public class Jugador extends Personaje {
     protected CaerStrategy estrategiaCaer;
     protected List<ObserverMuerte> observadoresMuerte;
     protected List<ObserverEstadoJugador> observadoresEstado;
+    private boolean invulnerable = false;
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
@@ -258,15 +259,33 @@ public class Jugador extends Personaje {
     }
 
    public void perderUnaVida() {
-    if (vidas <= 0) 
-        return; 
-    vidas--;
-    if(observadoresEstado != null) {
-        notificarCambioVidas();
+        if (invulnerable) {
+            System.out.println("DEBUG: Jugador invulnerable, no pierde vida");
+        return;
+        }
+
+        System.out.println("DEBUG: ===== PERDIENDO VIDA =====");
+        System.out.println("DEBUG: Vidas ANTES: " + vidas);
+
+        if (vidas > 0) {
+            vidas--;
+            notificarCambioVidas();
+
+        // Activar invulnerabilidad temporal
+            invulnerable = true;
+            new javax.swing.Timer(1000, e -> {
+                invulnerable = false;
+                System.out.println("DEBUG: Jugador vuelve a ser vulnerable");
+                ((javax.swing.Timer) e.getSource()).stop();
+            }).start();
+        }
+
+        if (vidas == 0) {
+            morir();
+        }
+
+        System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
     }
-    if(vidas == 0) 
-        morir();
-}
     public void ganarUnaVida() {
         notificarCambioVidas();  //hasta ahora solo Fruta invoca esto
         vidas++;
