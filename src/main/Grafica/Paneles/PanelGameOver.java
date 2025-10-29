@@ -1,8 +1,10 @@
-package Grafica;
+package Grafica.Paneles;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
+
+import Grafica.ConstantesVistas;
 
 import java.awt.Color;
 import java.awt.event.ActionEvent;

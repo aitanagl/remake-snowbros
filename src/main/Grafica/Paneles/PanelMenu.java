@@ -1,4 +1,4 @@
-package Grafica;
+package Grafica.Paneles;
 
 import java.awt.Color;
 import java.awt.event.ActionEvent;
@@ -9,7 +9,7 @@ import javax.sound.sampled.LineEvent;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import CapaLogica.SoundManager;
-
+import Grafica.ConstantesVistas;
 import Interfaces.ControladorVistas;
 
 public class PanelMenu extends PanelVista {

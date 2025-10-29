@@ -1,4 +1,4 @@
-package Grafica;
+package Grafica.Paneles;
 
 import java.awt.Color;
 import java.awt.event.ActionEvent;
@@ -8,6 +8,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import Grafica.ConstantesVistas;
 import Interfaces.ControladorVistas;
 
 public class PanelRanking  extends PanelVista{

@@ -1,4 +1,4 @@
-package Grafica;
+package Grafica.Paneles;
 
 import Interfaces.ControladorVistas;
 import Interfaces.EntidadJugador;
@@ -10,6 +10,9 @@ import Observers.*;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.Timer;
+
+import Grafica.ConstantesVistas;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -24,7 +27,7 @@ public class PanelJugable extends PanelVista {
 
 
 
-  protected PanelJugable(ControladorVistas controladorVistas) {
+  public PanelJugable(ControladorVistas controladorVistas) {
     super(controladorVistas);
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null);

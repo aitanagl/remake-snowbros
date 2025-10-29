@@ -1,4 +1,4 @@
-package Grafica;
+package Grafica.Paneles;
 
 import java.awt.Image;
 
@@ -7,6 +7,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import Grafica.ConstantesVistas;
 import Interfaces.ControladorVistas;
 
 public abstract class PanelVista extends JPanel {

@@ -2,6 +2,9 @@ package Grafica;
 
 import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
+import Grafica.Paneles.PanelJugable;
+import Grafica.Paneles.PanelMenu;
+import Grafica.Paneles.PanelRanking;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
 import Interfaces.EntidadJugador;
@@ -9,6 +12,7 @@ import Interfaces.EntidadJugador;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Juego;
+import Juego.Ranking.Ranking;
 import Observers.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -22,9 +26,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected PanelMenu panelMenu;
   protected JFrame pantalla;
   protected ControladorJuego controladorJuego;
+  protected Ranking ranking;
   
-  
-
   public GUI(){
   
     controladorJuego = new Juego(this);
