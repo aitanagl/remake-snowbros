@@ -261,7 +261,7 @@ public class Jugador extends Personaje {
         if (vidas <= 0) 
             return; 
         vidas--;
-        this.estadoActual = EstadoEntidad.RESPAWN;
+        this.estadoActual = EstadoEntidad.MURIENDO;
         spriteActual = fabricasprites.roperoJugador(direccionActual, estadoActual);
         if(observadoresEstado != null) {
             notificarCambioVidas();
