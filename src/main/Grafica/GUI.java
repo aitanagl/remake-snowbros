@@ -12,6 +12,7 @@ import Interfaces.EntidadJugador;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Juego;
+import Juego.Nivel.Nivel;
 import Juego.Ranking.Ranking;
 import Observers.*;
 import java.awt.event.KeyEvent;
@@ -118,12 +119,23 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     mostrarPantallaMenu();
   }
 
+  public void registrarHUDJugador(Jugador jugador) {
+    panelJugable.registrarJugador(jugador); // acá sí se agrega el HUD al jugador
+  }
+
+@Override
+  public void registrarHUDNivel(Nivel nivel) {
+    panelJugable.registrarNivel(nivel);
+  }
+
+
   @Override
   public void accionarInicioJuego() {
     //SoundManager.playSound("juego", "02 Yukidama-Ondo (Stage 1, 3).wav");
     SoundManager.playSound("juego", "El-Reja_-Tussiwarriors-Verano-Maldito-_Video-Oficial_.wav");
     if(controladorJuego != null) {
       mostrarPantallaJugable();
+      registrarHUDJugador(Jugador.getInstance());
       controladorJuego.iniciarPartida();
     }
   }

@@ -1,6 +1,7 @@
 package Grafica.Paneles;
 
 import Interfaces.ControladorVistas;
+import Interfaces.ControladorGrafica;
 import Interfaces.EntidadJugador;
  
 import Juego.ControladorJuego;
