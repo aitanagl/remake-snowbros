@@ -2,8 +2,6 @@ package Juego.Nivel;
 
 import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
- 
-import Observers.ObserverGrafico;
 import Observers.ObserverMovimiento;
 import Visitors.CollisionManager;
 import java.util.List;
@@ -38,6 +36,7 @@ public class Nivel extends ObserverMovimiento {
 
     @Override
     public void actualizar(EntidadJuego ent) {
+        mapeoEntidades.actualizarEntidad(ent);
         collisionManager.checkColision(ent);
     }
 

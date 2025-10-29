@@ -46,10 +46,9 @@ public class MapeoPosiciones {
 
     public void agregarEntidad(EntidadJuego e){
         long key=hash(e.getPosX(),e.getPosY());
-        if(!entidades.containsKey(key)){
-            entidades.put(key,new ArrayList<>());
-        }
-        entidades.get(key).add(e);
+        entidades.computeIfAbsent(key, k -> new ArrayList<>());
+        List<EntidadJuego> lista = entidades.get(key);
+        if (!lista.contains(e)) lista.add(e);
     }
 
     /* public void eliminarEntidad(EntidadJuego e) {
@@ -72,9 +71,14 @@ public class MapeoPosiciones {
         }
     } */
     public void eliminarEntidad(EntidadJuego e){
-        long key= hash(e.getPosX(),e.getPosY());
-        entidades.get(key).remove(e);
+        long key = hash(e.getPosX(), e.getPosY());
+        List<EntidadJuego> lista = entidades.get(key);
+        if (lista != null) {
+            lista.remove(e);
+            if (lista.isEmpty()) entidades.remove(key);
+        }
     }
+
 
     public List<EntidadJuego> obtenerEntidadesEn(float x, float y){
         return entidades.get(hash(x,y));
@@ -109,8 +113,9 @@ public class MapeoPosiciones {
 
         return new ArrayList<>(resultado);
     }
-    public void actualizarEntidad(){
-        //  TO-DO   
+    public void actualizarEntidad(EntidadJuego e){
+        eliminarEntidad(e);
+        agregarEntidad(e);
     }
     public void clear(){
         entidades.clear();
@@ -134,20 +139,21 @@ public class MapeoPosiciones {
 
       // buscamos solo entidades cercanas
         List<EntidadJuego> posibles = obtenerEntidadesEnArea(
-            nuevaX,
-            nuevaY,
-            entidad.getAncho(),
-            entidad.getAlto()
+            nuevaX - 2, nuevaY - 2,
+            entidad.getAncho() + 4, entidad.getAlto() + 4
         );
 
         for (EntidadJuego e : posibles) {
-            if (e != entidad && nuevoRect.intersects(e.getBounds())) {
-                entidad.colisionarCon(e);
-                e.colisionarCon(entidad);
-                return true;
+            if (e == entidad) continue; // evita autocolisión
+            if (nuevoRect.intersects(e.getBounds())) {
+            entidad.colisionarCon(e);
+            e.colisionarCon(entidad);
+            return true;
             }
         }
         return false;
     }
 
 }
+
+

@@ -1,4 +1,5 @@
 package Juego;
+import CapaDatos.MapeoPosiciones;
 import CapaLogica.AdaptadorPosicionPixel;
 import CapaLogica.Commands.*;
 import CapaLogica.Direccion;
@@ -13,8 +14,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import CapaDatos.MapeoPosiciones;
 
 public class Juego implements ControladorJuego {
     protected ModoDeJuego modoJuego;
