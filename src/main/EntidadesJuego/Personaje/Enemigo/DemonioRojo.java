@@ -1,7 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.Estados.EstadoEntidad;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import java.awt.Rectangle;
