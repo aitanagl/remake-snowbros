@@ -1,6 +1,7 @@
 package Visitors;
 
 import CapaDatos.MapeoPosiciones;
+import CapaLogica.Estados.EstadoEntidad;
 import Juego.EntidadJuego;
 import java.util.List;
  
@@ -67,7 +68,7 @@ public class CollisionManager {
             }
         }
         
-        if(!colisioneConAlgo) {
+        if(!colisioneConAlgo && mientidad.getEstadoEntidadActual() == EstadoEntidad.CAYENDO) {
             mientidad.noHayColisiones();
         }
         

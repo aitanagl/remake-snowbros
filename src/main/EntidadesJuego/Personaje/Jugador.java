@@ -26,7 +26,7 @@ public class Jugador extends Personaje {
     protected EstadoEntidad estadoActual;
     protected boolean puedeMoverse;
     protected boolean chocarPared;
-    protected boolean invulnerable = false;
+    protected boolean invulnerable;
     
     protected static Jugador instancia;
     protected CaminarStrategy estrategiaCaminar;
@@ -48,6 +48,7 @@ public class Jugador extends Personaje {
         puedeMoverse = true;
         enSuelo = true;
         chocarPared = false;
+        invulnerable = false;
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
         this.fuerza = 10;
@@ -225,7 +226,13 @@ public class Jugador extends Personaje {
     }
 
     public void caer() {
-            estrategiaCaer.ejecutar(this);
+            //estrategiaCaer.ejecutar(this);
+            while(!isEnSuelo()) {
+                notificarObserverMovimiento();
+                System.out.println("quiero caer");
+                //float posYactual = getPosY();
+                setPosX(getPosY() + 2);
+            }
        }
 
     public void disparar() {
@@ -281,17 +288,18 @@ public class Jugador extends Personaje {
             invulnerable = true;
             new javax.swing.Timer(1000, e -> {
                 invulnerable = false;
-                System.out.println("DEBUG: Jugador vuelve a ser vulnerable");
-                ((javax.swing.Timer) e.getSource()).stop();
-            }).start();
-
-        //new javax.swing.Timer(1000, e -> {
-                    if (vidas == 0) {
+                if (vidas == 0) {
                         morir();
                     }
                     else {
                         respawnear();
                     }
+                System.out.println("DEBUG: Jugador vuelve a ser vulnerable");
+                ((javax.swing.Timer) e.getSource()).stop();
+            }).start();
+
+        //new javax.swing.Timer(1000, e -> {
+                    
                     //((javax.swing.Timer)e.getSource()).stop();
                     //}).start();
         }

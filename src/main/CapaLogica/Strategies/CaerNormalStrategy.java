@@ -14,5 +14,5 @@ public class CaerNormalStrategy implements CaerStrategy {
             jugador.setPosX(posYactual + 1);
             jugador.notificarObserverMovimiento();
         }
-        }
+    }
 }
