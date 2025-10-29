@@ -9,6 +9,10 @@ public class CaerNormalStrategy implements CaerStrategy {
     }
 
     public void ejecutar(Jugador jugador) {
-        //TODO
+        while(!jugador.isEnSuelo()) {
+            float posYactual = jugador.getPosY();
+            jugador.setPosX(posYactual + 1);
+            jugador.notificarObserverMovimiento();
+        }
         }
 }

@@ -216,12 +216,8 @@ public class Jugador extends Personaje {
     }
 
     public void caer() {
-       if(!enSuelo){ //cuando colisionmanager tenga thread, usar while para caer constantemente hasya colisionar
             estrategiaCaer.ejecutar(this);
-            notificarObserverGrafico();
        }
-        
-    }
 
     public void disparar() {
         estrategiaDisparar.ejecutar(this);
@@ -356,9 +352,9 @@ public class Jugador extends Personaje {
     }
 
     public void noHayColisiones() {
-        enSuelo = false;
         chocarPared = false;
         System.out.println("estoy cayendoo");
+        caer();
     }
 
     

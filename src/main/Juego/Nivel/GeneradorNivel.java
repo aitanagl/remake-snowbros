@@ -47,7 +47,7 @@ public abstract class GeneradorNivel{
             break;
 
         case 3: // Pared
-            entidad = fabricaentidades.crearPlataforma(x,y);
+            entidad = fabricaentidades.crearPared(x,y);
             entidad.spriteAutomatico(EstadoEntidad.PARED);
             break;
 
