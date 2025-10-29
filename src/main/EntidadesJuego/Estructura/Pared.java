@@ -1,5 +1,7 @@
 package EntidadesJuego.Estructura;
 
+import Juego.EntidadJuego;
+
 public class Pared extends Estructura{
 
     public Pared(float[] posiciones){
@@ -10,4 +12,8 @@ public class Pared extends Estructura{
         solido=true;
         destructible=false;
     }    
+
+    public void colisionarCon(EntidadJuego e) {
+        e.colisionarCon(this);
+    }
 }
