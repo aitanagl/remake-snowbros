@@ -6,12 +6,23 @@ import Interfaces.EntidadJugador;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Observers.*;
+
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.Timer;
+import javax.swing.*;
+import java.awt.*;
 
 public class PanelJugable extends PanelVista {
   
   private ControladorJuego controladorJuego;
-  private Timer timerActualizacion;
+  private Timer timerActualizacion; 
+  private JPanel panelSuperior;
+  private JLabel lblNivel;
+  private JLabel lblPuntaje;
+  private JLabel lblVidas;
+
+
 
   protected PanelJugable(ControladorVistas controladorVistas) {
     super(controladorVistas);
@@ -19,11 +30,38 @@ public class PanelJugable extends PanelVista {
     setLayout(null);
 
     agregarImagenFondo("src/main/resources/Assets/Sprites/fondo_niveles.png");
+    inicializarPanelSuperior();
     iniciarTimerActualizacion();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
-    
+    setComponentZOrder(panelSuperior, 0);
+    panelSuperior.repaint();
   }
+    private void inicializarPanelSuperior() {
+        panelSuperior = new JPanel();
+        panelSuperior.setLayout(new FlowLayout(FlowLayout.LEFT, 30, 5)); // separación entre textos
+        panelSuperior.setBackground(Color.BLACK);
+        panelSuperior.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, 50); // altura 40 px
 
+        // Crear etiquetas
+        lblNivel = crearEtiqueta("Nivel: 1");
+        lblPuntaje = crearEtiqueta("Puntaje: 0000");
+        lblVidas = crearEtiqueta("Vidas: 3");
+
+        // Agregar al panel
+        panelSuperior.add(lblNivel);
+        panelSuperior.add(lblPuntaje);
+        panelSuperior.add(lblVidas);
+
+        // Agregar el panel superior al PanelJugable
+        this.add(panelSuperior);
+    }
+
+    private JLabel crearEtiqueta(String texto) {
+        JLabel label = new JLabel(texto);
+        label.setForeground(Color.WHITE);
+        label.setFont(new Font("Arial", Font.BOLD, 16));
+        return label;
+    }
   private void iniciarTimerActualizacion() {
     timerActualizacion = new Timer(16, e -> {
       if(controladorJuego != null) {
