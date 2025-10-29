@@ -27,7 +27,7 @@ public class ModoClasico extends ModoDeJuego{
   }
 
   @Override
-  public void iniciar() {
+  public void iniciar(Nivel nivel) {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'iniciar'");
   }

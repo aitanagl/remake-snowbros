@@ -10,11 +10,13 @@ import javax.swing.JPanel;
 
 import Grafica.ConstantesVistas;
 import Interfaces.ControladorVistas;
+import Juego.Ranking.Ranking;
 
 public class PanelRanking  extends PanelVista{
 	protected JPanel panelRanking;
 	protected JButton botonInicio;
 	protected ImageIcon botonInicioImagen;
+	protected Ranking rankingActual;
 
 	public PanelRanking(ControladorVistas controlador_vistas){
 		super(controlador_vistas);

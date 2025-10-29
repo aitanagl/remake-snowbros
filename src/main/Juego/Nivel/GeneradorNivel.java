@@ -12,11 +12,11 @@ public abstract class GeneradorNivel{
   protected FabricaEntidades fabricaEntidades; 
   
   private float[] nuevaPos(float x, float y) {
-        float[] nuevapos = new float[2];
-        nuevapos[0] = x;
-        nuevapos[1] = y;
-        return nuevapos;
-    }
+    float[] nuevapos = new float[2];
+    nuevapos[0] = x;
+    nuevapos[1] = y;
+    return nuevapos;
+  }
   public void setFabricaEntidades(FabricaEntidades e){
     fabricaEntidades=e;
   }

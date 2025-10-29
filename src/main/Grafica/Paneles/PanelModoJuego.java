@@ -4,9 +4,12 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineEvent;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
+import CapaLogica.SoundManager;
 import Grafica.ConstantesVistas;
 import Interfaces.ControladorVistas;
 
@@ -132,10 +135,18 @@ public class PanelModoJuego extends PanelVista{
     });
   }
   private void registrarOyenteBotonClasico() {
-    botonClasico.addActionListener(new ActionListener() {
-      @Override
+   botonClasico.addActionListener(new ActionListener() {
+    	@Override
       public void actionPerformed(ActionEvent e) {
-        controladorVistas.accionarInicioJuego();
+      	//Reproduce el sonido de inicio
+        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
+       	if (startClip != null) {
+        	startClip.addLineListener(event -> {
+						if (event.getType() == LineEvent.Type.STOP) {
+							controladorVistas.accionarInicioJuego();
+						}
+        	});
+      	}
       }
     });
   }

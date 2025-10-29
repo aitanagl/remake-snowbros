@@ -2,12 +2,13 @@ package Grafica;
 
 import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
+import Grafica.Paneles.PanelGameOver;
 import Grafica.Paneles.PanelJugable;
 import Grafica.Paneles.PanelMenu;
+import Grafica.Paneles.PanelModoJuego;
 import Grafica.Paneles.PanelRanking;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
-import Interfaces.EntidadJugador;
  
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
@@ -23,6 +24,8 @@ import javax.swing.JPanel;
 public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener {
   protected PanelRanking panelRanking;
   protected PanelJugable panelJugable;
+  protected PanelModoJuego panelModoJuego;
+  protected PanelGameOver panelGameOver;
   protected JPanel panelPruebas;
   protected PanelMenu panelMenu;
   protected JFrame pantalla;
@@ -36,6 +39,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     panelMenu = new PanelMenu(this);
     panelJugable = new PanelJugable(this);
     panelRanking = new PanelRanking(this);
+    panelModoJuego = new PanelModoJuego(this);
     configurarPantalla();
   }
 
@@ -74,14 +78,23 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     panelJugable.addKeyListener(this);
   }
 
+  public void mostrarPantallaModoJuego(){
+    pantalla.setContentPane(panelModoJuego);
+    pantalla.revalidate();
+    pantalla.repaint();
+  }
 
   public void mostrarPantallaRanking(){
     pantalla.setContentPane(panelRanking);
     pantalla.revalidate();
     pantalla.repaint();
   }
-   public void mostrarPantallaFinJuego() {}
 
+  public void mostrarPantallaFinJuego(){
+    pantalla.setContentPane(panelGameOver);
+    pantalla.revalidate();
+    pantalla.repaint();
+  }
 
   @Override
   public void registrarControladorJuego(ControladorJuego controladorJuego) {
@@ -145,8 +158,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
   @Override
   public void accionarPantallaModoJuego() {
-    // Implementar
-    System.out.println("Accionar pantalla modo de juego");
+    mostrarPantallaModoJuego();
   }
   @Override
   public void cambiarModoJuego(int modo) {
@@ -154,7 +166,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     System.out.println("Cambiar modo de juego: " + modo);
   }
 
-  
 
 //Implementacion de KeyListener
   @Override
