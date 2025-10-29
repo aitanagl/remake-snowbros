@@ -90,6 +90,10 @@ public abstract class EntidadJuego {
         notificarObserverGrafico();
     }
 
+    public EstadoEntidad getEstadoEntidadActual() {
+        return estadoActual;
+    }
+
     public abstract void spriteAutomatico(EstadoEntidad estado);
 
     public Rectangle getBounds() {

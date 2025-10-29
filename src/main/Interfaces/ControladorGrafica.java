@@ -13,7 +13,7 @@ public interface ControladorGrafica {
 	public void mostrarPantallaFinJuego();
  	public void mostrarPantallaJugable();
 	public ObserverGrafico registrarEntidad(EntidadJuego entidadjuego);
-	public ObserverGrafico registrarJugador(EntidadJuego entidadJugador);
+	public ObserverGrafico registrarJugador(Jugador entidadJugador);
 	public ObserverGrafico registrarSilueta(EntidadJuego silueta);
 	public void registrarHUDJugador(Jugador jugador);
 	public void registrarHUDNivel(Nivel nivel);

@@ -3,6 +3,8 @@ package EntidadesJuego.Personaje.Enemigo;
 import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Juego.EntidadJuego;
+
 import java.awt.Rectangle;
 
 public class DemonioRojo extends Enemigo {
@@ -25,6 +27,10 @@ public class DemonioRojo extends Enemigo {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);
+    }
+
+    public void colisionarCon(EntidadJuego ent) {
+        ent.colisionarCon(this);
     }
 
     public void colisionarConEnemigo(Enemigo otroEnemigo) {

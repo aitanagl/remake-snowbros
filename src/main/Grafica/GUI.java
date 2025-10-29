@@ -108,8 +108,9 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     return obs;
   }
   @Override
-  public ObserverGrafico registrarJugador(EntidadJuego entidadJugador) {
+  public ObserverGrafico registrarJugador(Jugador entidadJugador) {
     ObserverGrafico obs = panelJugable.agregarJugador(entidadJugador);
+    entidadJugador.agregarObserverMuerte(this);
     obs.actualizar();
     pantalla.revalidate();
     pantalla.repaint();
