@@ -103,6 +103,9 @@ public class FabricaSprites {
         
         roperoestructura.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.PARED), ruta + "pared.png");
         roperoestructura.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.PARED), ruta + "pared.png");
+        
+        roperoestructura.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.SUELO), ruta + "suelo_nivel.png");
+        roperoestructura.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.SUELO), ruta + "suelo_nivel.png");
     }
 
     public void inicializarRoperoBolaDeNieve() {

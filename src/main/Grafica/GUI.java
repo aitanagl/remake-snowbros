@@ -145,7 +145,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public void accionarInicioJuego() {
     //SoundManager.playSound("juego", "02 Yukidama-Ondo (Stage 1, 3).wav");
-    SoundManager.playSound("juego", "El-Reja_-Tussiwarriors-Verano-Maldito-_Video-Oficial_.wav");
+    //SoundManager.playSound("juego", "El-Reja_-Tussiwarriors-Verano-Maldito-_Video-Oficial_.wav");
     if(controladorJuego != null) {
       mostrarPantallaJugable();
       registrarHUDJugador(Jugador.getInstance());

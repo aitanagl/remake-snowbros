@@ -150,6 +150,8 @@ public abstract class Enemigo extends EntidadJuego {
         p.desaparecer();
     }
 
+    public void colisionarCon(Proyectil proyectil) {}
+
     public void noHayColisiones() {}
     
     

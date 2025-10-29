@@ -1,6 +1,8 @@
 package EntidadesJuego.Estructura;
 
 import EntidadesJuego.Personaje.Jugador;
+import Juego.EntidadJuego;
+
 import java.awt.Rectangle;
 
 public class Plataforma extends Estructura{
@@ -24,9 +26,16 @@ public class Plataforma extends Estructura{
 
     
     public void aplicarEfecto(Jugador j) {
-        j.setPosY(posY-j.getAlto()/2);
+        j.setPosY(posY-j.getAlto());
         //j.cambiarEstadoDeCaida
         soportaEntidades=true;
     }
+
+    public void colisionarCon(EntidadJuego e) {
+        e.colisionarCon(this);
+    }
     
+    public void colisionarCon(Jugador jugador) {
+        aplicarEfecto(jugador);
+    }
 }

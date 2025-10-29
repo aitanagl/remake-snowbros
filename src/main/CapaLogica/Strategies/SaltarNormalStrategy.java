@@ -39,19 +39,12 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                     jugador.setPosX(jugador.getPosX() + movimiento);
                     paso[0]--;
 
-                    jugador.actualizarHitbox();
+                    jugador.notificarObserverMovimiento();
 
                     if (jugador.isEnSuelo()) {
                         ((Timer)e.getSource()).stop();
                         jugador.spriteAutomatico(EstadoEntidad.QUIETO);
                         return; // salir inmediatamente
-                    }
-
-                    if (paso[0] <= 0) {
-                        ((Timer)e.getSource()).stop(); // terminó el salto
-                        jugador.setEnSuelo(true);
-
-                        jugador.spriteAutomatico(EstadoEntidad.QUIETO);
                     }
                 }
 

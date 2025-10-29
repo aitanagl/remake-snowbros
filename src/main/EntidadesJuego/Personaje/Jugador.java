@@ -11,6 +11,7 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
+import Juego.EntidadJuego;
 import Observers.*;
 import java.awt.Rectangle;
 import java.util.ArrayList;
@@ -82,7 +83,8 @@ public class Jugador extends Personaje {
 
 
     public void setEnSuelo(boolean valor) {
-        enSuelo = valor; 
+        enSuelo = valor;
+        System.out.println("enSuelo cambiado (" + enSuelo + ")");
     }
 
     public boolean isEnSuelo() {
@@ -204,15 +206,12 @@ public class Jugador extends Personaje {
     public void caminar(Direccion direccion) {
         direccionActual = direccion;
         spriteAutomatico(EstadoEntidad.CAMINANDO);
-        actualizarHitbox();
         notificarObserverMovimiento();
         if(!isChocandoPared()) {estrategiaCaminar.ejecutar(this, direccionActual);}
     }
 
     public void saltar() {
         spriteAutomatico(EstadoEntidad.SALTANDO);
-        actualizarHitbox();
-        notificarObserverMovimiento();
         estrategiaSaltar.ejecutar(this);
     }
 
@@ -331,6 +330,10 @@ public class Jugador extends Personaje {
         //quiza para eso, cada pocion deberia mandar por parametro su tiempoEfecto
     }
 
+    public void colisionarCon(EntidadJuego e) {
+        e.colisionarCon(this);
+    }
+
     public void colisionarCon(Jugador j) {}
     
     public void colisionarCon(Enemigo e) {
@@ -343,6 +346,7 @@ public class Jugador extends Personaje {
         setChocandoPared(true);
     }
     public void colisionarCon(Plataforma p) {
+        System.out.println("jugador: colisionarcon plataforma ejecutado");
         setEnSuelo(true);
         p.aplicarEfecto(this);
         
@@ -354,7 +358,7 @@ public class Jugador extends Personaje {
     public void noHayColisiones() {
         enSuelo = false;
         chocarPared = false;
-        caer();
+        System.out.println("estoy cayendoo");
     }
 
     

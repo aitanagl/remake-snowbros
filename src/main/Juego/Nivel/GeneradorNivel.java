@@ -94,6 +94,11 @@ public abstract class GeneradorNivel{
             entidad = fabricaentidades.crearBomba(x, y);
             break;
 
+        case 17: //suelo nivel
+            entidad = fabricaentidades.crearPlataforma(x,y);
+            entidad.spriteAutomatico(EstadoEntidad.SUELO);
+            break;
+
         default:
             System.err.println("Tipo de entidad desconocido: " + tipo);
             return null;

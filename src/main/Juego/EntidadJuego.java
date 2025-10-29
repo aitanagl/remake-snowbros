@@ -2,6 +2,13 @@ package Juego;
 
 import CapaLogica.Direccion;
 import CapaLogica.Estados.EstadoEntidad;
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.ParedDestructible;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
  
@@ -77,7 +84,7 @@ public abstract class EntidadJuego {
         if (sprite != null && sprite.getIcon() != null) {
             this.ancho = sprite.getWidth();
             this.alto = sprite.getHeight();
-            this.hitbox.setSize(ancho, alto);
+            actualizarHitbox();
         }
 
         notificarObserverGrafico();
@@ -170,8 +177,24 @@ public abstract class EntidadJuego {
 
     
 
+    
+
+    public void colisionarCon(EntidadJuego e) {
+        System.out.println("colisionarcon entidad ejecutado");
+        e.colisionarCon(this);
+    } // general, por defecto no hace nada
+
+    public abstract void colisionarCon(Enemigo enemigo);
+
+    public abstract void colisionarCon(Proyectil proyectil);
+
+    public abstract void colisionarCon(PowerUp powerup);
+
+    public abstract void colisionarCon(Plataforma plataforma);
+
+    public abstract void colisionarCon(Pared pared);
+
+    public abstract void colisionarCon(Jugador jugador);
+
     public abstract void noHayColisiones();
-
-    public void colisionarCon(EntidadJuego e) {} // general, por defecto no hace nada
-
 }

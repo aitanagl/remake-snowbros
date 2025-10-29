@@ -34,36 +34,43 @@ public class CollisionManager {
         }
     } */
 
-    public void checkColision(EntidadJuego e) {
+    public void checkColision(EntidadJuego mientidad) {
         // Ampliar un poco el área de búsqueda para asegurar detección
         float margen = 16f;
+        boolean colisioneConAlgo = false;
         
         List<EntidadJuego> entidadesCercanas = grid.obtenerEntidadesEnArea(
-            e.getPosX() - margen, 
-            e.getPosY() - margen, 
-            e.getAncho() + (margen * 2),
-            e.getAlto() + (margen * 2)
+            mientidad.getPosX() - margen, 
+            mientidad.getPosY() - margen, 
+            mientidad.getAncho() + (margen * 2),
+            mientidad.getAlto() + (margen * 2)
         );
         
         if(!entidadesCercanas.isEmpty()) {
-            System.out.println(e.getClass().getSimpleName() + " verificando " + 
+            System.out.println(mientidad.getClass().getSimpleName() + " verificando " + 
                             entidadesCercanas.size() + " entidades cercanas");
             
             for(EntidadJuego ent : entidadesCercanas) {
-                if(ent != e) {
+                if(ent != mientidad) {
                     System.out.println("  Verificando con " + ent.getClass().getSimpleName() + 
                                     " en (" + ent.getPosX() + "," + ent.getPosY() + ")");
                     
-                    if(e.getHitbox().intersects(ent.getHitbox())) {
+                    if(mientidad.getHitbox().intersects(ent.getHitbox())) {
                         System.out.println("  COLISIÓN DETECTADA con " + 
                                         ent.getClass().getSimpleName() + "!");
-                        ent.colisionarCon(e);
-                        e.colisionarCon(ent);
+                                        
+                        colisioneConAlgo = true;
+
+                        ent.colisionarCon(mientidad);
+                        mientidad.colisionarCon(ent);
                     }
                 }
             }
-        } else {
-            e.noHayColisiones();
         }
+        
+        if(!colisioneConAlgo) {
+            mientidad.noHayColisiones();
+        }
+        
     }
 }

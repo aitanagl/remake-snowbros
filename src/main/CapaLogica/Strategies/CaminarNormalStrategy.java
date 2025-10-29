@@ -25,6 +25,7 @@ public class CaminarNormalStrategy implements CaminarStrategy {
         desplazamiento = (multiplicadorDireccion * 3);
 
         jugador.setPosX(jugador.getPosX() + desplazamiento);
+        jugador.notificarObserverMovimiento();
         
     }
 
