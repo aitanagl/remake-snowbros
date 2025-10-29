@@ -259,6 +259,7 @@ public class Juego implements ControladorJuego {
             }
         
         System.out.println("Total de entidades registradas: " + total);
+        nivelActual.obtenerMapeo().imprimirEstadoGrid();
     }
 
     @Override

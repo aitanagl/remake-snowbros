@@ -62,6 +62,7 @@ public class Nivel extends ObserverMovimiento {
 
     @Override
     public void actualizar(EntidadJuego ent) {
+        ent.actualizarHitbox();
         mapeoEntidades.actualizarEntidad(ent);
         collisionManager.checkColision(ent);
     }

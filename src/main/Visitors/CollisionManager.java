@@ -35,26 +35,35 @@ public class CollisionManager {
     } */
 
     public void checkColision(EntidadJuego e) {
-       // e.actualizarHitbox();
-        List<EntidadJuego> entidadesCercanas = grid.obtenerEntidadesEnArea(e.getPosX(), e.getPosY(), e.getSpriteActual().getWidth(), e.getSpriteActual().getHeight());
+        // Ampliar un poco el área de búsqueda para asegurar detección
+        float margen = 16f;
+        
+        List<EntidadJuego> entidadesCercanas = grid.obtenerEntidadesEnArea(
+            e.getPosX() - margen, 
+            e.getPosY() - margen, 
+            e.getAncho() + (margen * 2),
+            e.getAlto() + (margen * 2)
+        );
         
         if(!entidadesCercanas.isEmpty()) {
+            System.out.println(e.getClass().getSimpleName() + " verificando " + 
+                            entidadesCercanas.size() + " entidades cercanas");
+            
             for(EntidadJuego ent : entidadesCercanas) {
-                if(ent!=e) {
+                if(ent != e) {
+                    System.out.println("  Verificando con " + ent.getClass().getSimpleName() + 
+                                    " en (" + ent.getPosX() + "," + ent.getPosY() + ")");
+                    
                     if(e.getHitbox().intersects(ent.getHitbox())) {
-                        System.out.println("colisione!");
+                        System.out.println("  COLISIÓN DETECTADA con " + 
+                                        ent.getClass().getSimpleName() + "!");
                         ent.colisionarCon(e);
                         e.colisionarCon(ent);
                     }
                 }
             }
-        }
-        else {
+        } else {
             e.noHayColisiones();
         }
-    }
-
-    private void manejarColision(EntidadJuego e, EntidadJuego otra) {
-        otra.colisionarCon(e);
     }
 }
