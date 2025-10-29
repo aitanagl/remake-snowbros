@@ -143,6 +143,7 @@ public abstract class Enemigo extends EntidadJuego {
    public void colisionarCon(Jugador j) {
         System.out.println("DEBUG: ¡Enemigo.colisionarCon(Jugador) EJECUTADO!"); // ← CAMBIAR MENSAJE
         impactarJugador(j);
+        j.respawnear();
     }
 
     public void colisionarCon(ParedDestructible p){
