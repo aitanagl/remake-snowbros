@@ -1,8 +1,10 @@
 package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import Fabricas.FabricaEntidades;
 import Juego.Nivel.GeneradorNivel;
 import Juego.Nivel.Nivel;
+import Juego.Ranking.Ranking;
 
 import java.util.List;
 import java.util.Map;
@@ -12,10 +14,11 @@ public abstract class ModoDeJuego {
   protected GeneradorNivel generadorNivel;
   protected int nivelActual;
   protected Map<Integer,String> rutaNiveles;
-  //protected Ranking rank;
+  protected Ranking ranking;
+  protected FabricaEntidades fabrica;
 
   public abstract boolean verificarFin();
-  public abstract void iniciar(/*n Nivel*/);
+  public abstract void iniciar(Nivel Nivel);
   public abstract Nivel cargarNivel(int i);
   public abstract float[] obtenerPosicionInicial();
   public abstract List<Enemigo> obtenerEnemigosNivelActual();

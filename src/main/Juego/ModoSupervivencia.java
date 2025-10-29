@@ -16,15 +16,17 @@ public class ModoSupervivencia extends ModoDeJuego{
   }
 
   @Override
-  public void iniciar() {
+  public void iniciar(Nivel nivel) {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'iniciar'");
   }
 
   @Override
   public Nivel cargarNivel(int i) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'cargarNivel'");
+     if(i!=0){
+      Nivel nivel=generadorNivel.crearNivel(i, this);
+      return nivel;
+    } else throw new IllegalArgumentException("El numero de nivel no puede ser 0");
   }
 
   @Override
