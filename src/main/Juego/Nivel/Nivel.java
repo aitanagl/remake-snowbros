@@ -2,10 +2,11 @@ package Juego.Nivel;
 
 import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
- 
 import Observers.ObserverGrafico;
 import Observers.ObserverMovimiento;
+import Observers.ObserverNivel;
 import Visitors.CollisionManager;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Nivel extends ObserverMovimiento {
@@ -14,14 +15,37 @@ public class Nivel extends ObserverMovimiento {
     protected ConfiguracionNivel config;
     protected float[] puntoInicial;
     protected int numeroNivel;
+    protected List<ObserverNivel> observadoresNivel; 
     
-    public Nivel(int ancho, int alto,int cellSize, int numero){
-        mapeoEntidades=new MapeoPosiciones(ancho, alto, cellSize);
-        numeroNivel=numero;
-        collisionManager=new CollisionManager(mapeoEntidades);
+    public Nivel(int ancho, int alto, int cellSize, int numero){
+        mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
+        numeroNivel = numero;
+        collisionManager = new CollisionManager(mapeoEntidades);
+        observadoresNivel = new ArrayList<>();
     }
+    
     public int getNumeroNivel(){
         return numeroNivel;
+    }
+    
+    public void setNumeroNivel(int numero) {
+        this.numeroNivel = numero;
+        notificarCambioNivel();
+    }
+    
+    // Métodos para manejar observers
+    public void agregarObserverNivel(ObserverNivel observer) {
+        observadoresNivel.add(observer);
+    }
+    
+    public void eliminarObserverNivel(ObserverNivel observer) {
+        observadoresNivel.remove(observer);
+    }
+    
+    private void notificarCambioNivel() {
+        for(ObserverNivel observer : observadoresNivel) {
+            observer.actualizarNumeroNivel(numeroNivel);
+        }
     }
     
     public void agregarEntidad(EntidadJuego e){
@@ -54,11 +78,10 @@ public class Nivel extends ObserverMovimiento {
     }
     
     public void setConfig(ConfiguracionNivel n){
-        config=n;
+        config = n;
     }
-    //public void generarPowerUps(){}
+    
     public MapeoPosiciones obtenerMapeo(){
         return mapeoEntidades;
     }
-
 }
