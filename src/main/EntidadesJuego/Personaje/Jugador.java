@@ -24,7 +24,9 @@ public class Jugador extends Personaje {
     protected int puntaje;
     protected Direccion direccionActual;
     protected EstadoEntidad estadoActual;
+    protected boolean puedeMoverse;
     protected boolean chocarPared;
+    protected boolean invulnerable = false;
     
     protected static Jugador instancia;
     protected CaminarStrategy estrategiaCaminar;
@@ -33,7 +35,6 @@ public class Jugador extends Personaje {
     protected CaerStrategy estrategiaCaer;
     protected List<ObserverMuerte> observadoresMuerte;
     protected List<ObserverEstadoJugador> observadoresEstado;
-    private boolean invulnerable = false;
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
@@ -44,6 +45,7 @@ public class Jugador extends Personaje {
 //METODOS
 
     private void inicializarAtributos() {
+        puedeMoverse = true;
         enSuelo = true;
         chocarPared = false;
         fabricasprites = FabricaSprites.getfabricasprites();
@@ -62,6 +64,7 @@ public class Jugador extends Personaje {
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         observadoresGrafico=new ArrayList<>();
         observadoresEstado = new ArrayList<>();
+        observadoresMuerte = new ArrayList<>();
     }
 
 
@@ -94,6 +97,10 @@ public class Jugador extends Personaje {
 
     public boolean isChocandoPared() {
         return chocarPared;
+    }
+
+    public boolean puedeMoverse() {
+        return puedeMoverse;
     }
 
     public void setChocandoPared(boolean valor) {
@@ -171,6 +178,7 @@ public class Jugador extends Personaje {
     public void eliminarObserverMuerte(ObserverMuerte obsmuerte) {
         observadoresMuerte.remove(obsmuerte);
     }
+
     public void agregarObserverEstado(ObserverEstadoJugador obs) {
         if (obs != null && !observadoresEstado.contains(obs)) {
         observadoresEstado.add(obs);
@@ -262,11 +270,10 @@ public class Jugador extends Personaje {
 
         System.out.println("DEBUG: ===== PERDIENDO VIDA =====");
         System.out.println("DEBUG: Vidas ANTES: " + vidas);
-
-        if (vidas > 0) {
+        puedeMoverse = false;
+        if(vidas>0) {
             vidas--;
-            this.estadoActual = EstadoEntidad.MURIENDO;
-            spriteActual = fabricasprites.roperoJugador(direccionActual, estadoActual);
+            spriteAutomatico(EstadoEntidad.MURIENDO);
             if(observadoresEstado != null) {
                 notificarCambioVidas();
             }
@@ -277,10 +284,16 @@ public class Jugador extends Personaje {
                 System.out.println("DEBUG: Jugador vuelve a ser vulnerable");
                 ((javax.swing.Timer) e.getSource()).stop();
             }).start();
-        }
 
-        if (vidas == 0) {
-            morir();
+        //new javax.swing.Timer(1000, e -> {
+                    if (vidas == 0) {
+                        morir();
+                    }
+                    else {
+                        respawnear();
+                    }
+                    //((javax.swing.Timer)e.getSource()).stop();
+                    //}).start();
         }
 
         System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
@@ -291,6 +304,7 @@ public class Jugador extends Personaje {
     }
 
     private void morir() {
+        System.out.println("MORI!");
         for(ObserverMuerte obsmuerte : observadoresMuerte) {
             obsmuerte.muereJugador(this);
         }
@@ -396,10 +410,16 @@ public class Jugador extends Personaje {
 
 
     public void respawnear() {
-        posX = 70; //posición de respawn predeterminada en X
-        posY = 480; //posición de respawn predeterminada en Y
-        actualizarHitbox();
-        System.out.println("DEBUG: Jugador respawneado a (" + posX + ", " + posY + ")");
+        //new javax.swing.Timer(850, e -> {
+                    //((javax.swing.Timer)e.getSource()).stop();
+                                
+                    posX = 70; //posición de respawn predeterminada en X
+                    posY = 480; //posición de respawn predeterminada en Y
+                    spriteAutomatico(EstadoEntidad.QUIETO);
+                    notificarObserverMovimiento();
+                    System.out.println("DEBUG: Jugador respawneado a (" + posX + ", " + posY + ")");
+                    puedeMoverse = true;
+                    //}).start();
     }
     
 
