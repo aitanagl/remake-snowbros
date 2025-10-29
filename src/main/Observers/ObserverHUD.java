@@ -1,7 +1,7 @@
 package Observers;
 
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class ObserverHUD extends JPanel implements ObserverEstadoJugador, ObserverNivel {
     
@@ -64,5 +64,11 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
             lblNivel.setText("Nivel: " + numeroNivel);
             repaint();
         });
+    }
+
+    @Override
+    public void actualizar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 }
