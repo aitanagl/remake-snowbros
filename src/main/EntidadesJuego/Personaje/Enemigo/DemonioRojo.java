@@ -1,10 +1,8 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.Estados.EstadoEntidad;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
-import Juego.EntidadJuego;
 import java.awt.Rectangle;
 
 public class DemonioRojo extends Enemigo {
@@ -17,12 +15,6 @@ public class DemonioRojo extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-    }
-
-    public DemonioRojo(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
-    int cantidadNieveActual, int puntosAlCongelar) { //?????
-
-        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
 
     public Sprite getSpriteActual() {

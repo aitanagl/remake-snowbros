@@ -10,10 +10,6 @@ import java.util.Map;
 import java.util.Set;
 
 import Juego.EntidadJuego;
-import java.util.Collection;
-
-
-
 
 public class MapeoPosiciones {
     protected HashMap<Long,List<EntidadJuego>> entidades;

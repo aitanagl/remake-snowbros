@@ -15,5 +15,5 @@ public class ObserverMovimiento extends JLabel implements Observer{
 
 	public void actualizar() {}
 
-    public void actualizar(EntidadJuego e) {}
+  public void actualizar(EntidadJuego e) {}
 }

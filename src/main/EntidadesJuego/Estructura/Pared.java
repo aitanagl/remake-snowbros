@@ -1,8 +1,5 @@
 package EntidadesJuego.Estructura;
 
-import CapaLogica.Estados.EstadoEntidad;
-import Fabricas.Sprite;
-
 public class Pared extends Estructura{
 
     public Pared(float[] posiciones){

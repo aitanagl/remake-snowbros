@@ -19,12 +19,6 @@ public class Fantasma extends Enemigo {
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
          
     }
-
-    public Fantasma(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
-    int cantidadNieveActual, int puntosAlCongelar) {
-
-        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
-    }
     
     @Override
     public Sprite getSpriteActual() {

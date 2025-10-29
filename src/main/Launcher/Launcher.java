@@ -5,8 +5,6 @@ import java.awt.EventQueue;
 import Interfaces.ControladorGrafica;
 import Grafica.GUI;
 import Juego.Juego;
-import Juego.ModoClasico;
-import Juego.ModoDeJuego;
 
 public class Launcher {
 	public static void main(String [] args) {

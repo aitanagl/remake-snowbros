@@ -4,7 +4,6 @@ import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.Sprite;
-import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
  
 
@@ -19,9 +18,6 @@ public class BolaDeNieve extends Proyectil {
     public void impactarEnemigo(Enemigo enemigo) {
         enemigo.aumentarNieve(danio);
     }
-    public void impactarJugador(Jugador j){
-      
-    }
 
     @Override
     public void actualizar() {
@@ -29,10 +25,10 @@ public class BolaDeNieve extends Proyectil {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-      public void spriteAutomatico(EstadoEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
-        setSpriteActual(nuevosprite);
+    public void spriteAutomatico(EstadoEntidad estado) {
+      estadoActual = estado;
+      Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
+      setSpriteActual(nuevosprite);
     }
 
     @Override
@@ -41,6 +37,10 @@ public class BolaDeNieve extends Proyectil {
     }
     public void colisionarCon(Pared p){
       desaparecer();
+    }
+
+    public int getFuerza() {
+      return danio;
     }
 
     /*@Override

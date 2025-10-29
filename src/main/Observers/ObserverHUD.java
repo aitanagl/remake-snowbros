@@ -1,6 +1,5 @@
 package Observers;
 
-import EntidadesJuego.Personaje.Jugador;
 import javax.swing.*;
 import java.awt.*;
 

@@ -5,6 +5,7 @@ import EntidadesJuego.Personaje.*;
 import EntidadesJuego.Personaje.Enemigo.*;
 import EntidadesJuego.PowerUp.*;
 import EntidadesJuego.Proyectil.*;
+import Juego.EntidadJuego;
 
 public class FabricaEntidades {
     private static FabricaEntidades fabricaentidades;
@@ -189,5 +190,11 @@ public class FabricaEntidades {
     
        // pared.agregarObserverGrafico(new Silueta(pared));
         return pared;
+    }
+
+    public EntidadJuego crearFruta(float x, float y) {
+        Fruta fruta = new Fruta(nuevaPos(x, y));
+        //fruta.agregarObserverGrafico(new Silueta(fruta));
+        return fruta;
     }
 }

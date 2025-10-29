@@ -1,8 +1,6 @@
 package Grafica.Paneles;
 
 import Interfaces.ControladorVistas;
-import Interfaces.ControladorGrafica;
-import Interfaces.EntidadJugador;
  
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
@@ -15,8 +13,6 @@ import javax.swing.Timer;
 
 import Grafica.ConstantesVistas;
 
-import javax.swing.*;
-import java.awt.*;
 public class PanelJugable extends PanelVista {
   
   private ControladorJuego controladorJuego;
