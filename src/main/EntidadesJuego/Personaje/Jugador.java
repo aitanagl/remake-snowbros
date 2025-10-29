@@ -11,13 +11,10 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
-import Interfaces.EntidadJugador;
 import Observers.*;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-
-import CapaDatos.MapeoPosiciones;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje {

@@ -2,7 +2,6 @@ package Juego.Nivel;
 
 import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
-import Observers.ObserverGrafico;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
 import Visitors.CollisionManager;

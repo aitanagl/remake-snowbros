@@ -21,6 +21,7 @@ public abstract class Personaje extends EntidadJuego {
     protected float velocidadMovimiento;
     protected Plataforma plataformaActual;
     protected float posYInicial; // Posición Y cuando comenzó el salto
+    protected float posXInicial; // Posición X cuando comenzó el salto
     protected float tiempoSalto; // Tiempo transcurrido desde el inicio del salto
 
     
@@ -62,6 +63,14 @@ public abstract class Personaje extends EntidadJuego {
 
     public void setPosYInicial(float posYInicial) {
         this.posYInicial = posYInicial;
+    }
+
+    public float getPosXInicial() {
+        return posXInicial;
+    }
+
+    public void setPosXInicial(float posXInicial) {
+        this.posXInicial = posXInicial;
     }
 
     public float getTiempoSalto() {

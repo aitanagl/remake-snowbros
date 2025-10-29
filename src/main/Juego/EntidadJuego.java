@@ -2,11 +2,6 @@ package Juego;
 
 import CapaLogica.Direccion;
 import CapaLogica.Estados.EstadoEntidad;
-import EntidadesJuego.Estructura.*;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
  
@@ -178,12 +173,5 @@ public abstract class EntidadJuego {
     public abstract void noHayColisiones();
 
     public void colisionarCon(EntidadJuego e) {} // general, por defecto no hace nada
-    public abstract void colisionarCon(Jugador j);
-    public abstract void colisionarCon(Plataforma p);
-    public abstract void colisionarCon(Pared p);
-    public abstract void colisionarCon(Enemigo e);
-    public abstract void colisionarCon(PowerUp e);
-    public abstract void colisionarCon(Proyectil e);
 
-   
 }

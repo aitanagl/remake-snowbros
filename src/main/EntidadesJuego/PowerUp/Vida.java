@@ -1,9 +1,6 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Personaje.Jugador;
-import Fabricas.Sprite;
-import Juego.EntidadJuego;
 
 public class Vida extends PowerUp {
     

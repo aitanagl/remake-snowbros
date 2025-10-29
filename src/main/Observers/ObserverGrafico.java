@@ -1,8 +1,5 @@
 package Observers;
 
- 
-import Juego.EntidadJuego;
-
 import javax.swing.JLabel;
 
 public class ObserverGrafico extends JLabel implements Observer{

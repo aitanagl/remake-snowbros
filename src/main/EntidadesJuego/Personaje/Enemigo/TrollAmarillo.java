@@ -21,12 +21,6 @@ public class TrollAmarillo extends Enemigo {
          
 
     }
-
-    public TrollAmarillo(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
-    int cantidadNieveActual, int puntosAlCongelar) {
-
-        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
-    }
     
     @Override
     public Sprite getSpriteActual() {

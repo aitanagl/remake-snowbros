@@ -1,9 +1,7 @@
 package Interfaces;
 
-import CapaDatos.MapeoPosiciones;
 import EntidadesJuego.PowerUp.PowerUp;
 import Observers.ObserverGrafico;
-import Juego.EntidadJuego;
 
 public interface EntidadJugador {
     //public void moverJugador(float dx, float dy, MapeoPosiciones mapa);

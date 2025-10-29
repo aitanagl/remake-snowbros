@@ -3,9 +3,9 @@ package EntidadesJuego.Personaje.Enemigo;
 import EntidadesJuego.Estructura.*;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
-import Observers.ObserverGrafico;
  
 
 public abstract class Enemigo extends EntidadJuego {
@@ -27,20 +27,11 @@ public abstract class Enemigo extends EntidadJuego {
         super(posiciones);
         inicializarAtributos();
     }
-    
-    protected Enemigo(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
-    int cantidadNieveActual, int puntosAlCongelar) {
-        super(posiciones);
-        this.umbralEstadoEnemigo = umbralEstadoEnemigo;
-        this.estado = estado;
-        this.puntosAlEliminar = puntosAlEliminar;
-        this.puntosAlCongelar = puntosAlCongelar;
-        
-        this.cantidadNieveActual = 0;
-    }
-
 
     private void inicializarAtributos() {
+        this.umbralEstadoEnemigo = 5;
+        this.estado = EstadoEnemigo.CAMINANDO;
+        this.cantidadNieveActual = 0;
     }
 
     public EstadoEnemigo getEstado() {
@@ -99,7 +90,9 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
     public void morir() {
-        //TODO
+        this.estado = EstadoEnemigo.RODANDO;
+        //notificarObserversMuerte();
+
         //MUERO CUANDO ME TRANSFORMO EN ENEMIGOBOLA, O CUANDO UNA
         //ENEMIGOBOLA ME GOLPEA
     }
@@ -114,12 +107,19 @@ public abstract class Enemigo extends EntidadJuego {
     public void colisionarCon(EntidadJuego e){
     }
     public void colisionarCon(Enemigo otroEnemigo){
+        if(this.estado == EstadoEnemigo.CONGELADO){
+            morir();
+        }
         //si enemigo es bola->falta modelar estado bola, umbral 
         //morir();
     }
 
-    public void colisionarCon(Proyectil proyectil){
-        proyectil.impactarEnemigo(this);
+    public void colisionarCon(BolaDeNieve b) {
+        b.impactarEnemigo(this);
+        if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
+            this.estado = EstadoEnemigo.CONGELADO;
+            convertirEnBola();
+        }
     }
 
     public void colisionarCon(PowerUp powerup){

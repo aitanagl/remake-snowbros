@@ -1,9 +1,10 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.Estados.EstadoEntidad;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
-import Juego.EntidadJuego;
 import java.awt.Rectangle;
  
 
@@ -18,12 +19,6 @@ public class Calabaza extends Enemigo {
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
          
-    }
-
-    public Calabaza(float[] posiciones, int umbralEstadoEnemigo, EstadoEnemigo estado, int puntosAlEliminar,
-    int cantidadNieveActual, int puntosAlCongelar) {
-
-        super(posiciones, umbralEstadoEnemigo, estado, puntosAlEliminar, cantidadNieveActual, puntosAlCongelar);
     }
     
     
@@ -56,14 +51,21 @@ public class Calabaza extends Enemigo {
     
 
     @Override
-    public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    public void colisionarCon(Jugador j) {
+        j.perderUnaVida();
+    }
+
+    public void colisionarCon(BolaDeNieve b) {
+        b.impactarEnemigo(this);
+        if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
+            this.estado = EstadoEnemigo.CONGELADO;
+            convertirEnBola();
+        }
     }
 
     @Override
     public void convertirEnBola() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'convertirEnBola'");
+        this.estado = EstadoEnemigo.CONGELADO;
+        // Cambiar sprite a bola de nieve
     }
 }

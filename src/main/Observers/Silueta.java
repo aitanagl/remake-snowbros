@@ -6,7 +6,6 @@ import Fabricas.FabricaSprites;
 import Juego.EntidadJuego;
 
 import javax.swing.ImageIcon;
-import javax.swing.JLabel;
 
 public class Silueta extends ObserverGrafico{
 	

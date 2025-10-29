@@ -17,12 +17,15 @@ public abstract class GeneradorNivel{
     nuevapos[1] = y;
     return nuevapos;
   }
+
   public void setFabricaEntidades(FabricaEntidades e){
     fabricaEntidades=e;
   }
+
   public FabricaEntidades getFabricaEntidades(){
     return fabricaEntidades;
   }
+
   public abstract Nivel crearNivel(int nroNivel, ModoDeJuego modo);
 
   protected EntidadJuego crearEntidad(int tipo, float x, float y) {
@@ -62,6 +65,33 @@ public abstract class GeneradorNivel{
 
         case 7: // Pocion azul
             entidad = fabricaentidades.crearPocionAzul(x,y);
+            break;
+        case 8: // Pocion roja
+            entidad = fabricaentidades.crearPocionRoja(x,y);
+            break;
+        case 9: // pocion verde
+            entidad = fabricaentidades.crearPocionVerde(x, y);
+            break;
+        case 10: // vida
+            entidad = fabricaentidades.crearVida(x, y);
+            break;
+        case 11: //fruta
+            entidad = fabricaentidades.crearFruta(x, y);
+            break;
+        case 12: //calabaza
+            entidad = fabricaentidades.crearCalabaza(x, y);
+            break;
+        case 13: //Moghera
+            entidad = fabricaentidades.crearMoghera(x, y);
+            break;
+        case 14: //Kamakichi
+            entidad = fabricaentidades.crearKamakichi(x, y);
+            break;
+        case 15: //fantasma
+            entidad = fabricaentidades.crearFantasma(x, y);
+            break;
+        case 16: //crear bomba
+            entidad = fabricaentidades.crearBomba(x, y);
             break;
 
         default:
