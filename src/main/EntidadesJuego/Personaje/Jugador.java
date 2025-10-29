@@ -34,7 +34,7 @@ public class Jugador extends Personaje {
     protected DispararStrategy estrategiaDisparar;
     protected CaerStrategy estrategiaCaer;
     protected List<ObserverMuerte> observadoresMuerte;
-    
+    protected List<ObserverEstadoJugador> observadoresEstado;
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
@@ -65,6 +65,7 @@ public class Jugador extends Personaje {
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         observadoresGrafico=new ArrayList<>();
+        observadoresEstado = new ArrayList<>();
     }
 
 
@@ -113,6 +114,7 @@ public class Jugador extends Personaje {
     public void setPuntaje(int puntaje) {
         this.puntaje = puntaje;
     }
+    
 
     public static void resetInstancia() {
         Jugador.instancia =null;
@@ -172,8 +174,25 @@ public class Jugador extends Personaje {
     public void eliminarObserverMuerte(ObserverMuerte obsmuerte) {
         observadoresMuerte.remove(obsmuerte);
     }
+    public void agregarObserverEstado(ObserverEstadoJugador obs) {
+        observadoresEstado.add(obs);
+    }
 
+    public void eliminarObserverEstado(ObserverEstadoJugador obs) {
+        observadoresEstado.remove(obs);
+    }
 
+    private void notificarCambioPuntaje() {
+        for(ObserverEstadoJugador obs : observadoresEstado) {
+            obs.actualizarPuntaje(puntaje);
+        }
+    }
+
+    private void notificarCambioVidas() {
+        for(ObserverEstadoJugador obs : observadoresEstado) {
+            obs.actualizarVidas(vidas);
+        }
+    }
 
 //Metodos
 
@@ -244,10 +263,12 @@ public class Jugador extends Personaje {
 
     public void perderUnaVida() {
         vidas--;
+        notificarCambioVidas();
         if(vidas==0) morir();
     }
 
-    public void ganarUnaVida() { //hasta ahora solo Fruta invoca esto
+    public void ganarUnaVida() {
+        notificarCambioVidas();  //hasta ahora solo Fruta invoca esto
         vidas++;
     }
 

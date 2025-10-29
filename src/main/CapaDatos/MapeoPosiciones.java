@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import Juego.EntidadJuego;
@@ -48,9 +49,28 @@ public class MapeoPosiciones {
         long key=hash(e.getPosX(),e.getPosY());
         entidades.computeIfAbsent(key, k -> new ArrayList<>());
         List<EntidadJuego> lista = entidades.get(key);
-        if (!lista.contains(e)) lista.add(e);
+        if (!lista.contains(e)){
+            lista.add(e);
+            
+        }
+        
     }
-
+    public void imprimirEstadoGrid() {
+    System.out.println("=== ESTADO DEL GRID ===");
+    Map<String, Integer> contadores = new HashMap<>();
+    
+    for (Map.Entry<Long, List<EntidadJuego>> entry : entidades.entrySet()) {
+        for (EntidadJuego e : entry.getValue()) {
+            String tipo = e.getClass().getSimpleName();
+            contadores.put(tipo, contadores.getOrDefault(tipo, 0) + 1);
+        }
+    }
+    
+    for (Map.Entry<String, Integer> entry : contadores.entrySet()) {
+        System.out.println(entry.getKey() + ": " + entry.getValue() + " instancias");
+    }
+    System.out.println("Total celdas ocupadas: " + entidades.size());
+}
     /* public void eliminarEntidad(EntidadJuego e) {
     int celdaInicioX = obtenerCelda(e.getPosX());
     int celdaInicioY = obtenerCelda(e.getPosY());
@@ -70,12 +90,43 @@ public class MapeoPosiciones {
             }
         }
     } */
-    public void eliminarEntidad(EntidadJuego e){
-        long key = hash(e.getPosX(), e.getPosY());
-        List<EntidadJuego> lista = entidades.get(key);
-        if (lista != null) {
+    public void eliminarEntidad(EntidadJuego e) {
+        // Buscar en todas las celdas donde podría estar la entidad
+        int celdaInicioX = obtenerCelda(e.getPosX());
+        int celdaInicioY = obtenerCelda(e.getPosY());
+        int celdaFinalX = obtenerCelda(e.getPosX() + e.getAncho());
+        int celdaFinalY = obtenerCelda(e.getPosY() + e.getAlto());
+
+        for (int i = celdaInicioX; i <= celdaFinalX; i++) {
+            for (int j = celdaInicioY; j <= celdaFinalY; j++) {
+                float posX = i * tamañoCelda;
+                float posY = j * tamañoCelda;
+                long key = hash(posX, posY);
+                
+                List<EntidadJuego> lista = entidades.get(key);
+                if (lista != null) {
+                    lista.remove(e);
+                    if (lista.isEmpty()) {
+                        entidades.remove(key);
+                    }
+                }
+            }
+        }
+    }
+    public void limpiarEntidad(EntidadJuego e) {
+        // Eliminar la entidad de TODAS las celdas
+        List<Long> keysAEliminar = new ArrayList<>();
+        
+        for (Map.Entry<Long, List<EntidadJuego>> entry : entidades.entrySet()) {
+            List<EntidadJuego> lista = entry.getValue();
             lista.remove(e);
-            if (lista.isEmpty()) entidades.remove(key);
+            if (lista.isEmpty()) {
+                keysAEliminar.add(entry.getKey());
+            }
+        }
+        
+        for (Long key : keysAEliminar) {
+            entidades.remove(key);
         }
     }
 
@@ -84,37 +135,41 @@ public class MapeoPosiciones {
         return entidades.get(hash(x,y));
     }
     public List<EntidadJuego> obtenerEntidadesEnArea(float x, float y, float ancho, float alto){
-        
-        int celdaInicioX=obtenerCelda(x);
-        int celdaInicioY=obtenerCelda(y);
-        int celdaFinalX=obtenerCelda(x+ancho);
-        int celdaFinalY=obtenerCelda(y+alto);
+    
+        int celdaInicioX = obtenerCelda(x);
+        int celdaInicioY = obtenerCelda(y);
+        int celdaFinalX = obtenerCelda(x + ancho);
+        int celdaFinalY = obtenerCelda(y + alto);
 
-        //caso especia: una celda
+        
+
+        // caso especial: una celda
         if (celdaInicioX == celdaFinalX && celdaInicioY == celdaFinalY) {
             List<EntidadJuego> celda = entidades.get(hash(x, y));
             return celda != null ? new ArrayList<>(celda) : new ArrayList<>();
         }
 
-        //celdas multiples, set para evitar duplicados
-        Set<EntidadJuego> resultado= new HashSet<>();
+        // celdas múltiples
+        Set<EntidadJuego> resultado = new HashSet<>();
 
-        for(int i=celdaInicioX;i<=celdaFinalX;i++){
-            float posX=i*tamañoCelda;
-            for(int j=celdaInicioY;j<=celdaFinalY;j++){
-                List<EntidadJuego> entidadesEnCelda=entidades.get(hash(posX,j*tamañoCelda));
+        for(int i = celdaInicioX; i <= celdaFinalX; i++){
+            for(int j = celdaInicioY; j <= celdaFinalY; j++){
+                float posX = i * tamañoCelda;
+                float posY = j * tamañoCelda;
+                long hashValue = hash(posX, posY);
+                
+                List<EntidadJuego> entidadesEnCelda = entidades.get(hashValue);
 
-                if(entidadesEnCelda!=null){
+                if(entidadesEnCelda != null){
                     resultado.addAll(entidadesEnCelda);
                 }
             }
         }
-    
 
         return new ArrayList<>(resultado);
     }
     public void actualizarEntidad(EntidadJuego e){
-        eliminarEntidad(e);
+        limpiarEntidad(e);
         agregarEntidad(e);
     }
     public void clear(){
@@ -126,7 +181,7 @@ public class MapeoPosiciones {
         for (List<EntidadJuego> lista : entidades.values()) {
             resultado.addAll(lista);
         }
-    return resultado;
+        return resultado;
     }
 
     public boolean hayColision(EntidadJuego entidad, float nuevaX, float nuevaY) {
@@ -137,7 +192,7 @@ public class MapeoPosiciones {
             (int) entidad.getAlto()
         );
 
-      // buscamos solo entidades cercanas
+        // buscamos solo entidades cercanas
         List<EntidadJuego> posibles = obtenerEntidadesEnArea(
             nuevaX - 2, nuevaY - 2,
             entidad.getAncho() + 4, entidad.getAlto() + 4

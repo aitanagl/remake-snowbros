@@ -5,8 +5,9 @@ import Interfaces.EntidadJugador;
  
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
+import Juego.Nivel.Nivel;
 import Observers.*;
-
+import EntidadesJuego.Personaje.Jugador;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.Timer;
@@ -15,7 +16,6 @@ import Grafica.ConstantesVistas;
 
 import javax.swing.*;
 import java.awt.*;
-
 public class PanelJugable extends PanelVista {
   
   private ControladorJuego controladorJuego;
@@ -24,7 +24,7 @@ public class PanelJugable extends PanelVista {
   private JLabel lblNivel;
   private JLabel lblPuntaje;
   private JLabel lblVidas;
-
+  private ObserverHUD panelHUD;
 
 
   public PanelJugable(ControladorVistas controladorVistas) {
@@ -36,35 +36,31 @@ public class PanelJugable extends PanelVista {
     inicializarPanelSuperior();
     iniciarTimerActualizacion();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
-    setComponentZOrder(panelSuperior, 0);
-    panelSuperior.repaint();
+    setComponentZOrder(panelHUD, 0);
+    panelHUD.repaint();
   }
-    private void inicializarPanelSuperior() {
-        panelSuperior = new JPanel();
-        panelSuperior.setLayout(new FlowLayout(FlowLayout.LEFT, 30, 5)); // separación entre textos
-        panelSuperior.setBackground(Color.BLACK);
-        panelSuperior.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, 50); // altura 40 px
+     private void inicializarPanelSuperior() {
+    panelHUD = new ObserverHUD();
+    panelHUD.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, 50);
+    this.add(panelHUD);
+  }
 
-        // Crear etiquetas
-        lblNivel = crearEtiqueta("Nivel: 1");
-        lblPuntaje = crearEtiqueta("Puntaje: 0000");
-        lblVidas = crearEtiqueta("Vidas: 3");
-
-        // Agregar al panel
-        panelSuperior.add(lblNivel);
-        panelSuperior.add(lblPuntaje);
-        panelSuperior.add(lblVidas);
-
-        // Agregar el panel superior al PanelJugable
-        this.add(panelSuperior);
-    }
-
-    private JLabel crearEtiqueta(String texto) {
-        JLabel label = new JLabel(texto);
-        label.setForeground(Color.WHITE);
-        label.setFont(new Font("Arial", Font.BOLD, 16));
-        return label;
-    }
+  // Conectar el jugador con el HUD
+  public void registrarJugador(Jugador jugador) {
+    jugador.agregarObserverEstado(panelHUD);
+    
+    // Actualizar valores iniciales
+    panelHUD.actualizarPuntaje(jugador.getPuntaje());
+    panelHUD.actualizarVidas(jugador.getVidas());
+  }
+  
+  // Conectar el nivel con el HUD
+  public void registrarNivel(Nivel nivel) {
+    nivel.agregarObserverNivel(panelHUD);
+    
+    // Actualizar valor inicial
+    panelHUD.actualizarNumeroNivel(nivel.getNumeroNivel());
+  }
   private void iniciarTimerActualizacion() {
     timerActualizacion = new Timer(16, e -> {
       if(controladorJuego != null) {
