@@ -257,16 +257,20 @@ public class Jugador extends Personaje {
         }    
     }
 
-   public void perderUnaVida() {
-    if (vidas <= 0) 
-        return; 
-    vidas--;
-    if(observadoresEstado != null) {
-        notificarCambioVidas();
+    public void perderUnaVida() {
+        if (vidas <= 0) 
+            return; 
+        vidas--;
+        this.estadoActual = EstadoEntidad.MURIENDO;
+        spriteActual = fabricasprites.roperoJugador(direccionActual, estadoActual);
+        if(observadoresEstado != null) {
+            notificarCambioVidas();
+        }
+
+        if(vidas == 0) 
+            morir();
     }
-    if(vidas == 0) 
-        morir();
-}
+
     public void ganarUnaVida() {
         notificarCambioVidas();  //hasta ahora solo Fruta invoca esto
         vidas++;
@@ -372,6 +376,14 @@ public class Jugador extends Personaje {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);
+    }
+
+
+    public void respawnear() {
+        posX = 70; //posición de respawn predeterminada en X
+        posY = 480; //posición de respawn predeterminada en Y
+        actualizarHitbox();
+        System.out.println("DEBUG: Jugador respawneado a (" + posX + ", " + posY + ")");
     }
     
 
