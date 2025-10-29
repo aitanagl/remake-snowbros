@@ -396,7 +396,7 @@ public class Jugador extends Personaje {
 
 
     public void respawnear() {
-        posX = 35; //posición de respawn predeterminada en X
+        posX = 40; //posición de respawn predeterminada en X
         posY = 480; //posición de respawn predeterminada en Y
         actualizarHitbox();
         System.out.println("DEBUG: Jugador respawneado a (" + posX + ", " + posY + ")");
