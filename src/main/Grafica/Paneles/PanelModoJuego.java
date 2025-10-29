@@ -144,6 +144,7 @@ public class PanelModoJuego extends PanelVista{
         	startClip.addLineListener(event -> {
 						if (event.getType() == LineEvent.Type.STOP) {
 							controladorVistas.accionarInicioJuego();
+
 						}
         	});
       	}

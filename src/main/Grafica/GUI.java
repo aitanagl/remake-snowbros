@@ -1,6 +1,5 @@
 package Grafica;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.Paneles.PanelGameOver;
 import Grafica.Paneles.PanelJugable;
@@ -9,7 +8,6 @@ import Grafica.Paneles.PanelModoJuego;
 import Grafica.Paneles.PanelRanking;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
- 
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Juego;
@@ -163,7 +161,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public void cambiarModoJuego(int modo) {
     // Implementar cambio de modo
-    System.out.println("Cambiar modo de juego: " + modo);
+    System.out.println("Cambiar modo de juego: " + modo); 
   }
 
 
@@ -188,5 +186,11 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   public void muereJugador(Jugador jugador) {
     // TODO
     //AQUI HAY QUE DETENER LA PARTIDA
+  }
+
+  @Override
+  public void actualizar() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
   }
 }

@@ -17,7 +17,7 @@ public class GeneradorNivelClasico extends GeneradorNivel {
     public GeneradorNivelClasico(){
     nivelActual=1;
     }
-
+    @Override
     public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
         fabricaEntidades=FabricaEntidades.getfabricaentidades();
         System.out.println("Creando nivel " + nroNivel + " en GeneradorNivelClasico...");
