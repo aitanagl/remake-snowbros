@@ -73,6 +73,7 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
     public void impactarJugador(Jugador j) {
+        System.out.println("DEBUG: ¡impactarJugador EJECUTADO!"); // ← AGREGAR DEBUG
         j.perderUnaVida();
     }
 
@@ -105,6 +106,11 @@ public abstract class Enemigo extends EntidadJuego {
     }*/
     
     public void colisionarCon(EntidadJuego e){
+        System.out.println("DEBUG: Enemigo.colisionarCon(EntidadJuego) llamado con " + e.getClass().getSimpleName());
+        // Doble dispatch: redirigir al método específico
+        e.colisionarCon(this);
+        System.out.println("DEBUG: Después de e.colisionarCon(this)"); // ← AGREGAR ESTE DEBUG
+    
     }
     public void colisionarCon(Enemigo otroEnemigo){
         if(this.estado == EstadoEnemigo.CONGELADO){
@@ -134,9 +140,11 @@ public abstract class Enemigo extends EntidadJuego {
         setPosY(p.getPosY()-alto);
     }
 
-    public void colisionarCon(Jugador j) {
-        j.colisionarCon(this);
+   public void colisionarCon(Jugador j) {
+        System.out.println("DEBUG: ¡Enemigo.colisionarCon(Jugador) EJECUTADO!"); // ← CAMBIAR MENSAJE
+        impactarJugador(j);
     }
+
     public void colisionarCon(ParedDestructible p){
         //si enemigo es una bola
         p.desaparecer();

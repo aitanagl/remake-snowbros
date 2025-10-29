@@ -35,12 +35,9 @@ public class Jugador extends Personaje {
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
-
-        if(instancia==null){
-            inicializarAtributos();
-        }
-       
+        inicializarAtributos();
     }
+    
 
 //METODOS
 
@@ -172,7 +169,12 @@ public class Jugador extends Personaje {
         observadoresMuerte.remove(obsmuerte);
     }
     public void agregarObserverEstado(ObserverEstadoJugador obs) {
+        if (obs != null && !observadoresEstado.contains(obs)) {
         observadoresEstado.add(obs);
+        System.out.println("DEBUG: Observer agregado -> " + obs.getClass().getSimpleName());
+    } else {
+        System.out.println("DEBUG: NO se agregó observer (ya estaba o era null)");
+    }
     }
 
     public void eliminarObserverEstado(ObserverEstadoJugador obs) {
@@ -186,7 +188,9 @@ public class Jugador extends Personaje {
     }
 
     private void notificarCambioVidas() {
+        System.out.println("DEBUG: Notificando cambio de vidas...");
         for(ObserverEstadoJugador obs : observadoresEstado) {
+            System.out.println("DEBUG: Notificando a: " + obs.getClass().getSimpleName());
             obs.actualizarVidas(vidas);
         }
     }
@@ -258,12 +262,16 @@ public class Jugador extends Personaje {
         }    
     }
 
-    public void perderUnaVida() {
-        vidas--;
+   public void perderUnaVida() {
+    if (vidas <= 0) 
+        return; 
+    vidas--;
+    if(observadoresEstado != null) {
         notificarCambioVidas();
-        if(vidas==0) morir();
     }
-
+    if(vidas == 0) 
+        morir();
+}
     public void ganarUnaVida() {
         notificarCambioVidas();  //hasta ahora solo Fruta invoca esto
         vidas++;

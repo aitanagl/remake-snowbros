@@ -10,6 +10,7 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
     private JLabel lblVidas;
     
     public ObserverHUD() {
+        super();
         setLayout(new FlowLayout(FlowLayout.LEFT, 30, 5));
         setBackground(Color.BLACK);
         
@@ -35,7 +36,7 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
     @Override
     public void actualizarPuntaje(int puntaje) {
         SwingUtilities.invokeLater(() -> {
-            lblPuntaje.setText(String.format("Puntaje: %04d", puntaje));
+            lblPuntaje.setText(String.format("Puntaje %04d", puntaje));
             repaint();
         });
     }
@@ -43,7 +44,7 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
     @Override
     public void actualizarVidas(int vidas) {
         SwingUtilities.invokeLater(() -> {
-            lblVidas.setText("Vidas: " + vidas);
+            lblVidas.setText("Vidas " + vidas);
             repaint();
         });
     }

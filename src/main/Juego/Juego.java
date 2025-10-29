@@ -80,6 +80,8 @@ public class Juego implements ControladorJuego {
         cargarNivel(1);
         controladorGrafica.mostrarPantallaJugable();
         controladorGrafica.registrarJugador(jugador);
+        controladorGrafica.registrarHUDJugador(jugador);
+        controladorGrafica.registrarHUDNivel(nivelActual);
 
         estado=EstadoJuego.EN_CURSO;
         //to-do
