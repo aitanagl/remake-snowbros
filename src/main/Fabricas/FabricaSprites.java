@@ -59,9 +59,9 @@ public class FabricaSprites {
         
         roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.SALTANDO), ruta + "nick_saltando_der.gif");
         roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.SALTANDO), ruta + "nick_saltando_izq.gif");
-
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.RESPAWN), ruta + "");//Falta sprite de respawn
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.RESPAWN), ruta + "");
+        
+        roperojugador.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.MURIENDO), ruta + "nick_muriendo.gif");
+        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.MURIENDO), ruta + "nick_muriendo.gif");
     }
 
     public void inicializarRoperoDemonioRojo() {

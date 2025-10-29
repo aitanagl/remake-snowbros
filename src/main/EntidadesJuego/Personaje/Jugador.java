@@ -362,6 +362,8 @@ public class Jugador extends Personaje {
     }
     public void colisionarCon(Pared p){
         setChocandoPared(true);
+        float multiplicadorDireccion = (getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
+        setPosX(posX - (multiplicadorDireccion));
     }
     public void colisionarCon(Plataforma p) {
         System.out.println("jugador: colisionarcon plataforma ejecutado");
