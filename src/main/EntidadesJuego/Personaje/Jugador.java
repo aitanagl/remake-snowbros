@@ -265,22 +265,16 @@ public class Jugador extends Personaje {
         }    
     }
 
-    public void perderUnaVida() {
-        System.out.println("DEBUG: ===== PERDIENDO VIDA ====="); // ← AGREGAR
-        System.out.println("DEBUG: Vidas ANTES: " + vidas);
-        vidas--;
-        System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
-        System.out.println("DEBUG: Cantidad de observers: " + (observadoresEstado != null ? observadoresEstado.size() : "NULL"));
-    
-        if(observadoresEstado != null) {
-            notificarCambioVidas();
-        } else {
-            System.out.println("DEBUG: ¡ERROR! observadoresEstado es NULL");
+   public void perderUnaVida() {
+    if (vidas <= 0) 
+        return; 
+    vidas--;
+    if(observadoresEstado != null) {
+        notificarCambioVidas();
     }
-    
-        if(vidas == 0) morir();
-    }
-
+    if(vidas == 0) 
+        morir();
+}
     public void ganarUnaVida() {
         notificarCambioVidas();  //hasta ahora solo Fruta invoca esto
         vidas++;
