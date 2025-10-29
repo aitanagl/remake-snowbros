@@ -19,6 +19,14 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         lblNivel = crearEtiqueta("Nivel 1");
         lblPuntaje = crearEtiqueta("Puntaje 0000");
         lblVidas = crearEtiqueta("Vidas 3");
+
+        ImageIcon iconoCorazon = new ImageIcon("src/main/resources/Assets/Sprites/Vida/vida.png");
+        Image imgEscalada = iconoCorazon.getImage().getScaledInstance(25, 25, Image.SCALE_SMOOTH);
+        iconoCorazon = new ImageIcon(imgEscalada);
+
+        lblVidas.setIcon(iconoCorazon);
+        lblVidas.setHorizontalTextPosition(SwingConstants.LEFT); // texto a la derecha del icono
+        lblVidas.setIconTextGap(10); // espacio entre icono y texto
         
         // Agregar al panel
         add(lblNivel);
