@@ -269,8 +269,11 @@ public class Jugador extends Personaje {
 
         if (vidas > 0) {
             vidas--;
-            notificarCambioVidas();
-
+            this.estadoActual = EstadoEntidad.RESPAWN;
+            spriteActual = fabricasprites.roperoJugador(direccionActual, estadoActual);
+            if(observadoresEstado != null) {
+                notificarCambioVidas();
+            }
         // Activar invulnerabilidad temporal
             invulnerable = true;
             new javax.swing.Timer(1000, e -> {
