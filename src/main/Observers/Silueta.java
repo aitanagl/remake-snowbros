@@ -1,6 +1,7 @@
 package Observers;
 
 import CapaLogica.AdaptadorPosicionPixel;
+import CapaLogica.Estados.EstadoEntidad;
 import Fabricas.FabricaSprites;
  
 import Juego.EntidadJuego;
@@ -57,6 +58,8 @@ public class Silueta extends ObserverGrafico{
 			// ruta relativa al classpath
 			//String ruta = FabricaSprites.getfabricasprites().crearPathIcon(entidadObservada.getClass().getSimpleName());
 			String ruta = entidadObservada.getSpriteActual().getRuta();
+			if(entidadObservada.getEstadoEntidadActual() == EstadoEntidad.INVISIBLE) setVisible(false);
+			else setVisible(true);
 
 			// carga desde classpath
 			java.net.URL url = getClass().getClassLoader().getResource(ruta);

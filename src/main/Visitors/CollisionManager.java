@@ -61,7 +61,6 @@ public class CollisionManager {
                                         
                         colisioneConAlgo = true;
 
-                        ent.colisionarCon(mientidad);
                         mientidad.colisionarCon(ent);
                     }
                 }
