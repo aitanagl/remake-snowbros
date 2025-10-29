@@ -74,8 +74,8 @@ public class FabricaSprites {
         roperodemoniorojo.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.CAMINANDO), ruta + "demonio_rojo_caminando_derecha.gif");
         roperodemoniorojo.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.CAMINANDO), ruta + "demonio_rojo_caminando_izquierda.gif");
 
-        roperodemoniorojo.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.MURIENDO), ruta + "demonio_rojo_muriendo.gif");
-        roperodemoniorojo.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.MURIENDO), ruta + "demonio_rojo_muriendo.gif");
+        roperodemoniorojo.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.RESPAWN), ruta + "demonio_rojo_muriendo.gif");
+        roperodemoniorojo.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.RESPAWN), ruta + "demonio_rojo_muriendo.gif");
 
         roperodemoniorojo.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.SALTANDO), ruta + "demonio_rojo_saltando_derecha.gif");
         roperodemoniorojo.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.SALTANDO), ruta + "demonio_rojo_saltando_izquierda.gif");     
