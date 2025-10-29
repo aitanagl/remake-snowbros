@@ -33,6 +33,7 @@ public class Jugador extends Personaje {
     protected CaerStrategy estrategiaCaer;
     protected List<ObserverMuerte> observadoresMuerte;
     protected List<ObserverEstadoJugador> observadoresEstado;
+    private boolean invulnerable = false;
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
@@ -258,19 +259,32 @@ public class Jugador extends Personaje {
     }
 
     public void perderUnaVida() {
-        if (vidas <= 0) 
-            return; 
-        vidas--;
-        this.estadoActual = EstadoEntidad.RESPAWN;
-        spriteActual = fabricasprites.roperoJugador(direccionActual, estadoActual);
-        if(observadoresEstado != null) {
-            notificarCambioVidas();
+
+        System.out.println("DEBUG: ===== PERDIENDO VIDA =====");
+        System.out.println("DEBUG: Vidas ANTES: " + vidas);
+
+        if (vidas > 0) {
+            vidas--;
+            this.estadoActual = EstadoEntidad.MURIENDO;
+            spriteActual = fabricasprites.roperoJugador(direccionActual, estadoActual);
+            if(observadoresEstado != null) {
+                notificarCambioVidas();
+            }
+        // Activar invulnerabilidad temporal
+            invulnerable = true;
+            new javax.swing.Timer(1000, e -> {
+                invulnerable = false;
+                System.out.println("DEBUG: Jugador vuelve a ser vulnerable");
+                ((javax.swing.Timer) e.getSource()).stop();
+            }).start();
         }
 
-        if(vidas == 0) 
+        if (vidas == 0) {
             morir();
-    }
+        }
 
+        System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
+    }
     public void ganarUnaVida() {
         notificarCambioVidas();  //hasta ahora solo Fruta invoca esto
         vidas++;
@@ -344,6 +358,8 @@ public class Jugador extends Personaje {
     }
     public void colisionarCon(Pared p){
         setChocandoPared(true);
+        float multiplicadorDireccion = (getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
+        setPosX(posX - (multiplicadorDireccion));
     }
     public void colisionarCon(Plataforma p) {
         System.out.println("jugador: colisionarcon plataforma ejecutado");
