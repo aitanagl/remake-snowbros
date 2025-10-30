@@ -71,6 +71,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
         mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_LEFT, new CommandRelease());
         mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_RIGHT, new CommandRelease());
+        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_D, new CommandDispararRelease());
     }
     
     @Override

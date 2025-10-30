@@ -1,5 +1,6 @@
 package CapaLogica.Strategies;
 
+import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Personaje.Jugador;
 
 public class CaerNormalStrategy implements CaerStrategy {
@@ -10,9 +11,10 @@ public class CaerNormalStrategy implements CaerStrategy {
 
     public void ejecutar(Jugador jugador) {
         while(!jugador.isEnSuelo()) {
-            float posYactual = jugador.getPosY();
-            jugador.setPosY(posYactual + 1);
-            jugador.notificarObserverMovimiento();
-        }
+                jugador.notificarObserverMovimiento();
+                System.out.println("quiero caer");
+                float posYactual = jugador.getPosY();
+                jugador.setPosX(posYactual + 2);
+            }
     }
 }

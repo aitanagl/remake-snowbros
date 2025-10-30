@@ -7,6 +7,8 @@ public class CommandDisparar implements Command {
 
     @Override
     public void execute(Jugador jugador) {
-        jugador.disparar();
+        if(!jugador.getDispare()) {
+            jugador.disparar();
+        }
     }
 }

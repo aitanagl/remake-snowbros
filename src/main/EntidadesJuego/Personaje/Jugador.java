@@ -28,6 +28,7 @@ public class Jugador extends Personaje {
     protected boolean puedeMoverse;
     protected boolean chocarPared;
     protected boolean invulnerable;
+    protected boolean dispare;
     
     protected static Jugador instancia;
     protected CaminarStrategy estrategiaCaminar;
@@ -51,6 +52,7 @@ public class Jugador extends Personaje {
         enSuelo = true;
         chocarPared = false;
         invulnerable = false;
+        dispare = false;
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
         this.fuerza = 10;
@@ -110,6 +112,14 @@ public class Jugador extends Personaje {
 
     public void setFuerza(int fuerza) {
         this.fuerza = fuerza;
+    }
+
+    public boolean getDispare() {
+        return dispare;
+    }
+
+    public void setDispare(boolean valor) {
+        dispare = valor;
     }
 
     public void setPuntaje(int puntaje) {
@@ -222,18 +232,21 @@ public class Jugador extends Personaje {
     }
 
     public void caer() {
-            //estrategiaCaer.ejecutar(this);
-            while(!isEnSuelo()) {
+        estadoActual = EstadoEntidad.CAYENDO;
+        spriteAutomatico(estadoActual);
+        estrategiaCaer.ejecutar(this);
+            /*while(!isEnSuelo()) {
                 notificarObserverMovimiento();
                 System.out.println("quiero caer");
                 //float posYactual = getPosY();
                 this.estadoActual = EstadoEntidad.CAYENDO;
                 spriteAutomatico(estadoActual);
                 setPosX(getPosY() + 2);
-            }
+            }*/
        }
 
     public void disparar() {
+        setDispare(true);
         System.out.println("DEBUG: Método disparar() ejecutado");
         System.out.println("DEBUG: disparoListener es null? " + (disparoListener == null));
         
@@ -294,37 +307,42 @@ public class Jugador extends Personaje {
     }
 
     public void perderUnaVida() {
-        System.out.println("DEBUG: ===== PERDIENDO VIDA =====");
-        System.out.println("DEBUG: Vidas ANTES: " + vidas);
-        puedeMoverse = false;
-        if(vidas>0) {
-            vidas--;
-            //spriteAutomatico(EstadoEntidad.MURIENDO);
-            spriteAutomatico(EstadoEntidad.QUIETO); //temporal por un null pointer en sprite muriendo
-            if(observadoresEstado != null) {
-                notificarCambioVidas();
+        if(!invulnerable) {
+            System.out.println("DEBUG: ===== PERDIENDO VIDA =====");
+            System.out.println("DEBUG: Vidas ANTES: " + vidas);
+            puedeMoverse = false;
+            invulnerable = true;;
+            spriteAutomatico(EstadoEntidad.MURIENDO);
+            if(vidas>0) {
+                vidas--;
+                //spriteAutomatico(EstadoEntidad.MURIENDO) //temporal por un null pointer en sprite muriendo
+                if(observadoresEstado != null) {
+                    notificarCambioVidas();
+                }
+            // Activar invulnerabilidad temporal
+            System.out.println("antes del timer");
+                new javax.swing.Timer(2000, e -> {
+                    System.out.println("adentro del timer");
+                    invulnerable = false;
+                    if (vidas == 0) {
+                            morir();
+                        }
+                        else {
+                            respawnear();
+                        }
+                    System.out.println("DEBUG: Jugador vuelve a ser vulnerable");
+                    ((javax.swing.Timer) e.getSource()).stop();
+                }).start();
+
+            //new javax.swing.Timer(1000, e -> {
+                        
+                        //((javax.swing.Timer)e.getSource()).stop();
+                        //}).start();
             }
-        // Activar invulnerabilidad temporal
-            invulnerable = true;
-            new javax.swing.Timer(1000, e -> {
-                invulnerable = false;
-                if (vidas == 0) {
-                        morir();
-                    }
-                    else {
-                        respawnear();
-                    }
-                System.out.println("DEBUG: Jugador vuelve a ser vulnerable");
-                ((javax.swing.Timer) e.getSource()).stop();
-            }).start();
+            
 
-        //new javax.swing.Timer(1000, e -> {
-                    
-                    //((javax.swing.Timer)e.getSource()).stop();
-                    //}).start();
+            System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
         }
-
-        System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
     }
     public void ganarUnaVida() {
         notificarCambioVidas();  //hasta ahora solo Fruta invoca esto
@@ -439,7 +457,7 @@ public class Jugador extends Personaje {
 
 
     public void respawnear() {
-        //new javax.swing.Timer(850, e -> {
+        new javax.swing.Timer(2000, e -> {
                     //((javax.swing.Timer)e.getSource()).stop();
                                 
                     posX = 70; //posición de respawn predeterminada en X
@@ -448,7 +466,7 @@ public class Jugador extends Personaje {
                     notificarObserverMovimiento();
                     System.out.println("DEBUG: Jugador respawneado a (" + posX + ", " + posY + ")");
                     puedeMoverse = true;
-                    //}).start();
+                    }).start();
     }
     
 
