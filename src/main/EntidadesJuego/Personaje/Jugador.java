@@ -8,10 +8,12 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
+import Juego.Nivel.DisparoListener;
 import Observers.*;
 import java.awt.Rectangle;
 import java.util.ArrayList;
@@ -22,7 +24,6 @@ public class Jugador extends Personaje {
 //ATRIBUTOS
     protected int fuerza;
     protected int puntaje;
-    protected Direccion direccionActual;
     protected EstadoEntidad estadoActual;
     protected boolean puedeMoverse;
     protected boolean chocarPared;
@@ -35,6 +36,7 @@ public class Jugador extends Personaje {
     protected CaerStrategy estrategiaCaer;
     protected List<ObserverMuerte> observadoresMuerte;
     protected List<ObserverEstadoJugador> observadoresEstado;
+    protected DisparoListener disparoListener;
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
@@ -69,15 +71,9 @@ public class Jugador extends Personaje {
     }
 
 
-    
-    public Direccion getDireccionActual() {
-        return direccionActual;
+    public void setDisparoListener(DisparoListener lis){
+        disparoListener=lis;
     }
-
-    public void setDireccionActual(Direccion direccionActual) {
-        this.direccionActual = direccionActual;
-    }
-
     public Direccion getEstadoActual() {
         return direccionActual;
     }
@@ -236,8 +232,30 @@ public class Jugador extends Personaje {
        }
 
     public void disparar() {
-        estrategiaDisparar.ejecutar(this);
-        notificarObserverGrafico();
+        System.out.println("DEBUG: Método disparar() ejecutado");
+        System.out.println("DEBUG: disparoListener es null? " + (disparoListener == null));
+        
+        // Calcular posición inicial del proyectil frente al jugador
+        float offsetX = (direccionActual == Direccion.DERECHA) ? ancho : -32; // 32 es el ancho aproximado del proyectil
+        float offsetY = alto / 2; // Centrar verticalmente
+        
+        float[] posProyectil = {this.posX + offsetX, this.posY + offsetY};
+        
+        System.out.println("DEBUG: Creando proyectil en (" + posProyectil[0] + ", " + posProyectil[1] + ")");
+        
+        BolaDeNieve proyectil = new BolaDeNieve(posProyectil);
+        
+        if(disparoListener != null) {
+            System.out.println("DEBUG: Notificando creación de proyectil");
+            disparoListener.onDisparoCreado(proyectil);
+        } else {
+            System.err.println("ERROR: DisparoListener no configurado!");
+        }
+        
+        // Asegurar que el jugador vuelve a estado normal después de disparar
+        if (estadoActual != EstadoEntidad.SALTANDO && estadoActual != EstadoEntidad.CAYENDO) {
+            spriteAutomatico(EstadoEntidad.QUIETO);
+        }
     }
 
     public void bailar(String codigo) {
@@ -274,13 +292,13 @@ public class Jugador extends Personaje {
     }
 
     public void perderUnaVida() {
-
         System.out.println("DEBUG: ===== PERDIENDO VIDA =====");
         System.out.println("DEBUG: Vidas ANTES: " + vidas);
         puedeMoverse = false;
         if(vidas>0) {
             vidas--;
-            spriteAutomatico(EstadoEntidad.MURIENDO);
+            //spriteAutomatico(EstadoEntidad.MURIENDO);
+            spriteAutomatico(EstadoEntidad.QUIETO); //temporal por un null pointer en sprite muriendo
             if(observadoresEstado != null) {
                 notificarCambioVidas();
             }
@@ -399,10 +417,9 @@ public class Jugador extends Personaje {
         caer();
     }
 
-    
+    @Override
     public void actualizar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+       
     }
 
     

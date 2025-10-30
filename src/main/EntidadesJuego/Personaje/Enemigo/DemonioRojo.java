@@ -4,7 +4,6 @@ import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-
 import java.awt.Rectangle;
 
 public class DemonioRojo extends Enemigo {
@@ -54,5 +53,13 @@ public class DemonioRojo extends Enemigo {
     }*/
 
     public void convertirEnBola() {}
+
+    @Override
+    public void colisionarCon(Proyectil proyectil) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
+  
 
 }

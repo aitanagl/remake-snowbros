@@ -1,9 +1,9 @@
 package EntidadesJuego.Proyectil;
 
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Fabricas.Sprite;
 import CapaLogica.Estados.EstadoEntidad;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.Sprite;
 
 
 public class Bomba extends Proyectil {
@@ -20,11 +20,7 @@ public class Bomba extends Proyectil {
     }
 
 
-    @Override
-    public void actualizar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
-    }
+ 
 
       public void spriteAutomatico(EstadoEntidad estado) {
         estadoActual = estado;

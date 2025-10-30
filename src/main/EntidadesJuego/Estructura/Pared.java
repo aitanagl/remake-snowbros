@@ -16,4 +16,6 @@ public class Pared extends Estructura{
     public void colisionarCon(EntidadJuego e) {
         e.colisionarCon(this);
     }
+
+    
 }

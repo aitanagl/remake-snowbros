@@ -4,23 +4,26 @@ import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
+import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Nivel extends ObserverMovimiento {
+public class Nivel extends ObserverMovimiento implements DisparoListener {
     protected MapeoPosiciones mapeoEntidades;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
     protected float[] puntoInicial;
     protected int numeroNivel;
     protected List<ObserverNivel> observadoresNivel; 
+    protected List<ObserverNuevasEntidades> observerNuevasEntidades;
     
     public Nivel(int ancho, int alto, int cellSize, int numero){
         mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
         numeroNivel = numero;
         collisionManager = new CollisionManager(mapeoEntidades);
         observadoresNivel = new ArrayList<>();
+        observerNuevasEntidades=new ArrayList<>();
     }
     
     public int getNumeroNivel(){
@@ -39,6 +42,12 @@ public class Nivel extends ObserverMovimiento {
     
     public void eliminarObserverNivel(ObserverNivel observer) {
         observadoresNivel.remove(observer);
+    }
+    public void agregarObserverNuevasEntidades(ObserverNuevasEntidades obs){
+        observerNuevasEntidades.add(obs);
+    }
+    public void eliminarObserverNuevasEntidades(ObserverNuevasEntidades obs){
+        observerNuevasEntidades.remove(obs);
     }
     
     private void notificarCambioNivel() {
@@ -62,7 +71,7 @@ public class Nivel extends ObserverMovimiento {
     @Override
     public void actualizar(EntidadJuego ent) {
         ent.actualizarHitbox();
-        mapeoEntidades.actualizarEntidad(ent);
+        
         collisionManager.checkColision(ent);
     }
 
@@ -84,5 +93,23 @@ public class Nivel extends ObserverMovimiento {
     
     public MapeoPosiciones obtenerMapeo(){
         return mapeoEntidades;
+    }
+
+    @Override
+    public void onDisparoCreado(EntidadJuego proyectil) {
+        System.out.println("DEBUG: Nuevo disparo creado en Nivel");
+    
+        mapeoEntidades.agregarEntidad(proyectil);
+    
+        collisionManager.registrarEntidad(proyectil);
+    
+        proyectil.setMapeoPosiciones(mapeoEntidades);
+    
+        proyectil.agregarObserverMovimiento(this);
+    
+        // Notificar a observers para que se registre gráficamente
+        for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
+            obs.agregarEntidadNueva(proyectil);
+        }
     }
 }

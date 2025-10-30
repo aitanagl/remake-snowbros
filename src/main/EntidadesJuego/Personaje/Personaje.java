@@ -1,17 +1,19 @@
 package EntidadesJuego.Personaje;
 
+import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
- 
 import Juego.EntidadJuego;
 
 public abstract class Personaje extends EntidadJuego {
+    protected Direccion direccionActual;
     public Personaje(float[] posiciones) {
         super(posiciones);
+        direccionActual=Direccion.DERECHA;
     }
 
     private static final int VIDA_MINIMA = 0;
@@ -23,8 +25,13 @@ public abstract class Personaje extends EntidadJuego {
     protected float posYInicial; // Posición Y cuando comenzó el salto
     protected float posXInicial; // Posición X cuando comenzó el salto
     protected float tiempoSalto; // Tiempo transcurrido desde el inicio del salto
-
     
+    public Direccion getDireccionActual(){
+        return direccionActual;
+    }
+    public void setDireccionActual(Direccion dir){
+        direccionActual=dir;
+    }
     public int getVidas() {
         return vidas;
     }

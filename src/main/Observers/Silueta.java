@@ -3,9 +3,8 @@ package Observers;
 import CapaLogica.AdaptadorPosicionPixel;
 import CapaLogica.Estados.EstadoEntidad;
 import Fabricas.FabricaSprites;
- 
+import Fabricas.Sprite;
 import Juego.EntidadJuego;
-
 import javax.swing.ImageIcon;
 
 public class Silueta extends ObserverGrafico{
@@ -22,9 +21,34 @@ public class Silueta extends ObserverGrafico{
 	}
 
     public void actualizar() {
-		if(entidadObservada!=null) {
+		/* if(entidadObservada!=null) {
 			actualizarImagen();
 			actualizarPosicionTamano();
+		} */
+		if (entidadObservada != null) {
+			// Actualizar posición del JLabel
+			setBounds(
+				(int) entidadObservada.getPosX(),
+				(int) entidadObservada.getPosY(),
+				(int) entidadObservada.getAncho(),
+				(int) entidadObservada.getAlto()
+			);
+			
+			// Actualizar sprite si cambió
+			Sprite spriteActual = entidadObservada.getSpriteActual();
+			if (spriteActual != null && spriteActual.getIcon() != null) {
+				setIcon(spriteActual.getIcon());
+			}
+			
+			// Forzar repaint
+			revalidate();
+			repaint();
+			
+			// Debug solo para proyectiles (opcional)
+			if (entidadObservada.getClass().getSimpleName().equals("BolaDeNieve")) {
+				System.out.println("DEBUG Silueta: Proyectil actualizado a pos (" + 
+								(int)entidadObservada.getPosX() + ", " + (int)entidadObservada.getPosY() + ")");
+			}
 		}
 	}
 	

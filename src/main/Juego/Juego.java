@@ -9,13 +9,14 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Interfaces.ControladorGrafica;
 import Juego.Nivel.Nivel;
+import Observers.ObserverNuevasEntidades;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Juego implements ControladorJuego {
+public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     protected ModoDeJuego modoJuego;
     protected ControladorGrafica controladorGrafica;
     protected Map<Integer, Command> mapeoTeclasPresionadasYSusComandos;
@@ -79,7 +80,6 @@ public class Juego implements ControladorJuego {
         powerUps.clear();
         cargarNivel(1);
         controladorGrafica.mostrarPantallaJugable();
-        controladorGrafica.registrarJugador(jugador);
         controladorGrafica.registrarHUDJugador(jugador);
         controladorGrafica.registrarHUDNivel(nivelActual);
 
@@ -93,12 +93,37 @@ public class Juego implements ControladorJuego {
     }
     @Override
     public void actualizar(float deltaTime) {
-        if(estado==EstadoJuego.EN_CURSO){
-            //Jugador.getInstance().actualizar(deltaTime);
+    
+        if(estado == EstadoJuego.EN_CURSO) {
+        // Actualizar todas las entidades del nivel
+            if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
+                List<EntidadJuego> todasEntidades = nivelActual.obtenerMapeo().obtenerTodasLasEntidades();
+                
+                // Debug: contar proyectiles
+                int proyectilesActivos = 0;
+                for (EntidadJuego e : todasEntidades) {
+                    if (e.getClass().getSimpleName().equals("BolaDeNieve") && e.isActivo()) {
+                        proyectilesActivos++;
+                    }
+                }
+                if (proyectilesActivos > 0) {
+                    System.out.println("DEBUG GameLoop: Proyectiles activos: " + proyectilesActivos);
+                }
+                
+                // Crear una copia para evitar ConcurrentModificationException
+                List<EntidadJuego> entidadesACopiar = new ArrayList<>(todasEntidades);
+                
+                for (EntidadJuego entidad : entidadesACopiar) {
+                    if (entidad.isActivo()) {
+                        entidad.actualizar();
+                    }
+                }
+            }
         }
-        
-        
     }
+        
+        
+    
 
     public void setMiJugador() { 
         jugador = Jugador.getInstance();
@@ -177,7 +202,11 @@ public class Juego implements ControladorJuego {
             System.err.println("nivelActual es NULL -> no se cargó correctamente el nivel");
             return;
         }
-
+        nivelActual.agregarObserverNuevasEntidades(this);
+        if (jugador == null) {
+        setMiJugador();
+    }
+        jugador.setDisparoListener(nivelActual);
         cargarEntidadesDelModo();
     
 }
@@ -280,5 +309,15 @@ public class Juego implements ControladorJuego {
     public int obtenerPuntuacion() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'obtenerPuntuacion'");
+    }
+
+    @Override
+    public void agregarEntidadNueva(EntidadJuego e) {
+        System.out.println("DEBUG: agregarEntidadNueva llamado con " + e.getClass().getSimpleName());
+        System.out.println("DEBUG: Sprite actual: " + (e.getSpriteActual() != null ? "OK" : "NULL"));
+        System.out.println("DEBUG: Posición: (" + e.getPosX() + ", " + e.getPosY() + ")");
+    
+        // Registrar gráficamente
+        controladorGrafica.registrarEntidad(e);
     }
 }

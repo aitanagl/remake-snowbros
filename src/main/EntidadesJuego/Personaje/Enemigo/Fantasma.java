@@ -1,6 +1,7 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.Estados.EstadoEntidad;
+import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import java.awt.Rectangle;
@@ -51,5 +52,13 @@ public class Fantasma extends Enemigo {
     public void colisionarCon(EntidadJuego j) {
         j.colisionarCon(this);
     }
+
+    @Override
+    public void colisionarCon(Proyectil proyectil) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
+   
     
 }

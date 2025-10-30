@@ -1,5 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.*;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -16,7 +17,8 @@ public abstract class Enemigo extends EntidadJuego {
     protected int puntosAlCongelar;
     protected int umbralEstadoEnemigo;
     protected float velocidadMovimiento;
-    
+    protected float velocidadRodando;
+    protected boolean empujable;
     //protected List<ObservadorMuerteEnemigo> obsMuerte;
     
     //protected Direccion direccionActual;
@@ -32,8 +34,10 @@ public abstract class Enemigo extends EntidadJuego {
         this.umbralEstadoEnemigo = 5;
         this.estado = EstadoEnemigo.CAMINANDO;
         this.cantidadNieveActual = 0;
+        this.empujable=false;
+        this.direccionActual=Direccion.DERECHA;
     }
-
+    //setters y getters
     public EstadoEnemigo getEstado() {
         return estado;
     }
@@ -65,8 +69,21 @@ public abstract class Enemigo extends EntidadJuego {
     public void setCantidadNieveActual(int cantidadNieveActual) {
         this.cantidadNieveActual = cantidadNieveActual;
     }
-
-    abstract public void convertirEnBola();
+    //metodos 
+    public void convertirEnBola(){
+        estado=EstadoEnemigo.BOLA1;
+        spriteActual=fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
+        actualizarHitbox();
+        empujable=true;
+        velocidadRodando=0;
+        mapeoPosiciones.actualizarEntidad(this);
+    }
+    public void recibirEmpuje(float velocidad,Direccion dir){
+        if(empujable){
+            this.velocidadRodando=(dir==Direccion.IZQUIERDA ? -1: 1);
+            estado=EstadoEnemigo.RODANDO;
+        }
+    }
 
     public void aceptarImpacto(Proyectil p) {
         p.impactarEnemigo(this);
@@ -80,11 +97,12 @@ public abstract class Enemigo extends EntidadJuego {
     public void aumentarNieve(int fuerza) {
         cantidadNieveActual += fuerza;
         //si el jugador tomo una pocion azul, la bola de nieve aumenta mas nieve
+        if(cantidadNieveActual>=umbralEstadoEnemigo){
+            convertirEnBola();
+        }
     }
     
-    /* public void convertirEnBola() {
-        estado.cambiarEstado(new EstadoBolaDeNieve(), this);
-    } */
+   
     
     public void cambiarEstado(EstadoEnemigo nuevoEstado) {
         this.estado = nuevoEstado;
@@ -99,6 +117,7 @@ public abstract class Enemigo extends EntidadJuego {
     }
     
     public void actualizar(float deltaTime) {
+        
     }
     
     /*private void aplicarGravedad() {
@@ -113,12 +132,14 @@ public abstract class Enemigo extends EntidadJuego {
     
     }
     public void colisionarCon(Enemigo otroEnemigo){
-        if(this.estado == EstadoEnemigo.CONGELADO){
+       if(otroEnemigo.getEstado()==EstadoEnemigo.BOLA1){
             morir();
-        }
-        //si enemigo es bola->falta modelar estado bola, umbral 
-        //morir();
+       }
+       if(estado==EstadoEnemigo.BOLA1){
+            otroEnemigo.morir();
+       }
     }
+    
 
     public void colisionarCon(BolaDeNieve b) {
         b.impactarEnemigo(this);
@@ -147,11 +168,12 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
     public void colisionarCon(ParedDestructible p){
-        //si enemigo es una bola
-        p.desaparecer();
+        if(estado==EstadoEnemigo.BOLA1){
+             p.desaparecer();
+        }
+       
     }
 
-    public void colisionarCon(Proyectil proyectil) {}
 
     public void noHayColisiones() {}
     

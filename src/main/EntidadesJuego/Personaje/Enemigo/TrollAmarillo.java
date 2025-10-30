@@ -4,7 +4,6 @@ import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
- 
 import java.awt.Rectangle;
 
 public class TrollAmarillo extends Enemigo {
@@ -63,4 +62,11 @@ public class TrollAmarillo extends Enemigo {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
+
+    @Override
+    public void colisionarCon(Proyectil proyectil) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
 }

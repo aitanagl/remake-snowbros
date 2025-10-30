@@ -1,6 +1,7 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.Estados.EstadoEntidad;
+import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import java.awt.Rectangle;
 
@@ -34,6 +35,14 @@ public class Moghera extends Jefe {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'convertirEnBola'");
     }
+
+    @Override
+    public void colisionarCon(Proyectil proyectil) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
+   
 
   
 }

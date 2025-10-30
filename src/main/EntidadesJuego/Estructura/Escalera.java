@@ -6,5 +6,11 @@ public class Escalera extends Estructura {
         super(posiciones);
         spriteActual = fabricasprites.crearEscalera();
          
+    }
+
+    @Override
+    public void actualizar() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }    
 }

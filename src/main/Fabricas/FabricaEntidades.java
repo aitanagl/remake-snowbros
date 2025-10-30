@@ -117,7 +117,7 @@ public class FabricaEntidades {
 
     public BolaDeNieve crearBolaDeNieve(float x, float y) {
         BolaDeNieve boladenieve = new BolaDeNieve(nuevaPos(x, y));
-    
+        
         //boladenieve.agregarObserverGrafico(new Silueta(boladenieve));
         return boladenieve;
     }

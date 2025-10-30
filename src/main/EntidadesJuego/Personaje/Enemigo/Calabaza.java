@@ -68,4 +68,14 @@ public class Calabaza extends Enemigo {
         this.estado = EstadoEnemigo.CONGELADO;
         // Cambiar sprite a bola de nieve
     }
+
+
+    @Override
+    public void colisionarCon(Proyectil proyectil) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+
+
+    
 }

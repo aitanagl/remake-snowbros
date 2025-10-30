@@ -1,10 +1,12 @@
 package EntidadesJuego.Proyectil;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
+import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Personaje;
+import EntidadesJuego.PowerUp.PowerUp;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
  
@@ -13,14 +15,16 @@ public abstract class Proyectil extends EntidadJuego {
     protected int danio;
     protected float velocidad;
     protected float tiempoVida;
-    protected EntidadJuego duenio;
+    protected Personaje duenio;
 
     public Proyectil(float[] posiciones) {
         super(posiciones);
         inicializarAtributos();
+        
     }
 
     private void inicializarAtributos() {
+        
     }
 
 
@@ -36,7 +40,8 @@ public abstract class Proyectil extends EntidadJuego {
 
 
     public void actualizar() {
-        //TODO
+        posX += velocidad * (direccionActual == Direccion.DERECHA ? 1 : -1);
+        actualizarHitbox();
     }
 
     public void colisionarCon(EntidadJuego e){
@@ -70,7 +75,11 @@ public abstract class Proyectil extends EntidadJuego {
         desaparecer();
     }
     public void desaparecer(){
-        tiempoVida=0; //alguien tiene q verificar tiempo de vida para desaparecer proyectil
+        activo = false;
+        if (mapeoPosiciones != null) {
+            mapeoPosiciones.eliminarEntidad(this);
+        }
+        notificarObserverGrafico();
     }
 
     public abstract void impactarEnemigo(Enemigo enemigo);
