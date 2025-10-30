@@ -227,6 +227,8 @@ public class Jugador extends Personaje {
                 notificarObserverMovimiento();
                 System.out.println("quiero caer");
                 //float posYactual = getPosY();
+                this.estadoActual = EstadoEntidad.CAYENDO;
+                spriteAutomatico(estadoActual);
                 setPosX(getPosY() + 2);
             }
        }
@@ -414,7 +416,9 @@ public class Jugador extends Personaje {
     public void noHayColisiones() {
         chocarPared = false;
         System.out.println("estoy cayendoo");
-        caer();
+        if(estadoActual == EstadoEntidad.CAYENDO) {
+            caer();
+        }
     }
 
     @Override
