@@ -2,7 +2,7 @@ package CapaLogica.Strategies;
 
 import EntidadesJuego.Personaje.Jugador;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 
 public class CaminarNormalStrategy implements CaminarStrategy {
     protected Direccion direccion;
@@ -12,7 +12,7 @@ public class CaminarNormalStrategy implements CaminarStrategy {
     }
 
     public void ejecutar(Jugador jugador, Direccion direccion) {
-        jugador.spriteAutomatico(EstadoEntidad.CAMINANDO);
+        jugador.spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
 
         float desplazamiento;
         int multiplicadorDireccion = 1;

@@ -30,7 +30,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void caminar(Direccion dire) {
         jugador.setDireccionActual(dire);
-        jugador.spriteAutomatico(EstadoEntidad.CAMINANDO);
+        jugador.spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
         jugador.notificarObserverMovimiento();
         if(jugador.getPosX()<ConstantesVistas.PANEL_ANCHO && jugador.getPosX()>0) {caminarStrategy.ejecutar(jugador,jugador.getDireccionActual());}
     }
@@ -58,14 +58,14 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         // Asegurar que el jugador vuelve a estado normal después de disparar
-        if (jugador.getEstadoActual() != EstadoEntidad.SALTANDO && jugador.getEstadoActual() != EstadoEntidad.CAYENDO) {
-            jugador.spriteAutomatico(EstadoEntidad.QUIETO);
+        if (jugador.getEstadoActual() != ClaveSkinsEntidad.SALTANDO && jugador.getEstadoActual() != ClaveSkinsEntidad.CAYENDO) {
+            jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
         }
     }
 
     @Override
     public void entrar() {
-        jugador.spriteAutomatico(EstadoEntidad.QUIETO);
+        jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
     }
 
     @Override
@@ -73,7 +73,7 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void saltar() {
-        jugador.spriteAutomatico(EstadoEntidad.SALTANDO);
+        jugador.spriteAutomatico(ClaveSkinsEntidad.SALTANDO);
         saltarStrategy.ejecutar(jugador);
         jugador.cambiarEstadoJugador(new EstadoCayendo());
     }
@@ -84,7 +84,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void recibirDaño() {
             int vidas= jugador.getVidas();
-            jugador.spriteAutomatico(EstadoEntidad.MURIENDO);
+            jugador.spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
             if(vidas>0) {
                 jugador.setVidas(vidas-1);
                 
@@ -98,6 +98,8 @@ public class EstadoNormalJugador extends EstadoJugador {
                     
                     if (vidas == 0) {
                             jugador.cambiarEstadoJugador(new EstadoMuerteJugador());
+        
+
                         }
                         else {
                             jugador.cambiarEstadoJugador(new EstadoRespawnJugador());
@@ -116,12 +118,12 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void bailar(String codigo) {
         switch (codigo) {
             case "Emote1": {
-                jugador.spriteAutomatico(EstadoEntidad.BAILANDO);
+                jugador.spriteAutomatico(ClaveSkinsEntidad.BAILANDO);
                 SoundManager.playSound("jetset", "jetSetEmote.wav");
                 System.out.println("sprite gif emote");
 
                 new javax.swing.Timer(2000, e -> {
-                    jugador.spriteAutomatico(EstadoEntidad.QUIETO);
+                    jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
                     ((javax.swing.Timer)e.getSource()).stop();
                     }).start();
 
@@ -129,12 +131,12 @@ public class EstadoNormalJugador extends EstadoJugador {
             }
 
             case "Guiño": {
-                jugador.spriteAutomatico(EstadoEntidad.GUIÑANDO);
+                jugador.spriteAutomatico(ClaveSkinsEntidad.GUIÑANDO);
                 SoundManager.playSound("wink", "wink.wav");
                 System.out.println("wink wink");
 
                 new javax.swing.Timer(850, e -> {
-                    jugador.spriteAutomatico(EstadoEntidad.QUIETO);
+                    jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
                     ((javax.swing.Timer)e.getSource()).stop();
                     }).start();
                     

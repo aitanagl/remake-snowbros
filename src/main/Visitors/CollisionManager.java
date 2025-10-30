@@ -1,7 +1,7 @@
 package Visitors;
 
 import CapaDatos.MapeoPosiciones;
-import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import Juego.EntidadJuego;
 import java.util.List;
  

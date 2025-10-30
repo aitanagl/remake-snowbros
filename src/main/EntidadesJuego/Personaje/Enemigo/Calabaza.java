@@ -1,6 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -30,7 +30,7 @@ public class Calabaza extends Enemigo {
 
     }
 
-    public void spriteAutomatico(EstadoEntidad estado) {
+    public void spriteAutomatico(ClaveSkinsEntidad estado) {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);

@@ -2,7 +2,7 @@ package Juego;
 
 import CapaDatos.MapeoPosiciones;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -29,18 +29,20 @@ public abstract class EntidadJuego {
     protected boolean activo;
     protected FabricaSprites fabricasprites;
     protected Direccion direccionActual;
-    protected EstadoEntidad estadoActual;
+    protected ClaveSkinsEntidad estadoActual;
     protected MapeoPosiciones mapeoPosiciones;
+    protected boolean visible;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
        
-        this.estadoActual = EstadoEntidad.QUIETO;
+        this.estadoActual = ClaveSkinsEntidad.QUIETO;
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         fabricasprites = FabricaSprites.getfabricasprites();
+        visible=true;
         
     }
     
@@ -86,7 +88,7 @@ public abstract class EntidadJuego {
         notificarObserverGrafico();
     }
 
-    public EstadoEntidad getEstadoEntidadActual() {
+    public ClaveSkinsEntidad getEstadoEntidadActual() {
         return estadoActual;
     }
 
@@ -97,7 +99,7 @@ public abstract class EntidadJuego {
         direccionActual=dir;
     }
 
-    public abstract void spriteAutomatico(EstadoEntidad estado);
+    public abstract void spriteAutomatico(ClaveSkinsEntidad estado);
 
     public Rectangle getBounds() {
     return new Rectangle((int) posX, (int) posY, ancho, alto);
@@ -142,6 +144,14 @@ public abstract class EntidadJuego {
 
     public float getAlto(){
         return alto;
+    }
+    public boolean isVisible() {
+        return visible;
+    }
+
+    public void setVisible(boolean visible) {
+        this.visible = visible;
+        notificarObserverGrafico(); // para que la GUI actualice el sprite
     }
     
     //abstractos

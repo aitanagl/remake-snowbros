@@ -1,6 +1,6 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 
@@ -31,7 +31,7 @@ public class PocionAzul extends Pocion {
         return spriteActual;
     }
 
-     public void spriteAutomatico(EstadoEntidad estado) {
+     public void spriteAutomatico(ClaveSkinsEntidad estado) {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoTrollAmarillo(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);

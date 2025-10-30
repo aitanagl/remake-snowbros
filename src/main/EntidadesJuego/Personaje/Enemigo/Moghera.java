@@ -1,6 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import java.awt.Rectangle;
@@ -24,7 +24,7 @@ public class Moghera extends Jefe {
         return spriteActual;
     }
 
-    public void spriteAutomatico(EstadoEntidad estado) {
+    public void spriteAutomatico(ClaveSkinsEntidad estado) {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);

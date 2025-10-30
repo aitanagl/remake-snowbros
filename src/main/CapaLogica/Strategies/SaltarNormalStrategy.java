@@ -4,7 +4,7 @@ import EntidadesJuego.Personaje.Jugador;
 import javax.swing.Timer;
 
 import CapaLogica.Direccion;
-import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -46,7 +46,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                         jugador.notificarObserverMovimiento();
 
                         if (jugador.isEnSuelo()) {
-                            jugador.spriteAutomatico(EstadoEntidad.QUIETO);
+                            jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
                             ((Timer)e.getSource()).stop();
                         }
                     }

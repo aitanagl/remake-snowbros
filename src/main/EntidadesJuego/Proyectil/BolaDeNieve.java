@@ -1,7 +1,7 @@
 package EntidadesJuego.Proyectil;
 
 import CapaLogica.Direccion;
-import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
@@ -56,7 +56,7 @@ public class BolaDeNieve extends Proyectil {
         }
     }
 
-    public void spriteAutomatico(EstadoEntidad estado) {
+    public void spriteAutomatico(ClaveSkinsEntidad estado) {
       estadoActual = estado;
       Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
       setSpriteActual(nuevosprite);

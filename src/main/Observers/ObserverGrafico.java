@@ -1,17 +1,25 @@
 package Observers;
 
+import Juego.EntidadJuego;
 import javax.swing.JLabel;
 
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
+	private EntidadJuego entidadObservada;
 	
-	public ObserverGrafico() {
+	public ObserverGrafico(EntidadJuego entidad) {
 		super();
 		actualizar();
+		entidadObservada=entidad;
 	}
 
-	public void actualizar() {}
+	public void actualizar() {
+		if (entidadObservada == null)
+            return;
+
+        setVisible(entidadObservada.isVisible());
+	}
 	
 	/*protected void actualizarImagen() {
 		String ruta = "ruta nula";

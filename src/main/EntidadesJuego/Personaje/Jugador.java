@@ -1,7 +1,7 @@
 package EntidadesJuego.Personaje;
 
 import CapaLogica.Direccion;
-import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import CapaLogica.Estados.EstadoJugador;
 import CapaLogica.Estados.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Pared;
@@ -23,7 +23,7 @@ public class Jugador extends Personaje {
 //ATRIBUTOS
     protected int fuerza;
     protected int puntaje;
-    protected EstadoEntidad estadoActual;
+    protected ClaveSkinsEntidad estadoActual;
     protected EstadoJugador estadoJugador;
     
     protected static Jugador instancia;
@@ -31,6 +31,7 @@ public class Jugador extends Personaje {
     protected List<ObserverMuerte> observadoresMuerte;
     protected List<ObserverEstadoJugador> observadoresEstado;
     protected DisparoListener disparoListener;
+
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
@@ -66,15 +67,18 @@ public class Jugador extends Personaje {
     public void setDisparoListener(DisparoListener lis){
         disparoListener=lis;
     }
-    public EstadoEntidad getEstadoActual() {
+    public ClaveSkinsEntidad getEstadoActual() {
         return estadoActual;
     }
 
-    public void setEstadoActual(EstadoEntidad nuevoestado) {
+    public void setEstadoActual(ClaveSkinsEntidad nuevoestado) {
         this.estadoActual = nuevoestado;
     }
     public void cambiarEstadoJugador(EstadoJugador estado){
-        estadoJugador=estado;
+         if (estadoJugador != null)
+            estadoJugador.salir();   // Limpia efectos del estado anterior
+        estadoJugador = estado;
+        estadoJugador.entrar();      // Activa el nuevo estado
     }
     public EstadoJugador getEstadoJugador(){
         return estadoJugador;
@@ -194,25 +198,7 @@ public class Jugador extends Personaje {
     public void actualizar(float deltaTime) {   
         //System.out.println("Actualizar con deltatime, en clase: " + spriteActual.getRuta());
     }
-
-    /*@Override
-    public void moverJugador(float dx, float dy, MapeoPosiciones mapa) {
-        float nuevaX = posX + dx;
-        float nuevaY = posY + dy;
-
-        if (!mapa.hayColision(this, nuevaX, nuevaY)) {
-            // actualizar grilla
-            mapa.eliminarEntidad(this);
-            posX = nuevaX;
-            posY = nuevaY;
-            actualizarHitbox();
-            mapa.agregarEntidad(this);
-        } else {
-            // detener o reaccionar
-            System.out.println("Colisión detectada con otra entidad");
-        }
-    }*/
-
+    //visitors
     @Override
     public void aceptarImpacto(Proyectil proyectil) {
         proyectil.impactarJugador(this);
@@ -260,7 +246,7 @@ public class Jugador extends Personaje {
         
     }
     public void colisionarCon(Proyectil p) {
-        
+        estadoJugador.colisionarCon(p);
     }
 
     /* public void noHayColisiones() {
@@ -275,25 +261,13 @@ public class Jugador extends Personaje {
        return puntaje;
     }
 
-    public void spriteAutomatico(EstadoEntidad estado) {
+    public void spriteAutomatico(ClaveSkinsEntidad estado) {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);
     }
 
-    //esto va en estadorespawn
-    public void respawnear() {
-        new javax.swing.Timer(2000, e -> {
-                    //((javax.swing.Timer)e.getSource()).stop();
-                                
-                    posX = 70; //posición de respawn predeterminada en X
-                    posY = 480; //posición de respawn predeterminada en Y
-                    spriteAutomatico(EstadoEntidad.QUIETO);
-                    notificarObserverMovimiento();
-                    System.out.println("DEBUG: Jugador respawneado a (" + posX + ", " + posY + ")");
-                    
-                    }).start();
-    }
+    
     
 
     

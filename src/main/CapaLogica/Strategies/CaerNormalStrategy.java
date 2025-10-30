@@ -1,6 +1,6 @@
 package CapaLogica.Strategies;
 
-import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Personaje.Jugador;
 
 public class CaerNormalStrategy implements CaerStrategy {
