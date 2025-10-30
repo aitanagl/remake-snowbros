@@ -11,6 +11,8 @@ public class CommandCaminar implements Command {
 
     @Override
     public void execute(Jugador jugador) {
-        jugador.caminar(direccion);
+        if(jugador.puedeMoverse()) {
+            jugador.caminar(direccion);
+        }
     }
 }
