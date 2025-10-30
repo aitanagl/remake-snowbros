@@ -162,6 +162,11 @@ public class Jugador extends Personaje {
             obs.actualizarVidas(vidas);
         }
     }
+    public void notificarMuerte(){
+        for(Observer obs: observadoresMuerte){
+            obs.actualizar();
+        }
+    }
 
 //Metodos
     public void caminar(Direccion direccion) {

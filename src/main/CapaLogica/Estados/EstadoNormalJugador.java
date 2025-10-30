@@ -97,7 +97,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                     System.out.println("adentro del timer");
                     
                     if (vidas == 0) {
-                            jugador.cambiarEstadoJugador(new EstadoMuerteJugador());
+                            jugador.notificarMuerte();
         
 
                         }

@@ -6,7 +6,7 @@ import javax.swing.JLabel;
 public class ObserverGrafico extends JLabel implements Observer{
 	
 	private static final long serialVersionUID = 1L;
-	private EntidadJuego entidadObservada;
+	protected EntidadJuego entidadObservada;
 	
 	public ObserverGrafico(EntidadJuego entidad) {
 		super();

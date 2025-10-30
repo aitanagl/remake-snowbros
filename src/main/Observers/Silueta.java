@@ -10,13 +10,11 @@ import javax.swing.ImageIcon;
 public class Silueta extends ObserverGrafico{
 	
 	private static final long serialVersionUID = 1L;
-	protected EntidadJuego entidadObservada;
 	protected AdaptadorPosicionPixel adaptador;
 	protected FabricaSprites fabricasprites;
 	
 	public Silueta(EntidadJuego entidadObservada) {
-		super();
-		this.entidadObservada = entidadObservada;
+		super(entidadObservada);
 		actualizar();
 	}
 
