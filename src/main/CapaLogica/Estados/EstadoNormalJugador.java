@@ -92,24 +92,26 @@ public class EstadoNormalJugador extends EstadoJugador {
                     jugador.notificarCambioVidas();
                 }
             // Activar invulnerabilidad temporal
-            System.out.println("antes del timer");
-                new javax.swing.Timer(2000, e -> {
-                    System.out.println("adentro del timer");
-                    
-                    if (vidas == 0) {
-                            jugador.notificarMuerte();
-        
-
-                        }
-                        else {
-                            jugador.cambiarEstadoJugador(new EstadoRespawnJugador());
-                        }
-                    System.out.println("DEBUG: Jugador vuelve a ser vulnerable");
-                    ((javax.swing.Timer) e.getSource()).stop();
-                }).start();
-            }
+            System.out.println("antes del thread");
+            Thread threadInvulnerabilidad= new Thread(()->{
+                try {
+                    Thread.sleep(2000);
+                    javax.swing.SwingUtilities.invokeLater(()->{
+                    if(vidas==0){
+                        jugador.notificarMuerte();
+                    }else{
+                        jugador.cambiarEstadoJugador(new EstadoRespawnJugador());
+                    }
+                });
+                } catch (InterruptedException e) {
+                    System.out.println("Thread invulnerabilidad interrumpidp");
+                }
+                
+            });  
+            threadInvulnerabilidad.setName("Thread-Invulnerabilidad");
+            threadInvulnerabilidad.start(); 
             
-
+            }
             System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
         
     }
@@ -122,12 +124,19 @@ public class EstadoNormalJugador extends EstadoJugador {
                 SoundManager.playSound("jetset", "jetSetEmote.wav");
                 System.out.println("sprite gif emote");
 
-                new javax.swing.Timer(2000, e -> {
-                    jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
-                    ((javax.swing.Timer)e.getSource()).stop();
-                    }).start();
+                Thread threadEmote= new Thread(()->{
+                    try {
+                        Thread.sleep(2000);
 
-                break;
+                        javax.swing.SwingUtilities.invokeLater(()->{
+                            jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                        });
+                    } catch (InterruptedException e) {
+                        System.out.println("Thread emote interrumpido");
+                    }
+                });
+                threadEmote.setName("Thread-Emote");
+                threadEmote.start();
             }
 
             case "Guiño": {
@@ -135,11 +144,20 @@ public class EstadoNormalJugador extends EstadoJugador {
                 SoundManager.playSound("wink", "wink.wav");
                 System.out.println("wink wink");
 
-                new javax.swing.Timer(850, e -> {
-                    jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
-                    ((javax.swing.Timer)e.getSource()).stop();
-                    }).start();
-                    
+                Thread threadWink = new Thread(() -> {
+                    try {
+                        Thread.sleep(850); // 850ms
+                        
+                        javax.swing.SwingUtilities.invokeLater(() -> {
+                            jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                        });
+                    } catch (InterruptedException e) {
+                        System.out.println("Thread wink interrumpido");
+                    }
+                });
+                
+                threadWink.setName("Thread-Wink");
+                threadWink.start();
                 break;
             }
         

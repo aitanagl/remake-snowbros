@@ -1,22 +1,20 @@
 package Grafica.Paneles;
 
+import EntidadesJuego.Personaje.Jugador;
+import Grafica.ConstantesVistas;
+import Hilos.GameLoopThread;
 import Interfaces.ControladorVistas;
- 
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
 import Observers.*;
-import EntidadesJuego.Personaje.Jugador;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.Timer;
-
-import Grafica.ConstantesVistas;
 
 public class PanelJugable extends PanelVista {
   
   private ControladorJuego controladorJuego;
-  private Timer timerActualizacion; 
+  private GameLoopThread gameLoopThread; 
   private JPanel panelSuperior;
   private JLabel lblNivel;
   private JLabel lblPuntaje;
@@ -31,12 +29,12 @@ public class PanelJugable extends PanelVista {
 
     agregarImagenFondo("src/main/resources/Assets/Sprites/fondo_niveles.png");
     inicializarPanelSuperior();
-    iniciarTimerActualizacion();
+    
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     setComponentZOrder(panelHUD, 0);
     panelHUD.repaint();
   }
-     private void inicializarPanelSuperior() {
+  private void inicializarPanelSuperior() {
     panelHUD = new ObserverHUD();
     panelHUD.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, 50);
     this.add(panelHUD);
@@ -58,18 +56,14 @@ public class PanelJugable extends PanelVista {
     // Actualizar valor inicial
     panelHUD.actualizarNumeroNivel(nivel.getNumeroNivel());
   }
-  private void iniciarTimerActualizacion() {
-    timerActualizacion = new Timer(16, e -> {
-      if(controladorJuego != null) {
-        controladorJuego.actualizar(0.016f);
-      }
-    });
-  }
-
+ 
   public void registrarControladorJuego(ControladorJuego controlador) {
     this.controladorJuego = controlador;
-    if(!timerActualizacion.isRunning()) {
-      timerActualizacion.start();
+    
+    if(gameLoopThread==null|| !gameLoopThread.isEjecutando()){
+      gameLoopThread= new GameLoopThread(controlador);
+      gameLoopThread.start();
+      System.out.println("GameLoop Thread iniciado");
     }
   }
 
@@ -89,8 +83,6 @@ public class PanelJugable extends PanelVista {
     this.add(observer);
     observer.repaint();
     repaint();
-    //entidadJugador.agregarObserver(observer);
-    //entidadJugador.agregarObserverGrafico(observer);
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
   }
@@ -100,7 +92,6 @@ public class PanelJugable extends PanelVista {
     this.add(observer);
     observer.repaint();
     repaint();
-    //silueta.agregarObserver(observer);
     silueta.agregarObserverGrafico(observer);
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     return observer;
@@ -111,14 +102,17 @@ public class PanelJugable extends PanelVista {
   }
 
   public void detenerActualizacion() {
-    if(timerActualizacion != null && timerActualizacion.isRunning()) {
-      timerActualizacion.stop();
+    if(gameLoopThread!=null && gameLoopThread.isEjecutando()){
+      gameLoopThread.detener();
+      System.out.println("GameLoop thread detenido");
     }
   }
 
   public void reanudarActualizacion() {
-    if(timerActualizacion != null && !timerActualizacion.isRunning()) {
-      timerActualizacion.start();
+    if(gameLoopThread!=null && !gameLoopThread.isEjecutando()){
+      gameLoopThread=new GameLoopThread(controladorJuego);
+      gameLoopThread.start();
+      System.out.println("GameLoop thread reanudado");
     }
   }
 }

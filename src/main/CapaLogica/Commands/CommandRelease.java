@@ -1,5 +1,6 @@
 package CapaLogica.Commands;
 
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Personaje.Jugador;
 
 public class CommandRelease implements Command {   
@@ -8,6 +9,6 @@ public class CommandRelease implements Command {
 
     @Override
     public void execute(Jugador jugador) {
-        jugador.quieto();
+        jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
     }
 }
