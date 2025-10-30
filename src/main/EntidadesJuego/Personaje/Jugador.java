@@ -4,8 +4,6 @@ import CapaLogica.Direccion;
 import CapaLogica.Estados.EstadoEntidad;
 import CapaLogica.Estados.EstadoJugador;
 import CapaLogica.Estados.EstadoNormalJugador;
-import CapaLogica.SoundManager;
-import CapaLogica.Strategies.*;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -27,16 +25,9 @@ public class Jugador extends Personaje {
     protected int puntaje;
     protected EstadoEntidad estadoActual;
     protected EstadoJugador estadoJugador;
-    protected boolean puedeMoverse;
-    protected boolean chocarPared;
-    protected boolean invulnerable;
-    protected boolean dispare;
     
     protected static Jugador instancia;
-    protected CaminarStrategy estrategiaCaminar;
-    protected SaltarStrategy estrategiaSaltar;
-    protected DispararStrategy estrategiaDisparar;
-    protected CaerStrategy estrategiaCaer;
+    
     protected List<ObserverMuerte> observadoresMuerte;
     protected List<ObserverEstadoJugador> observadoresEstado;
     protected DisparoListener disparoListener;
@@ -69,7 +60,9 @@ public class Jugador extends Personaje {
         observadoresMuerte = new ArrayList<>();
     }
 
-
+    public List<ObserverEstadoJugador> getObserverEstadoJugador(){
+        return observadoresEstado;
+    }
     public void setDisparoListener(DisparoListener lis){
         disparoListener=lis;
     }
@@ -96,17 +89,6 @@ public class Jugador extends Personaje {
         return enSuelo;
     }
 
-    public boolean isChocandoPared() {
-        return chocarPared;
-    }
-
-    public boolean puedeMoverse() {
-        return puedeMoverse;
-    }
-
-    public void setChocandoPared(boolean valor) {
-        chocarPared = valor; 
-    }
 
     public int getFuerza() {
         return fuerza;
@@ -116,13 +98,6 @@ public class Jugador extends Personaje {
         this.fuerza = fuerza;
     }
 
-    public boolean getDispare() {
-        return dispare;
-    }
-
-    public void setDispare(boolean valor) {
-        dispare = valor;
-    }
 
     public void setPuntaje(int puntaje) {
         this.puntaje = puntaje;
@@ -148,37 +123,6 @@ public class Jugador extends Personaje {
         return instancia;
     }
 
-    public CaminarStrategy getEstrategiaCaminar() {
-        return estrategiaCaminar;
-    }
-
-    public void setEstrategiaCaminar(CaminarStrategy estrategiaCaminar) {
-        this.estrategiaCaminar = estrategiaCaminar;
-    }
-
-    public SaltarStrategy getEstrategiaSaltar() {
-        return estrategiaSaltar;
-    }
-
-    public void setEstrategiaSaltar(SaltarStrategy estrategiaSaltar) {
-        this.estrategiaSaltar = estrategiaSaltar;
-    }
-
-    public DispararStrategy getEstrategiaDisparar() {
-        return estrategiaDisparar;
-    }
-
-    public void setEstrategiaDisparar(DispararStrategy estrategiaDisparar) {
-        this.estrategiaDisparar = estrategiaDisparar;
-    }
-
-    public CaerStrategy getEstrategiaCaer() {
-        return estrategiaCaer;
-    }
-
-    public void setEstrategiaCaer(CaerStrategy estrategiaCaer) {
-        this.estrategiaCaer = estrategiaCaer;
-    }
 
     public void agregarObserverMuerte(ObserverMuerte obsmuerte) {
         observadoresMuerte.add(obsmuerte);
@@ -207,7 +151,7 @@ public class Jugador extends Personaje {
         }
     }
 
-    private void notificarCambioVidas() {
+    public void notificarCambioVidas() {
         System.out.println("DEBUG: Notificando cambio de vidas...");
         for(ObserverEstadoJugador obs : observadoresEstado) {
             System.out.println("DEBUG: Notificando a: " + obs.getClass().getSimpleName());
@@ -221,98 +165,19 @@ public class Jugador extends Personaje {
     }
 
     public void saltar() {
-        spriteAutomatico(EstadoEntidad.SALTANDO);
-        estrategiaSaltar.ejecutar(this);
+        estadoJugador.saltar();
     }
-
-    public void caer() {
-        estadoActual = EstadoEntidad.CAYENDO;
-        spriteAutomatico(estadoActual);
-        estrategiaCaer.ejecutar(this);
-            /*while(!isEnSuelo()) {
-                notificarObserverMovimiento();
-                System.out.println("quiero caer");
-                //float posYactual = getPosY();
-                this.estadoActual = EstadoEntidad.CAYENDO;
-                spriteAutomatico(estadoActual);
-                setPosX(getPosY() + 2);
-            }*/
-       }
 
     public void disparar() {
         estadoJugador.disparar(disparoListener);
     }
 
     public void bailar(String codigo) {
-        switch (codigo) {
-            case "Emote1": {
-                spriteAutomatico(EstadoEntidad.BAILANDO);
-                SoundManager.playSound("jetset", "jetSetEmote.wav");
-                System.out.println("sprite gif emote");
-
-                new javax.swing.Timer(2000, e -> {
-                    spriteAutomatico(EstadoEntidad.QUIETO);
-                    ((javax.swing.Timer)e.getSource()).stop();
-                    }).start();
-
-                break;
-            }
-
-            case "Guiño": {
-                spriteAutomatico(EstadoEntidad.GUIÑANDO);
-                SoundManager.playSound("wink", "wink.wav");
-                System.out.println("wink wink");
-
-                new javax.swing.Timer(850, e -> {
-                    spriteAutomatico(EstadoEntidad.QUIETO);
-                    ((javax.swing.Timer)e.getSource()).stop();
-                    }).start();
-                    
-                break;
-            }
-        
-            default:
-                break;
-        }    
+        estadoJugador.bailar(codigo);
     }
 
     public void perderUnaVida() {
-        if(!invulnerable) {
-            System.out.println("DEBUG: ===== PERDIENDO VIDA =====");
-            System.out.println("DEBUG: Vidas ANTES: " + vidas);
-            puedeMoverse = false;
-            invulnerable = true;;
-            spriteAutomatico(EstadoEntidad.MURIENDO);
-            if(vidas>0) {
-                vidas--;
-                //spriteAutomatico(EstadoEntidad.MURIENDO) //temporal por un null pointer en sprite muriendo
-                if(observadoresEstado != null) {
-                    notificarCambioVidas();
-                }
-            // Activar invulnerabilidad temporal
-            System.out.println("antes del timer");
-                new javax.swing.Timer(2000, e -> {
-                    System.out.println("adentro del timer");
-                    invulnerable = false;
-                    if (vidas == 0) {
-                            morir();
-                        }
-                        else {
-                            respawnear();
-                        }
-                    System.out.println("DEBUG: Jugador vuelve a ser vulnerable");
-                    ((javax.swing.Timer) e.getSource()).stop();
-                }).start();
-
-            //new javax.swing.Timer(1000, e -> {
-                        
-                        //((javax.swing.Timer)e.getSource()).stop();
-                        //}).start();
-            }
-            
-
-            System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
-        }
+        estadoJugador.recibirDaño();
     }
     public void ganarUnaVida() {
         notificarCambioVidas();  //hasta ahora solo Fruta invoca esto
@@ -381,38 +246,29 @@ public class Jugador extends Personaje {
     public void colisionarCon(Jugador j) {}
     
     public void colisionarCon(Enemigo e) {
-        e.impactarJugador(this);
+        estadoJugador.colisionarCon(e);
     }
     public void colisionarCon(PowerUp p) {
-        recogerPowerUp(p);
+        estadoJugador.colisionarCon(p);
     }
     public void colisionarCon(Pared p){
-        setChocandoPared(true);
-        float multiplicadorDireccion = (getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
-        setPosX(posX - (multiplicadorDireccion));
+
+        estadoJugador.colisionarCon(p);
     }
     public void colisionarCon(Plataforma p) {
-        System.out.println("jugador: colisionarcon plataforma ejecutado");
-        setEnSuelo(true);
-        p.aplicarEfecto(this);
+        estadoJugador.colisionarCon(p);
         
     }
     public void colisionarCon(Proyectil p) {
-        aceptarImpacto(p);
+        
     }
 
-    public void noHayColisiones() {
-        chocarPared = false;
+    /* public void noHayColisiones() {
         System.out.println("estoy cayendoo");
         if(estadoActual == EstadoEntidad.CAYENDO) {
             caer();
         }
-    }
-
-    @Override
-    public void actualizar() {
-       
-    }
+    } */
 
     
     public int getPuntaje() {
@@ -425,7 +281,7 @@ public class Jugador extends Personaje {
         setSpriteActual(nuevosprite);
     }
 
-
+    //esto va en estadorespawn
     public void respawnear() {
         new javax.swing.Timer(2000, e -> {
                     //((javax.swing.Timer)e.getSource()).stop();
@@ -435,7 +291,7 @@ public class Jugador extends Personaje {
                     spriteAutomatico(EstadoEntidad.QUIETO);
                     notificarObserverMovimiento();
                     System.out.println("DEBUG: Jugador respawneado a (" + posX + ", " + posY + ")");
-                    puedeMoverse = true;
+                    
                     }).start();
     }
     

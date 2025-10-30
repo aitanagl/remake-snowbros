@@ -1,13 +1,19 @@
 package CapaLogica.Estados;
 
 import CapaLogica.Direccion;
+import CapaLogica.SoundManager;
 import CapaLogica.Strategies.CaminarNormalStrategy;
 import CapaLogica.Strategies.CaminarStrategy;
 import CapaLogica.Strategies.DispararNormalStrategy;
 import CapaLogica.Strategies.DispararStrategy;
 import CapaLogica.Strategies.SaltarNormalStrategy;
 import CapaLogica.Strategies.SaltarStrategy;
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
+import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.Nivel.DisparoListener;
 
@@ -19,7 +25,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         caminarStrategy=new CaminarNormalStrategy(jugador.getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
-        jugador.spriteAutomatico(EstadoEntidad.QUIETO);
+        
     }
     @Override
     public void caminar(Direccion dire) {
@@ -32,65 +38,134 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void disparar(DisparoListener disparoListener) {
         System.out.println("DEBUG: Método disparar() ejecutado");
-    System.out.println("DEBUG: disparoListener es null? " + (disparoListener == null));
+        System.out.println("DEBUG: disparoListener es null? " + (disparoListener == null));
 
-    // Calcular posición inicial del proyectil frente al jugador usando getters
-    float offsetX = (jugador.getDireccionActual() == Direccion.DERECHA) ? jugador.getAncho() : -32; // 32 es el ancho aproximado del proyectil
-    float offsetY = jugador.getAlto() / 2; // Centrar verticalmente
+        // Calcular posición inicial del proyectil frente al jugador usando getters
+        float offsetX = (jugador.getDireccionActual() == Direccion.DERECHA) ? jugador.getAncho() : -32; // 32 es el ancho aproximado del proyectil
+        float offsetY = jugador.getAlto() / 2; // Centrar verticalmente
 
-    float[] posProyectil = {jugador.getPosX() + offsetX, jugador.getPosY() + offsetY};
+        float[] posProyectil = {jugador.getPosX() + offsetX, jugador.getPosY() + offsetY};
 
-    System.out.println("DEBUG: Creando proyectil en (" + posProyectil[0] + ", " + posProyectil[1] + ")");
+        System.out.println("DEBUG: Creando proyectil en (" + posProyectil[0] + ", " + posProyectil[1] + ")");
 
-    BolaDeNieve proyectil = new BolaDeNieve(posProyectil, jugador.getDireccionActual());
+        //BolaDeNieve proyectil = new BolaDeNieve(posProyectil, jugador.getDireccionActual());
+        BolaDeNieve proyectil= dispararStrategy.ejecutar(jugador);
+        if(disparoListener != null) {
+            System.out.println("DEBUG: Notificando creación de proyectil");
+            disparoListener.onDisparoCreado(proyectil);
+        } else {
+            System.err.println("ERROR: DisparoListener no configurado!");
+        }
 
-    if(disparoListener != null) {
-        System.out.println("DEBUG: Notificando creación de proyectil");
-        disparoListener.onDisparoCreado(proyectil);
-    } else {
-        System.err.println("ERROR: DisparoListener no configurado!");
-    }
-
-    // Asegurar que el jugador vuelve a estado normal después de disparar
-    if (jugador.getEstadoActual() != EstadoEntidad.SALTANDO && jugador.getEstadoActual() != EstadoEntidad.CAYENDO) {
-        jugador.spriteAutomatico(EstadoEntidad.QUIETO);
-    }
+        // Asegurar que el jugador vuelve a estado normal después de disparar
+        if (jugador.getEstadoActual() != EstadoEntidad.SALTANDO && jugador.getEstadoActual() != EstadoEntidad.CAYENDO) {
+            jugador.spriteAutomatico(EstadoEntidad.QUIETO);
+        }
     }
 
     @Override
     public void entrar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'entrar'");
+        jugador.spriteAutomatico(EstadoEntidad.QUIETO);
     }
 
     @Override
-    public void salir() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'salir'");
-    }
+    public void salir() {}
 
     @Override
     public void saltar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saltar'");
+        jugador.spriteAutomatico(EstadoEntidad.SALTANDO);
+        saltarStrategy.ejecutar(jugador);
+        jugador.cambiarEstadoJugador(new EstadoCayendo());
     }
 
     @Override
-    public void actualizar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
-    }
+    public void actualizar() {}
 
     @Override
     public void recibirDaño() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'recibirDaño'");
+            int vidas= jugador.getVidas();
+            jugador.spriteAutomatico(EstadoEntidad.MURIENDO);
+            if(vidas>0) {
+                jugador.setVidas(vidas-1);
+                
+                if(jugador.getObserverEstadoJugador() != null) {
+                    jugador.notificarCambioVidas();
+                }
+            // Activar invulnerabilidad temporal
+            System.out.println("antes del timer");
+                new javax.swing.Timer(2000, e -> {
+                    System.out.println("adentro del timer");
+                    
+                    if (vidas == 0) {
+                            jugador.cambiarEstadoJugador(new EstadoMuerteJugador());
+                        }
+                        else {
+                            jugador.cambiarEstadoJugador(new EstadoRespawnJugador());
+                        }
+                    System.out.println("DEBUG: Jugador vuelve a ser vulnerable");
+                    ((javax.swing.Timer) e.getSource()).stop();
+                }).start();
+            }
+            
+
+            System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
+        
     }
 
     @Override
-    public void bailar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'bailar'");
+    public void bailar(String codigo) {
+        switch (codigo) {
+            case "Emote1": {
+                jugador.spriteAutomatico(EstadoEntidad.BAILANDO);
+                SoundManager.playSound("jetset", "jetSetEmote.wav");
+                System.out.println("sprite gif emote");
+
+                new javax.swing.Timer(2000, e -> {
+                    jugador.spriteAutomatico(EstadoEntidad.QUIETO);
+                    ((javax.swing.Timer)e.getSource()).stop();
+                    }).start();
+
+                break;
+            }
+
+            case "Guiño": {
+                jugador.spriteAutomatico(EstadoEntidad.GUIÑANDO);
+                SoundManager.playSound("wink", "wink.wav");
+                System.out.println("wink wink");
+
+                new javax.swing.Timer(850, e -> {
+                    jugador.spriteAutomatico(EstadoEntidad.QUIETO);
+                    ((javax.swing.Timer)e.getSource()).stop();
+                    }).start();
+                    
+                break;
+            }
+        
+            default:
+                break;
+        }    
     }
-    
+    @Override
+    public void colisionarCon(Enemigo e){
+         e.impactarJugador(jugador);
+    }
+    @Override
+    public void colisionarCon(PowerUp p){
+        jugador.recogerPowerUp(p);
+    }
+    @Override
+    public void colisionarCon(Pared p){
+        float multiplicadorDireccion = (jugador.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
+        jugador.setPosX(jugador.getPosX() - (multiplicadorDireccion));
+    }
+    @Override
+    public void colisionarCon(Plataforma p){
+        System.out.println("jugador: colisionarcon plataforma ejecutado");
+        jugador.setEnSuelo(true);
+        p.aplicarEfecto(jugador);
+    }
+    @Override
+    public void colisionarCon(Proyectil p){
+        jugador.aceptarImpacto(p);
+    }
 }

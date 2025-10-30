@@ -1,7 +1,12 @@
 package CapaLogica.Estados;
 
 import CapaLogica.Direccion;
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
 
 public abstract class EstadoJugador{
@@ -14,5 +19,10 @@ public abstract class EstadoJugador{
     public abstract void saltar();
     public abstract void actualizar();
     public abstract void recibirDaño();
-    public abstract void bailar();
+    public abstract void bailar(String codigo);
+    public abstract void colisionarCon(Enemigo e);
+    public abstract void colisionarCon(Proyectil p);
+    public abstract void colisionarCon(Plataforma p);
+    public abstract void colisionarCon(PowerUp p);
+    public abstract void colisionarCon(Pared p);
 }
