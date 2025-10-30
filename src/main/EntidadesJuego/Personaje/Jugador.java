@@ -2,13 +2,14 @@ package EntidadesJuego.Personaje;
 
 import CapaLogica.Direccion;
 import CapaLogica.Estados.EstadoEntidad;
+import CapaLogica.Estados.EstadoJugador;
+import CapaLogica.Estados.EstadoNormalJugador;
 import CapaLogica.SoundManager;
 import CapaLogica.Strategies.*;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
@@ -25,6 +26,7 @@ public class Jugador extends Personaje {
     protected int fuerza;
     protected int puntaje;
     protected EstadoEntidad estadoActual;
+    protected EstadoJugador estadoJugador;
     protected boolean puedeMoverse;
     protected boolean chocarPared;
     protected boolean invulnerable;
@@ -48,20 +50,14 @@ public class Jugador extends Personaje {
 //METODOS
 
     private void inicializarAtributos() {
-        puedeMoverse = true;
         enSuelo = true;
-        chocarPared = false;
-        invulnerable = false;
-        dispare = false;
+        estadoJugador=new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
         this.fuerza = 10;
         this.puntaje = 0;
         this.direccionActual=Direccion.DERECHA;
-        this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
-        this.estrategiaSaltar = new SaltarNormalStrategy();
-        this.estrategiaDisparar = new DispararNormalStrategy();
-        this.estrategiaCaer = new CaerNormalStrategy();
+        
         spriteActual = fabricasprites.crearJugador();
         ancho=spriteActual.getWidth();
         alto=spriteActual.getHeight();
@@ -77,14 +73,19 @@ public class Jugador extends Personaje {
     public void setDisparoListener(DisparoListener lis){
         disparoListener=lis;
     }
-    public Direccion getEstadoActual() {
-        return direccionActual;
+    public EstadoEntidad getEstadoActual() {
+        return estadoActual;
     }
 
     public void setEstadoActual(EstadoEntidad nuevoestado) {
         this.estadoActual = nuevoestado;
     }
-
+    public void cambiarEstadoJugador(EstadoJugador estado){
+        estadoJugador=estado;
+    }
+    public EstadoJugador getEstadoJugador(){
+        return estadoJugador;
+    }
 
     public void setEnSuelo(boolean valor) {
         enSuelo = valor;
@@ -215,16 +216,8 @@ public class Jugador extends Personaje {
     }
 
 //Metodos
-
-    public void quieto() {
-        spriteAutomatico(EstadoEntidad.QUIETO);
-    }
-
     public void caminar(Direccion direccion) {
-        direccionActual = direccion;
-        spriteAutomatico(EstadoEntidad.CAMINANDO);
-        notificarObserverMovimiento();
-        if(!isChocandoPared()) {estrategiaCaminar.ejecutar(this, direccionActual);}
+        estadoJugador.caminar(direccion);
     }
 
     public void saltar() {
@@ -247,31 +240,7 @@ public class Jugador extends Personaje {
        }
 
     public void disparar() {
-        setDispare(true);
-        System.out.println("DEBUG: Método disparar() ejecutado");
-        System.out.println("DEBUG: disparoListener es null? " + (disparoListener == null));
-        
-        // Calcular posición inicial del proyectil frente al jugador
-        float offsetX = (direccionActual == Direccion.DERECHA) ? ancho : -32; // 32 es el ancho aproximado del proyectil
-        float offsetY = alto / 2; // Centrar verticalmente
-        
-        float[] posProyectil = {this.posX + offsetX, this.posY + offsetY};
-        
-        System.out.println("DEBUG: Creando proyectil en (" + posProyectil[0] + ", " + posProyectil[1] + ")");
-        
-        BolaDeNieve proyectil = new BolaDeNieve(posProyectil, direccionActual);
-        
-        if(disparoListener != null) {
-            System.out.println("DEBUG: Notificando creación de proyectil");
-            disparoListener.onDisparoCreado(proyectil);
-        } else {
-            System.err.println("ERROR: DisparoListener no configurado!");
-        }
-        
-        // Asegurar que el jugador vuelve a estado normal después de disparar
-        if (estadoActual != EstadoEntidad.SALTANDO && estadoActual != EstadoEntidad.CAYENDO) {
-            spriteAutomatico(EstadoEntidad.QUIETO);
-        }
+        estadoJugador.disparar(disparoListener);
     }
 
     public void bailar(String codigo) {

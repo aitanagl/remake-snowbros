@@ -46,6 +46,7 @@ public class BolaDeNieve extends Proyectil {
             setPosX(posX + dx);
             actualizarHitbox();
             notificarObserverMovimiento();
+            notificarObserverGrafico();
             
             // Opcional: Desaparecer si sale de pantalla
             if (posX < -100 || posX > 900) {
