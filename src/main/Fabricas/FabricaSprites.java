@@ -121,8 +121,8 @@ public class FabricaSprites {
         roperoboladenieve = new HashMap<ClaveSprite, String>();
         String ruta = rutaACarpeta + "BolaDeNieve/";
 
-        roperoboladenieve.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.QUIETO), ruta + "bola_de_nieve_girando.gif");
-        roperoboladenieve.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.QUIETO), ruta + "bola_de_nieve_girando.gif");
+        roperoboladenieve.put(new ClaveSprite(Direccion.DERECHA, EstadoEntidad.QUIETO), ruta + "bolaNieveDERECHA.gif");
+        roperoboladenieve.put(new ClaveSprite(Direccion.IZQUIERDA, EstadoEntidad.QUIETO), ruta + "BolaNieveIZQUIERDA.gif");
     }
 
     public void inicializarRoperoPowerUp() {
@@ -228,8 +228,8 @@ public class FabricaSprites {
         return new Sprite(rutaCompleta);
     }
 
-    public Sprite crearBolaDeNieve() {
-        return roperoBolaDeNieve(Direccion.DERECHA, EstadoEntidad.QUIETO);
+    public Sprite crearBolaDeNieve(Direccion direccionDuenio) {
+        return roperoBolaDeNieve(direccionDuenio, EstadoEntidad.QUIETO);
     }
 
     public Sprite crearFuego() {
@@ -242,11 +242,7 @@ public class FabricaSprites {
         return new Sprite(rutaCompleta);
     }
 
-    public Sprite crearEnemigoBola() {
-        String rutaCompleta = rutaACarpeta + "EnemigoBola/";
-        return new Sprite(rutaCompleta);
-    }
-
+   
     public Sprite crearPlataforma() {
         return roperoEstructura(Direccion.DERECHA, EstadoEntidad.QUIETO);
     }

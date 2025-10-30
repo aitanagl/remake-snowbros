@@ -11,9 +11,9 @@ import Juego.EntidadJuego;
 
 public class BolaDeNieve extends Proyectil {
 
-    public BolaDeNieve(float[] posiciones) {
+    public BolaDeNieve(float[] posiciones, Direccion direccionDuenio) {
         super(posiciones);
-        spriteActual = fabricasprites.crearBolaDeNieve();
+        spriteActual = fabricasprites.crearBolaDeNieve(direccionDuenio);
         if (spriteActual != null) {
             this.ancho = spriteActual.getWidth();
             this.alto = spriteActual.getHeight();

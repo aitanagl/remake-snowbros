@@ -71,7 +71,7 @@ public abstract class Enemigo extends EntidadJuego {
     }
     //metodos 
     public void convertirEnBola(){
-        estado=EstadoEnemigo.BOLA1;
+        estado=EstadoEnemigo.CONGELADO;
         spriteActual=fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
         actualizarHitbox();
         empujable=true;
@@ -132,10 +132,10 @@ public abstract class Enemigo extends EntidadJuego {
     
     }
     public void colisionarCon(Enemigo otroEnemigo){
-       if(otroEnemigo.getEstado()==EstadoEnemigo.BOLA1){
+       if(otroEnemigo.getEstado()==EstadoEnemigo.CONGELADO){
             morir();
        }
-       if(estado==EstadoEnemigo.BOLA1){
+       if(estado==EstadoEnemigo.CONGELADO){
             otroEnemigo.morir();
        }
     }

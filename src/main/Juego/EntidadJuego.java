@@ -1,24 +1,20 @@
 package Juego;
 
+import CapaDatos.MapeoPosiciones;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.EstadoEntidad;
 import EntidadesJuego.Estructura.Pared;
-import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
- 
 import Observers.*;
-
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-
-import CapaDatos.MapeoPosiciones;
 
 public abstract class EntidadJuego {
     protected float posX;
@@ -39,7 +35,7 @@ public abstract class EntidadJuego {
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
-        this.direccionActual = Direccion.DERECHA;
+       
         this.estadoActual = EstadoEntidad.QUIETO;
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
@@ -92,6 +88,13 @@ public abstract class EntidadJuego {
 
     public EstadoEntidad getEstadoEntidadActual() {
         return estadoActual;
+    }
+
+    public Direccion getDireccionActual(){
+        return direccionActual;
+    }
+    public void setDireccionActual(Direccion dir){
+        direccionActual=dir;
     }
 
     public abstract void spriteAutomatico(EstadoEntidad estado);

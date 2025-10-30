@@ -55,6 +55,7 @@ public class Jugador extends Personaje {
         this.vidas = 3;
         this.fuerza = 10;
         this.puntaje = 0;
+        this.direccionActual=Direccion.DERECHA;
         this.estrategiaCaminar = new CaminarNormalStrategy(Direccion.DERECHA);
         this.estrategiaSaltar = new SaltarNormalStrategy();
         this.estrategiaDisparar = new DispararNormalStrategy();
@@ -245,7 +246,7 @@ public class Jugador extends Personaje {
         
         System.out.println("DEBUG: Creando proyectil en (" + posProyectil[0] + ", " + posProyectil[1] + ")");
         
-        BolaDeNieve proyectil = new BolaDeNieve(posProyectil);
+        BolaDeNieve proyectil = new BolaDeNieve(posProyectil, direccionActual);
         
         if(disparoListener != null) {
             System.out.println("DEBUG: Notificando creación de proyectil");

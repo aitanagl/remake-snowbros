@@ -1,5 +1,6 @@
 package Fabricas;
 
+import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.*;
 import EntidadesJuego.Personaje.*;
 import EntidadesJuego.Personaje.Enemigo.*;
@@ -115,8 +116,8 @@ public class FabricaEntidades {
         return vida;
     }
 
-    public BolaDeNieve crearBolaDeNieve(float x, float y) {
-        BolaDeNieve boladenieve = new BolaDeNieve(nuevaPos(x, y));
+    public BolaDeNieve crearBolaDeNieve(float x, float y, Direccion direccionDuenio) {
+        BolaDeNieve boladenieve = new BolaDeNieve(nuevaPos(x, y), direccionDuenio);
         
         //boladenieve.agregarObserverGrafico(new Silueta(boladenieve));
         return boladenieve;

@@ -12,8 +12,7 @@ public class DispararNormalStrategy implements DispararStrategy {
     }
 
     public BolaDeNieve ejecutar(Jugador jugador) {
-        System.out.println("quiero disparar :D");
-        BolaDeNieve bola = fabricaentidades.crearBolaDeNieve(jugador.getPosX(), jugador.getPosY());
+        BolaDeNieve bola = fabricaentidades.crearBolaDeNieve(jugador.getPosX(), jugador.getPosY(), jugador.getDireccionActual());
         return bola;
     }
 }

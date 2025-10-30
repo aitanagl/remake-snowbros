@@ -1,14 +1,14 @@
 package EntidadesJuego.Estructura;
 
-import Juego.EntidadJuego;
-import java.util.ArrayList;
-
+import CapaLogica.Direccion;
 import CapaLogica.Estados.EstadoEntidad;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Juego.EntidadJuego;
+import java.util.ArrayList;
 
 public abstract class Estructura extends EntidadJuego {
     protected boolean solido;
@@ -30,6 +30,7 @@ public abstract class Estructura extends EntidadJuego {
         this.sprites = new ArrayList<>();
         actualizarHitbox();
         this.soportaEntidades=false;
+        this.direccionActual=Direccion.DERECHA;
     }
 
     public void spriteAutomatico(EstadoEntidad estado) {
