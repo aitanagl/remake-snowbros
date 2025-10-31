@@ -29,7 +29,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     public EstadoCayendoJugador() {
         System.out.println("constructor estadocayendojugador");
-        entrar();
     }
 
     @Override

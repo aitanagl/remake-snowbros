@@ -193,10 +193,8 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(Plataforma p){
-        System.out.println("jugador: colisionar con plataforma ejecutado");
-        getJugador().setEnSuelo(true);
-        p.aplicarEfecto(jugador);
     }
+    
     @Override
     public void colisionarCon(Proyectil p){
         getJugador().aceptarImpacto(p);

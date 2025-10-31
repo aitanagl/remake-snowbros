@@ -24,7 +24,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
         else {
 
             final int[] paso = {0};
-            final int alturaMax = 15;
+            final int alturaMax = 20;
 
             Timer timer = new Timer(15, null);
 
