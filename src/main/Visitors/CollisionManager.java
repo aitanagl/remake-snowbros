@@ -68,9 +68,9 @@ public class CollisionManager {
             }
         }
         
-        if(!colisioneConAlgo && mientidad.getEstadoEntidadActual() != ClaveSkinsEntidad.CAYENDO) {
+        /*if(!colisioneConAlgo && mientidad.getEstadoEntidadActual() == EstadoEntidad.CAYENDO) {
             mientidad.noHayColisiones();
-        }
+        }*/
         
     }
 }

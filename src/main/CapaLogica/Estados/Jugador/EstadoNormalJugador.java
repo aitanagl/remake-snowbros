@@ -1,5 +1,6 @@
 package CapaLogica.Estados.Jugador;
 
+
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
 import CapaLogica.Estados.ClaveSkinsEntidad;
@@ -22,12 +23,14 @@ public class EstadoNormalJugador extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
     protected SaltarStrategy saltarStrategy;
     protected DispararStrategy dispararStrategy;
-    public EstadoNormalJugador(){
-        
-    }
 
+    public EstadoNormalJugador(){
+    }
     @Override
     public void caminar(Direccion dire) {
+        if(caminarStrategy == null) {
+            caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
+        }
         getJugador().setDireccionActual(dire);
         getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
         getJugador().notificarObserverMovimiento();
@@ -36,6 +39,9 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void disparar(DisparoListener disparoListener) {
+        if(dispararStrategy == null) {
+            dispararStrategy = new DispararNormalStrategy();
+        }
         System.out.println("DEBUG: Método disparar() ejecutado");
         System.out.println("DEBUG: disparoListener es null? " + (disparoListener == null));
 
@@ -57,7 +63,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         // Asegurar que el jugador vuelve a estado normal después de disparar
-        if (getJugador().getSkinActual() != ClaveSkinsEntidad.SALTANDO && getJugador().getSkinActual() != ClaveSkinsEntidad.CAYENDO) {
+        if (getJugador().getEstadoActual() != ClaveSkinsEntidad.SALTANDO && getJugador().getEstadoActual() != ClaveSkinsEntidad.CAYENDO) {
             getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
         }
     }
@@ -75,6 +81,9 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void saltar() {
+        if(saltarStrategy == null) {
+            saltarStrategy = new SaltarNormalStrategy();
+        }
         getJugador().spriteAutomatico(ClaveSkinsEntidad.SALTANDO);
         saltarStrategy.ejecutar(getJugador());
         getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());

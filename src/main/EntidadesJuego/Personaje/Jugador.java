@@ -2,7 +2,6 @@ package EntidadesJuego.Personaje;
 
 import CapaLogica.Direccion;
 import CapaLogica.Estados.ClaveSkinsEntidad;
-import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Pared;
@@ -24,7 +23,7 @@ public class Jugador extends Personaje {
 //ATRIBUTOS
     protected int fuerza;
     protected int puntaje;
-    protected ClaveSkinsEntidad skinActual;
+    protected ClaveSkinsEntidad estadoActual;
     protected EstadoJugador estadoJugador;
     
     protected static Jugador instancia;
@@ -44,6 +43,7 @@ public class Jugador extends Personaje {
 
     private void inicializarAtributos() {
         enSuelo = true;
+        estadoJugador=new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
         this.fuerza = 10;
@@ -56,9 +56,6 @@ public class Jugador extends Personaje {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-
-        cambiarEstadoJugador(new EstadoNormalJugador());
-        
         observadoresGrafico=new ArrayList<>();
         observadoresEstado = new ArrayList<>();
         observadoresMuerte = new ArrayList<>();
@@ -70,21 +67,19 @@ public class Jugador extends Personaje {
     public void setDisparoListener(DisparoListener lis){
         disparoListener=lis;
     }
-    public ClaveSkinsEntidad getSkinActual() {
-        return skinActual;
+    public ClaveSkinsEntidad getEstadoActual() {
+        return estadoActual;
     }
 
-    public void setSkinActual(ClaveSkinsEntidad nuevoestado) {
-        this.skinActual = nuevoestado;
+    public void setEstadoActual(ClaveSkinsEntidad nuevoestado) {
+        this.estadoActual = nuevoestado;
     }
-    
     public void cambiarEstadoJugador(EstadoJugador estado){
          if (estadoJugador != null)
             estadoJugador.salir();   // Limpia efectos del estado anterior
         estadoJugador = estado;
         estadoJugador.entrar();      // Activa el nuevo estado
     }
-
     public EstadoJugador getEstadoJugador(){
         return estadoJugador;
     }
@@ -259,12 +254,12 @@ public class Jugador extends Personaje {
         estadoJugador.colisionarCon(p);
     }
 
-    public void noHayColisiones() {
+    /* public void noHayColisiones() {
         System.out.println("estoy cayendoo");
-        if(skinActual != ClaveSkinsEntidad.CAYENDO) {
-            cambiarEstadoJugador(new EstadoCayendoJugador());
+        if(estadoActual == EstadoEntidad.CAYENDO) {
+            caer();
         }
-    } 
+    } */
 
     
     public int getPuntaje() {
@@ -272,8 +267,8 @@ public class Jugador extends Personaje {
     }
 
     public void spriteAutomatico(ClaveSkinsEntidad estado) {
-       skinActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual,skinActual);
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);
     }
 

@@ -26,7 +26,7 @@ public class Plataforma extends Estructura{
 
     
     public void aplicarEfecto(Jugador j) {
-        j.setPosY(posY-j.getAlto()+2);
+        j.setPosY(posY-j.getAlto());
         //j.cambiarEstadoDeCaida
         soportaEntidades=true;
     }

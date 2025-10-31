@@ -11,7 +11,7 @@ public class CommandCaminar implements Command {
 
     @Override
     public void execute(Jugador jugador) {
-        /* if(jugador.getSkinActual() != EstadoEntidad.MURIENDO) {
+        /* if(jugador.getEstadoActual() != EstadoEntidad.MURIENDO) {
             jugador.caminar(direccion);
         } */
        jugador.caminar(direccion);

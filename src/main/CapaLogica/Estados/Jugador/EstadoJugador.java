@@ -9,8 +9,12 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
 
-public abstract class EstadoJugador{
+public abstract class EstadoJugador {
     protected Jugador jugador;
+
+    protected EstadoJugador() {
+    }
+
     protected Jugador getJugador() {
         if (jugador == null) {
             jugador = Jugador.getInstance();

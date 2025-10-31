@@ -1,7 +1,6 @@
 package CapaLogica.Estados.Jugador;
 
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -9,6 +8,7 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
 import javax.swing.SwingUtilities;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 
 
 

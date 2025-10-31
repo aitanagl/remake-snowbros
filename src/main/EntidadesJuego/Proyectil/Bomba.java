@@ -23,8 +23,8 @@ public class Bomba extends Proyectil {
  
 
       public void spriteAutomatico(ClaveSkinsEntidad estado) {
-       skinActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual,skinActual);
+        estadoActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);
     }
 
