@@ -57,7 +57,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         // Asegurar que el jugador vuelve a estado normal después de disparar
-        if (getJugador().getEstadoActual() != ClaveSkinsEntidad.SALTANDO && getJugador().getEstadoActual() != ClaveSkinsEntidad.CAYENDO) {
+        if (getJugador().getSkinActual() != ClaveSkinsEntidad.SALTANDO && getJugador().getSkinActual() != ClaveSkinsEntidad.CAYENDO) {
             getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
         }
     }
@@ -77,7 +77,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void saltar() {
         getJugador().spriteAutomatico(ClaveSkinsEntidad.SALTANDO);
         saltarStrategy.ejecutar(getJugador());
-        getJugador().cambiarEstadoJugador(new EstadoCayendo());
+        getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
     }
 
     @Override
