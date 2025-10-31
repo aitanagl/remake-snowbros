@@ -22,17 +22,14 @@ public class EstadoNormalJugador extends EstadoJugador {
     protected SaltarStrategy saltarStrategy;
     protected DispararStrategy dispararStrategy;
     public EstadoNormalJugador(){
-        caminarStrategy=new CaminarNormalStrategy(jugador.getDireccionActual());
-        saltarStrategy= new SaltarNormalStrategy();
-        dispararStrategy=new DispararNormalStrategy();
         
     }
     @Override
     public void caminar(Direccion dire) {
-        jugador.setDireccionActual(dire);
-        jugador.spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
-        jugador.notificarObserverMovimiento();
-        if(jugador.getPosX()<ConstantesVistas.PANEL_ANCHO && jugador.getPosX()>0) {caminarStrategy.ejecutar(jugador,jugador.getDireccionActual());}
+        getJugador().setDireccionActual(dire);
+        getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
+        getJugador().notificarObserverMovimiento();
+        if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0) {caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());}
     }
 
     @Override
@@ -41,15 +38,15 @@ public class EstadoNormalJugador extends EstadoJugador {
         System.out.println("DEBUG: disparoListener es null? " + (disparoListener == null));
 
         // Calcular posición inicial del proyectil frente al jugador usando getters
-        float offsetX = (jugador.getDireccionActual() == Direccion.DERECHA) ? jugador.getAncho() : -32; // 32 es el ancho aproximado del proyectil
-        float offsetY = jugador.getAlto() / 2; // Centrar verticalmente
+        float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32; // 32 es el ancho aproximado del proyectil
+        float offsetY = getJugador().getAlto() / 2; // Centrar verticalmente
 
-        float[] posProyectil = {jugador.getPosX() + offsetX, jugador.getPosY() + offsetY};
+        float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
 
         System.out.println("DEBUG: Creando proyectil en (" + posProyectil[0] + ", " + posProyectil[1] + ")");
 
-        //BolaDeNieve proyectil = new BolaDeNieve(posProyectil, jugador.getDireccionActual());
-        BolaDeNieve proyectil= dispararStrategy.ejecutar(jugador);
+        //BolaDeNieve proyectil = new BolaDeNieve(posProyectil, getJugador().getDireccionActual());
+        BolaDeNieve proyectil= dispararStrategy.ejecutar(getJugador());
         if(disparoListener != null) {
             System.out.println("DEBUG: Notificando creación de proyectil");
             disparoListener.onDisparoCreado(proyectil);
@@ -58,14 +55,17 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         // Asegurar que el jugador vuelve a estado normal después de disparar
-        if (jugador.getEstadoActual() != ClaveSkinsEntidad.SALTANDO && jugador.getEstadoActual() != ClaveSkinsEntidad.CAYENDO) {
-            jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+        if (getJugador().getEstadoActual() != ClaveSkinsEntidad.SALTANDO && getJugador().getEstadoActual() != ClaveSkinsEntidad.CAYENDO) {
+            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
         }
     }
 
     @Override
     public void entrar() {
-        jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+        caminarStrategy=new CaminarNormalStrategy(getJugador().getDireccionActual());
+        saltarStrategy= new SaltarNormalStrategy();
+        dispararStrategy=new DispararNormalStrategy();
+        getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
     }
 
     @Override
@@ -73,9 +73,9 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void saltar() {
-        jugador.spriteAutomatico(ClaveSkinsEntidad.SALTANDO);
-        saltarStrategy.ejecutar(jugador);
-        jugador.cambiarEstadoJugador(new EstadoCayendo());
+        getJugador().spriteAutomatico(ClaveSkinsEntidad.SALTANDO);
+        saltarStrategy.ejecutar(getJugador());
+        getJugador().cambiarEstadoJugador(new EstadoCayendo());
     }
 
     @Override
@@ -83,13 +83,13 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
-            int vidas= jugador.getVidas();
-            jugador.spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+            int vidas= getJugador().getVidas();
+            getJugador().spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
             if(vidas>0) {
-                jugador.setVidas(vidas-1);
+                getJugador().setVidas(vidas-1);
                 
-                if(jugador.getObserverEstadoJugador() != null) {
-                    jugador.notificarCambioVidas();
+                if(getJugador().getObserverEstadoJugador() != null) {
+                    getJugador().notificarCambioVidas();
                 }
             // Activar invulnerabilidad temporal
             System.out.println("antes del thread");
@@ -98,9 +98,9 @@ public class EstadoNormalJugador extends EstadoJugador {
                     Thread.sleep(2000);
                     javax.swing.SwingUtilities.invokeLater(()->{
                     if(vidas==0){
-                        jugador.notificarMuerte();
+                        getJugador().notificarMuerte();
                     }else{
-                        jugador.cambiarEstadoJugador(new EstadoRespawnJugador());
+                        getJugador().cambiarEstadoJugador(new EstadoRespawnJugador());
                     }
                 });
                 } catch (InterruptedException e) {
@@ -120,7 +120,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void bailar(String codigo) {
         switch (codigo) {
             case "Emote1": {
-                jugador.spriteAutomatico(ClaveSkinsEntidad.BAILANDO);
+                getJugador().spriteAutomatico(ClaveSkinsEntidad.BAILANDO);
                 SoundManager.playSound("jetset", "jetSetEmote.wav");
                 System.out.println("sprite gif emote");
 
@@ -129,7 +129,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                         Thread.sleep(2000);
 
                         javax.swing.SwingUtilities.invokeLater(()->{
-                            jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
                         });
                     } catch (InterruptedException e) {
                         System.out.println("Thread emote interrumpido");
@@ -140,7 +140,7 @@ public class EstadoNormalJugador extends EstadoJugador {
             }
 
             case "Guiño": {
-                jugador.spriteAutomatico(ClaveSkinsEntidad.GUIÑANDO);
+                getJugador().spriteAutomatico(ClaveSkinsEntidad.GUIÑANDO);
                 SoundManager.playSound("wink", "wink.wav");
                 System.out.println("wink wink");
 
@@ -149,7 +149,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                         Thread.sleep(850); // 850ms
                         
                         javax.swing.SwingUtilities.invokeLater(() -> {
-                            jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
                         });
                     } catch (InterruptedException e) {
                         System.out.println("Thread wink interrumpido");
@@ -167,25 +167,25 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(Enemigo e){
-         e.impactarJugador(jugador);
+         e.impactarJugador(getJugador());
     }
     @Override
     public void colisionarCon(PowerUp p){
-        jugador.recogerPowerUp(p);
+        getJugador().recogerPowerUp(p);
     }
     @Override
     public void colisionarCon(Pared p){
-        float multiplicadorDireccion = (jugador.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
-        jugador.setPosX(jugador.getPosX() - (multiplicadorDireccion));
+        float multiplicadorDireccion = (getJugador().getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
+        getJugador().setPosX(getJugador().getPosX() - (multiplicadorDireccion));
     }
     @Override
     public void colisionarCon(Plataforma p){
         System.out.println("jugador: colisionarcon plataforma ejecutado");
-        jugador.setEnSuelo(true);
-        p.aplicarEfecto(jugador);
+        getJugador().setEnSuelo(true);
+        p.aplicarEfecto(getJugador());
     }
     @Override
     public void colisionarCon(Proyectil p){
-        jugador.aceptarImpacto(p);
+        getJugador().aceptarImpacto(p);
     }
 }

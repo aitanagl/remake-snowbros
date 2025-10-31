@@ -18,7 +18,7 @@ public class EstadoRespawnJugador extends EstadoJugador {
     private volatile boolean parpadeando;
 
     public EstadoRespawnJugador() {
-        jugador.spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+        getJugador().spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
         contadorFrames=0;
     }
 
@@ -36,14 +36,14 @@ public class EstadoRespawnJugador extends EstadoJugador {
                 Thread.sleep(2000); // Esperar 2 segundos
                 
                 SwingUtilities.invokeLater(() -> {
-                    jugador.setPosX(70);
-                    jugador.setPosY(480);
-                    jugador.notificarObserverMovimiento();
+                    getJugador().setPosX(70);
+                    getJugador().setPosY(480);
+                    getJugador().notificarObserverMovimiento();
                     System.out.println("DEBUG: Jugador respawneado a (" + 
-                                     jugador.getPosX() + ", " + jugador.getPosY() + ")");
+                                     getJugador().getPosX() + ", " + getJugador().getPosY() + ")");
                     
                     parpadeando = false; // Detener parpadeo
-                    jugador.cambiarEstadoJugador(new EstadoNormalJugador());
+                    getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
                 });
             } catch (InterruptedException e) {
                 System.out.println("Thread respawn interrumpido");
@@ -63,7 +63,7 @@ public class EstadoRespawnJugador extends EstadoJugador {
                         if (parpadeando) {
                             contadorFrames++;
                             if (contadorFrames % 2 == 0) {
-                                jugador.setVisible(!jugador.isVisible());
+                                getJugador().setVisible(!getJugador().isVisible());
                             }
                         }
                     });
@@ -81,7 +81,7 @@ public class EstadoRespawnJugador extends EstadoJugador {
     @Override
     public void salir() {
         parpadeando=false;
-        jugador.setVisible(true);
+        getJugador().setVisible(true);
 
         if(threadRespawn!=null && threadRespawn.isAlive()){
             threadRespawn.interrupt();

@@ -97,30 +97,20 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     
         if(estado == EstadoJuego.EN_CURSO) {
         // Actualizar todas las entidades del nivel
-            if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
-                List<EntidadJuego> todasEntidades = nivelActual.obtenerMapeo().obtenerTodasLasEntidades();
-                
-                // Debug: contar proyectiles
-                int proyectilesActivos = 0;
-                for (EntidadJuego e : todasEntidades) {
-                    if (e.getClass().getSimpleName().equals("BolaDeNieve") && e.isActivo()) {
-                        proyectilesActivos++;
-                    }
-                }
-                if (proyectilesActivos > 0) {
-                    System.out.println("DEBUG GameLoop: Proyectiles activos: " + proyectilesActivos);
-                }
-                
-                // Crear una copia para evitar ConcurrentModificationException
-                List<EntidadJuego> entidadesACopiar = new ArrayList<>(todasEntidades);
-                
-                for (EntidadJuego entidad : entidadesACopiar) {
-                    if (entidad.isActivo()) {
-                        entidad.actualizar();
-                    }
+        if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
+            List<EntidadJuego> todasEntidades = nivelActual.obtenerMapeo().obtenerTodasLasEntidades();
+            
+            // Crear una copia para evitar ConcurrentModificationException
+            List<EntidadJuego> entidadesACopiar = new ArrayList<>(todasEntidades);
+            
+            // Actualizar cada entidad
+            for (EntidadJuego entidad : entidadesACopiar) {
+                if (entidad != null && entidad.isActivo()) {
+                    entidad.actualizar();
                 }
             }
         }
+    }
     }
         
         

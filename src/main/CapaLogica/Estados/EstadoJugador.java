@@ -10,8 +10,16 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
 
 public abstract class EstadoJugador{
-    protected final Jugador jugador=Jugador.getInstance();
-    
+    protected Jugador jugador;
+    protected Jugador getJugador() {
+        if (jugador == null) {
+            jugador = Jugador.getInstance();
+            if (jugador == null) {
+                throw new IllegalStateException("Jugador no ha sido inicializado!");
+            }
+        }
+        return jugador;
+    }
     public abstract void caminar(Direccion dire);
     public abstract void disparar(DisparoListener disparoListener);
     public abstract void entrar(); //seteos de cambio de estado
