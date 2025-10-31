@@ -36,33 +36,26 @@ public abstract class GeneradorNivel{
         case 0:
             entidad=null;
             break;
-
         case 1: // Jugador
             entidad = fabricaentidades.crearJugador(x,y);
             break;
-
         case 2: // Plataforma
             entidad = fabricaentidades.crearPlataforma(x,y);
             entidad.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
             break;
-
         case 3: // Pared
             entidad = fabricaentidades.crearPared(x,y);
             entidad.spriteAutomatico(ClaveSkinsEntidad.PARED);
             break;
-
         case 4: // Demonio rojo
             entidad = fabricaentidades.crearDemonioRojo(x,y);
             break;
-
         case 5: // Troll amarillo
             entidad = fabricaentidades.crearTrollAmarillo(x,y);
             break;
-
         case 6: // Rana de fuego
             entidad = fabricaentidades.crearRanaDeFuego(x,y);
             break;
-
         case 7: // Pocion azul
             entidad = fabricaentidades.crearPocionAzul(x,y);
             break;
@@ -90,15 +83,14 @@ public abstract class GeneradorNivel{
         case 15: //fantasma
             entidad = fabricaentidades.crearFantasma(x, y);
             break;
-        case 16: //crear bomba
+        case 16: //bomba
             entidad = fabricaentidades.crearBomba(x, y);
             break;
-
         case 17: //suelo nivel
             entidad = fabricaentidades.crearPlataforma(x,y);
             entidad.spriteAutomatico(ClaveSkinsEntidad.SUELO);
             break;
-
+            
         default:
             System.err.println("Tipo de entidad desconocido: " + tipo);
             return null;
