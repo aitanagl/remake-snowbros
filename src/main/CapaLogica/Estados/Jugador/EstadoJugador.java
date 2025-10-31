@@ -1,4 +1,4 @@
-package CapaLogica.Estados;
+package CapaLogica.Estados.Jugador;
 
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;

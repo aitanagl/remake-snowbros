@@ -6,7 +6,7 @@ public abstract class Jefe extends Enemigo {
         super(posiciones);
     }
 
-/*    public Kamakichi/moghera(float x, float y, int vidaMaxima, float velocidad, EstadoEnemigo estado, int puntosCongelar, int umbral, int puntosMuerte, Direccion direccion){
+/*    public Kamakichi/moghera(float x, float y, int vidaMaxima, float velocidad, EstadoEnemigoClave estado, int puntosCongelar, int umbral, int puntosMuerte, Direccion direccion){
         this.posX = x;
         this.posY = y;
         //this.vida = vida;

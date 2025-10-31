@@ -25,8 +25,8 @@ public abstract class PowerUp extends EntidadJuego{
     }
 
       public void spriteAutomatico(ClaveSkinsEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoPowerUp(direccionActual, estadoActual);
+       skinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoPowerUp(direccionActual,skinActual);
         setSpriteActual(nuevosprite);
     }
 

@@ -1,21 +1,25 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.Direccion;
+import CapaLogica.Estados.Enemigos.EstadoEnemigoClave;
+import CapaLogica.Estados.Jugador.EstadoJugador;
 import EntidadesJuego.Estructura.*;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
+import CapaLogica.Estados.Enemigos.EstadoEnemigo;
  
 
 public abstract class Enemigo extends EntidadJuego {
     
-    protected EstadoEnemigo estado;
+    protected EstadoEnemigoClave estadoClaveActual;
+    protected EstadoEnemigo estadoEnemigo;
     protected int puntosAlEliminar;
     protected int cantidadNieveActual;
     protected int puntosAlCongelar;
-    protected int umbralEstadoEnemigo;
+    protected int umbralEstadoEnemigoClave;
     protected float velocidadMovimiento;
     protected float velocidadRodando;
     protected boolean empujable;
@@ -31,19 +35,20 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
     private void inicializarAtributos() {
-        this.umbralEstadoEnemigo = 5;
-        this.estado = EstadoEnemigo.CAMINANDO;
+        this.umbralEstadoEnemigoClave = 5;
+        
         this.cantidadNieveActual = 0;
         this.empujable=false;
         this.direccionActual=Direccion.DERECHA;
     }
+
     //setters y getters
-    public EstadoEnemigo getEstado() {
-        return estado;
+    public EstadoEnemigoClave getEstadoClaveActual() {
+        return estadoClaveActual;
     }
 
-    public void setEstado(EstadoEnemigo estado) {
-        this.estado = estado;
+    public void setEstadoClaveActual(EstadoEnemigoClave estado) {
+        this.estadoClaveActual = estado;
     }
 
     public int getPuntosAlCongelar() {
@@ -69,10 +74,22 @@ public abstract class Enemigo extends EntidadJuego {
     public void setCantidadNieveActual(int cantidadNieveActual) {
         this.cantidadNieveActual = cantidadNieveActual;
     }
+
+    public void cambiarEstadoJugador(EstadoEnemigo estado){
+         if (estadoEnemigo != null)
+            estadoEnemigo.salir();   // Limpia efectos del estado anterior
+        estadoEnemigo = estado;
+        estadoEnemigo.entrar();      // Activa el nuevo estado
+    }
+
+    public EstadoEnemigo getEstadoEnemigo(){
+        return estadoEnemigo;
+    }
+
     //metodos 
     public void convertirEnBola(){
-        estado=EstadoEnemigo.CONGELADO;
-        spriteActual=fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
+        estadoClaveActual=EstadoEnemigoClave.CONGELADO;
+        spriteActual=fabricasprites.roperoBolaDeNieve(direccionActual,skinActual);
         actualizarHitbox();
         empujable=true;
         velocidadRodando=0;
@@ -81,7 +98,7 @@ public abstract class Enemigo extends EntidadJuego {
     public void recibirEmpuje(float velocidad,Direccion dir){
         if(empujable){
             this.velocidadRodando=(dir==Direccion.IZQUIERDA ? -1: 1);
-            estado=EstadoEnemigo.RODANDO;
+            estadoClaveActual=EstadoEnemigoClave.RODANDO;
         }
     }
 
@@ -97,19 +114,19 @@ public abstract class Enemigo extends EntidadJuego {
     public void aumentarNieve(int fuerza) {
         cantidadNieveActual += fuerza;
         //si el jugador tomo una pocion azul, la bola de nieve aumenta mas nieve
-        if(cantidadNieveActual>=umbralEstadoEnemigo){
+        if(cantidadNieveActual>=umbralEstadoEnemigoClave){
             convertirEnBola();
         }
     }
     
    
     
-    public void cambiarEstado(EstadoEnemigo nuevoEstado) {
-        this.estado = nuevoEstado;
+    public void cambiarEstado(EstadoEnemigoClave nuevoEstado) {
+        this.estadoClaveActual = nuevoEstado;
     }
 
     public void morir() {
-        this.estado = EstadoEnemigo.RODANDO;
+        this.estadoClaveActual = EstadoEnemigoClave.RODANDO;
         //notificarObserversMuerte();
 
         //MUERO CUANDO ME TRANSFORMO EN ENEMIGOBOLA, O CUANDO UNA
@@ -132,10 +149,10 @@ public abstract class Enemigo extends EntidadJuego {
     
     }
     public void colisionarCon(Enemigo otroEnemigo){
-       if(otroEnemigo.getEstado()==EstadoEnemigo.CONGELADO){
+       if(otroEnemigo.getEstadoClaveActual()==EstadoEnemigoClave.CONGELADO){
             morir();
        }
-       if(estado==EstadoEnemigo.CONGELADO){
+       if(estadoClaveActual==EstadoEnemigoClave.CONGELADO){
             otroEnemigo.morir();
        }
     }
@@ -143,8 +160,8 @@ public abstract class Enemigo extends EntidadJuego {
 
     public void colisionarCon(BolaDeNieve b) {
         b.impactarEnemigo(this);
-        if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
-            this.estado = EstadoEnemigo.CONGELADO;
+        if (this.cantidadNieveActual >= this.umbralEstadoEnemigoClave) {
+            this.estadoClaveActual = EstadoEnemigoClave.CONGELADO;
             convertirEnBola();
         }
     }
@@ -167,7 +184,7 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
     public void colisionarCon(ParedDestructible p){
-        if(estado==EstadoEnemigo.BOLA1){
+        if(estadoClaveActual==EstadoEnemigoClave.BOLA1){
              p.desaparecer();
         }
        

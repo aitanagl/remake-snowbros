@@ -1,7 +1,8 @@
-package CapaLogica.Estados;
+package CapaLogica.Estados.Jugador;
 
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import CapaLogica.Strategies.CaminarNormalStrategy;
 import CapaLogica.Strategies.CaminarStrategy;
 import CapaLogica.Strategies.DispararNormalStrategy;
@@ -24,6 +25,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     public EstadoNormalJugador(){
         
     }
+
     @Override
     public void caminar(Direccion dire) {
         getJugador().setDireccionActual(dire);

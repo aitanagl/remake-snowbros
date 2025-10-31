@@ -1,6 +1,7 @@
-package CapaLogica.Estados;
+package CapaLogica.Estados.Jugador;
 
 import CapaLogica.Direccion;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
