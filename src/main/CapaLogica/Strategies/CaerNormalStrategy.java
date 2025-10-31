@@ -22,7 +22,9 @@ public class CaerNormalStrategy implements CaerStrategy {
                 // Movimiento hacia abajo: por ejemplo, 1 píxel cada 2 ms
                 Thread.sleep(2);
                 javax.swing.SwingUtilities.invokeLater(() -> {
-                    jugador.setPosY(jugador.getPosY() + 1); // cae 1 píxel
+                    jugador.setPosY(jugador.getPosY() + 2); // cae 1 píxel
+                    jugador.notificarObserverGrafico();
+                    jugador.actualizarHitbox();
                     jugador.notificarObserverMovimiento();
                 });
             }

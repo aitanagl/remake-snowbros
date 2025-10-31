@@ -24,9 +24,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
         else {
 
             final int[] paso = {0};
-            final int alturaMax = 15;
-            int mov = (jugador.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
-            final int movimiento = mov;
+            final int alturaMax = 20;
 
             Timer timer = new Timer(15, null);
 
@@ -35,7 +33,6 @@ public class SaltarNormalStrategy implements SaltarStrategy {
 
                 public void actionPerformed(ActionEvent e) {
                         jugador.setPosY(jugador.getPosY() - 5);
-                        jugador.setPosX(jugador.getPosX() + movimiento);
                         jugador.notificarObserverMovimiento();
                         paso[0]++;
                         if (paso[0] >= alturaMax) {

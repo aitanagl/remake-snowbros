@@ -99,6 +99,7 @@ public abstract class EntidadJuego {
     }
     public void setDireccionActual(Direccion dir){
         direccionActual=dir;
+        System.out.println("direccion seteada a: " + dir);
     }
 
     public abstract void spriteAutomatico(ClaveSkinsEntidad estado);

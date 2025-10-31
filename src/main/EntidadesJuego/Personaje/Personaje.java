@@ -10,7 +10,6 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 
 public abstract class Personaje extends EntidadJuego {
-    protected Direccion direccionActual;
     public Personaje(float[] posiciones) {
         super(posiciones);
     }

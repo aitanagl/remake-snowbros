@@ -5,8 +5,8 @@ import EntidadesJuego.Personaje.Jugador;
 public class CommandCaminar implements Command {
     protected Direccion direccion;
     
-    public CommandCaminar(Direccion direccion) {
-        this.direccion = direccion;
+    public CommandCaminar(Direccion dir) {
+        this.direccion = dir;
     }
 
     @Override

@@ -39,7 +39,9 @@ public class EstadoCayendoJugador extends EstadoJugador {
         getJugador().setDireccionActual(dire);
         getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
         getJugador().notificarObserverMovimiento();
-        if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0) {caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());}
+        if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0){
+            caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
+        }
     }
 
     @Override

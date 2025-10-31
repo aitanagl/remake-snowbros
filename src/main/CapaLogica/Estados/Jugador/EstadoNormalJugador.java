@@ -1,6 +1,6 @@
 package CapaLogica.Estados.Jugador;
 
-
+import EntidadesJuego.Personaje.Jugador;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
 import CapaLogica.Estados.ClaveSkinsEntidad;
@@ -31,10 +31,15 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(caminarStrategy == null) {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
-        getJugador().setDireccionActual(dire);
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
-        getJugador().notificarObserverMovimiento();
-        if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0) {caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());}
+
+        Jugador j = getJugador();
+        
+        j.setDireccionActual(dire);
+        System.out.println("caminar en direccion: " + dire);
+        System.out.println("estado actual: " + j.getEstadoActual());
+        j.spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
+        j.notificarObserverMovimiento();
+        caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
     }
 
     @Override
@@ -188,10 +193,8 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(Plataforma p){
-        System.out.println("jugador: colisionar con plataforma ejecutado");
-        getJugador().setEnSuelo(true);
-        p.aplicarEfecto(jugador);
     }
+    
     @Override
     public void colisionarCon(Proyectil p){
         getJugador().aceptarImpacto(p);

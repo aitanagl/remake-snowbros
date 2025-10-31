@@ -12,10 +12,10 @@ public class CaminarNormalStrategy implements CaminarStrategy {
         this.direccion = direccion;
     }
 
-    public void ejecutar(Jugador jugador, Direccion direccion) {
-        jugador.spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
-        if(jugador.getPosX()<650 && jugador.getPosX()>0) {
-            int multiplicadorDireccion = (direccion == Direccion.IZQUIERDA) ? -1 : 1;
+    public void ejecutar(Jugador jugador, Direccion dir) {
+        
+        if(jugador.getPosX()<ConstantesVistas.PANEL_ANCHO && jugador.getPosX()>0) {
+            int multiplicadorDireccion = (dir == Direccion.IZQUIERDA) ? -1 : 1;
             float desplazamiento = multiplicadorDireccion * 3;
 
             float nuevaX = jugador.getPosX() + desplazamiento;
