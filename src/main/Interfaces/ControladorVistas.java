@@ -5,5 +5,8 @@ public interface ControladorVistas {
 	public void accionarPantallaPuntajes();
 	public void accionarPantallaModoJuego();
 	public void cambiarModoJuego(int modo);
-    public void accionarPantallaMenu();
+	public void accionarPantallaMenu();
+	public void accionarPanelClasico();
+	public void accionarPanelSupervivencia();
+	public void accionarPanelContraReloj();
 }
