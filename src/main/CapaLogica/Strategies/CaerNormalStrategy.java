@@ -4,17 +4,34 @@ import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Personaje.Jugador;
 
 public class CaerNormalStrategy implements CaerStrategy {
+    protected Thread threadCaida;
 
-    public CaerNormalStrategy() {
-
+    public CaerNormalStrategy(Jugador jugador) {
+        iniciarCaida(jugador);
     }
 
     public void ejecutar(Jugador jugador) {
-        while(!jugador.isEnSuelo()) {
-                jugador.notificarObserverMovimiento();
-                System.out.println("quiero caer");
-                float posYactual = jugador.getPosY();
-                jugador.setPosX(posYactual + 2);
-            }
+        iniciarCaida(jugador);
     }
+
+    private void iniciarCaida(Jugador jugador) {
+
+    threadCaida = new Thread(() -> {
+        try {
+            while (!jugador.isEnSuelo()) {
+                // Movimiento hacia abajo: por ejemplo, 1 píxel cada 2 ms
+                Thread.sleep(2);
+                javax.swing.SwingUtilities.invokeLater(() -> {
+                    jugador.setPosY(jugador.getPosY() + 1); // cae 1 píxel
+                    jugador.notificarObserverMovimiento();
+                });
+            }
+        } catch (InterruptedException e) {
+            System.out.println("Thread de caída interrumpido");
+        }
+    });
+
+    threadCaida.setName("Thread-CaidaJugador");
+    threadCaida.start();
+}
 }

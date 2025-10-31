@@ -86,7 +86,6 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
         getJugador().spriteAutomatico(ClaveSkinsEntidad.SALTANDO);
         saltarStrategy.ejecutar(getJugador());
-        getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
     }
 
     @Override
@@ -186,14 +185,12 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(Pared p){
-        float multiplicadorDireccion = (getJugador().getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
-        getJugador().setPosX(getJugador().getPosX() - (multiplicadorDireccion));
     }
     @Override
     public void colisionarCon(Plataforma p){
-        System.out.println("jugador: colisionarcon plataforma ejecutado");
+        System.out.println("jugador: colisionar con plataforma ejecutado");
         getJugador().setEnSuelo(true);
-        p.aplicarEfecto(getJugador());
+        p.aplicarEfecto(jugador);
     }
     @Override
     public void colisionarCon(Proyectil p){

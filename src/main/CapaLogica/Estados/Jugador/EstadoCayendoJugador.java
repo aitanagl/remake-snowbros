@@ -6,82 +6,132 @@
 package CapaLogica.Estados.Jugador;
 
 import CapaLogica.Direccion;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
+import Grafica.ConstantesVistas;
 import Juego.Nivel.DisparoListener;
+import CapaLogica.Strategies.CaerNormalStrategy;
+import CapaLogica.Strategies.CaerStrategy;
+import CapaLogica.Strategies.CaminarNormalStrategy;
+import CapaLogica.Strategies.CaminarStrategy;
+import CapaLogica.Strategies.DispararNormalStrategy;
+import CapaLogica.Strategies.DispararStrategy;
 
 
 public class EstadoCayendoJugador extends EstadoJugador {
+    protected CaerStrategy caerStrategy;
+    protected DispararStrategy dispararStrategy;
+    protected CaminarStrategy caminarStrategy;
 
     public EstadoCayendoJugador() {
+        System.out.println("constructor estadocayendojugador");
     }
 
     @Override
     public void caminar(Direccion dire) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if(caminarStrategy == null) {
+            caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
+        }
+        getJugador().setDireccionActual(dire);
+        getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
+        getJugador().notificarObserverMovimiento();
+        if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0) {caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());}
     }
 
     @Override
     public void disparar(DisparoListener disparoListener) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if(dispararStrategy == null) {
+            dispararStrategy = new DispararNormalStrategy();
+        }
     }
 
     @Override
     public void entrar() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if(caerStrategy == null) {
+            caerStrategy = new CaerNormalStrategy(getJugador());
+        }
+        caerStrategy.ejecutar(jugador);
     }
 
     @Override
-    public void salir() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    public void salir() {}
 
     @Override
-    public void saltar() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    public void saltar() {}
 
     @Override
-    public void actualizar() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    public void actualizar() {}
 
     @Override
     public void recibirDaño() {
-        throw new UnsupportedOperationException("Not supported yet.");
+            int vidas= jugador.getVidas();
+            jugador.spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+            if(vidas>0) {
+                jugador.setVidas(vidas-1);
+                
+                if(jugador.getObserverEstadoJugador() != null) {
+                    jugador.notificarCambioVidas();
+                }
+            // Activar invulnerabilidad temporal
+            System.out.println("antes del thread");
+            Thread threadInvulnerabilidad= new Thread(()->{
+                try {
+                    Thread.sleep(2000);
+                    javax.swing.SwingUtilities.invokeLater(()->{
+                    if(vidas==0){
+                        jugador.notificarMuerte();
+                    }else{
+                        jugador.cambiarEstadoJugador(new EstadoRespawnJugador());
+                    }
+                });
+                } catch (InterruptedException e) {
+                    System.out.println("Thread invulnerabilidad interrumpidp");
+                }
+                
+            });  
+            threadInvulnerabilidad.setName("Thread-Invulnerabilidad");
+            threadInvulnerabilidad.start(); 
+            
+            }
+            System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
+        
     }
 
     @Override
     public void bailar(String codigo) {
-        throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public void colisionarCon(Enemigo e) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void colisionarCon(Enemigo e){
+         e.impactarJugador(jugador);
     }
 
     @Override
-    public void colisionarCon(Proyectil p) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void colisionarCon(PowerUp p){
+        jugador.recogerPowerUp(p);
     }
 
     @Override
-    public void colisionarCon(Plataforma p) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void colisionarCon(Pared p){
     }
 
     @Override
-    public void colisionarCon(PowerUp p) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void colisionarCon(Plataforma p){
+        System.out.println("Jugador hitbox: " + jugador.getHitbox());
+    System.out.println("Plataforma hitbox: " + p.getHitbox());
+        System.out.println("jugador: colisionarcon plataforma ejecutado");
+        jugador.setEnSuelo(true);
+        p.aplicarEfecto(jugador);
+        jugador.cambiarEstadoJugador(new EstadoNormalJugador());
     }
-
+    
     @Override
-    public void colisionarCon(Pared p) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void colisionarCon(Proyectil p){
+        jugador.aceptarImpacto(p);
     }
 
 }

@@ -36,6 +36,6 @@ public class Plataforma extends Estructura{
     }
     
     public void colisionarCon(Jugador jugador) {
-        aplicarEfecto(jugador);
+        jugador.colisionarCon(this);
     }
 }
