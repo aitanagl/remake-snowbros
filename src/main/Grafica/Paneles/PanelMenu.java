@@ -26,9 +26,7 @@ public class PanelMenu extends PanelVista {
 		setLayout(null);
 		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
 		botonModoJUegoImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_clasico.png");
-		//botonPuntajesImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_ranking.png");
 		agregarBotonModoJuego();
-		//agregarBotonPuntaje();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
 
 	}

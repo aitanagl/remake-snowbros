@@ -29,8 +29,8 @@ public class PanelModoJuego extends PanelVista{
 		setLayout(null);
 		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
 		botonClasicoImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_clasico.png");
-    botonContraRelojImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_contrareloj.png");
-    botonSupervivenviaImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_supervivencia.png");
+    botonContraRelojImagen = new ImageIcon("");
+    botonSupervivenviaImagen = new ImageIcon("");
 		botonRankingImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_ranking.png");
 		agregarBotonClasico();
     agregarbotonContraReloj();

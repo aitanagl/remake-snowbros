@@ -4,7 +4,10 @@ import EntidadesJuego.Personaje.Jugador;
 import Grafica.Paneles.PanelGameOver;
 import Grafica.Paneles.PanelJugable;
 import Grafica.Paneles.PanelMenu;
+import Grafica.Paneles.PanelModoClasico;
+import Grafica.Paneles.PanelModoContraReloj;
 import Grafica.Paneles.PanelModoJuego;
+import Grafica.Paneles.PanelModoSupervivencia;
 import Grafica.Paneles.PanelRanking;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
@@ -14,15 +17,21 @@ import Juego.Juego;
 import Juego.Nivel.Nivel;
 import Juego.Ranking.Ranking;
 import Observers.*;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import CapaLogica.SoundManager;
+
 public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener {
   protected PanelRanking panelRanking;
   protected PanelJugable panelJugable;
   protected PanelModoJuego panelModoJuego;
+  protected PanelModoClasico panelModoClasico;
+  protected PanelModoContraReloj PanelModoContraReloj;
+  protected PanelModoSupervivencia panelModoSupervivencia;
   protected PanelGameOver panelGameOver;
   protected JPanel panelPruebas;
   protected PanelMenu panelMenu;
@@ -31,13 +40,15 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected Ranking ranking;
   
   public GUI(){
-  
     controladorJuego = new Juego(this);
    
     panelMenu = new PanelMenu(this);
     panelJugable = new PanelJugable(this);
     panelRanking = new PanelRanking(this);
     panelModoJuego = new PanelModoJuego(this);
+    panelModoClasico = new PanelModoClasico(this);
+    PanelModoContraReloj = new PanelModoContraReloj(this);
+    panelModoSupervivencia = new PanelModoSupervivencia(this);
     configurarPantalla();
   }
 
@@ -78,6 +89,25 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   public void mostrarPantallaModoJuego(){
     pantalla.setContentPane(panelModoJuego);
+    pantalla.revalidate();
+    pantalla.repaint();
+  }
+
+  
+  private void mostrarPantallaClasico() {
+    pantalla.setContentPane(panelModoClasico);
+    pantalla.revalidate();
+    pantalla.repaint();
+  }
+
+  private void mostrarPantallaContraReloj() {
+    pantalla.setContentPane(PanelModoContraReloj);
+    pantalla.revalidate();
+    pantalla.repaint();
+  }
+
+  private void mostrarPantallaSupervivencia() {
+    pantalla.setContentPane(panelModoSupervivencia);
     pantalla.revalidate();
     pantalla.repaint();
   }
@@ -131,6 +161,19 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   public void accionarPantallaMenu() {
     mostrarPantallaMenu();
   }
+
+  @Override
+  public void accionarPanelClasico() {
+    mostrarPantallaClasico();
+  }
+
+  public void accionarPanelContraReloj() {
+    mostrarPantallaContraReloj();
+  }
+  public void accionarPanelSupervivencia() {
+    mostrarPantallaSupervivencia();
+  }
+
 
   public void registrarHUDJugador(Jugador jugador) {
     panelJugable.registrarJugador(jugador); // acá sí se agrega el HUD al jugador
