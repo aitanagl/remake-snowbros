@@ -71,6 +71,7 @@ public class CollisionManager {
         /*if(!colisioneConAlgo && mientidad.getEstadoEntidadActual() == EstadoEntidad.CAYENDO) {
             mientidad.noHayColisiones();
         }*/
+        //no es redundante con el visitor de noHayColisiones?
         
     }
 }

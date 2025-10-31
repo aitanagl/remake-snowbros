@@ -53,10 +53,10 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     private void inicializarMapeoPresionadas() {
         mapeoTeclasPresionadasYSusComandos = new HashMap<>();
 
-        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_LEFT, new CommandCaminar(Direccion.IZQUIERDA));
-        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_RIGHT, new CommandCaminar(Direccion.DERECHA));
-        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_S, new CommandSaltar());
-        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_D, new CommandDisparar());
+        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_A, new CommandCaminar(Direccion.IZQUIERDA));
+        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_D, new CommandCaminar(Direccion.DERECHA));
+        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_W, new CommandSaltar());
+        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_SPACE, new CommandDisparar());
         
         //mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_1, new CommandEmote());
         mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_2, new CommandWink());
@@ -69,9 +69,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     private void inicializarMapeoSoltadas() {
         mapeoTeclasSoltadasYSusComandos = new HashMap<>();
 
-        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_LEFT, new CommandRelease());
-        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_RIGHT, new CommandRelease());
-        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_D, new CommandDispararRelease());
+        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_A, new CommandRelease());
+        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_D, new CommandRelease());
+        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_SPACE, new CommandDispararRelease());
     }
     
     @Override
