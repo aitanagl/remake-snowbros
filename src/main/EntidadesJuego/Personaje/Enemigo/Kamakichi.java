@@ -26,8 +26,8 @@ public class Kamakichi extends Jefe {
     }
 
     public void spriteAutomatico(ClaveSkinsEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
+       skinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual,skinActual);
         setSpriteActual(nuevosprite);
     }
 

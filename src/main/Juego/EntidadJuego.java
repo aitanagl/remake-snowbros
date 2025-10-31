@@ -29,7 +29,7 @@ public abstract class EntidadJuego {
     protected boolean activo;
     protected FabricaSprites fabricasprites;
     protected Direccion direccionActual;
-    protected ClaveSkinsEntidad estadoActual;
+    protected ClaveSkinsEntidad skinActual;
     protected MapeoPosiciones mapeoPosiciones;
     protected boolean visible;
 
@@ -37,7 +37,7 @@ public abstract class EntidadJuego {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
        
-        this.estadoActual = ClaveSkinsEntidad.QUIETO;
+        this.skinActual = ClaveSkinsEntidad.QUIETO;
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
@@ -89,7 +89,7 @@ public abstract class EntidadJuego {
     }
 
     public ClaveSkinsEntidad getEstadoEntidadActual() {
-        return estadoActual;
+        return skinActual;
     }
 
     public Direccion getDireccionActual(){

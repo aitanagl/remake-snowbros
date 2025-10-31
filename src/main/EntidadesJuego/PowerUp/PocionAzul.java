@@ -32,8 +32,8 @@ public class PocionAzul extends Pocion {
     }
 
      public void spriteAutomatico(ClaveSkinsEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoTrollAmarillo(direccionActual, estadoActual);
+       skinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoTrollAmarillo(direccionActual,skinActual);
         setSpriteActual(nuevosprite);
     }
 

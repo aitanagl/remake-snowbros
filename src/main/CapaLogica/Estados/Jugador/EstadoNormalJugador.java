@@ -1,7 +1,8 @@
-package CapaLogica.Estados;
+package CapaLogica.Estados.Jugador;
 
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import CapaLogica.Strategies.CaminarNormalStrategy;
 import CapaLogica.Strategies.CaminarStrategy;
 import CapaLogica.Strategies.DispararNormalStrategy;
@@ -25,8 +26,8 @@ public class EstadoNormalJugador extends EstadoJugador {
         caminarStrategy=new CaminarNormalStrategy(jugador.getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
-        
     }
+
     @Override
     public void caminar(Direccion dire) {
         jugador.setDireccionActual(dire);
@@ -58,7 +59,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         // Asegurar que el jugador vuelve a estado normal después de disparar
-        if (jugador.getEstadoActual() != ClaveSkinsEntidad.SALTANDO && jugador.getEstadoActual() != ClaveSkinsEntidad.CAYENDO) {
+        if (jugador.getSkinActual() != ClaveSkinsEntidad.SALTANDO && jugador.getSkinActual() != ClaveSkinsEntidad.CAYENDO) {
             jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
         }
     }
@@ -75,7 +76,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void saltar() {
         jugador.spriteAutomatico(ClaveSkinsEntidad.SALTANDO);
         saltarStrategy.ejecutar(jugador);
-        jugador.cambiarEstadoJugador(new EstadoCayendo());
+        jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
     }
 
     @Override
