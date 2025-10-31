@@ -31,10 +31,14 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(caminarStrategy == null) {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
+        
         getJugador().setDireccionActual(dire);
         getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
+        getJugador().actualizarHitbox();
         getJugador().notificarObserverMovimiento();
-        if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0) {caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());}
+        if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0) {
+            caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
+        }
     }
 
     @Override
