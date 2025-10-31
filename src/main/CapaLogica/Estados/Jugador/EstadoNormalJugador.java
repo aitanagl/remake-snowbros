@@ -1,6 +1,6 @@
 package CapaLogica.Estados.Jugador;
 
-
+import EntidadesJuego.Personaje.Jugador;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
 import CapaLogica.Estados.ClaveSkinsEntidad;
@@ -31,14 +31,15 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(caminarStrategy == null) {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
+
+        Jugador j = getJugador();
         
-        getJugador().setDireccionActual(dire);
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
-        getJugador().actualizarHitbox();
-        getJugador().notificarObserverMovimiento();
-        if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0) {
-            caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
-        }
+        j.setDireccionActual(dire);
+        System.out.println("caminar en direccion: " + dire);
+        System.out.println("estado actual: " + j.getEstadoActual());
+        j.spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
+        j.notificarObserverMovimiento();
+        caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
     }
 
     @Override
