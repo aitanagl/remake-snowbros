@@ -25,25 +25,19 @@ public class PanelMenu extends PanelVista {
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
-		botonModoJUegoImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_clasico.png");
+		botonModoJUegoImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_iniciar.png");
 		agregarBotonModoJuego();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
 
 	}
 	
 	protected void agregarBotonModoJuego() {
-		botonModoJuego = new JButton("MODO JUEGO");
+		botonModoJuego = new JButton("");
 		decorarBotonModoJuego();
 		registrarOyenteBotonModoJuego();
 		this.add(botonModoJuego);
 	}
 	
-	/*protected void agregarBotonPuntaje() {
-		botonPuntajes = new JButton("RANKING");
-		decorarBotonPuntajes();
-		registrarOyenteBotonPuntajes();
-		this.add(botonPuntajes);
-	}*/
 	
 	protected void decorarBotonModoJuego() {
     botonModoJuego.setOpaque(true);
@@ -51,7 +45,9 @@ public class PanelMenu extends PanelVista {
 		botonModoJuego.setIcon(botonModoJUegoImagen);
 		botonModoJuego.setBorder(null);
 		botonModoJuego.setBorderPainted(getFocusTraversalKeysEnabled());
-		botonModoJuego.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 300, 200 , 50);
+    int posX = (ConstantesVistas.PANEL_ANCHO - ConstantesVistas.BOTON_ANCHO) / 2;
+    int posY = ConstantesVistas.PANEL_ALTO - ConstantesVistas.MARGEN_INFERIOR + ConstantesVistas.ESPACIADO_VERTICAL;
+    botonModoJuego.setBounds(posX, posY, ConstantesVistas.BOTON_ANCHO, ConstantesVistas.BOTON_ALTO);
 	}
 	
 	/*protected void decorarBotonPuntajes() {

@@ -22,7 +22,7 @@ public class PanelModoContraReloj extends PanelVista {
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
-    botonContraRelojImagen = new ImageIcon("");
+    botonContraRelojImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_iniciar.png");
 		botonRankingImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_ranking.png");
     agregarBotonInicio();
 		agregarBotonRanking();
