@@ -53,6 +53,7 @@ public abstract class EntidadJuego {
     this.posX = posX;
     if (hitbox != null) 
         hitbox.setLocation((int) posX, (int) posY);
+        actualizarHitbox();
     }
 
 
@@ -63,6 +64,7 @@ public abstract class EntidadJuego {
     this.posY = posY;
     if (hitbox != null) 
         hitbox.setLocation((int) posX, (int) posY);
+        actualizarHitbox();
     }
 
 
@@ -187,6 +189,7 @@ public abstract class EntidadJuego {
 
     
     public void notificarObserverMovimiento() {
+        actualizarHitbox();
         for (ObserverMovimiento o : observadoresMovimiento) {
         o.actualizar(this);
         }

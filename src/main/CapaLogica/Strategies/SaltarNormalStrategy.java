@@ -5,6 +5,8 @@ import javax.swing.Timer;
 
 import CapaLogica.Direccion;
 import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
+import CapaLogica.Estados.Jugador.EstadoJugador;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -30,26 +32,16 @@ public class SaltarNormalStrategy implements SaltarStrategy {
 
             jugador.setEnSuelo(false); // empieza el salto
             timer.addActionListener(new ActionListener() {
-                boolean subiendo = true;
 
                 public void actionPerformed(ActionEvent e) {
-                    if (subiendo) {
                         jugador.setPosY(jugador.getPosY() - 5);
                         jugador.setPosX(jugador.getPosX() + movimiento);
-                        paso[0]++;
-                        if (paso[0] >= alturaMax) subiendo = false;
-                    } else {
-                        jugador.setPosY(jugador.getPosY() + 5);
-                        jugador.setPosX(jugador.getPosX() + movimiento);
-                        paso[0]--;
-
                         jugador.notificarObserverMovimiento();
-
-                        if (jugador.isEnSuelo()) {
-                            jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                        paso[0]++;
+                        if (paso[0] >= alturaMax) {
+                            jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
                             ((Timer)e.getSource()).stop();
                         }
-                    }
 
                     jugador.notificarObserverGrafico();
                 }
