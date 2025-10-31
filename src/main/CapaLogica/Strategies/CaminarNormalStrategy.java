@@ -1,6 +1,7 @@
 package CapaLogica.Strategies;
 
 import EntidadesJuego.Personaje.Jugador;
+import Grafica.ConstantesVistas;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.ClaveSkinsEntidad;
 
@@ -14,19 +15,16 @@ public class CaminarNormalStrategy implements CaminarStrategy {
     public void ejecutar(Jugador jugador, Direccion direccion) {
         jugador.spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
 
-        float desplazamiento;
-        int multiplicadorDireccion = 1;
+        int multiplicadorDireccion = (direccion == Direccion.IZQUIERDA) ? -1 : 1;
+        float desplazamiento = multiplicadorDireccion * 3;
 
-        if(direccion==Direccion.IZQUIERDA) {
-            multiplicadorDireccion = -1;
+        float nuevaX = jugador.getPosX() + desplazamiento;
+
+        if (nuevaX >= 0 && nuevaX + jugador.getAncho() <= ConstantesVistas.PANEL_ANCHO) {
+            jugador.setPosX(nuevaX);
+            jugador.actualizarHitbox();
+            jugador.notificarObserverMovimiento();
         }
-
-        //desplazamiento = (multiplicadorDireccion * jugador.getVelocidadMovimiento());
-        desplazamiento = (multiplicadorDireccion * 3);
-
-        jugador.setPosX(jugador.getPosX() + desplazamiento);
-        jugador.notificarObserverMovimiento();
-        
     }
 
 }
