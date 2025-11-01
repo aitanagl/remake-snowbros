@@ -37,4 +37,5 @@ public abstract class EstadoJugador {
     public abstract void colisionarCon(Plataforma p);
     public abstract void colisionarCon(PowerUp p);
     public abstract void colisionarCon(Pared p);
+    public abstract void noHayColisiones();
 }

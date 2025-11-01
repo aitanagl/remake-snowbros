@@ -7,11 +7,13 @@ public class CaerNormalStrategy implements CaerStrategy {
     protected Thread threadCaida;
 
     public CaerNormalStrategy(Jugador jugador) {
-        iniciarCaida(jugador);
     }
 
     public void ejecutar(Jugador jugador) {
         iniciarCaida(jugador);
+        //jugador.setPosY(jugador.getPosY() + 2); // cae 1 píxel
+        //jugador.notificarObserverGrafico();
+        //jugador.notificarObserverMovimiento();
     }
 
     private void iniciarCaida(Jugador jugador) {
@@ -20,11 +22,10 @@ public class CaerNormalStrategy implements CaerStrategy {
         try {
             while (!jugador.isEnSuelo()) {
                 // Movimiento hacia abajo: por ejemplo, 1 píxel cada 2 ms
-                Thread.sleep(2);
+                Thread.sleep(3);
                 javax.swing.SwingUtilities.invokeLater(() -> {
                     jugador.setPosY(jugador.getPosY() + 2); // cae 1 píxel
                     jugador.notificarObserverGrafico();
-                    jugador.actualizarHitbox();
                     jugador.notificarObserverMovimiento();
                 });
             }

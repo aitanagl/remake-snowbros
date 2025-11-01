@@ -121,4 +121,7 @@ public class EstadoRespawnJugador extends EstadoJugador {
     @Override
     public void colisionarCon(Pared p) {}
 
+    @Override
+    public void noHayColisiones() {}
+
 }

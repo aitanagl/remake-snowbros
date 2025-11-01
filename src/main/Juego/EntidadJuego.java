@@ -32,12 +32,14 @@ public abstract class EntidadJuego {
     protected ClaveSkinsEntidad estadoActual;
     protected MapeoPosiciones mapeoPosiciones;
     protected boolean visible;
+    protected boolean enSuelo;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
        
         this.estadoActual = ClaveSkinsEntidad.QUIETO;
+        enSuelo = true;
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
@@ -54,7 +56,6 @@ public abstract class EntidadJuego {
     this.posX = posX;
     if (hitbox != null) 
         hitbox.setLocation((int) posX, (int) posY);
-        actualizarHitbox();
     }
 
 
@@ -65,7 +66,6 @@ public abstract class EntidadJuego {
     this.posY = posY;
     if (hitbox != null) 
         hitbox.setLocation((int) posX, (int) posY);
-        actualizarHitbox();
     }
 
 
@@ -89,6 +89,15 @@ public abstract class EntidadJuego {
         }
 
         notificarObserverGrafico();
+    }
+
+    public void setEnSuelo(boolean valor) {
+        enSuelo = valor;
+        System.out.println("enSuelo cambiado (" + enSuelo + ")");
+    }
+
+    public boolean isEnSuelo() {
+        return enSuelo;
     }
 
     public ClaveSkinsEntidad getEstadoEntidadActual() {
@@ -115,11 +124,21 @@ public abstract class EntidadJuego {
         this.hitbox = hitbox;
     }
     public void actualizarHitbox() {
-    if (hitbox == null) {
-        hitbox = new Rectangle((int) posX, (int) posY, ancho, alto);
-        } else {
-            hitbox.setLocation((int) posX, (int) posY);
-            hitbox.setSize(ancho, alto);
+        if(hitbox!=null) {
+        //System.out.println("==ACTUALIZAR HITBOX==");
+        //System.out.println("hitbox ANTERIOR de " + this.getClass().getSimpleName() + ": " + hitbox.toString());
+        if(spriteActual!=null) {
+            ancho = spriteActual.getWidth();
+            alto = spriteActual.getHeight();
+        }
+        if (hitbox == null) {
+            hitbox = new Rectangle((int) getPosX(), (int) getPosY(), ancho, alto);
+            } else {
+                hitbox.setLocation((int) getPosX(), (int) getPosY());
+                hitbox.setSize(ancho, alto);
+            }
+        //System.err.println("hitbox ACTUALIZADA de " + this.getClass().getSimpleName() + ": " + hitbox.toString());
+        //System.out.println("==ACTUALIZAR HITBOX==");
         }
     }
 

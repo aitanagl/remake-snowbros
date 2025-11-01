@@ -42,7 +42,6 @@ public class Jugador extends Personaje {
 //METODOS
 
     private void inicializarAtributos() {
-        enSuelo = true;
         estadoJugador=new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
@@ -83,16 +82,6 @@ public class Jugador extends Personaje {
     public EstadoJugador getEstadoJugador(){
         return estadoJugador;
     }
-
-    public void setEnSuelo(boolean valor) {
-        enSuelo = valor;
-        System.out.println("enSuelo cambiado (" + enSuelo + ")");
-    }
-
-    public boolean isEnSuelo() {
-        return enSuelo;
-    }
-
 
     public int getFuerza() {
         return fuerza;
@@ -253,12 +242,9 @@ public class Jugador extends Personaje {
         estadoJugador.colisionarCon(p);
     }
 
-    /* public void noHayColisiones() {
-        System.out.println("estoy cayendoo");
-        if(estadoActual == EstadoEntidad.CAYENDO) {
-            caer();
-        }
-    } */
+    public void noHayColisiones() {
+        estadoJugador.noHayColisiones();
+    }
 
     
     public int getPuntaje() {

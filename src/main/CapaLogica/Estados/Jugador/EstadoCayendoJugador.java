@@ -60,7 +60,9 @@ public class EstadoCayendoJugador extends EstadoJugador {
     }
 
     @Override
-    public void salir() {}
+    public void salir() {
+        jugador.setEnSuelo(true);
+    }
 
     @Override
     public void saltar() {}
@@ -123,9 +125,8 @@ public class EstadoCayendoJugador extends EstadoJugador {
     @Override
     public void colisionarCon(Plataforma p){
         System.out.println("Jugador hitbox: " + jugador.getHitbox());
-    System.out.println("Plataforma hitbox: " + p.getHitbox());
+        System.out.println("Plataforma hitbox: " + p.getHitbox());
         System.out.println("jugador: colisionarcon plataforma ejecutado");
-        jugador.setEnSuelo(true);
         p.aplicarEfecto(jugador);
         jugador.cambiarEstadoJugador(new EstadoNormalJugador());
     }
@@ -133,6 +134,13 @@ public class EstadoCayendoJugador extends EstadoJugador {
     @Override
     public void colisionarCon(Proyectil p){
         jugador.aceptarImpacto(p);
+    }
+
+    @Override
+    public void noHayColisiones() {
+        System.out.println("entre en nohaycolisiones de estadocayendo");
+        getJugador().setEnSuelo(false);
+        caerStrategy.ejecutar(jugador);
     }
 
 }

@@ -66,8 +66,8 @@ public class FabricaSprites {
         roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.INVISIBLE), ruta + "nick_quieto_der.png");
         roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.INVISIBLE), ruta + "nick_quieto_der.png");
 
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.CAYENDO), ruta + "nick_muriendo.gif");
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.CAYENDO), ruta + "nick_muriendo.gif");
+        roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.CAYENDO), ruta + "nick_cayendo.png");
+        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.CAYENDO), ruta + "nick_cayendo.png");
     }
 
     public void inicializarRoperoDemonioRojo() {
@@ -273,7 +273,7 @@ public class FabricaSprites {
     }
 
     public Sprite crearPared() {
-        String rutaCompleta = rutaACarpeta + "Pared/pared.png";
+        String rutaCompleta = rutaACarpeta + "Plataforma/pared.png";
         return new Sprite(rutaCompleta);
     }
 

@@ -34,6 +34,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                 public void actionPerformed(ActionEvent e) {
                         jugador.setPosY(jugador.getPosY() - 5);
                         jugador.notificarObserverMovimiento();
+                        jugador.actualizarHitbox();
                         paso[0]++;
                         if (paso[0] >= alturaMax) {
                             jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
