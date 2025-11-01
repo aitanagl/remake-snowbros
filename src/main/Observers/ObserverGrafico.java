@@ -16,9 +16,9 @@ public class ObserverGrafico extends JLabel implements Observer{
 
 	public void actualizar() {
 		if (entidadObservada == null)
-            return;
+			return;
 
-        setVisible(entidadObservada.isVisible());
+		setVisible(entidadObservada.isVisible());
 	}
 	
 	/*protected void actualizarImagen() {

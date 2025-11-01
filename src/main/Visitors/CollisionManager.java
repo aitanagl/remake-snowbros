@@ -2,6 +2,7 @@ package Visitors;
 
 import CapaDatos.MapeoPosiciones;
 import CapaLogica.Estados.ClaveSkinsEntidad;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import Juego.EntidadJuego;
 import java.util.List;
  
@@ -48,20 +49,19 @@ public class CollisionManager {
         );
         
         if(!entidadesCercanas.isEmpty()) {
-            System.out.println(mientidad.getClass().getSimpleName() + " verificando " + 
-                            entidadesCercanas.size() + " entidades cercanas");
             
             for(EntidadJuego ent : entidadesCercanas) {
                 if(ent != mientidad) {
-                    System.out.println("  Verificando con " + ent.getClass().getSimpleName() + 
-                                    " en (" + ent.getPosX() + "," + ent.getPosY() + ")");
-                    
-                    if(mientidad.getHitbox().intersects(ent.getHitbox())) {
-                        System.out.println("  COLISIÓN DETECTADA con " + 
-                                        ent.getClass().getSimpleName() + "!");
-                                        
-                        colisioneConAlgo = true;
 
+                    if(mientidad.getHitbox().intersects(ent.getHitbox())) {
+                        if (ent.getClass().getSimpleName().equals("BolaDeNieve")) {
+                            // Si la bola pertenece al jugador, ignorar la colisión
+                            if (ent.getDuenio() == mientidad) {
+                                continue;
+                            }
+                        }
+
+                        colisioneConAlgo = true;
                         ent.colisionarCon(mientidad);
                     }
                 }

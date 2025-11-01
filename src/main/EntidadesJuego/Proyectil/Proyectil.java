@@ -16,6 +16,8 @@ public abstract class Proyectil extends EntidadJuego {
     protected float velocidad;
     protected float tiempoVida;
     protected Personaje duenio;
+    protected Direccion direccionActual;
+    protected boolean activo;
 
     public Proyectil(float[] posiciones) {
         super(posiciones);
@@ -24,7 +26,21 @@ public abstract class Proyectil extends EntidadJuego {
     }
 
     private void inicializarAtributos() {
-        
+        this.tiempoVida = 5.0f; // segundos
+        this.activo = true;
+
+    }
+    
+    public float getX() {
+        return posX;
+    }
+
+    public float getY() {
+        return posY;
+    }
+
+    public boolean esActivo() {
+        return activo;
     }
 
 
@@ -83,6 +99,10 @@ public abstract class Proyectil extends EntidadJuego {
     }
 
     public abstract void impactarEnemigo(Enemigo enemigo);
+
+    public Personaje getDuenio() {
+        return duenio;
+    }
 
     //public abstract void ImpactarParedDestructible(ParedDestructible pareddestructible);
 }

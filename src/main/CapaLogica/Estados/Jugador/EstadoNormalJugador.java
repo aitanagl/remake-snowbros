@@ -47,8 +47,6 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(dispararStrategy == null) {
             dispararStrategy = new DispararNormalStrategy();
         }
-        System.out.println("DEBUG: Método disparar() ejecutado");
-        System.out.println("DEBUG: disparoListener es null? " + (disparoListener == null));
 
         // Calcular posición inicial del proyectil frente al jugador usando getters
         float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32; // 32 es el ancho aproximado del proyectil
@@ -56,12 +54,9 @@ public class EstadoNormalJugador extends EstadoJugador {
 
         float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
 
-        System.out.println("DEBUG: Creando proyectil en (" + posProyectil[0] + ", " + posProyectil[1] + ")");
-
         //BolaDeNieve proyectil = new BolaDeNieve(posProyectil, getJugador().getDireccionActual());
         BolaDeNieve proyectil= dispararStrategy.ejecutar(getJugador());
         if(disparoListener != null) {
-            System.out.println("DEBUG: Notificando creación de proyectil");
             disparoListener.onDisparoCreado(proyectil);
         } else {
             System.err.println("ERROR: DisparoListener no configurado!");
@@ -98,36 +93,35 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
-            int vidas= getJugador().getVidas();
-            getJugador().spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
-            if(vidas>0) {
-                getJugador().setVidas(vidas-1);
-                
-                if(getJugador().getObserverEstadoJugador() != null) {
-                    getJugador().notificarCambioVidas();
+        int vidas= getJugador().getVidas();
+        getJugador().spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+        if(vidas>0) {
+            getJugador().setVidas(vidas-1);
+            
+            if(getJugador().getObserverEstadoJugador() != null) {
+                getJugador().notificarCambioVidas();
+            }
+        // Activar invulnerabilidad temporal
+        System.out.println("antes del thread");
+        Thread threadInvulnerabilidad= new Thread(()->{
+            try {
+                Thread.sleep(2000);
+                javax.swing.SwingUtilities.invokeLater(()->{
+                if(vidas==0){
+                    getJugador().notificarMuerte();
+                }else{
+                    getJugador().cambiarEstadoJugador(new EstadoRespawnJugador());
                 }
-            // Activar invulnerabilidad temporal
-            System.out.println("antes del thread");
-            Thread threadInvulnerabilidad= new Thread(()->{
-                try {
-                    Thread.sleep(2000);
-                    javax.swing.SwingUtilities.invokeLater(()->{
-                    if(vidas==0){
-                        getJugador().notificarMuerte();
-                    }else{
-                        getJugador().cambiarEstadoJugador(new EstadoRespawnJugador());
-                    }
-                });
-                } catch (InterruptedException e) {
-                    System.out.println("Thread invulnerabilidad interrumpidp");
-                }
-                
+            });
+            } catch (InterruptedException e) {
+                System.out.println("Thread invulnerabilidad interrumpidp");
+            }
+            
             });  
             threadInvulnerabilidad.setName("Thread-Invulnerabilidad");
             threadInvulnerabilidad.start(); 
-            
-            }
-            System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
+        
+        }
         
     }
 
@@ -137,7 +131,6 @@ public class EstadoNormalJugador extends EstadoJugador {
             case "Emote1": {
                 getJugador().spriteAutomatico(ClaveSkinsEntidad.BAILANDO);
                 SoundManager.playSound("jetset", "jetSetEmote.wav");
-                System.out.println("sprite gif emote");
 
                 Thread threadEmote= new Thread(()->{
                     try {
@@ -157,7 +150,6 @@ public class EstadoNormalJugador extends EstadoJugador {
             case "Guiño": {
                 getJugador().spriteAutomatico(ClaveSkinsEntidad.GUIÑANDO);
                 SoundManager.playSound("wink", "wink.wav");
-                System.out.println("wink wink");
 
                 Thread threadWink = new Thread(() -> {
                     try {

@@ -94,16 +94,12 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     }
     @Override
     public void actualizar(float deltaTime) {
-    
-        if(estado == EstadoJuego.EN_CURSO) {
-        // Actualizar todas las entidades del nivel
+    if(estado == EstadoJuego.EN_CURSO) {
         if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
             List<EntidadJuego> todasEntidades = nivelActual.obtenerMapeo().obtenerTodasLasEntidades();
             
-            // Crear una copia para evitar ConcurrentModificationException
             List<EntidadJuego> entidadesACopiar = new ArrayList<>(todasEntidades);
             
-            // Actualizar cada entidad
             for (EntidadJuego entidad : entidadesACopiar) {
                 if (entidad != null && entidad.isActivo()) {
                     entidad.actualizar();
@@ -111,7 +107,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             }
         }
     }
-    }
+}
         
         
     
@@ -200,7 +196,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         jugador.setDisparoListener(nivelActual);
         cargarEntidadesDelModo();
     
-}
+    }
 
 
     @Override
@@ -304,11 +300,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     @Override
     public void agregarEntidadNueva(EntidadJuego e) {
-        System.out.println("DEBUG: agregarEntidadNueva llamado con " + e.getClass().getSimpleName());
-        System.out.println("DEBUG: Sprite actual: " + (e.getSpriteActual() != null ? "OK" : "NULL"));
-        System.out.println("DEBUG: Posición: (" + e.getPosX() + ", " + e.getPosY() + ")");
-    
-        // Registrar gráficamente
+        System.out.println("DEBUG: agregarEntidadNueva - " + e.getClass().getSimpleName());
         controladorGrafica.registrarEntidad(e);
     }
 }

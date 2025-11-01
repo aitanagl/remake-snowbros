@@ -156,9 +156,7 @@ public class Jugador extends Personaje {
     }
 
     public void notificarCambioVidas() {
-        System.out.println("DEBUG: Notificando cambio de vidas...");
         for(ObserverEstadoJugador obs : observadoresEstado) {
-            System.out.println("DEBUG: Notificando a: " + obs.getClass().getSimpleName());
             obs.actualizarVidas(vidas);
         }
     }

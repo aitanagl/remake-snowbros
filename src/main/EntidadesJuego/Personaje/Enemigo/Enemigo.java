@@ -92,7 +92,7 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
     public void impactarJugador(Jugador j) {
-        System.out.println("DEBUG: ¡impactarJugador EJECUTADO!"); // ← AGREGAR DEBUG
+        System.out.println("DEBUG: ¡impactarJugador EJECUTADO!");
         j.perderUnaVida();
     }
 

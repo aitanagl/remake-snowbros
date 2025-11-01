@@ -43,6 +43,7 @@ public abstract class EntidadJuego {
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         fabricasprites = FabricaSprites.getfabricasprites();
         visible=true;
+        activo=true;
         
     }
     
@@ -219,4 +220,9 @@ public abstract class EntidadJuego {
 
     public abstract void noHayColisiones();
     public void actualizar(){}
+
+    public EntidadJuego getDuenio() {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'getDuenio'");
+    }
 }

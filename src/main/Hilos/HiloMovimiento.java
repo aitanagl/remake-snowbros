@@ -16,7 +16,7 @@ public class HiloMovimiento extends Thread {
         while (corriendo) {
             jugador.actualizar();
             try {
-                Thread.sleep(30);
+                Thread.sleep(20);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }

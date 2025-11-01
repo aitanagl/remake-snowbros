@@ -99,7 +99,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
             threadInvulnerabilidad.start(); 
             
             }
-            System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
         
     }
 

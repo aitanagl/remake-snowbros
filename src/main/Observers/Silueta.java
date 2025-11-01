@@ -41,12 +41,6 @@ public class Silueta extends ObserverGrafico{
 			// Forzar repaint
 			revalidate();
 			repaint();
-			
-			// Debug solo para proyectiles (opcional)
-			if (entidadObservada.getClass().getSimpleName().equals("BolaDeNieve")) {
-				System.out.println("DEBUG Silueta: Proyectil actualizado a pos (" + 
-								(int)entidadObservada.getPosX() + ", " + (int)entidadObservada.getPosY() + ")");
-			}
 		}
 	}
 	
@@ -106,7 +100,7 @@ public class Silueta extends ObserverGrafico{
 
     ImageIcon icon = (ImageIcon) getIcon();
     if (icon == null) {
-        System.err.println("⚠️ Icono no cargado para " + entidadObservada.getClass().getSimpleName());
+        System.err.println("Icono no cargado para " + entidadObservada.getClass().getSimpleName());
         return;
     }
 
