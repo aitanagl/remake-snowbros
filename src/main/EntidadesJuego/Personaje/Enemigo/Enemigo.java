@@ -12,6 +12,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 import Visitors.CollisionManager;
+import CapaLogica.Estados.ClaveSkinsEntidad;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoEnemigoClave;
  
@@ -106,12 +107,16 @@ public abstract class Enemigo extends EntidadJuego {
     }
     //metodos 
     public void convertirEnBola(){
-        estado=EstadoEnemigoClave.CONGELADO;
-        spriteActual=fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
-        actualizarHitbox();
-        empujable=true;
-        velocidadRodando=0;
+         estado = EstadoEnemigoClave.CONGELADO;
+    estadoActual = ClaveSkinsEntidad.CONGELADO; 
+    setSpriteActual(fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual)); // ← actualiza sprite, hitbox y notifica
+    empujable = true;
+    velocidadRodando = 0;
+    detenerMovimiento(); 
+    if (mapeoPosiciones != null) {
         mapeoPosiciones.actualizarEntidad(this);
+    }
+    System.out.println("DEBUG: Enemigo convertido en bola (estado CONGELADO)");
     }
     public void recibirEmpuje(float velocidad,Direccion dir){
         if(empujable){
@@ -178,10 +183,6 @@ public abstract class Enemigo extends EntidadJuego {
 
     public void colisionarCon(BolaDeNieve b) {
         b.impactarEnemigo(this);
-        if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
-            this.estado = EstadoEnemigoClave.CONGELADO;
-            convertirEnBola();
-        }
     }
 
     public void colisionarCon(PowerUp powerup){

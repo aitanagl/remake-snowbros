@@ -123,6 +123,8 @@ public class FabricaSprites {
 
         roperoboladenieve.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO), ruta + "bolaNieveDERECHA.gif");
         roperoboladenieve.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.QUIETO), ruta + "BolaNieveIZQUIERDA.gif");
+        roperoboladenieve.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.CONGELADO), ruta + "bolaNieveDERECHA.gif");
+        roperoboladenieve.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.CONGELADO), ruta + "BolaNieveIZQUIERDA.gif");
     }
 
     public void inicializarRoperoPowerUp() {

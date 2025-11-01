@@ -1,6 +1,8 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.Direccion;
 import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.Estados.Enemigos.EstadoEnemigoClave;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
@@ -36,9 +38,6 @@ public class DemonioRojo extends Enemigo {
 
     }
 
-    public void colisionarConProyectil(Proyectil proyectil) {
-
-    }
 
     /*@Override
     public void notificarObservers() {
@@ -52,14 +51,11 @@ public class DemonioRojo extends Enemigo {
         throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
     }*/
 
-    public void convertirEnBola() {}
-
     @Override
     public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+       System.out.println("DEBUG: DemonioRojo colisionó con proyectil");
+        proyectil.impactarEnemigo(this);
     }
-
+}
   
 
-}
