@@ -49,8 +49,7 @@ public class FabricaEntidades {
 
     public DemonioRojo crearDemonioRojo(float x, float y) {
         DemonioRojo demoniorojo = new DemonioRojo(nuevaPos(x, y));
-        
-        //demoniorojo.agregarObserverGrafico(new Silueta(demoniorojo));
+        demoniorojo.iniciarMovimiento();
         return demoniorojo;
     }
 

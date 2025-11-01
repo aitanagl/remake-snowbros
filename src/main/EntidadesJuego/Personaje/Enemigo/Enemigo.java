@@ -1,5 +1,8 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.*;
 import EntidadesJuego.Personaje.Jugador;
@@ -7,6 +10,8 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
+import Observers.ObserverGrafico;
+import Visitors.CollisionManager;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoEnemigoClave;
  
@@ -21,6 +26,7 @@ public abstract class Enemigo extends EntidadJuego {
     protected float velocidadMovimiento;
     protected float velocidadRodando;
     protected boolean empujable;
+    private Hilos.HiloMovimientoEnemigo hiloMovimiento;
     //protected List<ObservadorMuerteEnemigo> obsMuerte;
     
     //protected Direccion direccionActual;
@@ -37,8 +43,35 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado = EstadoEnemigoClave.CAMINANDO;
         this.cantidadNieveActual = 0;
         this.empujable=false;
+        this.velocidadMovimiento = 15.0f;
         this.direccionActual=Direccion.DERECHA;
     }
+
+    public void iniciarMovimiento() {
+        if (hiloMovimiento == null) {
+            hiloMovimiento = new Hilos.HiloMovimientoEnemigo(this);
+            hiloMovimiento.start();
+        }
+    }
+
+    public void detenerMovimiento() {
+        if (hiloMovimiento != null) {
+            hiloMovimiento.detener();
+        }
+    }
+
+    public float getVelocidadMovimiento() {
+        return velocidadMovimiento;
+    }
+
+    public void setVelocidadMovimiento(float velocidadMovimiento) {
+        this.velocidadMovimiento = velocidadMovimiento;
+    }
+
+    public CapaDatos.MapeoPosiciones getMapeoPosiciones() {
+        return mapeoPosiciones;
+    }
+    
     //setters y getters
     public EstadoEnemigoClave getEstado() {
         return estado;
