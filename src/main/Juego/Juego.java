@@ -13,8 +13,10 @@ import Observers.ObserverNuevasEntidades;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     protected ModoDeJuego modoJuego;
@@ -30,6 +32,11 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     protected Nivel nivelActual;
     protected AdaptadorPosicionPixel adaptador;
     protected MapeoPosiciones mapeoposiPosiciones;
+    
+    // NUEVO: Thread y control para movimiento continuo
+    protected Set<Integer> teclasPresionadas;
+    protected Thread threadMovimiento;
+    protected volatile boolean ejecutandoMovimiento;
 
 
     public Juego(ControladorGrafica contgrafica) {
@@ -42,6 +49,56 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         modoJuego = new ModoClasico();
         inicializarMapeos();
         adaptador = new AdaptadorPosicionPixel();
+        
+        // Inicializar sistema de movimiento continuo
+        teclasPresionadas = new HashSet<>();
+        iniciarThreadMovimiento();
+    }
+
+    // NUEVO: Iniciar thread de movimiento continuo
+    private void iniciarThreadMovimiento() {
+        ejecutandoMovimiento = true;
+        
+        threadMovimiento = new Thread(() -> {
+            while (ejecutandoMovimiento) {
+                try {
+                    Thread.sleep(16); // ~60 FPS (16ms entre frames)
+                    
+                    if (estado == EstadoJuego.EN_CURSO && jugador != null) {
+                        javax.swing.SwingUtilities.invokeLater(() -> {
+                            procesarMovimientoContinuo();
+                        });
+                    }
+                    
+                } catch (InterruptedException e) {
+                    System.out.println("Thread de movimiento interrumpido");
+                    break;
+                }
+            }
+        });
+        
+        threadMovimiento.setName("Thread-MovimientoContinuo");
+        threadMovimiento.start();
+    }
+
+    // NUEVO: Detener thread de movimiento (para cuando se cierra el juego)
+    public void detenerThreadMovimiento() {
+        ejecutandoMovimiento = false;
+        if (threadMovimiento != null && threadMovimiento.isAlive()) {
+            threadMovimiento.interrupt();
+        }
+    }
+    
+    // NUEVO: Procesar teclas que deben ejecutarse continuamente
+    private void procesarMovimientoContinuo() {
+        synchronized (teclasPresionadas) {
+            // Procesar movimiento horizontal
+            if (teclasPresionadas.contains(KeyEvent.VK_A)) {
+                new CommandCaminar(Direccion.IZQUIERDA).execute(jugador);
+            } else if (teclasPresionadas.contains(KeyEvent.VK_D)) {
+                new CommandCaminar(Direccion.DERECHA).execute(jugador);
+            }
+        }
     }
 
     private void inicializarMapeos() {
@@ -128,6 +185,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     @Override
     public void finalizarPartida() {
+        detenerThreadMovimiento();
         //TO DO
     }
 
@@ -142,10 +200,18 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     @Override
     public void teclaPresionada(int keycode) {
+        if(jugador == null) {
+            setMiJugador();
+        }
+        
+        // Agregar al set de teclas presionadas (thread-safe)
+        synchronized (teclasPresionadas) {
+            teclasPresionadas.add(keycode);
+        }
+        
+        // Ejecutar comando inmediato (solo una vez al presionar)
         Command comando = mapeoTeclasPresionadasYSusComandos.get(keycode);
-        if(jugador==null) {setMiJugador();}
-
-        if(comando!=null) {
+        if(comando != null) {
             comando.execute(jugador);
         }
     }
@@ -159,11 +225,18 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         }
     }
 
-    public void teclaSoltada(int keycode) {
+     public void teclaSoltada(int keycode) {
+        // Remover del set de teclas presionadas (thread-safe)
+        synchronized (teclasPresionadas) {
+            teclasPresionadas.remove(keycode);
+        }
+        
+        if(jugador == null) {
+            setMiJugador();
+        }
+        
         Command comando = mapeoTeclasSoltadasYSusComandos.get(keycode);
-        if(jugador==null) {setMiJugador();}
-
-        if(comando!=null) {
+        if(comando != null) {
             comando.execute(jugador);
         }
     }

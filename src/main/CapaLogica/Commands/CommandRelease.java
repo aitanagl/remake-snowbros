@@ -8,7 +8,11 @@ public class CommandRelease implements Command {
     }
 
     @Override
-    public void execute(Jugador jugador) {
-        jugador.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+    public void execute(Jugador j) {
+        // Solo volver a QUIETO si está en el suelo y no está haciendo otra acción
+        if (j.isEnSuelo() && 
+            (j.getEstadoActual() == ClaveSkinsEntidad.CAMINANDO)) {
+            j.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+        }
     }
 }

@@ -36,8 +36,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
         getJugador().setDireccionActual(dire);
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
-        getJugador().notificarObserverMovimiento();
         if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0){
             caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
         }
@@ -125,8 +123,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
     public void colisionarCon(Plataforma p){
         p.aplicarEfecto(getJugador());
         if(getJugador().getEstadoJugador().getClass().getSimpleName().equals("EstadoCayendoJugador")) {
-            System.out.println(getJugador().getEstadoJugador().getClass().getSimpleName());
-            System.out.println("new estadonormaljugador");
             getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
         }
     }

@@ -33,7 +33,6 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
         
         getJugador().setDireccionActual(dire);
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
         caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
         getJugador().notificarObserverMovimiento();
     }
