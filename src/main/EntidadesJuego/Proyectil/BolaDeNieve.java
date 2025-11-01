@@ -63,6 +63,7 @@ public void desaparecer() {
     mapeoPosiciones.eliminarEntidad(this);
   }
   notificarObserverGrafico();
+  activo=true;
 }
 
   public void spriteAutomatico(ClaveSkinsEntidad estado) {
