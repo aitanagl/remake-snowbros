@@ -8,6 +8,7 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
@@ -157,7 +158,6 @@ public class Jugador extends Personaje {
 
 //Metodos
     public void caminar(Direccion direccion) {
-        System.out.println("estado actual: " + estadoJugador.getClass().getSimpleName());
         estadoJugador.caminar(direccion);
     }
 
@@ -242,6 +242,8 @@ public class Jugador extends Personaje {
         estadoJugador.colisionarCon(p);
     }
 
+    public void colisionarCon(BolaDeNieve boladenieve) {}
+
     public void noHayColisiones() {
         estadoJugador.noHayColisiones();
     }
@@ -254,8 +256,6 @@ public class Jugador extends Personaje {
     public void spriteAutomatico(ClaveSkinsEntidad estado) {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), estadoActual);
-        //System.out.println("Sprite elegido: " + nuevosprite.getRuta() + " para direccion=" + direccionActual + " estado=" + estadoActual);
-        //System.out.println("direccion actual con getter: " + getDireccionActual());
         
         setSpriteActual(nuevosprite);
     }

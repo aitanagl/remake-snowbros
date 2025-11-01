@@ -51,62 +51,39 @@ public class CollisionManager {
         );
         
         if(!entidadesCercanas.isEmpty()) {
-            
             for(EntidadJuego ent : entidadesCercanas) {
-                if(ent != mientidad) {
+
+                if(ent != mientidad && ent.getHitbox()!=null && mientidad.getHitbox()!=null) {
                     Rectangle mihitbox = mientidad.getHitbox();
 
-                    if(ent.getHitbox()!=null && mihitbox!=null) {
-                        if(mihitbox.intersects(ent.getHitbox())) {
-                            if (ent.getClass().getSimpleName().equals("BolaDeNieve")) {
-                                // Si la bola pertenece al jugador, ignorar la colisión
-                                if (ent.getDuenio() == mientidad) {
-                                    continue;
-                                }
-                            }
-
-                            colisioneConAlgo = true;
-                            ent.colisionarCon(mientidad);
-                        }
-                        
-                        if(!colisioneConAlgo)
-                        {
-                            System.out.println("colisone con algo: " + colisioneConAlgo);
-                            if(mientidad.isEnSuelo()) {
-                            System.out.println("no hubieron colisiones. chequeando nuevamente colision");
+                    if(mihitbox.intersects(ent.getHitbox())) {
+                        ent.colisionarCon(mientidad);
+                    }
+                
+                    else {
+                        if(mientidad.isEnSuelo()) {
                             Rectangle hitboxExtendida = (Rectangle) mihitbox.clone();
-                            System.out.println("hitbox normal: " + mientidad.getHitbox().toString());
-                            /*System.out.println("sprite normal: Y(" + mientidad.getPosX() + ") "
-                                                            + "X(" + mientidad.getPosY() + ") "
-                                                            + "Width(" + mientidad.getSpriteActual().getWidth() + ") "
-                                                            + "Height(" + mientidad.getSpriteActual().getHeight() + ") ");
-                            */
 
-                            hitboxExtendida.setBounds((int) hitboxExtendida.getX(), (int) hitboxExtendida.getY() + 2, (int) hitboxExtendida.getWidth(), (int) hitboxExtendida.getHeight());
-                            System.out.println("hitbox extendida: " + hitboxExtendida.toString());
+                            hitboxExtendida.setBounds((int) hitboxExtendida.getX() - 2, (int) hitboxExtendida.getY() + 4, (int) hitboxExtendida.getWidth() + 4, (int) hitboxExtendida.getHeight());
 
-                            if(hitboxExtendida.intersects(ent.getHitbox())) {
-                                System.err.println("hitboxextendida colisiono con " + ent.getClass().getSimpleName());
+                            boolean hitboxentendidacolisiona = hitboxExtendida.intersects(ent.getHitbox());
+
+                            if(hitboxentendidacolisiona) {
                                 ent.colisionarCon(mientidad);
                             }
-                            else {
-                                System.out.println("hitboxextendida no colisono");
-                                System.out.println("hitbox de entidad: " + ent.getHitbox().toString());
-                                System.err.println("mi hitbox: " + mihitbox.toString());
+                            if(!hitboxentendidacolisiona) {
                                 mientidad.noHayColisiones();
                             }
-                        }
-                    }
-
                     }
                 }
+
             }
         }
+    }
 
         else {
             if(mientidad.isEnSuelo()) {
-            System.out.println("EntidadesCercanas is empty. mientidad is en suelo: " + mientidad.isEnSuelo() + ". llamando a nohaycolisiones");
-            mientidad.noHayColisiones();
+                mientidad.noHayColisiones();
             }
         }
         //no es redundante con el visitor de noHayColisiones?

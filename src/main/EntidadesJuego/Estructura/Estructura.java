@@ -5,6 +5,7 @@ import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
@@ -67,6 +68,8 @@ public abstract class Estructura extends EntidadJuego {
     public void colisionarCon(Enemigo enemigo) {}
 
     public void colisionarCon(Proyectil proyectil) {}
+
+    public void colisionarCon(BolaDeNieve boladenieve) {}
 
     public void colisionarCon(PowerUp powerup) {}
 

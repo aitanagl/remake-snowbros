@@ -8,6 +8,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
@@ -125,8 +126,6 @@ public abstract class EntidadJuego {
     }
     public void actualizarHitbox() {
         if(hitbox!=null) {
-        //System.out.println("==ACTUALIZAR HITBOX==");
-        //System.out.println("hitbox ANTERIOR de " + this.getClass().getSimpleName() + ": " + hitbox.toString());
         if(spriteActual!=null) {
             ancho = spriteActual.getWidth();
             alto = spriteActual.getHeight();
@@ -137,8 +136,6 @@ public abstract class EntidadJuego {
                 hitbox.setLocation((int) getPosX(), (int) getPosY());
                 hitbox.setSize(ancho, alto);
             }
-        //System.err.println("hitbox ACTUALIZADA de " + this.getClass().getSimpleName() + ": " + hitbox.toString());
-        //System.out.println("==ACTUALIZAR HITBOX==");
         }
     }
 
@@ -227,6 +224,8 @@ public abstract class EntidadJuego {
     public abstract void colisionarCon(Enemigo enemigo);
 
     public abstract void colisionarCon(Proyectil proyectil);
+
+    public abstract void colisionarCon(BolaDeNieve boladenieve);
 
     public abstract void colisionarCon(PowerUp powerup);
 

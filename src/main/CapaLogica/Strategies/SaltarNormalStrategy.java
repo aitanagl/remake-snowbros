@@ -1,53 +1,50 @@
 package CapaLogica.Strategies;
 
 import EntidadesJuego.Personaje.Jugador;
-import javax.swing.Timer;
-
-import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
 import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
-import CapaLogica.Estados.Jugador.EstadoJugador;
-
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class SaltarNormalStrategy implements SaltarStrategy {
-    public SaltarNormalStrategy() {
-        //TO-DO
-    }
 
+    protected Thread threadSalto;
+
+    public SaltarNormalStrategy() {}
+
+    @Override
     public void ejecutar(Jugador jugador) {
-        System.out.println("quiero saltar!");
-        if (!jugador.isEnSuelo())
-            System.out.println("no puedo saltar");
-        
-        else {
 
-            final int[] paso = {0};
-            final int alturaMax = 20;
+        if (jugador.isEnSuelo()) {
+            jugador.setEnSuelo(false);
+            threadSalto = new Thread(() -> {
+                try {
+                    final int alturaMax = 21;
+                    int paso = 0;
 
-            Timer timer = new Timer(15, null);
+                    while (paso < alturaMax) {
+                        Thread.sleep(15);
+                        final int pasoFinal = paso;
 
-            jugador.setEnSuelo(false); // empieza el salto
-            timer.addActionListener(new ActionListener() {
+                        javax.swing.SwingUtilities.invokeLater(() -> {
+                            jugador.setPosY(jugador.getPosY() - 5);
+                            jugador.notificarObserverMovimiento();
+                            jugador.actualizarHitbox();
+                            jugador.notificarObserverGrafico();
+                        });
 
-                public void actionPerformed(ActionEvent e) {
-                        jugador.setPosY(jugador.getPosY() - 5);
-                        jugador.notificarObserverMovimiento();
-                        jugador.actualizarHitbox();
-                        paso[0]++;
-                        if (paso[0] >= alturaMax) {
-                            jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
-                            ((Timer)e.getSource()).stop();
-                        }
+                        paso++;
+                    }
 
-                    jugador.notificarObserverGrafico();
+                    // cuando llega a la altura máxima, cambia a cayendo
+                    javax.swing.SwingUtilities.invokeLater(() -> {
+                        jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
+                    });
+
+                } catch (InterruptedException e) {
+                    System.out.println("Thread de salto interrumpido");
                 }
             });
 
-            timer.start();
-            System.out.println("logre saltar");
+            threadSalto.setName("Thread-SaltoJugador");
+            threadSalto.start();
         }
     }
-
 }

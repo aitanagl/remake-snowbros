@@ -33,11 +33,8 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
         
         getJugador().setDireccionActual(dire);
-        System.out.println("caminar en direccion: " + dire);
-        System.out.println("estado actual: " + getJugador().getEstadoActual());
         getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
         caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
-        System.out.println("termine de caminar");
         getJugador().notificarObserverMovimiento();
     }
 
@@ -191,8 +188,8 @@ public class EstadoNormalJugador extends EstadoJugador {
         getJugador().aceptarImpacto(p);
     }
     @Override
-    public void noHayColisiones() {
-        System.out.println("estoy cayendoo");
-            getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
+    public void noHayColisiones() {   
+        System.out.println("estadonormal es culapble");
+        getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
     }
 }

@@ -6,6 +6,7 @@ import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
@@ -67,23 +68,19 @@ public abstract class PowerUp extends EntidadJuego{
         //morir();
     }
 
-    public void colisionarCon(Proyectil proyectil){
-    }
+    public void colisionarCon(Proyectil proyectil) {}
 
-    public void colisionarCon(PowerUp powerup){
-    }
+    public void colisionarCon(PowerUp powerup) {}
 
-    public void colisionarCon(Plataforma p) {
-    }
+    public void colisionarCon(BolaDeNieve boladenieve) {}
 
-    public void colisionarCon(Pared p) {
-    }
+    public void colisionarCon(Plataforma p) {}
 
-    public void colisionarCon(Jugador j) {
-    }
+    public void colisionarCon(Pared p) {}
+
+    public void colisionarCon(Jugador j) {}
     
-    public void colisionarCon(ParedDestructible p){
-    }
+    public void colisionarCon(ParedDestructible p) {}
 
     public void noHayColisiones() {}
   
