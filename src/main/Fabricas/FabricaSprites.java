@@ -107,14 +107,14 @@ public class FabricaSprites {
         roperoestructura = new HashMap<ClaveSprite, String>();
         String ruta = rutaACarpeta + "Plataforma/";
 
-        roperoestructura.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO), ruta + "plataforma.png");
-        roperoestructura.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.QUIETO), ruta + "plataforma.png");
+        roperoestructura.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.EXTREMO), ruta + "plataforma_derecha.png");
+        roperoestructura.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.EXTREMO), ruta + "plataforma_izquierda.png");
+        
+        roperoestructura.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.MEDIO), ruta + "plataforma_medio.png");
+        roperoestructura.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.MEDIO), ruta + "plataforma_medio.png");
         
         roperoestructura.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.PARED), ruta + "pared.png");
         roperoestructura.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.PARED), ruta + "pared.png");
-        
-        roperoestructura.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.SUELO), ruta + "suelo_nivel.png");
-        roperoestructura.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.SUELO), ruta + "suelo_nivel.png");
     }
 
     public void inicializarRoperoBolaDeNieve() {
@@ -244,7 +244,7 @@ public class FabricaSprites {
 
    
     public Sprite crearPlataforma() {
-        return roperoEstructura(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO);
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinsEntidad.MEDIO);
     }
 
     public Sprite crearPlataformaMovil() {
