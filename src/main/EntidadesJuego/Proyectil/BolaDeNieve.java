@@ -53,18 +53,19 @@ public class BolaDeNieve extends Proyectil {
     }
   }
 
-@Override
-public void desaparecer() {
-  activo = false;
-  if (hiloProyectil != null) {
-    hiloProyectil.detener();
+  @Override
+  public void desaparecer() {
+    activo = false;
+    if (hiloProyectil != null) {
+      hiloProyectil.detener();
+    }
+    if (mapeoPosiciones != null) {
+      mapeoPosiciones.eliminarEntidad(this);
+    }
+    notificarObserverGrafico();
+
+    activo = true;
   }
-  if (mapeoPosiciones != null) {
-    mapeoPosiciones.eliminarEntidad(this);
-  }
-  notificarObserverGrafico();
-  activo=true;
-}
 
   public void spriteAutomatico(ClaveSkinsEntidad estado) {
     estadoActual = estado;
@@ -73,8 +74,8 @@ public void desaparecer() {
   }
 
   @Override
-  public void colisionarCon(EntidadJuego j) {
-    j.colisionarCon(this);
+  public void colisionarCon(Enemigo e) {
+    e.colisionarCon(this);
   }
 
   public void colisionarCon(Pared p) {
