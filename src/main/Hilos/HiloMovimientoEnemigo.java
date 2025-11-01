@@ -46,8 +46,6 @@ public class HiloMovimientoEnemigo extends Thread {
             enemigo.setDireccionActual(Direccion.IZQUIERDA);
             enemigo.setPosX(enemigo.getPosX() - enemigo.getVelocidadMovimiento());
         }
-
-        System.out.println(enemigo.getClass().getSimpleName() + " se movió a " + enemigo.getPosX());
     }
 
     public void detener() {

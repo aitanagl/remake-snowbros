@@ -268,11 +268,8 @@ public class Jugador extends Personaje {
     public void spriteAutomatico(ClaveSkinsEntidad estado) {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), estadoActual);
-        System.out.println("Sprite elegido: " + nuevosprite.getRuta() 
-                        + " para direccion=" + direccionActual 
-                        + " estado=" + estadoActual);
-
-        System.out.println("direccion actual con getter: " + getDireccionActual());
+        //System.out.println("Sprite elegido: " + nuevosprite.getRuta() + " para direccion=" + direccionActual + " estado=" + estadoActual);
+        //System.out.println("direccion actual con getter: " + getDireccionActual());
         
         setSpriteActual(nuevosprite);
     }
