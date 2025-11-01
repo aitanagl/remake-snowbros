@@ -11,6 +11,7 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
+import Visitors.CollisionManager;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoEnemigoClave;
  
@@ -42,6 +43,7 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado = EstadoEnemigoClave.CAMINANDO;
         this.cantidadNieveActual = 0;
         this.empujable=false;
+        this.velocidadMovimiento = 15.0f;
         this.direccionActual=Direccion.DERECHA;
     }
 

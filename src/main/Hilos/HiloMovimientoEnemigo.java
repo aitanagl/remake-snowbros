@@ -30,7 +30,7 @@ public class HiloMovimientoEnemigo extends Thread {
             });
 
             try {
-                Thread.sleep(500); // cada medio segundo cambia de dirección
+                Thread.sleep(130); // cada medio segundo cambia de dirección
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
