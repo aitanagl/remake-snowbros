@@ -23,7 +23,7 @@ public class PanelRanking  extends PanelVista{
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
-		botonInicioImagen = new ImageIcon("");
+		botonInicioImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_inicio.png");
 		agregarBotonInicio();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
 	}
