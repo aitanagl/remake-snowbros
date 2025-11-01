@@ -84,7 +84,12 @@ public class BolaDeNieve extends Proyectil {
 
   @Override
   public void colisionarCon(Jugador j) {
-    System.out.println("DEBUG: BolaDeNieve ignorando colisión con Jugador");
+      // Si el jugador es el dueño, ignorar colisión
+      if (duenio == j) {
+          System.out.println("DEBUG: BolaDeNieve ignorando colisión con su propietario");
+          return;
+      }
+      System.out.println("DEBUG: BolaDeNieve impactando jugador enemigo");
   }
 
   public int getFuerza() {
