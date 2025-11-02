@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import CapaLogica.Direccion;
-import CapaLogica.ClaveSkinEntidad;
+    import CapaLogica.ClaveSkinEntidad;
 
 public class FabricaSprites {
     protected String rutaACarpeta;

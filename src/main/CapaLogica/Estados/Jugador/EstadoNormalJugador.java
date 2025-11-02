@@ -187,8 +187,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         getJugador().aceptarImpacto(p);
     }
     @Override
-    public void noHayColisiones() {   
-        System.out.println("estadonormal es culapble");
+    public void noHayColisiones() {
         getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
     }
 }
