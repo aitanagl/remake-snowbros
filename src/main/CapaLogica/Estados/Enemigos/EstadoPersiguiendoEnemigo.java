@@ -5,8 +5,8 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -49,8 +49,8 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
 
     @Override
     public void aumentarNieve(int fuerza) {
-        miEnemigo.setCantidadNieveActual(miEnemigo.getCantidadNieveActual()+fuerza);
-        if(miEnemigo.getCantidadNieveActual()>=miEnemigo.getUmbralEstadoEnemigo()){
+        miEnemigo.setCantidadNieveActual(fuerza/miEnemigo.getResistencia());
+        if(miEnemigo.getCantidadNieveActual()==1){
             miEnemigo.cambiarEstado(new EstadoCongeladoEnemigo());
         }
     }
@@ -61,12 +61,12 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
     }
     @Override
     public void colisionarCon(EntidadJuego e) {
-       e.colisionarCon(this);
+       e.colisionarCon(miEnemigo);
     }
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        if(otroEnemigo.getClave()==EnemigoClave.CONGELADO){
+        if(otroEnemigo.getClave()==EnemigoClave.RODANDO){
             miEnemigo.morir();
         }    
     }
