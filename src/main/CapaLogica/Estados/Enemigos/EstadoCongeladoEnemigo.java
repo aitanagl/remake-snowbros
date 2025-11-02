@@ -3,130 +3,118 @@ package CapaLogica.Estados.Enemigos;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
-
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
+import java.util.HashMap;
+import java.util.Map;
 
 public class EstadoCongeladoEnemigo extends EstadoEnemigo {
-
+    private Map<Integer,EnemigoClave> mapeoSkins;
+    private int skinActual;
+    private int umbralEntreskins;
+    private int tiempoCongelado;
+    private static final int TIEMPO_MAX_CONGELADO = 180;
     public EstadoCongeladoEnemigo() {
+        super();
+        mapeoSkins=new HashMap<>();
+        mapeoSkins.put(1,EnemigoClave.BOLA1);
+        mapeoSkins.put(2,EnemigoClave.BOLA2);
+        mapeoSkins.put(3,EnemigoClave.BOLA3);
+        mapeoSkins.put(4,EnemigoClave.BOLA4);
+        skinActual=0;
+        umbralEntreskins=1;
+        
     }
 
     @Override
     public void entrar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'entrar'");
+        tiempoCongelado=0;
+        
     }
 
     @Override
     public void salir() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'salir'");
+        
     }
-
     @Override
-    public void saltar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saltar'");
-    }
+        public void actualizar() {
+            tiempoCongelado++;
+            if(tiempoCongelado>TIEMPO_MAX_CONGELADO){
+                miEnemigo.cambiarEstado(new EstadoEnemigoPatrullando());
+            }
+        }
+    @Override
+    public void saltar() { }
 
     @Override
     public void aceptarImpacto(Proyectil p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aceptarImpacto'");
+        p.impactarEnemigo(miEnemigo);
     }
 
     @Override
-    public void impactarJugador(Jugador j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'impactarJugador'");
-    }
+    public void impactarJugador(Jugador j) {}
 
     @Override
     public void aumentarNieve(int fuerza) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aumentarNieve'");
+        skinActual=(skinActual+fuerza)/miEnemigo.getResistencia();
+        miEnemigo.setClave(mapeoSkins.get(skinActual));
+        miEnemigo.setCantidadNieveActual(fuerza/miEnemigo.getResistencia());
+        if(miEnemigo.getCantidadNieveActual()>=miEnemigo.getUmbralEstadoEnemigo()){
+            miEnemigo.cambiarEstado(new EstadoBolaEnemigo());
+        }
     }
 
-    @Override
-    public void actualizar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
-    }
+    
 
     @Override
     public void colisionarCon(EntidadJuego e) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        e.colisionarCon(miEnemigo);
     }
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        if(otroEnemigo.getClave()==EnemigoClave.RODANDO){
+            miEnemigo.morir();
+        }
     }
 
     @Override
     public void colisionarCon(BolaDeNieve b) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        aceptarImpacto(b);
     }
 
     @Override
-    public void colisionarCon(PowerUp powerup) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
+    public void colisionarCon(PowerUp powerup) {}
 
     @Override
     public void colisionarCon(Plataforma p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        miEnemigo.setPosY(p.getPosY() - miEnemigo.getAlto());
     }
 
     @Override
-    public void colisionarCon(Pared p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
+    public void colisionarCon(Pared p) {}
 
     @Override
-    public void colisionarCon(Jugador j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
+    public void colisionarCon(Jugador j) {}
 
     @Override
-    public void colisionarCon(ParedDestructible p) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
+    public void colisionarCon(ParedDestructible p) {}
 
     @Override
     public void noHayColisiones() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'noHayColisiones'");
+        // Aplicar gravedad (sigue afectado por gravedad)
+        miEnemigo.setPosY(miEnemigo.getPosY() + 2);
+        miEnemigo.notificarObserverMovimiento();
     }
 
     @Override
-    public void patrullar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'patrullar'");
-    }
+    public void patrullar() {}
 
     @Override
-    public void perseguir() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'perseguir'");
-    }
+    public void perseguir() {}
 
 }

@@ -48,10 +48,11 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
 
     @Override
     public void aumentarNieve(int fuerza) {
-        miEnemigo.setCantidadNieveActual(miEnemigo.getCantidadNieveActual()+fuerza);
-        if(miEnemigo.getCantidadNieveActual()>=miEnemigo.getUmbralEstadoEnemigo()){
-            miEnemigo.cambiarEstado(new EstadoCongeladoEnemigo());
+        miEnemigo.setCantidadNieveActual(fuerza/miEnemigo.getResistencia());
+        if(miEnemigo.getCantidadNieveActual()==1){
+             miEnemigo.cambiarEstado(new EstadoCongeladoEnemigo());
         }
+       
     }
 
 
@@ -68,7 +69,7 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        if(otroEnemigo.getClave()==EnemigoClave.CONGELADO){
+        if(otroEnemigo.getClave()==EnemigoClave.RODANDO){
             miEnemigo.morir();
         }else{
             cambiarDireccion();

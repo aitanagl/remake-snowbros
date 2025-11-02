@@ -25,6 +25,7 @@ public abstract class Enemigo extends EntidadJuego {
     protected boolean empujable;
     private Hilos.HiloMovimientoEnemigo hiloMovimiento;
     protected EstadoEnemigo estado; 
+    protected int resistencia;
     //protected List<ObservadorMuerteEnemigo> obsMuerte;
     
     //protected Direccion direccionActual;
@@ -59,6 +60,12 @@ public abstract class Enemigo extends EntidadJuego {
         if (hiloMovimiento != null) {
             hiloMovimiento.detener();
         }
+    }
+    public int getResistencia(){
+        return resistencia;
+    }
+    public void setResistencia(int res){
+        resistencia=res;
     }
 
     public float getVelocidadMovimiento() {
@@ -102,8 +109,8 @@ public abstract class Enemigo extends EntidadJuego {
         return cantidadNieveActual;
     }
 
-    public void setCantidadNieveActual(int cantidadNieveActual) {
-        this.cantidadNieveActual = cantidadNieveActual;
+    public void setCantidadNieveActual(int masNieve) {
+        this.cantidadNieveActual+=masNieve;
     }
     //metodos 
     public void convertirEnBola(){
