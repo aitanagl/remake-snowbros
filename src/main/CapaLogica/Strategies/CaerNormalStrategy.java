@@ -1,6 +1,6 @@
 package CapaLogica.Strategies;
 
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Personaje.Jugador;
 
 public class CaerNormalStrategy implements CaerStrategy {
@@ -17,7 +17,7 @@ public class CaerNormalStrategy implements CaerStrategy {
     }
 
     private void iniciarCaida(Jugador jugador) {
-    jugador.spriteAutomatico(ClaveSkinsEntidad.CAYENDO);
+    jugador.spriteAutomatico(ClaveSkinEntidad.CAYENDO);
 
     threadCaida = new Thread(() -> {
         try {

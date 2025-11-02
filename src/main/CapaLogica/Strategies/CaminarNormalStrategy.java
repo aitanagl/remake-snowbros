@@ -3,7 +3,7 @@ package CapaLogica.Strategies;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.ConstantesVistas;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 
 public class CaminarNormalStrategy implements CaminarStrategy {
     protected Direccion direccion;
@@ -15,8 +15,8 @@ public class CaminarNormalStrategy implements CaminarStrategy {
     public void ejecutar(Jugador jugador, Direccion dir) {
         
         if(jugador.getPosX()<ConstantesVistas.PANEL_ANCHO && jugador.getPosX()>0) {
-            if(jugador.getEstadoActual()!=ClaveSkinsEntidad.SALTANDO && jugador.getEstadoActual()!=ClaveSkinsEntidad.CAYENDO)
-                jugador.spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
+            if(jugador.getClaveSkinActual()!=ClaveSkinEntidad.SALTANDO && jugador.getClaveSkinActual()!=ClaveSkinEntidad.CAYENDO)
+                jugador.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
             int multiplicadorDireccion = (dir == Direccion.IZQUIERDA) ? -1 : 1;
             float desplazamiento = multiplicadorDireccion * 3;

@@ -2,7 +2,7 @@ package EntidadesJuego.Proyectil;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.Sprite;
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Personaje.Jugador;
 
 public class EnemigoBola extends Proyectil {
@@ -31,9 +31,9 @@ public class EnemigoBola extends Proyectil {
         throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
     }
 
-      public void spriteAutomatico(ClaveSkinsEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
+      public void spriteAutomatico(ClaveSkinEntidad estado) {
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
 

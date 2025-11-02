@@ -1,7 +1,7 @@
 package EntidadesJuego.Personaje;
 
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Pared;
@@ -24,7 +24,7 @@ public class Jugador extends Personaje {
 //ATRIBUTOS
     protected int fuerza;
     protected int puntaje;
-    protected ClaveSkinsEntidad estadoActual;
+    protected ClaveSkinEntidad claveSkinActual;
     protected EstadoJugador estadoJugador;
     
     protected static Jugador instancia;
@@ -67,12 +67,12 @@ public class Jugador extends Personaje {
     public void setDisparoListener(DisparoListener lis){
         disparoListener=lis;
     }
-    public ClaveSkinsEntidad getEstadoActual() {
-        return estadoActual;
+    public ClaveSkinEntidad getClaveSkinActual() {
+        return claveSkinActual;
     }
 
-    public void setEstadoActual(ClaveSkinsEntidad nuevoestado) {
-        this.estadoActual = nuevoestado;
+    public void setEstadoActual(ClaveSkinEntidad nuevoestado) {
+        this.claveSkinActual = nuevoestado;
     }
     public void cambiarEstadoJugador(EstadoJugador estado){
          if (estadoJugador != null)
@@ -253,9 +253,9 @@ public class Jugador extends Personaje {
        return puntaje;
     }
 
-    public void spriteAutomatico(ClaveSkinsEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), estadoActual);
+    public void spriteAutomatico(ClaveSkinEntidad estado) {
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveSkinActual);
         
         setSpriteActual(nuevosprite);
     }

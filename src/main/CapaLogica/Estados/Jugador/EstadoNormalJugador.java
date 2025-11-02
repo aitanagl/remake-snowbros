@@ -3,7 +3,7 @@ package CapaLogica.Estados.Jugador;
 import EntidadesJuego.Personaje.Jugador;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Strategies.CaminarNormalStrategy;
 import CapaLogica.Strategies.CaminarStrategy;
 import CapaLogica.Strategies.DispararNormalStrategy;
@@ -58,8 +58,8 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         // Asegurar que el jugador vuelve a estado normal después de disparar
-        if (getJugador().getEstadoActual() != ClaveSkinsEntidad.SALTANDO && getJugador().getEstadoActual() != ClaveSkinsEntidad.CAYENDO) {
-            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+        if (getJugador().getClaveSkinActual() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveSkinActual() != ClaveSkinEntidad.CAYENDO) {
+            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
     }
 
@@ -68,7 +68,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         caminarStrategy=new CaminarNormalStrategy(getJugador().getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
     }
 
     @Override
@@ -79,7 +79,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(saltarStrategy == null) {
             saltarStrategy = new SaltarNormalStrategy();
         }
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.SALTANDO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.SALTANDO);
         saltarStrategy.ejecutar(getJugador());
     }
 
@@ -89,7 +89,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void recibirDaño() {
         int vidas= getJugador().getVidas();
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
         if(vidas>0) {
             getJugador().setVidas(vidas-1);
             
@@ -124,7 +124,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void bailar(String codigo) {
         switch (codigo) {
             case "Emote1": {
-                getJugador().spriteAutomatico(ClaveSkinsEntidad.BAILANDO);
+                getJugador().spriteAutomatico(ClaveSkinEntidad.BAILANDO);
                 SoundManager.playSound("jetset", "jetSetEmote.wav");
 
                 Thread threadEmote= new Thread(()->{
@@ -132,7 +132,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                         Thread.sleep(2000);
 
                         javax.swing.SwingUtilities.invokeLater(()->{
-                            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
                         });
                     } catch (InterruptedException e) {
                         System.out.println("Thread emote interrumpido");
@@ -143,7 +143,7 @@ public class EstadoNormalJugador extends EstadoJugador {
             }
 
             case "Guiño": {
-                getJugador().spriteAutomatico(ClaveSkinsEntidad.GUIÑANDO);
+                getJugador().spriteAutomatico(ClaveSkinEntidad.GUIÑANDO);
                 SoundManager.playSound("wink", "wink.wav");
 
                 Thread threadWink = new Thread(() -> {
@@ -151,7 +151,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                         Thread.sleep(850); // 850ms
                         
                         javax.swing.SwingUtilities.invokeLater(() -> {
-                            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
                         });
                     } catch (InterruptedException e) {
                         System.out.println("Thread wink interrumpido");

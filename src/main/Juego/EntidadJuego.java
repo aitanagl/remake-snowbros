@@ -2,7 +2,7 @@ package Juego;
 
 import CapaDatos.MapeoPosiciones;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -30,7 +30,7 @@ public abstract class EntidadJuego {
     protected boolean activo;
     protected FabricaSprites fabricasprites;
     protected Direccion direccionActual;
-    protected ClaveSkinsEntidad estadoActual;
+    protected ClaveSkinEntidad claveSkinActual;
     protected MapeoPosiciones mapeoPosiciones;
     protected boolean visible;
     protected boolean enSuelo;
@@ -39,7 +39,7 @@ public abstract class EntidadJuego {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
        
-        this.estadoActual = ClaveSkinsEntidad.QUIETO;
+        this.claveSkinActual = ClaveSkinEntidad.QUIETO;
         enSuelo = true;
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
@@ -101,8 +101,8 @@ public abstract class EntidadJuego {
         return enSuelo;
     }
 
-    public ClaveSkinsEntidad getEstadoEntidadActual() {
-        return estadoActual;
+    public ClaveSkinEntidad getEstadoEntidadActual() {
+        return claveSkinActual;
     }
 
     public Direccion getDireccionActual(){
@@ -112,7 +112,7 @@ public abstract class EntidadJuego {
         direccionActual=dir;
     }
 
-    public abstract void spriteAutomatico(ClaveSkinsEntidad estado);
+    public abstract void spriteAutomatico(ClaveSkinEntidad estado);
 
     public Rectangle getBounds() {
     return new Rectangle((int) posX, (int) posY, ancho, alto);

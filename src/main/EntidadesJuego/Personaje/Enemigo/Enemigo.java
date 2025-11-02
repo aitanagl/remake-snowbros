@@ -1,7 +1,7 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Estados.Enemigos.EnemigoClave;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoEnemigoPatrullando;
@@ -108,8 +108,8 @@ public abstract class Enemigo extends EntidadJuego {
     //metodos 
     public void convertirEnBola(){
          clave = EnemigoClave.CONGELADO;
-        estadoActual = ClaveSkinsEntidad.CONGELADO; 
-        setSpriteActual(fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual)); // ← actualiza sprite, hitbox y notifica
+        claveSkinActual = ClaveSkinEntidad.CONGELADO; 
+        setSpriteActual(fabricasprites.roperoBolaDeNieve(direccionActual, claveSkinActual)); // ← actualiza sprite, hitbox y notifica
         empujable = true;
         velocidadRodando = 0;
         detenerMovimiento(); 

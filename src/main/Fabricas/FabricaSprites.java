@@ -4,19 +4,19 @@ import java.util.HashMap;
 import java.util.Map;
 
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 
 public class FabricaSprites {
     protected String rutaACarpeta;
     private static FabricaSprites fabricasprites;
 
-    protected Map<ClaveSprite, String> roperojugador;
-    protected Map<ClaveSprite, String> roperodemoniorojo;
-    protected Map<ClaveSprite, String> roperoranadefuego;
-    protected Map<ClaveSprite, String> roperotrollamarillo;
-    protected Map<ClaveSprite, String> roperoestructura;
-    protected Map<ClaveSprite, String> roperoboladenieve;
-    protected Map<ClaveSprite, String> roperopowerup;
+    protected Map<PairClaveSprite, String> roperojugador;
+    protected Map<PairClaveSprite, String> roperodemoniorojo;
+    protected Map<PairClaveSprite, String> roperoranadefuego;
+    protected Map<PairClaveSprite, String> roperotrollamarillo;
+    protected Map<PairClaveSprite, String> roperoestructura;
+    protected Map<PairClaveSprite, String> roperoboladenieve;
+    protected Map<PairClaveSprite, String> roperopowerup;
 
     private FabricaSprites() {
         rutaACarpeta = "resources/Assets/Sprites/";
@@ -42,152 +42,152 @@ public class FabricaSprites {
     }
 
     private void inicializarRoperoJugador() {
-        roperojugador = new HashMap<ClaveSprite, String>();
+        roperojugador = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Jugador/";
 
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO), ruta + "nick_quieto_der.png");
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.QUIETO), ruta + "nick_quieto_izq.png");
+        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "nick_quieto_der.png");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "nick_quieto_izq.png");
 
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.CAMINANDO), ruta + "nick_caminando_der.gif");
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.CAMINANDO), ruta + "nick_caminando_izq.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO), ruta + "nick_caminando_der.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAMINANDO), ruta + "nick_caminando_izq.gif");
 
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.BAILANDO), ruta + "nick_emote1.gif");
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.BAILANDO), ruta + "nick_emote1.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BAILANDO), ruta + "nick_emote1.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BAILANDO), ruta + "nick_emote1.gif");
         
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.GUIÑANDO), ruta + "nick_wink_der.gif");
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.GUIÑANDO), ruta + "nick_wink_izq.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.GUIÑANDO), ruta + "nick_wink_der.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.GUIÑANDO), ruta + "nick_wink_izq.gif");
         
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.SALTANDO), ruta + "nick_saltando_der.gif");
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.SALTANDO), ruta + "nick_saltando_izq.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.SALTANDO), ruta + "nick_saltando_der.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.SALTANDO), ruta + "nick_saltando_izq.gif");
         
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.MURIENDO), ruta + "nick_muriendo.gif");
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.MURIENDO), ruta + "nick_muriendo.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "nick_muriendo.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "nick_muriendo.gif");
         
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.INVISIBLE), ruta + "nick_quieto_der.png");
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.INVISIBLE), ruta + "nick_quieto_der.png");
+        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.INVISIBLE), ruta + "nick_quieto_der.png");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.INVISIBLE), ruta + "nick_quieto_der.png");
 
-        roperojugador.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.CAYENDO), ruta + "nick_cayendo_derecha.png");
-        roperojugador.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.CAYENDO), ruta + "nick_cayendo_izquierda.png");
+        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAYENDO), ruta + "nick_cayendo_derecha.png");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAYENDO), ruta + "nick_cayendo_izquierda.png");
     }
 
     public void inicializarRoperoDemonioRojo() {
-        roperodemoniorojo = new HashMap<ClaveSprite, String>();
+        roperodemoniorojo = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "DemonioRojo/";
 
-        roperodemoniorojo.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO), ruta + "demonio_rojo_quieto.png");
-        roperodemoniorojo.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.QUIETO), ruta + "demonio_rojo_quieto.png");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "demonio_rojo_quieto.png");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "demonio_rojo_quieto.png");
 
-        roperodemoniorojo.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.CAMINANDO), ruta + "demonio_rojo_caminando_derecha.gif");
-        roperodemoniorojo.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.CAMINANDO), ruta + "demonio_rojo_caminando_izquierda.gif");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO), ruta + "demonio_rojo_caminando_derecha.gif");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAMINANDO), ruta + "demonio_rojo_caminando_izquierda.gif");
 
-        roperodemoniorojo.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.MURIENDO), ruta + "demonio_rojo_muriendo.gif");
-        roperodemoniorojo.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.MURIENDO), ruta + "demonio_rojo_muriendo.gif");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "demonio_rojo_muriendo.gif");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "demonio_rojo_muriendo.gif");
 
-        roperodemoniorojo.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.SALTANDO), ruta + "demonio_rojo_saltando_derecha.gif");
-        roperodemoniorojo.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.SALTANDO), ruta + "demonio_rojo_saltando_izquierda.gif");     
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.SALTANDO), ruta + "demonio_rojo_saltando_derecha.gif");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.SALTANDO), ruta + "demonio_rojo_saltando_izquierda.gif");     
     }
 
     public void inicializarRoperoRanaDeFuego() {
-        roperoranadefuego = new HashMap<ClaveSprite, String>();
+        roperoranadefuego = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "RanaDeFuego/";
 
-        roperoranadefuego.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
-        roperoranadefuego.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
+        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
+        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
     }
 
     public void inicializarRoperoTrollAmarillo() {
-        roperotrollamarillo = new HashMap<ClaveSprite, String>();
+        roperotrollamarillo = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "TrollAmarillo/";
 
-        roperotrollamarillo.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO), ruta + "troll_amarillo_quieto.png");
-        roperotrollamarillo.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.QUIETO), ruta + "troll_amarillo_quieto.png");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "troll_amarillo_quieto.png");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "troll_amarillo_quieto.png");
     }
 
     public void inicializarRoperoEstructura() {
-        roperoestructura = new HashMap<ClaveSprite, String>();
+        roperoestructura = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Plataforma/";
 
-        roperoestructura.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.EXTREMO), ruta + "plataforma_derecha.png");
-        roperoestructura.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.EXTREMO), ruta + "plataforma_izquierda.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EXTREMO), ruta + "plataforma_derecha.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXTREMO), ruta + "plataforma_izquierda.png");
         
-        roperoestructura.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.MEDIO), ruta + "plataforma_medio.png");
-        roperoestructura.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.MEDIO), ruta + "plataforma_medio.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MEDIO), ruta + "plataforma_medio.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MEDIO), ruta + "plataforma_medio.png");
         
-        roperoestructura.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.PARED), ruta + "pared.png");
-        roperoestructura.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.PARED), ruta + "pared.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PARED), ruta + "pared.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PARED), ruta + "pared.png");
     }
 
     public void inicializarRoperoBolaDeNieve() {
-        roperoboladenieve = new HashMap<ClaveSprite, String>();
+        roperoboladenieve = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "BolaDeNieve/";
 
-        roperoboladenieve.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO), ruta + "bolaNieveDERECHA.gif");
-        roperoboladenieve.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.QUIETO), ruta + "BolaNieveIZQUIERDA.gif");
-        roperoboladenieve.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.CONGELADO), ruta + "bolaNieveDERECHA.gif");
-        roperoboladenieve.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.CONGELADO), ruta + "BolaNieveIZQUIERDA.gif");
+        roperoboladenieve.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "bolaNieveDERECHA.gif");
+        roperoboladenieve.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "BolaNieveIZQUIERDA.gif");
+        roperoboladenieve.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CONGELADO), ruta + "bolaNieveDERECHA.gif");
+        roperoboladenieve.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CONGELADO), ruta + "BolaNieveIZQUIERDA.gif");
     }
 
     public void inicializarRoperoPowerUp() {
-        roperopowerup = new HashMap<ClaveSprite, String>();
+        roperopowerup = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "PowerUp/";
 
-        roperopowerup.put(new ClaveSprite(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO), ruta + "pocion_verde.png");
-        roperopowerup.put(new ClaveSprite(Direccion.IZQUIERDA, ClaveSkinsEntidad.QUIETO), ruta + "pocion_verde.png");
+        roperopowerup.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "pocion_verde.png");
+        roperopowerup.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "pocion_verde.png");
     }   
 
 
     
-    public Sprite roperoJugador(Direccion direccion, ClaveSkinsEntidad estado) {
-        String ruta = roperojugador.get(new ClaveSprite(direccion, estado));
+    public Sprite roperoJugador(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperojugador.get(new PairClaveSprite(direccion, estado));
         return new Sprite(ruta);
     }
 
-    public Sprite roperoDemonioRojo(Direccion direccion, ClaveSkinsEntidad estado) {
-        String ruta = roperodemoniorojo.get(new ClaveSprite(direccion, estado));
+    public Sprite roperoDemonioRojo(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperodemoniorojo.get(new PairClaveSprite(direccion, estado));
         return new Sprite(ruta);
     }
 
-    public Sprite roperoRanaDeFuego(Direccion direccion, ClaveSkinsEntidad estado) {
-        String ruta = roperoranadefuego.get(new ClaveSprite(direccion, estado));
+    public Sprite roperoRanaDeFuego(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperoranadefuego.get(new PairClaveSprite(direccion, estado));
         return new Sprite(ruta);
     }
 
-    public Sprite roperoTrollAmarillo(Direccion direccion, ClaveSkinsEntidad estado) {
-        String ruta = roperotrollamarillo.get(new ClaveSprite(direccion, estado));
+    public Sprite roperoTrollAmarillo(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperotrollamarillo.get(new PairClaveSprite(direccion, estado));
         return new Sprite(ruta);
     }
 
-    public Sprite roperoEstructura(Direccion direccion, ClaveSkinsEntidad estado) {
-        String ruta = roperoestructura.get(new ClaveSprite(direccion, estado));
+    public Sprite roperoEstructura(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperoestructura.get(new PairClaveSprite(direccion, estado));
         return new Sprite(ruta);
     }
 
-    public Sprite roperoBolaDeNieve(Direccion direccion, ClaveSkinsEntidad estado) {
-        String ruta = roperoboladenieve.get(new ClaveSprite(direccion, estado));
+    public Sprite roperoBolaDeNieve(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperoboladenieve.get(new PairClaveSprite(direccion, estado));
         return new Sprite(ruta);
     }
 
-        public Sprite roperoPowerUp(Direccion direccion, ClaveSkinsEntidad estado) {
-        String ruta = roperopowerup.get(new ClaveSprite(direccion, estado));
+        public Sprite roperoPowerUp(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperopowerup.get(new PairClaveSprite(direccion, estado));
         return new Sprite(ruta);
     }
 
 
 
     public Sprite crearJugador() {
-        return roperoJugador(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO);
+        return roperoJugador(Direccion.DERECHA, ClaveSkinEntidad.QUIETO);
     }
 
     public Sprite crearTrollAmarillo() {
-        return roperoTrollAmarillo(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO);
+        return roperoTrollAmarillo(Direccion.DERECHA, ClaveSkinEntidad.QUIETO);
     }
 
     public Sprite crearDemonioRojo() {
-        return roperoDemonioRojo(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO);
+        return roperoDemonioRojo(Direccion.DERECHA, ClaveSkinEntidad.QUIETO);
     }
 
     public Sprite crearRanaDeFuego() {
-        return roperoRanaDeFuego(Direccion.DERECHA, ClaveSkinsEntidad.QUIETO);
+        return roperoRanaDeFuego(Direccion.DERECHA, ClaveSkinEntidad.QUIETO);
     }
 
     public Sprite crearCalabaza() {
@@ -231,7 +231,7 @@ public class FabricaSprites {
     }
 
     public Sprite crearBolaDeNieve(Direccion direccionDuenio) {
-        return roperoBolaDeNieve(direccionDuenio, ClaveSkinsEntidad.QUIETO);
+        return roperoBolaDeNieve(direccionDuenio, ClaveSkinEntidad.QUIETO);
     }
 
     public Sprite crearFuego() {
@@ -246,7 +246,7 @@ public class FabricaSprites {
 
    
     public Sprite crearPlataforma() {
-        return roperoEstructura(Direccion.DERECHA, ClaveSkinsEntidad.MEDIO);
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.MEDIO);
     }
 
     public Sprite crearPlataformaMovil() {

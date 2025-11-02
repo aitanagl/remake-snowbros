@@ -1,6 +1,6 @@
 package EntidadesJuego.Proyectil;
 
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
@@ -20,9 +20,9 @@ public class Fuego extends Proyectil {
     
    
 
-    public void spriteAutomatico(ClaveSkinsEntidad estado) {
-      estadoActual = estado;
-      Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
+    public void spriteAutomatico(ClaveSkinEntidad estado) {
+      claveSkinActual = estado;
+      Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, claveSkinActual);
       setSpriteActual(nuevosprite);
     }
 

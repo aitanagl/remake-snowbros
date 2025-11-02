@@ -1,7 +1,7 @@
 package Visitors;
 
 import CapaDatos.MapeoPosiciones;
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import Juego.EntidadJuego;
 

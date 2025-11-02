@@ -6,7 +6,7 @@
 package CapaLogica.Estados.Jugador;
 
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -70,7 +70,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
     @Override
     public void recibirDaño() {
             int vidas= jugador.getVidas();
-            jugador.spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+            jugador.spriteAutomatico(ClaveSkinEntidad.MURIENDO);
             if(vidas>0) {
                 jugador.setVidas(vidas-1);
                 
