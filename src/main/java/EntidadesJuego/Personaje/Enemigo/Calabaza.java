@@ -50,7 +50,7 @@ public class Calabaza extends Enemigo {
         
         if (tiempoInvulnerable > 0) {
             tiempoInvulnerable--;
-            if (tiempoInvulnerable == 0 && estado instanceof EstadoCongeladoEnemigo) {
+            if (tiempoInvulnerable == 0) {
                 cambiarEstado(new EstadoEnemigoPatrullando());
             }
         }
