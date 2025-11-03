@@ -46,6 +46,7 @@ public class HiloMovimientoEnemigo extends Thread {
             enemigo.setDireccionActual(Direccion.IZQUIERDA);
             enemigo.setPosX(enemigo.getPosX() - enemigo.getVelocidadMovimiento());
         }
+        enemigo.actualizarHitbox();
     }
 
     public void detener() {
