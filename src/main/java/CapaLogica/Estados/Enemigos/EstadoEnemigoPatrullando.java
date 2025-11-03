@@ -1,15 +1,15 @@
 package CapaLogica.Estados.Enemigos;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
-import CapaLogica.ClaveSkinEntidad;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     private float distanciaRecorrida;
@@ -30,11 +30,6 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     public void salir() {
     }
 
-    @Override
-    public void saltar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saltar'");
-    }
 
     @Override
     public void aceptarImpacto(Proyectil p) {
@@ -50,7 +45,7 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     public void aumentarNieve(int fuerza) {
         miEnemigo.setCantidadNieveActual(fuerza/miEnemigo.getResistencia());
         if(miEnemigo.getCantidadNieveActual()==1){
-             miEnemigo.cambiarEstado(new EstadoCongeladoEnemigo());
+            miEnemigo.cambiarEstado(new EstadoCongeladoEnemigo());
         }
        
     }
@@ -84,15 +79,16 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
 
     @Override
     public void colisionarCon(Plataforma p) {
-        miEnemigo.setPosY(p.getPosY() - miEnemigo.getAlto());
+        miEnemigo.getComportamientoColision().manejarColisionPlataforma(miEnemigo, p);
+        enPiso=true;
     }
 
     @Override
     public void colisionarCon(Pared p) {
         cambiarDireccion();   
         // Ajustar posición
-        float ajuste = (miEnemigo.getDireccionActual() == Direccion.DERECHA) ? -5 : 5;
-        miEnemigo.setPosX(miEnemigo.getPosX() + ajuste); 
+        miEnemigo.getComportamientoColision().manejarColisionPared(miEnemigo, p);
+        
     }
 
     @Override
@@ -103,22 +99,23 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     @Override
     public void colisionarCon(ParedDestructible p) {
         cambiarDireccion();
-        float ajuste = (miEnemigo.getDireccionActual() == Direccion.DERECHA) ? -5 : 5;
-        miEnemigo.setPosX(miEnemigo.getPosX() + ajuste); 
+        miEnemigo.getComportamientoColision().manejarColisionParedDestructible(miEnemigo,p);
 
     }
 
     @Override
     public void noHayColisiones() {
         // Aplicar gravedad si no está sobre plataforma
-        miEnemigo.setPosY(miEnemigo.getPosY() + 2);
+        miEnemigo.getComportamientoColision().manejarNoColisiones(miEnemigo);
+        enPiso=false;
     }
     @Override
     public void patrullar() {
-        //mover a direccion actual segun velocidad
-        float velocidad= miEnemigo.getVelocidadMovimiento();
-        float dx=(miEnemigo.getDireccionActual()==Direccion.DERECHA) ? velocidad : -velocidad;
-        miEnemigo.setPosX(miEnemigo.getPosX()+dx);
+        float dx=0;
+        if(enPiso){
+            miEnemigo.getComportamientoMovimiento().ejecutar(miEnemigo);
+            dx=Math.abs(miEnemigo.getVelocidadMovimiento());
+        }
         distanciaRecorrida+=Math.abs(dx);
         if(distanciaRecorrida>=DISTANCIA_MAX_PATRULLA){
             cambiarDireccion();
@@ -138,7 +135,7 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
             float distanciaX= Math.abs(jugador.getPosX()-miEnemigo.getPosX());
             float distanciaY=Math.abs(jugador.getPosY()-miEnemigo.getPosY());
             if(distanciaX<RANGO_DETECCION && distanciaY<100){
-                miEnemigo.cambiarEstado(new EstadoPersiguiendoEnemigo());
+                miEnemigo.detectoJugador();
             }
         }
     }

@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+=======
 Juego\Nivel\GeneradorNivel.class
 EntidadesJuego\Estructura\Pared.class
 EntidadesJuego\Estructura\PlataformaResbaladiza.class
@@ -125,3 +127,4 @@ Observers\ObserverMuerte.class
 CapaLogica\Direccion.class
 CapaLogica\AdaptadorPosicionPixel.class
 EntidadesJuego\PowerUp\PocionVerde.class
+>>>>>>> ccf6fa077a62dd60177f78462c1e6618d8795e45
