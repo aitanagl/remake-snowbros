@@ -1,15 +1,16 @@
 package CapaLogica.Estados.Enemigos;
 
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
-import CapaLogica.ClaveSkinEntidad;
 
 
 public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
@@ -30,11 +31,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
         
     }
 
-    @Override
-    public void saltar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saltar'");
-    }
+   
 
     @Override
     public void aceptarImpacto(Proyectil p) {
@@ -79,13 +76,13 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Plataforma p) {
-        miEnemigo.setPosY(p.getPosY() - miEnemigo.getAlto());
+        miEnemigo.getComportamientoColision().manejarColisionPlataforma(miEnemigo, p);
+        enPiso=true;
     }
 
     @Override
     public void colisionarCon(Pared p) {
-        float ajuste = (miEnemigo.getDireccionActual() == Direccion.DERECHA) ? -5 : 5;
-        miEnemigo.setPosX(miEnemigo.getPosX() + ajuste);
+        miEnemigo.getComportamientoColision().manejarColisionPared(miEnemigo, p);
     }
 
     @Override
@@ -96,13 +93,13 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(ParedDestructible p) {
-        float ajuste = (miEnemigo.getDireccionActual() == Direccion.DERECHA) ? -5 : 5;
-        miEnemigo.setPosX(miEnemigo.getPosX() + ajuste);
+        miEnemigo.getComportamientoColision().manejarColisionParedDestructible(miEnemigo, p);
     }
 
     @Override
     public void noHayColisiones() {
-         miEnemigo.setPosY(miEnemigo.getPosY() + 2);
+         miEnemigo.getComportamientoColision().manejarNoColisiones(miEnemigo);
+         enPiso=false;
  
     }
 
@@ -131,14 +128,18 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
             return;
        }
        float velocidad= miEnemigo.getVelocidadMovimiento()*VELOCIDAD_PERSECUCION;
-       if(jugadorX>enemigoX){
-            miEnemigo.setPosX(enemigoX+velocidad);
-            miEnemigo.setDireccionActual(Direccion.DERECHA);
-       } else{
-            miEnemigo.setPosX(enemigoX-velocidad);
-            miEnemigo.setDireccionActual(Direccion.IZQUIERDA);
+       if(enPiso){
+            if(jugadorX>enemigoX){
+                miEnemigo.setPosX(enemigoX+velocidad);
+                miEnemigo.setDireccionActual(Direccion.DERECHA);
+            } else{
+                miEnemigo.setPosX(enemigoX-velocidad);
+                miEnemigo.setDireccionActual(Direccion.IZQUIERDA);
+            }
+            miEnemigo.notificarObserverMovimiento();
        }
-       miEnemigo.notificarObserverMovimiento();
+
+      
     }
 
 }

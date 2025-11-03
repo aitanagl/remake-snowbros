@@ -3,16 +3,19 @@ package CapaLogica.Estados.Enemigos;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.EntidadJuego;
 
 public abstract class EstadoEnemigo {
     protected Enemigo miEnemigo;
+    protected boolean enPiso;
 
     protected EstadoEnemigo() {
-        
+        enPiso=true;
     }
     public void setEnemigo(Enemigo e){
         if (miEnemigo != null) {
@@ -22,7 +25,6 @@ public abstract class EstadoEnemigo {
     }
     public abstract void entrar();
     public abstract void salir();
-    public abstract void saltar();
 
     //impacto
     public abstract void aceptarImpacto(Proyectil p);

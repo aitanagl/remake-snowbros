@@ -97,8 +97,8 @@ public class FabricaSprites {
         roperoranadefuego = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "RanaDeFuego/";
 
-        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), getResourcePath(ruta + "rana_de_fuego_quieta.png"));
-        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), getResourcePath(ruta + "rana_de_fuego_quieta.png"));
+        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), getResourcePath(ruta + "rana_de_fuego_quieta_derecha.png"));
+        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), getResourcePath(ruta + "rana_de_fuego_quieta_izquierda.png"));
     }
 
     public void inicializarRoperoTrollAmarillo() {

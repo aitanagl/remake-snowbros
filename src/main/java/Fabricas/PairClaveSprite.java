@@ -20,13 +20,11 @@ public final class PairClaveSprite {
 		return estado;
 	}
 
-	@Override
-	public boolean equals(Object o) {
+	
+	public boolean equals(PairClaveSprite o) {
 		if (this == o) return true;
-		if (!(o instanceof PairClaveSprite)) return false;
-		PairClaveSprite other = (PairClaveSprite) o;
-		return java.util.Objects.equals(direccion, other.direccion)
-				&& java.util.Objects.equals(estado, other.estado);
+		return java.util.Objects.equals(direccion, o.direccion)
+				&& java.util.Objects.equals(estado, o.estado);
 	}
 
 	@Override
