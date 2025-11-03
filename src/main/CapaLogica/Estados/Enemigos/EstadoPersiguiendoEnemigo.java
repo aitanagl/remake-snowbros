@@ -91,7 +91,8 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Jugador j) {
-        impactarJugador(j);    
+        //impactarJugador(j);
+        System.out.println("Jugador colisionó con enemigo, pero el daño se maneja del lado del enemigo.");    
     }
 
     @Override
