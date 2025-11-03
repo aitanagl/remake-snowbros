@@ -32,6 +32,7 @@ public class Jugador extends Personaje {
     protected List<ObserverMuerte> observadoresMuerte;
     protected List<ObserverEstadoJugador> observadoresEstado;
     protected DisparoListener disparoListener;
+    protected boolean disparando;
 
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
@@ -95,6 +96,14 @@ public class Jugador extends Personaje {
 
     public void setPuntaje(int puntaje) {
         this.puntaje = puntaje;
+    }
+
+    public boolean isDisparando() {
+        return disparando;
+    }
+
+    public void setDisparando(boolean valor) {
+        disparando = valor;
     }
     
 
@@ -166,7 +175,10 @@ public class Jugador extends Personaje {
     }
 
     public void disparar() {
-        estadoJugador.disparar(disparoListener);
+        if(!disparando) { //esto es para que no pueda spamear bolas de nieve solo teniendo presionada la tecla
+            setDisparando(true);
+            estadoJugador.disparar(disparoListener);
+        }
     }
 
     public void bailar(String codigo) {
