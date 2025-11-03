@@ -4,12 +4,12 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
+import CapaLogica.ClaveSkinEntidad;
 
 public class EstadoBolaEnemigo extends EstadoEnemigo {
     private float velocidadRodando;
@@ -23,7 +23,9 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
     @Override
     public void entrar() {
-        miEnemigo.setClave(EnemigoClave.CONGELADO);
+        miEnemigo.setClave(ClaveSkinEntidad.CONGELADO);
+        //revisar
+        miEnemigo.setSpriteActual(miEnemigo.getFabricaSprites().roperoBolaDeNieve(miEnemigo.getDireccionActual(), miEnemigo.getClaveSkinActual()));
         velocidadRodando = 0;
         enMovimiento = false;
         contadorEnemigosDestruidos = 0;
@@ -67,7 +69,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     @Override
     public void noHayColisiones() {
         miEnemigo.setPosY(miEnemigo.getPosY() + 5); // Cae más rápido
-        miEnemigo.notificarObserverMovimiento();
         tocoPiso = false; // Está en el aire
     }
 
@@ -87,9 +88,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         b.desaparecer();
     }
 
-    @Override
-    public void colisionarCon(PowerUp powerup) {}
-
+   
     @Override
     public void colisionarCon(Plataforma p) {
        // Aterrizó en una plataforma
@@ -152,7 +151,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         this.direccionRodando = direccion;
         this.enMovimiento = true;
         
-        miEnemigo.setClave(EnemigoClave.RODANDO);
+        miEnemigo.setClave(ClaveSkinEntidad.RODANDO);
     }
     
 }

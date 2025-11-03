@@ -64,7 +64,7 @@ public class CollisionManager {
                         if(mientidad.isEnSuelo()) {
                             Rectangle hitboxExtendida = (Rectangle) mihitbox.clone();
 
-                            hitboxExtendida.setBounds((int) hitboxExtendida.getX() - 2, (int) hitboxExtendida.getY() + 4, (int) hitboxExtendida.getWidth() + 4, (int) hitboxExtendida.getHeight());
+                            hitboxExtendida.setBounds((int) hitboxExtendida.getX(), (int) hitboxExtendida.getY() + 4, (int) hitboxExtendida.getWidth(), (int) hitboxExtendida.getHeight()+4);
 
                             boolean hitboxentendidacolisiona = hitboxExtendida.intersects(ent.getHitbox());
 

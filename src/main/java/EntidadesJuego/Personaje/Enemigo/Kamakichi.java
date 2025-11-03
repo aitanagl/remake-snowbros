@@ -32,7 +32,6 @@ public class Kamakichi extends Jefe {
         setSpriteActual(nuevosprite);
     }
 
-    @Override
     public void convertirEnBola() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'convertirEnBola'");

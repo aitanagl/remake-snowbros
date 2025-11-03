@@ -10,6 +10,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.FabricaEntidades;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Observers.*;
@@ -114,6 +115,9 @@ public abstract class EntidadJuego {
     }
 
     public abstract void spriteAutomatico(ClaveSkinEntidad estado);
+    public FabricaSprites getFabricaSprites(){
+        return fabricasprites;
+    }
 
     public Rectangle getBounds() {
     return new Rectangle((int) posX, (int) posY, ancho, alto);
@@ -242,5 +246,13 @@ public abstract class EntidadJuego {
     public EntidadJuego getDuenio() {
       // TODO Auto-generated method stub
       throw new UnsupportedOperationException("Unimplemented method 'getDuenio'");
+    }
+
+    public ClaveSkinEntidad getClaveSkinActual() {
+        return claveSkinActual;
+    }
+
+    public void setClaveSkinActual(ClaveSkinEntidad claveSkinActual) {
+        this.claveSkinActual = claveSkinActual;
     }
 }

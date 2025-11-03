@@ -5,11 +5,10 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
+import CapaLogica.ClaveSkinEntidad;
 
 public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     private float distanciaRecorrida;
@@ -21,7 +20,7 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     }
     @Override
     public void entrar() {
-        miEnemigo.setClave(EnemigoClave.CAMINANDO);
+        miEnemigo.setClave(ClaveSkinEntidad.CAMINANDO);
         distanciaRecorrida=0;
     }
 
@@ -69,7 +68,7 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        if(otroEnemigo.getClave()==EnemigoClave.RODANDO){
+        if(otroEnemigo.getClave()==ClaveSkinEntidad.RODANDO){
             miEnemigo.morir();
         }else{
             cambiarDireccion();
@@ -81,8 +80,6 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
         aceptarImpacto(b);
     }
 
-    @Override
-    public void colisionarCon(PowerUp powerup) { }
 
     @Override
     public void colisionarCon(Plataforma p) {
@@ -114,7 +111,6 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     public void noHayColisiones() {
         // Aplicar gravedad si no está sobre plataforma
         miEnemigo.setPosY(miEnemigo.getPosY() + 2);
-        miEnemigo.notificarObserverMovimiento();
     }
     @Override
     public void patrullar() {

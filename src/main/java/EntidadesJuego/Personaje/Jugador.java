@@ -27,12 +27,14 @@ public class Jugador extends Personaje {
     protected int puntaje;
     protected ClaveSkinEntidad claveSkinActual;
     protected EstadoJugador estadoJugador;
+    protected boolean invulnerable;
     
     protected static Jugador instancia;
     
     protected List<ObserverMuerte> observadoresMuerte;
     protected List<ObserverEstadoJugador> observadoresEstado;
     protected DisparoListener disparoListener;
+    protected boolean disparando;
 
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
@@ -50,6 +52,7 @@ public class Jugador extends Personaje {
         this.fuerza = 10;
         this.puntaje = 0;
         this.direccionActual=Direccion.DERECHA;
+        this.invulnerable = false;
         
         spriteActual = fabricasprites.crearJugador();
         ancho=spriteActual.getWidth();
@@ -96,6 +99,14 @@ public class Jugador extends Personaje {
 
     public void setPuntaje(int puntaje) {
         this.puntaje = puntaje;
+    }
+
+    public boolean isDisparando() {
+        return disparando;
+    }
+
+    public void setDisparando(boolean valor) {
+        disparando = valor;
     }
     
 
@@ -167,7 +178,10 @@ public class Jugador extends Personaje {
     }
 
     public void disparar() {
-        estadoJugador.disparar(disparoListener);
+        if(!disparando) { //esto es para que no pueda spamear bolas de nieve solo teniendo presionada la tecla
+            setDisparando(true);
+            estadoJugador.disparar(disparoListener);
+        }
     }
 
     public void bailar(String codigo) {

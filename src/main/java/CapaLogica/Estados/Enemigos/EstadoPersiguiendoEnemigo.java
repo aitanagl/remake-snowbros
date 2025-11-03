@@ -6,11 +6,10 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
+import CapaLogica.ClaveSkinEntidad;
 
 
 public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
@@ -23,7 +22,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
 
     @Override
     public void entrar() {
-        miEnemigo.setClave(EnemigoClave.CAMINANDO);    
+        miEnemigo.setClave(ClaveSkinEntidad.CAMINANDO);    
     }
 
     @Override
@@ -66,7 +65,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        if(otroEnemigo.getClave()==EnemigoClave.RODANDO){
+        if(otroEnemigo.getClave()==ClaveSkinEntidad.RODANDO){
             miEnemigo.morir();
         }    
     }
@@ -76,10 +75,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
         aceptarImpacto(b);    
     }
 
-    @Override
-    public void colisionarCon(PowerUp powerup) {
-        
-    }
+    
 
     @Override
     public void colisionarCon(Plataforma p) {
@@ -106,7 +102,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
     @Override
     public void noHayColisiones() {
          miEnemigo.setPosY(miEnemigo.getPosY() + 2);
-        miEnemigo.notificarObserverMovimiento();
+ 
     }
 
     @Override

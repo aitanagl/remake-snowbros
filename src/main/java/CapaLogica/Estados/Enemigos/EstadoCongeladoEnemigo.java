@@ -4,17 +4,16 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 
 import java.util.HashMap;
+import CapaLogica.ClaveSkinEntidad;
 import java.util.Map;
 
 public class EstadoCongeladoEnemigo extends EstadoEnemigo {
-    private Map<Integer,EnemigoClave> mapeoSkins;
+    private Map<Integer,ClaveSkinEntidad> mapeoSkins;
     private int skinActual;
     private int umbralEntreskins;
     private int tiempoCongelado;
@@ -22,10 +21,10 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     public EstadoCongeladoEnemigo() {
         super();
         mapeoSkins=new HashMap<>();
-        mapeoSkins.put(1,EnemigoClave.BOLA1);
-        mapeoSkins.put(2,EnemigoClave.BOLA2);
-        mapeoSkins.put(3,EnemigoClave.BOLA3);
-        mapeoSkins.put(4,EnemigoClave.BOLA4);
+        mapeoSkins.put(1,ClaveSkinEntidad.BOLA1);
+        mapeoSkins.put(2,ClaveSkinEntidad.BOLA2);
+        mapeoSkins.put(3,ClaveSkinEntidad.BOLA3);
+        mapeoSkins.put(4,ClaveSkinEntidad.BOLA4);
         skinActual=0;
         umbralEntreskins=1;
         
@@ -78,7 +77,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        if(otroEnemigo.getClave()==EnemigoClave.RODANDO){
+        if(otroEnemigo.getClave()==ClaveSkinEntidad.RODANDO){
             miEnemigo.morir();
         }
     }
@@ -88,8 +87,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
         aceptarImpacto(b);
     }
 
-    @Override
-    public void colisionarCon(PowerUp powerup) {}
+   
 
     @Override
     public void colisionarCon(Plataforma p) {
@@ -109,7 +107,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     public void noHayColisiones() {
         // Aplicar gravedad (sigue afectado por gravedad)
         miEnemigo.setPosY(miEnemigo.getPosY() + 2);
-        miEnemigo.notificarObserverMovimiento();
+     
     }
 
     @Override
