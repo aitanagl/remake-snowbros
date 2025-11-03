@@ -1,5 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaDatos.MapeoPosiciones;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;

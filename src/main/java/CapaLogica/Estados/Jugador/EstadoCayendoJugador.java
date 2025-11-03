@@ -81,7 +81,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
             System.out.println("antes del thread");
             Thread threadInvulnerabilidad= new Thread(()->{
                 try {
-                    Thread.sleep(2000);
+                    Thread.sleep(600);
                     javax.swing.SwingUtilities.invokeLater(()->{
                     if(vidas==0){
                         jugador.notificarMuerte();

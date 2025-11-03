@@ -36,7 +36,7 @@ public class EstadoRespawnJugador extends EstadoJugador {
         //thread respawn
         threadRespawn = new Thread(() -> {
             try {
-                Thread.sleep(2000); // Esperar 2 segundos
+                Thread.sleep(1400); // Esperar 2 segundos
                 
                 SwingUtilities.invokeLater(() -> {
                     getJugador().setPosX(70);

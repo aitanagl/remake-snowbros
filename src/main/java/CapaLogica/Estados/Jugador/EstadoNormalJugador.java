@@ -105,7 +105,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                 // Esperar un momento antes de notificar muerte
                 Thread threadMuerte = new Thread(() -> {
                     try {
-                        Thread.sleep(1000);
+                        Thread.sleep(600);
                         javax.swing.SwingUtilities.invokeLater(() -> {
                             getJugador().notificarMuerte();
                         });
