@@ -88,36 +88,38 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
-        int vidas= getJugador().getVidas();
-        getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-        if(vidas>0) {
-            getJugador().setVidas(vidas-1);
+        int vidas = getJugador().getVidas();
+        
+        if (vidas > 0) {
+            getJugador().setVidas(vidas - 1);
             
-            if(getJugador().getObserverEstadoJugador() != null) {
+            if (getJugador().getObserverEstadoJugador() != null) {
                 getJugador().notificarCambioVidas();
             }
-        // Activar invulnerabilidad temporal
-        System.out.println("antes del thread");
-        Thread threadInvulnerabilidad= new Thread(()->{
-            try {
-                Thread.sleep(2000);
-                javax.swing.SwingUtilities.invokeLater(()->{
-                if(vidas==0){
-                    getJugador().notificarMuerte();
-                }else{
-                    getJugador().cambiarEstadoJugador(new EstadoRespawnJugador());
-                }
-            });
-            } catch (InterruptedException e) {
-                System.out.println("Thread invulnerabilidad interrumpidp");
-            }
             
-            });  
-            threadInvulnerabilidad.setName("Thread-Invulnerabilidad");
-            threadInvulnerabilidad.start(); 
-        
+            System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
+            
+            // CAMBIAR ESTADO INMEDIATAMENTE
+            if (vidas - 1 == 0) {
+                getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
+                // Esperar un momento antes de notificar muerte
+                Thread threadMuerte = new Thread(() -> {
+                    try {
+                        Thread.sleep(1000);
+                        javax.swing.SwingUtilities.invokeLater(() -> {
+                            getJugador().notificarMuerte();
+                        });
+                    } catch (InterruptedException e) {
+                        System.out.println("Thread muerte interrumpido");
+                    }
+                });
+                threadMuerte.setName("Thread-Muerte");
+                threadMuerte.start();
+            } else {
+                // Cambiar a estado respawn INMEDIATAMENTE
+                getJugador().cambiarEstadoJugador(new EstadoRespawnJugador());
+            }
         }
-        
     }
 
     @Override

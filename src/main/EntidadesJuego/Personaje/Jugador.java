@@ -26,6 +26,7 @@ public class Jugador extends Personaje {
     protected int puntaje;
     protected ClaveSkinEntidad claveSkinActual;
     protected EstadoJugador estadoJugador;
+    protected boolean invulnerable;
     
     protected static Jugador instancia;
     
@@ -49,6 +50,7 @@ public class Jugador extends Personaje {
         this.fuerza = 10;
         this.puntaje = 0;
         this.direccionActual=Direccion.DERECHA;
+        this.invulnerable = false;
         
         spriteActual = fabricasprites.crearJugador();
         ancho=spriteActual.getWidth();

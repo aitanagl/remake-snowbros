@@ -21,6 +21,7 @@ public class EstadoRespawnJugador extends EstadoJugador {
     public EstadoRespawnJugador() {
         getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
         contadorFrames=0;
+        parpadeando = true;
     }
 
     @Override
