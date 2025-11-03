@@ -5,7 +5,6 @@ import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
@@ -87,8 +86,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
         aceptarImpacto(b);
     }
 
-    @Override
-    public void colisionarCon(PowerUp powerup) {}
+   
 
     @Override
     public void colisionarCon(Plataforma p) {
@@ -108,7 +106,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     public void noHayColisiones() {
         // Aplicar gravedad (sigue afectado por gravedad)
         miEnemigo.setPosY(miEnemigo.getPosY() + 2);
-        miEnemigo.notificarObserverMovimiento();
+     
     }
 
     @Override
