@@ -2,7 +2,6 @@ package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoEnemigoPatrullando;
 import EntidadesJuego.Estructura.Pared;

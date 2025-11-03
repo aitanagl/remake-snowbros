@@ -9,6 +9,7 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
+import CapaLogica.ClaveSkinEntidad;
 
 public class EstadoBolaEnemigo extends EstadoEnemigo {
     private float velocidadRodando;

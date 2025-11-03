@@ -9,6 +9,7 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 import java.util.HashMap;
+import CapaLogica.ClaveSkinEntidad;
 import java.util.Map;
 
 public class EstadoCongeladoEnemigo extends EstadoEnemigo {
