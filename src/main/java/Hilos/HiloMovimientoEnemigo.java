@@ -1,0 +1,55 @@
+package Hilos;
+
+import CapaLogica.Direccion;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+
+import java.util.Random;
+
+import javax.swing.SwingUtilities;
+
+public class HiloMovimientoEnemigo extends Thread {
+    private Enemigo enemigo;
+    private boolean corriendo = true;
+    private Random random = new Random();
+
+    public HiloMovimientoEnemigo(Enemigo enemigo) {
+        this.enemigo = enemigo;
+        setName("Hilo-Movimiento-" + enemigo.getClass().getSimpleName());
+    }
+
+    @Override
+    public void run() {
+        while (corriendo) {
+            moverAleatorio();
+
+            // Actualizar lógica interna del enemigo
+            enemigo.actualizar();
+
+            // Notificar al observer gráfico en el EDT
+            SwingUtilities.invokeLater(() -> {
+                enemigo.notificarObserverGrafico();
+            });
+
+            try {
+                Thread.sleep(130); // cada medio segundo cambia de dirección
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    private void moverAleatorio() {
+        // Cambiar dirección aleatoriamente
+        if (random.nextBoolean()) {
+            enemigo.setDireccionActual(Direccion.DERECHA);
+            enemigo.setPosX(enemigo.getPosX() + enemigo.getVelocidadMovimiento());
+        } else {
+            enemigo.setDireccionActual(Direccion.IZQUIERDA);
+            enemigo.setPosX(enemigo.getPosX() - enemigo.getVelocidadMovimiento());
+        }
+    }
+
+    public void detener() {
+        corriendo = false;
+    }
+}
