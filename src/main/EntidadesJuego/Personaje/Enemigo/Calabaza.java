@@ -1,7 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.Estados.Enemigos.EnemigoClave;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -33,7 +32,7 @@ public class Calabaza extends Enemigo {
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveSkinActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, claveSkinActual);
+        Sprite nuevosprite = fabricasprites.roperoCalabaza(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
 
@@ -59,14 +58,14 @@ public class Calabaza extends Enemigo {
     public void colisionarCon(BolaDeNieve b) {
         b.impactarEnemigo(this);
         if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
-            this.clave = EnemigoClave.CONGELADO;
+            this.clave = ClaveSkinEntidad.CONGELADO;
             convertirEnBola();
         }
     }
 
-    @Override
+    
     public void convertirEnBola() {
-        this.clave = EnemigoClave.CONGELADO;
+        this.clave = ClaveSkinEntidad.CONGELADO;
         // Cambiar sprite a bola de nieve
     }
 

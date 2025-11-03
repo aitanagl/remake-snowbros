@@ -1,7 +1,8 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.Enemigos.EnemigoClave;
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoEnemigoPatrullando;
 import EntidadesJuego.Estructura.Pared;
@@ -16,7 +17,7 @@ import Juego.EntidadJuego;
 
 public abstract class Enemigo extends EntidadJuego {
     
-    protected EnemigoClave clave;
+    protected ClaveSkinEntidad clave;
     //protected int puntosAlEliminar; lo deberia manejar un manager
     protected int cantidadNieveActual;
     //protected int puntosAlCongelar;
@@ -155,11 +156,11 @@ public abstract class Enemigo extends EntidadJuego {
         return mapeoPosiciones;
     }
     
-    public EnemigoClave getClave() {
+    public ClaveSkinEntidad getClave() {
         return clave;
     }
 
-    public void setClave(EnemigoClave estado) {
+    public void setClave(ClaveSkinEntidad estado) {
         this.clave = estado;
     }
     public int getCantidadNieveActual() {
@@ -178,7 +179,7 @@ public abstract class Enemigo extends EntidadJuego {
     }
     //metodos 
     /* public void convertirEnBola(){
-        clave = EnemigoClave.CONGELADO;
+        clave = ClaveSkinEntidad.CONGELADO;
         claveSkinActual = ClaveSkinEntidad.CONGELADO; 
         setSpriteActual(fabricasprites.roperoBolaDeNieve(direccionActual, claveSkinActual)); // ← actualiza sprite, hitbox y notifica
         empujable = true;
@@ -189,9 +190,9 @@ public abstract class Enemigo extends EntidadJuego {
         }
         System.out.println("DEBUG: Enemigo convertido en bola (estado CONGELADO)");
     } */
-      
-    
-   
-   
+
+    public void spriteAutomaticoEnemigo(Enemigo enemigo, ClaveSkinEntidad clave) {
+        enemigo.spriteAutomatico(clave);
+    }
 }
 

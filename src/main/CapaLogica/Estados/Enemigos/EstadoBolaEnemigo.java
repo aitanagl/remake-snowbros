@@ -22,7 +22,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
     @Override
     public void entrar() {
-        miEnemigo.setClave(EnemigoClave.CONGELADO);
+        miEnemigo.setClave(ClaveSkinEntidad.CONGELADO);
         //revisar
         miEnemigo.setSpriteActual(miEnemigo.getFabricaSprites().roperoBolaDeNieve(miEnemigo.getDireccionActual(), miEnemigo.getClaveSkinActual()));
         velocidadRodando = 0;
@@ -150,7 +150,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         this.direccionRodando = direccion;
         this.enMovimiento = true;
         
-        miEnemigo.setClave(EnemigoClave.RODANDO);
+        miEnemigo.setClave(ClaveSkinEntidad.RODANDO);
     }
     
 }

@@ -20,7 +20,7 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     }
     @Override
     public void entrar() {
-        miEnemigo.setClave(EnemigoClave.CAMINANDO);
+        miEnemigo.setClave(ClaveSkinEntidad.CAMINANDO);
         distanciaRecorrida=0;
     }
 
@@ -68,7 +68,7 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        if(otroEnemigo.getClave()==EnemigoClave.RODANDO){
+        if(otroEnemigo.getClave()==ClaveSkinEntidad.RODANDO){
             miEnemigo.morir();
         }else{
             cambiarDireccion();

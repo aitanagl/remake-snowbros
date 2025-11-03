@@ -22,7 +22,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
 
     @Override
     public void entrar() {
-        miEnemigo.setClave(EnemigoClave.CAMINANDO);    
+        miEnemigo.setClave(ClaveSkinEntidad.CAMINANDO);    
     }
 
     @Override
@@ -65,7 +65,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        if(otroEnemigo.getClave()==EnemigoClave.RODANDO){
+        if(otroEnemigo.getClave()==ClaveSkinEntidad.RODANDO){
             miEnemigo.morir();
         }    
     }

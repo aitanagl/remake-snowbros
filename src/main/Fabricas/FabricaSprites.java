@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import CapaLogica.Direccion;
-    import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.ClaveSkinEntidad;
 
 public class FabricaSprites {
     protected String rutaACarpeta;
@@ -14,9 +14,11 @@ public class FabricaSprites {
     protected Map<PairClaveSprite, String> roperodemoniorojo;
     protected Map<PairClaveSprite, String> roperoranadefuego;
     protected Map<PairClaveSprite, String> roperotrollamarillo;
+    protected Map<PairClaveSprite, String> roperocalabaza;
+    protected Map<PairClaveSprite, String> roperofantasma;   
     protected Map<PairClaveSprite, String> roperoestructura;
     protected Map<PairClaveSprite, String> roperoboladenieve;
-    protected Map<PairClaveSprite, String> roperopowerup;
+    protected Map<PairClaveSprite, String> roperopowerup; 
 
     private FabricaSprites() {
         rutaACarpeta = "resources/Assets/Sprites/";
@@ -36,6 +38,8 @@ public class FabricaSprites {
         inicializarRoperoDemonioRojo();
         inicializarRoperoRanaDeFuego();
         inicializarRoperoTrollAmarillo();
+        inicializarRoperoCalabaza();
+        inicializarRoperoFantasma();
         inicializarRoperoEstructura();
         inicializarRoperoBolaDeNieve();
         inicializarRoperoPowerUp();
@@ -103,6 +107,22 @@ public class FabricaSprites {
         roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "troll_amarillo_quieto.png");
     }
 
+    public void inicializarRoperoCalabaza() {
+        roperocalabaza = new HashMap<PairClaveSprite, String>();
+        String ruta = rutaACarpeta + "Calabaza/";
+
+        roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
+        roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
+    }
+
+    public void inicializarRoperoFantasma() {
+        roperofantasma = new HashMap<PairClaveSprite, String>();
+        String ruta = rutaACarpeta + "Fantasma  /";
+
+        roperofantasma.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
+        roperofantasma.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
+    }
+
     public void inicializarRoperoEstructura() {
         roperoestructura = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Plataforma/";
@@ -154,6 +174,16 @@ public class FabricaSprites {
 
     public Sprite roperoTrollAmarillo(Direccion direccion, ClaveSkinEntidad estado) {
         String ruta = roperotrollamarillo.get(new PairClaveSprite(direccion, estado));
+        return new Sprite(ruta);
+    }
+
+    public Sprite roperoCalabaza(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperocalabaza.get(new PairClaveSprite(direccion, estado));
+        return new Sprite(ruta);
+    }
+
+    public Sprite roperoFantasma(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperofantasma.get(new PairClaveSprite(direccion, estado));
         return new Sprite(ruta);
     }
 
