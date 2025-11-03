@@ -6,6 +6,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.EntidadJuego;
 
 public abstract class EstadoEnemigo {

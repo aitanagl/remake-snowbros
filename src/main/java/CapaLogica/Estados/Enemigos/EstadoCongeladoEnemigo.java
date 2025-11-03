@@ -7,6 +7,7 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 import java.util.HashMap;
 import CapaLogica.ClaveSkinEntidad;

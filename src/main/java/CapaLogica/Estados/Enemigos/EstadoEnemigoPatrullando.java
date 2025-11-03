@@ -9,6 +9,7 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 import CapaLogica.ClaveSkinEntidad;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     private float distanciaRecorrida;

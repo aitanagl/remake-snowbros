@@ -12,6 +12,7 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
+import CapaDatos.MapeoPosiciones;
  
 
 public abstract class Enemigo extends EntidadJuego {
