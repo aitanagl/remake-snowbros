@@ -5,6 +5,11 @@ import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoEnemigoPatrullando;
+import CapaLogica.Estados.Enemigos.EstadoPersiguiendoEnemigo;
+import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
+import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoColision;
+import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoMovimiento;
+import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -29,10 +34,15 @@ public abstract class Enemigo extends EntidadJuego {
 
     protected EstadoEnemigo estado; 
     protected int resistencia;
+    protected ComportamientoMovimiento comportamientoMovimiento;
+    protected ComportamientoColision comportamientoColision;
     
     public Enemigo(float[] posiciones) {
         super(posiciones);
         inicializarAtributos();
+        comportamientoMovimiento = new MovimientoNormal();
+        comportamientoColision = new ColisionNormal();
+        
         estado.setEnemigo(this);
         estado.entrar();
     }
@@ -41,7 +51,7 @@ public abstract class Enemigo extends EntidadJuego {
         this.umbralEstadoEnemigo = 5;
         this.cantidadNieveActual = 0;
         this.empujable=false;
-        this.velocidadMovimiento = 1.0f;
+        this.velocidadMovimiento = 2.0f;
         this.direccionActual=Direccion.DERECHA;
         this.activo=true;
         this.resistencia=1; //por defecto
@@ -105,6 +115,7 @@ public abstract class Enemigo extends EntidadJuego {
        estado.colisionarCon(p);
        
     }
+    public void colisionarCon(Proyectil p){}
 
     public void noHayColisiones() {
         estado.noHayColisiones();
@@ -120,7 +131,9 @@ public abstract class Enemigo extends EntidadJuego {
             mapeoPosiciones.eliminarEntidad(this);
         }
     }
-    
+    public void detectoJugador(){
+        cambiarEstado(new EstadoPersiguiendoEnemigo()); //comportamiento default
+    }
     //hilo movimiento
 
     public void iniciarMovimiento() {
@@ -137,6 +150,21 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
     //setters y getters
+    public ComportamientoMovimiento getComportamientoMovimiento() {
+        return comportamientoMovimiento;
+    }
+    
+    public ComportamientoColision getComportamientoColision() {
+        return comportamientoColision;
+    }
+    
+    public void setComportamientoMovimiento(ComportamientoMovimiento c) {
+        this.comportamientoMovimiento = c;
+    }
+    
+    public void setComportamientoColision(ComportamientoColision c) {
+        this.comportamientoColision = c;
+    }
     public int getResistencia(){
         return resistencia;
     }

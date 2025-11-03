@@ -1,15 +1,18 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import CapaLogica.ClaveSkinEntidad;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Proyectil.BolaDeNieve;
-import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
-
 import java.awt.Rectangle;
+
+import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Estados.Enemigos.EstadoCongeladoEnemigo;
+import CapaLogica.Estados.Enemigos.EstadoEnemigoPatrullando;
+import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
+import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
+import Fabricas.Sprite;
  
 
 public class Calabaza extends Enemigo {
+    private int tiempoInvulnerable = 0;
+    private static final int DURACION_INVULNERABLE = 180;
 
     public Calabaza(float[] posiciones) {
         super(posiciones);
@@ -19,17 +22,13 @@ public class Calabaza extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
+        resistencia=999;
+        velocidadMovimiento=0.5f;
+        comportamientoColision=new ColisionNormal();
+        comportamientoMovimiento= new MovimientoNormal();
          
     }
-    
-    
-    public void colisionarConEnemigo(Enemigo otroEnemigo) {
 
-    }
-
-    public void colisionarConProyectil(Proyectil proyectil) {
-
-    }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveSkinActual = estado;
@@ -37,46 +36,24 @@ public class Calabaza extends Enemigo {
         setSpriteActual(nuevosprite);
     }
 
-    /*@Override
-    public void notificarObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
-    }
-
     @Override
-    public void agregarObserver(Observer obs) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
-*/
-    
-
-    @Override
-    public void colisionarCon(Jugador j) {
-        j.perderUnaVida();
-    }
-
-    public void colisionarCon(BolaDeNieve b) {
-        b.impactarEnemigo(this);
-        if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
-            this.clave = ClaveSkinEntidad.CONGELADO;
-            convertirEnBola();
+    public void aumentarNieve(int fuerza){
+        // Se aturde temporalmente pero no muere
+        if (tiempoInvulnerable <= 0) {
+            tiempoInvulnerable = DURACION_INVULNERABLE;
+            cambiarEstado(new EstadoCongeladoEnemigo());
         }
     }
-
-    
-    public void convertirEnBola() {
-        this.clave = ClaveSkinEntidad.CONGELADO;
-        // Cambiar sprite a bola de nieve
-    }
-
-
     @Override
-    public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    public void actualizar() {
+        super.actualizar();
+        
+        if (tiempoInvulnerable > 0) {
+            tiempoInvulnerable--;
+            if (tiempoInvulnerable == 0 && estado instanceof EstadoCongeladoEnemigo) {
+                cambiarEstado(new EstadoEnemigoPatrullando());
+            }
+        }
     }
-
-
-    
+    //falta generar fantasmas despues de un tiempo 
 }

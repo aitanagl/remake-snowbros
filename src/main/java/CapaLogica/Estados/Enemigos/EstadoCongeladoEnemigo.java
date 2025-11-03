@@ -48,8 +48,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
                 miEnemigo.cambiarEstado(new EstadoEnemigoPatrullando());
             }
         }
-    @Override
-    public void saltar() { }
+
 
     @Override
     public void aceptarImpacto(Proyectil p) {

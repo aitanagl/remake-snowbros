@@ -1,11 +1,11 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import CapaLogica.ClaveSkinEntidad;
-import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
-import Juego.EntidadJuego;
-
 import java.awt.Rectangle;
+
+import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
+import CapaLogica.Strategies.StrategiesEnemigo.MovimientoConSalto;
+import Fabricas.Sprite;
 
 public class TrollAmarillo extends Enemigo {
     protected Sprite spriteActual;
@@ -18,13 +18,14 @@ public class TrollAmarillo extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-         
+        velocidadMovimiento=2.0f; //se mueve rapido
+        comportamientoColision= new ColisionNormal();
+        comportamientoMovimiento= new MovimientoConSalto(60, 50f);
 
     }
     
     @Override
     public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
         return spriteActual;
     }
 
@@ -34,40 +35,6 @@ public class TrollAmarillo extends Enemigo {
         setSpriteActual(nuevosprite);
     }
 
-//Metodos
-    public void colisionarConEnemigo(Enemigo otroEnemigo) {
-
-    }
-
-    public void colisionarConProyectil(Proyectil proyectil) {
-
-    }
-
-    /*@Override
-    public void notificarObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
-    }
-
-    @Override
-    public void agregarObserver(Observer obs) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
-        */
-
-    public void convertirEnBola() {}
-
-    @Override
-    public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-
-    @Override
-    public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-
+  
+    
 }
