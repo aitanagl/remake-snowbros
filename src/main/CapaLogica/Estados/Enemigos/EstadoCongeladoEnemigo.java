@@ -1,5 +1,9 @@
 package CapaLogica.Estados.Enemigos;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -8,9 +12,6 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
-import java.util.HashMap;
-import CapaLogica.ClaveSkinEntidad;
-import java.util.Map;
 
 public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     private Map<Integer,ClaveSkinEntidad> mapeoSkins;
@@ -47,8 +48,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
                 miEnemigo.cambiarEstado(new EstadoEnemigoPatrullando());
             }
         }
-    @Override
-    public void saltar() { }
+
 
     @Override
     public void aceptarImpacto(Proyectil p) {

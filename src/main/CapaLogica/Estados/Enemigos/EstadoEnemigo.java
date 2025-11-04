@@ -11,9 +11,10 @@ import Juego.EntidadJuego;
 
 public abstract class EstadoEnemigo {
     protected Enemigo miEnemigo;
+    protected boolean enPiso;
 
     protected EstadoEnemigo() {
-        
+        enPiso=true;
     }
     public void setEnemigo(Enemigo e){
         if (miEnemigo != null) {
@@ -23,7 +24,6 @@ public abstract class EstadoEnemigo {
     }
     public abstract void entrar();
     public abstract void salir();
-    public abstract void saltar();
 
     //impacto
     public abstract void aceptarImpacto(Proyectil p);

@@ -1,9 +1,9 @@
-package CapaLogica.Strategies;
+package CapaLogica.Strategies.StrategiesJugador;
 
+import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.ConstantesVistas;
-import CapaLogica.Direccion;
-import CapaLogica.ClaveSkinEntidad;
 
 public class CaminarNormalStrategy implements CaminarStrategy {
     protected Direccion direccion;

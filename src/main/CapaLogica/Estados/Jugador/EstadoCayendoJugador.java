@@ -5,8 +5,14 @@
 
 package CapaLogica.Estados.Jugador;
 
-import CapaLogica.Direccion;
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Direccion;
+import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaerStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
+import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -14,12 +20,6 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.Nivel.DisparoListener;
-import CapaLogica.Strategies.CaerNormalStrategy;
-import CapaLogica.Strategies.CaerStrategy;
-import CapaLogica.Strategies.CaminarNormalStrategy;
-import CapaLogica.Strategies.CaminarStrategy;
-import CapaLogica.Strategies.DispararNormalStrategy;
-import CapaLogica.Strategies.DispararStrategy;
 
 
 public class EstadoCayendoJugador extends EstadoJugador {

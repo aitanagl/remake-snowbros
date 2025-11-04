@@ -1,10 +1,11 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import CapaLogica.ClaveSkinEntidad;
-import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
-import Juego.EntidadJuego;
 import java.awt.Rectangle;
+
+import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
+import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
+import Fabricas.Sprite;
 
 public class DemonioRojo extends Enemigo {
 
@@ -16,6 +17,9 @@ public class DemonioRojo extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
+        velocidadMovimiento=0.5f; //se mueven lento
+        comportamientoColision=new ColisionNormal();
+        comportamientoMovimiento=new MovimientoNormal();
     }
 
     public Sprite getSpriteActual() {
@@ -27,33 +31,8 @@ public class DemonioRojo extends Enemigo {
         Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
+    
 
-    public void colisionarCon(EntidadJuego ent) {
-        ent.colisionarCon(this);
-    }
-
-    public void colisionarConEnemigo(Enemigo otroEnemigo) {
-
-    }
-
-
-    /*@Override
-    public void notificarObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
-    }
-
-    @Override
-    public void agregarObserver(Observer obs) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }*/
-
-    @Override
-    public void colisionarCon(Proyectil proyectil) {
-       System.out.println("DEBUG: DemonioRojo colisionó con proyectil");
-        proyectil.impactarEnemigo(this);
-    }
 }
   
 
