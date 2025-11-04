@@ -32,20 +32,38 @@ public class EstadoRespawnJugador extends EstadoJugador {
 
     @Override
     public void entrar() {
-        //thread respawn
+        // ✅ DESACTIVAR INVULNERABILIDAD AL ENTRAR AL RESPAWN
+        getJugador().setInvulnerable(false);
+        
         threadRespawn = new Thread(() -> {
             try {
-                Thread.sleep(1400); // Esperar 2 segundos
+                Thread.sleep(1400);
                 
                 SwingUtilities.invokeLater(() -> {
                     getJugador().setPosX(70);
                     getJugador().setPosY(480);
                     getJugador().notificarObserverMovimiento();
                     System.out.println("DEBUG: Jugador respawneado a (" + 
-                                     getJugador().getPosX() + ", " + getJugador().getPosY() + ")");
+                                    getJugador().getPosX() + ", " + getJugador().getPosY() + ")");
                     
-                    parpadeando = false; // Detener parpadeo
+                    parpadeando = false;
+                    
+                    // ✅ ACTIVAR INVULNERABILIDAD NUEVAMENTE POR 2 SEGUNDOS
+                    getJugador().setInvulnerable(true);
+                    
                     getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
+                    
+                    // Desactivar invulnerabilidad después de 2 segundos
+                    Thread threadDesactivarInv = new Thread(() -> {
+                        try {
+                            Thread.sleep(2000);
+                            getJugador().setInvulnerable(false);
+                            System.out.println("DEBUG: Invulnerabilidad desactivada después del respawn");
+                        } catch (InterruptedException e) {
+                            System.out.println("Thread desactivar invulnerabilidad interrumpido");
+                        }
+                    });
+                    threadDesactivarInv.start();
                 });
             } catch (InterruptedException e) {
                 System.out.println("Thread respawn interrumpido");
@@ -55,11 +73,11 @@ public class EstadoRespawnJugador extends EstadoJugador {
         threadRespawn.setName("Thread-Respawn");
         threadRespawn.start();
 
-        // Thread para el parpadeo
+        // Thread parpadeo (sin cambios)
         threadParpadeo = new Thread(() -> {
             while (parpadeando) {
                 try {
-                    Thread.sleep(100); // Parpadear cada 100ms
+                    Thread.sleep(100);
                     
                     SwingUtilities.invokeLater(() -> {
                         if (parpadeando) {
@@ -81,6 +99,12 @@ public class EstadoRespawnJugador extends EstadoJugador {
     }
 
     @Override
+    public void recibirDaño() {
+        // ✅ NUNCA RECIBIR DAÑO EN RESPAWN
+        System.out.println("DEBUG: recibirDaño() llamado en Respawn - IGNORADO");
+    }
+
+    @Override
     public void salir() {
         parpadeando=false;
         getJugador().setVisible(true);
@@ -99,10 +123,6 @@ public class EstadoRespawnJugador extends EstadoJugador {
     @Override
     public void actualizar() { 
     }
-    
-
-    @Override
-    public void recibirDaño() {}
 
     @Override
     public void bailar(String codigo) {}

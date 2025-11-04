@@ -67,38 +67,45 @@ public class EstadoCayendoJugador extends EstadoJugador {
     @Override
     public void actualizar() {}
 
-    @Override
     public void recibirDaño() {
-            int vidas= jugador.getVidas();
-            jugador.spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-            if(vidas>0) {
-                jugador.setVidas(vidas-1);
-                
-                if(jugador.getObserverEstadoJugador() != null) {
-                    jugador.notificarCambioVidas();
-                }
-            // Activar invulnerabilidad temporal
-            System.out.println("antes del thread");
-            Thread threadInvulnerabilidad= new Thread(()->{
+    // ✅ VERIFICAR INVULNERABILIDAD ANTES DE HACER NADA
+        if (jugador.isInvulnerable()) {
+            System.out.println("DEBUG: Jugador invulnerable - daño ignorado en Cayendo");
+            return;
+        }
+        
+        int vidas = jugador.getVidas();
+        jugador.spriteAutomatico(ClaveSkinEntidad.MURIENDO);
+        
+        if(vidas > 0) {
+            jugador.setVidas(vidas - 1);
+            
+            if(jugador.getObserverEstadoJugador() != null) {
+                jugador.notificarCambioVidas();
+            }
+            
+            System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
+            
+            // ✅ ACTIVAR INVULNERABILIDAD INMEDIATAMENTE
+            jugador.setInvulnerable(true);
+            
+            Thread threadInvulnerabilidad = new Thread(() -> {
                 try {
                     Thread.sleep(600);
-                    javax.swing.SwingUtilities.invokeLater(()->{
-                    if(vidas==0){
-                        jugador.notificarMuerte();
-                    }else{
-                        jugador.cambiarEstadoJugador(new EstadoRespawnJugador());
-                    }
-                });
+                    javax.swing.SwingUtilities.invokeLater(() -> {
+                        if(vidas - 1 == 0) {
+                            jugador.notificarMuerte();
+                        } else {
+                            jugador.cambiarEstadoJugador(new EstadoRespawnJugador());
+                        }
+                    });
                 } catch (InterruptedException e) {
-                    System.out.println("Thread invulnerabilidad interrumpidp");
+                    System.out.println("Thread invulnerabilidad interrumpido");
                 }
-                
-            });  
+            });
             threadInvulnerabilidad.setName("Thread-Invulnerabilidad");
-            threadInvulnerabilidad.start(); 
-            
-            }
-        
+            threadInvulnerabilidad.start();
+        }
     }
 
     @Override

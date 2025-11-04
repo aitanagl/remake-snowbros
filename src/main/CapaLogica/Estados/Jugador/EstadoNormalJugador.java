@@ -88,6 +88,12 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
+        // ✅ VERIFICAR INVULNERABILIDAD ANTES DE HACER NADA
+        if (getJugador().isInvulnerable()) {
+            System.out.println("DEBUG: Jugador invulnerable - daño ignorado en Normal");
+            return;
+        }
+        
         int vidas = getJugador().getVidas();
         
         if (vidas > 0) {
@@ -99,10 +105,12 @@ public class EstadoNormalJugador extends EstadoJugador {
             
             System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
             
-            // CAMBIAR ESTADO INMEDIATAMENTE
+            // ✅ ACTIVAR INVULNERABILIDAD INMEDIATAMENTE
+            getJugador().setInvulnerable(true);
+            
+            getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
+            
             if (vidas - 1 == 0) {
-                getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-                // Esperar un momento antes de notificar muerte
                 Thread threadMuerte = new Thread(() -> {
                     try {
                         Thread.sleep(600);

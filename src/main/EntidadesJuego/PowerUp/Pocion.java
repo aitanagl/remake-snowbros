@@ -1,7 +1,6 @@
 package EntidadesJuego.PowerUp;
 
 import EntidadesJuego.Personaje.Jugador;
-import CapaLogica.ClaveSkinEntidad;
 import Fabricas.Sprite;
 
 public abstract class Pocion extends PowerUp {
@@ -21,9 +20,6 @@ public abstract class Pocion extends PowerUp {
         iniciarThreadDesaparicion();
     }
 
-    /**
-     * Inicia un thread que cuenta el tiempo de vida de la poción
-     */
     private void iniciarThreadDesaparicion() {
         threadDesaparicion = new Thread(() -> {
             try {
