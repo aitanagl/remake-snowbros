@@ -143,9 +143,7 @@ public abstract class Enemigo extends EntidadJuego {
         cambiarEstado(new EstadoPersiguiendoEnemigo());
     }
 
-    // ✅ MÉTODOS DE HILO ELIMINADOS
-    // public void iniciarMovimiento() { } // ❌ YA NO NECESARIO
-    // public void detenerMovimiento() { } // ❌ YA NO NECESARIO
+   
 
     // ==================== GETTERS Y SETTERS ====================
     
