@@ -1,27 +1,31 @@
 package Juego;
 
-import CapaLogica.AdaptadorPosicionPixel;
-import CapaLogica.Commands.*;
-import CapaLogica.Direccion;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
-import Helpers.SistemaFisica;
-import Helpers.SistemaInput;
-import Helpers.SistemaPowerUp;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Interfaces.ControladorGrafica;
-import Juego.Nivel.Nivel;
-import Observers.ObserverNuevasEntidades;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Controlador principal del juego
- * Responsabilidad: ORQUESTAR los sistemas
- */
+import CapaLogica.AdaptadorPosicionPixel;
+import CapaLogica.Commands.Command;
+import CapaLogica.Commands.CommandCaminar;
+import CapaLogica.Commands.CommandDisparar;
+import CapaLogica.Commands.CommandDispararRelease;
+import CapaLogica.Commands.CommandRelease;
+import CapaLogica.Commands.CommandSaltar;
+import CapaLogica.Commands.CommandWink;
+import CapaLogica.Direccion;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.PowerUp.PowerUp;
+import Helpers.SistemaFisica;
+import Helpers.SistemaInput;
+import Helpers.SistemaPowerUp;
+import Hilos.GameLoopThread;
+import Interfaces.ControladorGrafica;
+import Juego.Nivel.Nivel;
+import Observers.ObserverNuevasEntidades;
+
 public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     private SistemaFisica sistemaFisica;
@@ -38,14 +42,19 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     
     private AdaptadorPosicionPixel adaptador;
     
+    // ✅ ÚNICO HILO DEL JUEGO
+    private GameLoopThread gameLoop;
+    
+    // ✅ SINCRONIZACIÓN: Lock para evitar ConcurrentModificationException
+    private final Object lockActualizacion = new Object();
+    
     public Juego(ControladorGrafica contgrafica) {
         this.controladorGrafica = contgrafica;
         this.estado = EstadoJuego.MENU_INICIAL;
         this.modoJuego = new ModoClasico();
         this.adaptador = new AdaptadorPosicionPixel();
-        iniciarThreadMovimiento();
+     
         
-        // Inicializar sistemas
         this.sistemaInput = new SistemaInput();
         this.sistemaInput.inicializarMapeos(
             crearMapeoPresionadas(),
@@ -54,8 +63,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         );
         this.sistemaPowerUp = new SistemaPowerUp(0.4f);
     }
-
-    // ==================== MÉTODOS PRINCIPALES ====================
 
     public void configurar() {
         System.out.println("=== CONFIGURAR JUEGO ===");
@@ -71,6 +78,13 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         controladorGrafica.registrarHUDJugador(jugador);
         controladorGrafica.registrarHUDNivel(nivelActual);
         estado = EstadoJuego.EN_CURSO;
+        
+        // ✅ INICIAR EL GAME LOOP
+        if (gameLoop == null || !gameLoop.isEjecutando()) {
+            gameLoop = new GameLoopThread(this);
+            gameLoop.start();
+        }
+        
         System.out.println("Estado: EN_CURSO");
     }
 
@@ -78,19 +92,47 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     public void actualizar(float deltaTime) {
         if (estado != EstadoJuego.EN_CURSO) return;
         
-        if (sistemaFisica != null) {
-            sistemaFisica.actualizar();
+        // ✅ SINCRONIZACIÓN: Todo el ciclo de actualización en un bloque sincronizado
+        synchronized (lockActualizacion) {
+            
+            // ✅ ACTUALIZAR JUGADOR
+            if (jugador != null && jugador.getEstadoJugador() != null) {
+                jugador.getEstadoJugador().actualizar();
+            }
+            
+            // ✅ ACTUALIZAR TODAS LAS ENTIDADES DEL MAPEO
+            // Crear una COPIA de la lista para iterar de forma segura
+            if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
+                List<EntidadJuego> entidades = new ArrayList<>(
+                    nivelActual.obtenerMapeo().obtenerTodasLasEntidades()
+                );
+                
+                for (EntidadJuego entidad : entidades) {
+                    if (entidad != null && entidad.isActivo()) {
+                        entidad.actualizar();
+                    }
+                }
+            }
+            
+            // ✅ ACTUALIZAR FÍSICA (colisiones)
+            if (sistemaFisica != null) {
+                sistemaFisica.actualizar();
+            }
+            
+            // ✅ ACTUALIZAR POWER-UPS
+            if (sistemaPowerUp != null) {
+                sistemaPowerUp.actualizar();
+                sistemaPowerUp.verificarColisiones(jugador);
+            }
         }
-
-        if (jugador != null && jugador.getEstadoJugador() != null) {
-        jugador.getEstadoJugador().actualizar();
+    }
+    
+    // ✅ NUEVO MÉTODO: Repintar GUI
+    @Override
+    public void repintar() {
+        if (controladorGrafica != null) {
+            controladorGrafica.repintar();
         }
-
-        if (sistemaPowerUp != null) {
-            sistemaPowerUp.actualizar();
-            sistemaPowerUp.verificarColisiones(jugador);
-        }
-        
     }
 
     @Override
@@ -112,7 +154,13 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     @Override
     public void finalizarPartida() {
         System.out.println("=== FINALIZANDO PARTIDA ===");
-        detenerThreadMovimiento();
+        
+        // ✅ DETENER GAME LOOP
+        if (gameLoop != null && gameLoop.isEjecutando()) {
+            gameLoop.detener();
+        }
+        
+
         estado = EstadoJuego.MENU_INICIAL;
         nivelActual = null;
         jugador = null;
@@ -133,22 +181,15 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             }
             
             System.out.println("Nivel cargado exitosamente");
-            
-            // Agregar observer de nuevas entidades
             nivelActual.agregarObserverNuevasEntidades(this);
             
-            // Obtener o crear jugador
             if (jugador == null) {
                 jugador = Jugador.getInstance();
             }
             
-            // Conectar jugador con nivel
             jugador.setDisparoListener(nivelActual);
-            
-            // ✅ INICIALIZAR SISTEMA DE FÍSICA CON EL NUEVO NIVEL
             sistemaFisica = new SistemaFisica(nivelActual);
             
-            // Cargar entidades en la GUI
             cargarEntidadesDelModo();
             
         } catch (Exception e) {
@@ -184,8 +225,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         System.out.println("Total de entidades registradas: " + total);
     }
 
-    // ==================== MÉTODOS DE INPUT ====================
-
+    // ==================== INPUT ====================
+    
     @Override
     public void teclaPresionada(int keycode) {
         if (jugador == null) {
@@ -210,7 +251,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         sistemaInput.teclaSoltada(keycode);
     }
 
-    // ==================== MÉTODOS DE CONVERSIÓN ====================
+    // ==================== CONVERSIÓN ====================
 
     @Override
     public float convertirXLogicaAGrafica(float posLogica) {
@@ -232,7 +273,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         return adaptador.transformar_yALogica(posGrafica);
     }
 
-    // ==================== MÉTODOS DE OBTENCIÓN DE DATOS ====================
+    // ==================== GETTERS ====================
 
     @Override
     public EstadoJuego obtenerEstadoJuego() {
@@ -287,8 +328,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         return modoJuego.getNumeroNivelActual();
     }
 
-    // ==================== MODO DE JUEGO ====================
-
     @Override
     public void seleccionarModo(ModoDeJuego modo) {
         if (modo != null) {
@@ -297,19 +336,20 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         }
     }
 
-    // ==================== OBSERVER NUEVAS ENT ====================
-
     @Override
     public void agregarEntidadNueva(EntidadJuego e) {
-        if (e != null) {
-            System.out.println("DEBUG: agregarEntidadNueva - " + e.getClass().getSimpleName());
-            controladorGrafica.registrarEntidad(e);
-            controladorGrafica.registrarSilueta(e);
-            e.setMapeoPosiciones(nivelActual.obtenerMapeo());
+        // ✅ SINCRONIZAR: Agregar entidades de forma segura
+        synchronized (lockActualizacion) {
+            if (e != null) {
+                System.out.println("DEBUG: agregarEntidadNueva - " + e.getClass().getSimpleName());
+                controladorGrafica.registrarEntidad(e);
+                controladorGrafica.registrarSilueta(e);
+                e.setMapeoPosiciones(nivelActual.obtenerMapeo());
+            }
         }
     }
 
-    // ==================== MAPEOS DE COMANDOS ====================
+    // ==================== MAPEOS ====================
 
     private Map<Integer, Command> crearMapeoPresionadas() {
         Map<Integer, Command> mapeo = new HashMap<>();
@@ -332,40 +372,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         mapeo.put(KeyEvent.VK_SPACE, new CommandDispararRelease());
         return mapeo;
     }
-
-    private void iniciarThreadMovimiento() {
-        ejecutando = true;
-        
-        threadMovimiento = new Thread(() -> {
-            while (ejecutando) {
-                try {
-                    Thread.sleep(16); // ~60 FPS (16ms entre frames)
-                    
-                    if (estado == EstadoJuego.EN_CURSO && jugador != null) {
-                        javax.swing.SwingUtilities.invokeLater(() -> {
-                            sistemaInput.procesarMovimientoContinuo();
-                        });
-                    }
-                    
-                } catch (InterruptedException e) {
-                    System.out.println("Thread de movimiento interrumpido");
-                    break;
-                }
-            }
-        });
-        
-        threadMovimiento.setName("Thread-MovimientoContinuo");
-        threadMovimiento.start();
-    }
-
-    public void detenerThreadMovimiento() {
-        ejecutando = false;
-        if (threadMovimiento != null && threadMovimiento.isAlive()) {
-            threadMovimiento.interrupt();
-        }
-    }
-
-    // ==================== GETTERS ADICIONALES ====================
 
     public Jugador getJugador() {
         return jugador;

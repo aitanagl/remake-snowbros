@@ -1,5 +1,12 @@
 package Grafica;
 
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.Paneles.PanelGameOver;
 import Grafica.Paneles.PanelJugable;
@@ -16,14 +23,8 @@ import Juego.EntidadJuego;
 import Juego.Juego;
 import Juego.Nivel.Nivel;
 import Juego.Ranking.Ranking;
-import Observers.*;
-
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-
-import CapaLogica.SoundManager;
+import Observers.ObserverGrafico;
+import Observers.ObserverMuerte;
 
 public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener {
   protected PanelRanking panelRanking;
@@ -237,5 +238,12 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   public void actualizar() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+  }
+  @Override
+  public void repintar() {
+    // Solo repinta si estamos en la pantalla jugable
+    if (pantalla.getContentPane() == panelJugable) {
+        panelJugable.repaint();
+    }
   }
 }

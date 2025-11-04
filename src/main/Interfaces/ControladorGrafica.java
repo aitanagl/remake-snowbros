@@ -1,10 +1,10 @@
 package Interfaces;
 
-import Observers.*;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
+import Observers.ObserverGrafico;
 
 public interface ControladorGrafica {
 	public void registrarControladorJuego(ControladorJuego controlador_juego);
@@ -17,4 +17,5 @@ public interface ControladorGrafica {
 	public ObserverGrafico registrarSilueta(EntidadJuego silueta);
 	public void registrarHUDJugador(Jugador jugador);
 	public void registrarHUDNivel(Nivel nivel);
+	public void repintar();
 }

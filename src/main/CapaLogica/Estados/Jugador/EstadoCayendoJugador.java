@@ -50,23 +50,33 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void entrar() {
-        if(caerStrategy == null) {
-            caerStrategy = new CaerNormalStrategy(getJugador());
+        if (jugador == null) {
+            System.err.println("ERROR: jugador es null en EstadoCayendoJugador.entrar()");
+            return;
+        }
+        
+        if (caerStrategy == null) {
+            caerStrategy = new CaerNormalStrategy(jugador);
         }
         caerStrategy.ejecutar(jugador);
     }
 
     @Override
     public void salir() {
-        jugador.setEnSuelo(true);
+        if (jugador != null) {
+            jugador.setEnSuelo(true);
+        } else {
+            System.err.println("ERROR: jugador es null en EstadoCayendoJugador.salir()");
+        }
     }
+   
 
     @Override
     public void saltar() {}
 
     @Override
     public void actualizar() {}
-
+    
     public void recibirDaño() {
         /*if (jugador.isInvulnerable()) {
             System.out.println("DEBUG: Jugador invulnerable - daño ignorado en Cayendo");

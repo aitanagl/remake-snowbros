@@ -1,13 +1,16 @@
 package Juego.Nivel;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import CapaDatos.MapeoPosiciones;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Nivel extends ObserverMovimiento implements DisparoListener {
     protected MapeoPosiciones mapeoEntidades;
@@ -17,6 +20,8 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
     protected int numeroNivel;
     protected List<ObserverNivel> observadoresNivel; 
     protected List<ObserverNuevasEntidades> observerNuevasEntidades;
+    protected List<Enemigo> enemigos;
+    protected List<Proyectil> proyectiles;
     
     public Nivel(int ancho, int alto, int cellSize, int numero){
         mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
@@ -106,4 +111,7 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
             obs.agregarEntidadNueva(proyectil);
         }
     }
+    // En tu clase Nivel.java
+    
+   
 }

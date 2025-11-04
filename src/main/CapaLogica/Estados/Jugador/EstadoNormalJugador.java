@@ -66,6 +66,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         caminarStrategy=new CaminarNormalStrategy(getJugador().getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
+        
         getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
     }
 
