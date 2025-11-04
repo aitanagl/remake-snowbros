@@ -123,7 +123,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                 threadMuerte.start();
             } else {
                 // Cambiar a estado respawn INMEDIATAMENTE
-                getJugador().cambiarEstadoJugador(new EstadoRespawnJugador());
+                getJugador().cambiarEstadoJugador(new EstadoInvulnerableJugador());
             }
         }
     }
