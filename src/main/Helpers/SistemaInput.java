@@ -7,21 +7,25 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import Juego.EstadoJuego;
+import CapaLogica.Commands.CommandCaminar;
+import CapaLogica.Direccion;
 
 public class SistemaInput {
     private Map<Integer, Command> mapeoPresionadas;
     private Map<Integer, Command> mapeoTypeadas;
     private Map<Integer, Command> mapeoSoltadas;
+    protected EstadoJuego estado;
     private Set<Integer> teclasPresionadas;
     private Thread threadMovimiento;
-    private volatile boolean ejecutando;
+    private Jugador jugador;
 
     public SistemaInput() {
         this.mapeoPresionadas = new HashMap<>();
         this.mapeoTypeadas = new HashMap<>();
         this.mapeoSoltadas = new HashMap<>();
         this.teclasPresionadas = new HashSet<>();
-        iniciarThreadMovimiento();
+        setMiJugador();
     }
 
     public void inicializarMapeos(
@@ -33,54 +37,62 @@ public class SistemaInput {
         this.mapeoTypeadas = typeadas;
         this.mapeoSoltadas = soltadas;
     }
-
-    private void iniciarThreadMovimiento() {
-        ejecutando = true;
-        threadMovimiento = new Thread(() -> {
-            while (ejecutando) {
-                try {
-                    Thread.sleep(16); // ~60 FPS
-                } catch (InterruptedException e) {
-                    break;
-                }
+    
+    // NUEVO: Procesar teclas que deben ejecutarse continuamente
+    public void procesarMovimientoContinuo() {
+        synchronized (teclasPresionadas) {
+            // Procesar movimiento horizontal
+            if (teclasPresionadas.contains(KeyEvent.VK_A)) {
+                new CommandCaminar(Direccion.IZQUIERDA).execute(jugador);
+            } else if (teclasPresionadas.contains(KeyEvent.VK_D)) {
+                new CommandCaminar(Direccion.DERECHA).execute(jugador);
             }
-        });
-        threadMovimiento.setName("Thread-Input");
-        threadMovimiento.setDaemon(true);
-        threadMovimiento.start();
+        }
     }
 
-    public void teclaPresionada(int keycode, Jugador jugador) {
+    public void teclaPresionada(int keycode) {
+        if(jugador == null) {
+            setMiJugador();
+        }
+        
+        // Agregar al set de teclas presionadas (thread-safe)
         synchronized (teclasPresionadas) {
             teclasPresionadas.add(keycode);
         }
-        Command cmd = mapeoPresionadas.get(keycode);
-        if (cmd != null && jugador != null) {
-            cmd.execute(jugador);
+        
+        // Ejecutar comando inmediato (solo una vez al presionar)
+        Command comando = mapeoPresionadas.get(keycode);
+        if(comando != null) {
+            comando.execute(jugador);
         }
     }
 
-    public void teclaTypeada(int keycode, Jugador jugador) {
-        Command cmd = mapeoTypeadas.get(keycode);
-        if (cmd != null && jugador != null) {
-            cmd.execute(jugador);
+    public void teclaTypeada(int keycode) {
+        Command comando = mapeoTypeadas.get(keycode);
+        if(jugador==null) {setMiJugador();}
+
+        if(comando!=null) {
+            comando.execute(jugador);
         }
     }
 
-    public void teclaSoltada(int keycode, Jugador jugador) {
+    public void teclaSoltada(int keycode) {
+        // Remover del set de teclas presionadas (thread-safe)
         synchronized (teclasPresionadas) {
             teclasPresionadas.remove(keycode);
         }
-        Command cmd = mapeoSoltadas.get(keycode);
-        if (cmd != null && jugador != null) {
-            cmd.execute(jugador);
+        
+        if(jugador == null) {
+            setMiJugador();
+        }
+        
+        Command comando = mapeoSoltadas.get(keycode);
+        if(comando != null) {
+            comando.execute(jugador);
         }
     }
 
-    public void detener() {
-        ejecutando = false;
-        if (threadMovimiento != null) {
-            threadMovimiento.interrupt();
-        }
+    public void setMiJugador() { 
+        jugador = Jugador.getInstance();
     }
 }

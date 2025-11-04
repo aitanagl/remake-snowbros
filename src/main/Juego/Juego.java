@@ -37,6 +37,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     private EstadoJuego estado;
     private Nivel nivelActual;
     private Jugador jugador;
+    private Thread threadMovimiento;
+    private volatile boolean ejecutando;
     
     private AdaptadorPosicionPixel adaptador;
     
@@ -51,6 +53,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         this.estado = EstadoJuego.MENU_INICIAL;
         this.modoJuego = new ModoClasico();
         this.adaptador = new AdaptadorPosicionPixel();
+     
         
         this.sistemaInput = new SistemaInput();
         this.sistemaInput.inicializarMapeos(
@@ -157,7 +160,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             gameLoop.detener();
         }
         
-        sistemaInput.detener();
+
         estado = EstadoJuego.MENU_INICIAL;
         nivelActual = null;
         jugador = null;
@@ -229,7 +232,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         if (jugador == null) {
             jugador = Jugador.getInstance();
         }
-        sistemaInput.teclaPresionada(keycode, jugador);
+        sistemaInput.teclaPresionada(keycode);
     }
 
     @Override
@@ -237,7 +240,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         if (jugador == null) {
             jugador = Jugador.getInstance();
         }
-        sistemaInput.teclaTypeada(keycode, jugador);
+        sistemaInput.teclaTypeada(keycode);
     }
 
     @Override
@@ -245,7 +248,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         if (jugador == null) {
             jugador = Jugador.getInstance();
         }
-        sistemaInput.teclaSoltada(keycode, jugador);
+        sistemaInput.teclaSoltada(keycode);
     }
 
     // ==================== CONVERSIÓN ====================
