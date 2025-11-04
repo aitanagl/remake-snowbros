@@ -87,43 +87,21 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
-        // ✅ VERIFICAR INVULNERABILIDAD ANTES DE HACER NADA
-        if (getJugador().isInvulnerable()) {
-            System.out.println("DEBUG: Jugador invulnerable - daño ignorado en Normal");
+        /*if (jugador.isInvulnerable()) {
+            System.out.println("DEBUG: Jugador invulnerable - daño ignorado en Cayendo");
             return;
-        }
-        
-        int vidas = getJugador().getVidas();
-        
-        if (vidas > 0) {
-            getJugador().setVidas(vidas - 1);
+        }*/
+        if(!getJugador().isInvulnerable()) {
+            int vidas = getJugador().getVidas();
             
-            if (getJugador().getObserverEstadoJugador() != null) {
-                getJugador().notificarCambioVidas();
-            }
-            
-            System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
-            
-            // ✅ ACTIVAR INVULNERABILIDAD INMEDIATAMENTE
-            getJugador().setInvulnerable(true);
-            
-            getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-            
-            if (vidas - 1 == 0) {
-                Thread threadMuerte = new Thread(() -> {
-                    try {
-                        Thread.sleep(600);
-                        javax.swing.SwingUtilities.invokeLater(() -> {
-                            getJugador().notificarMuerte();
-                        });
-                    } catch (InterruptedException e) {
-                        System.out.println("Thread muerte interrumpido");
-                    }
-                });
-                threadMuerte.setName("Thread-Muerte");
-                threadMuerte.start();
-            } else {
-                // Cambiar a estado respawn INMEDIATAMENTE
+            if(vidas > 0) {
+                getJugador().setVidas(vidas - 1);
+                
+                if(getJugador().getObserverEstadoJugador() != null) {
+                    getJugador().notificarCambioVidas();
+                }
+
+                System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
                 getJugador().cambiarEstadoJugador(new EstadoInvulnerableJugador());
             }
         }
