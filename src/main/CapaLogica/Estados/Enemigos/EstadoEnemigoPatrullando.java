@@ -13,7 +13,7 @@ import Juego.EntidadJuego;
 
 public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     private float distanciaRecorrida;
-    private static final float DISTANCIA_MAX_PATRULLA = 100f;
+    private static final float DISTANCIA_MAX_PATRULLA = 200f;
     private static final float RANGO_DETECCION = 200f;
 
     public EstadoEnemigoPatrullando(){
