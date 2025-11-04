@@ -57,8 +57,10 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
     }
 
     private void respawnear() {
+        threadMuriendo.interrupt();
         getJugador().setPosX(70);
         getJugador().setPosY(480);
+        getJugador().notificarObserverGrafico();
         getJugador().notificarObserverMovimiento();
         System.out.println("DEBUG: Jugador respawneado a (" + 
                             getJugador().getPosX() + ", " + getJugador().getPosY() + ")");
@@ -107,13 +109,17 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
     }
 
     private void morir() {
+        threadMuriendo.interrupt();
+        getJugador().setPosX(70);
+        getJugador().setPosY(480);
+        getJugador().notificarObserverGrafico();
+        getJugador().notificarObserverMovimiento();
+        System.out.println("Jugador MURIÓ. Por ahora lo hacemos respawnear porque falta que el juego refleje la muerte de Nick.");
         getJugador().notificarMuerte();
     }
 
     @Override
     public void recibirDaño() {
-        // ✅ NUNCA RECIBIR DAÑO EN RESPAWN
-        System.out.println("DEBUG: recibirDaño() llamado en Respawn - IGNORADO");
     }
 
     @Override
