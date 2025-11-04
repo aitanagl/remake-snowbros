@@ -78,8 +78,8 @@ public class FabricaSprites {
         roperodemoniorojo = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "DemonioRojo/";
 
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "demonio_rojo_quieto.png");
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "demonio_rojo_quieto.png");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "demonio_rojo_quieto_derecha.png");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "demonio_rojo_quieto_izquierda.png");
 
         roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO), ruta + "demonio_rojo_caminando_derecha.gif");
         roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAMINANDO), ruta + "demonio_rojo_caminando_izquierda.gif");
@@ -95,32 +95,32 @@ public class FabricaSprites {
         roperoranadefuego = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "RanaDeFuego/";
 
-        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
-        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
+        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta_derecha.png");
+        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta_izquierda.png");
     }
 
     public void inicializarRoperoTrollAmarillo() {
         roperotrollamarillo = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "TrollAmarillo/";
 
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "troll_amarillo_quieto.png");
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "troll_amarillo_quieto.png");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "troll_amarillo_quieto_derecha.png");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "troll_amarillo_quieto_izquierda.png");
     }
 
     public void inicializarRoperoCalabaza() {
         roperocalabaza = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Calabaza/";
 
-        roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
-        roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
+        roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "calabaza_derecha.gif");
+        roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "calabaza_izquierda.gif");
     }
 
     public void inicializarRoperoFantasma() {
         roperofantasma = new HashMap<PairClaveSprite, String>();
-        String ruta = rutaACarpeta + "Fantasma  /";
+        String ruta = rutaACarpeta + "Fantasma/";
 
-        roperofantasma.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
-        roperofantasma.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "rana_de_fuego_quieta.png");
+        roperofantasma.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "fantasma_derecha.gif");
+        roperofantasma.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "fantasma_izquierda.gif");
     }
 
     public void inicializarRoperoEstructura() {
@@ -315,16 +315,16 @@ public class FabricaSprites {
                 return rutaACarpeta + "Jugador/nick_quieto_der.png";
 
             case "TrollAmarillo":
-                return rutaACarpeta + "TrollAmarillo/troll_amarillo_quieto.png";
+                return rutaACarpeta + "TrollAmarillo/troll_amarillo_quieto_izquierda.png";
 
             case "DemonioRojo":
-                return rutaACarpeta + "DemonioRojo/demonio_rojo_quieto.png";
+                return rutaACarpeta + "DemonioRojo/demonio_rojo_quieto_derecha.png";
 
             case "Pared":
                 return rutaACarpeta + "Pared/pared.png";
 
             case "Plataforma":
-                return rutaACarpeta + "Plataforma/plataforma.png";
+                return rutaACarpeta + "Plataforma/plataforma_medio.png";
         
             default:
                 break;
