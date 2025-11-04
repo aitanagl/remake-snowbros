@@ -91,7 +91,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Jugador j) {
-        impactarJugador(j);    
+        //impactarJugador(j);    
     }
 
     @Override
