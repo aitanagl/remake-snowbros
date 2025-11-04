@@ -1,7 +1,7 @@
 package Juego.Nivel;
 
-import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.ClaveSkinEntidad;
 import Fabricas.FabricaEntidades;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;

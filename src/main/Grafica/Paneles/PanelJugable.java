@@ -8,7 +8,6 @@ import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
 import Observers.*;
-
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 

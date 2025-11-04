@@ -5,7 +5,6 @@ import CapaLogica.ClaveSkinEntidad;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-
 import javax.swing.ImageIcon;
 
 public class Silueta extends ObserverGrafico{

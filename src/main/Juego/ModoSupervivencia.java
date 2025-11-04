@@ -2,20 +2,12 @@ package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.Nivel.Nivel;
-
-import java.util.HashMap;
 import java.util.List;
 
 public class ModoSupervivencia extends ModoDeJuego{
   protected int puntajeObjetivo;
   protected int oleadaActual;
   //proctected SpawnManager spawnManager;
-
-  /*ModoSupervivencia{
-
-    rutaNiveles=new HashMap<>();
-    rutaNiveles.put(1, "/Niveles/");
-  }*/
 
   @Override
   public boolean verificarFin() {

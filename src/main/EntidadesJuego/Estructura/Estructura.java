@@ -1,15 +1,14 @@
 package EntidadesJuego.Estructura;
 
-import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import EntidadesJuego.Personaje.Jugador;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-
 import java.util.ArrayList;
 
 public abstract class Estructura extends EntidadJuego {

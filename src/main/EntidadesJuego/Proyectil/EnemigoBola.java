@@ -1,9 +1,9 @@
 package EntidadesJuego.Proyectil;
 
-import CapaLogica.ClaveSkinEntidad;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.Sprite;
+import CapaLogica.ClaveSkinEntidad;
+import EntidadesJuego.Personaje.Jugador;
 
 public class EnemigoBola extends Proyectil {
     protected Enemigo enemigo;

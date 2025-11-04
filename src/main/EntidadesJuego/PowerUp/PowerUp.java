@@ -10,6 +10,7 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
+ 
 import Observers.ObserverGrafico;
 
 public abstract class PowerUp extends EntidadJuego{

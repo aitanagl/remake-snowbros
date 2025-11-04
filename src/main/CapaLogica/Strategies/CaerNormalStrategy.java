@@ -1,4 +1,4 @@
-package CapaLogica.Strategies.StrategiesJugador;
+package CapaLogica.Strategies;
 
 import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Personaje.Jugador;

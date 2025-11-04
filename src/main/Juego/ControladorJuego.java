@@ -1,9 +1,8 @@
 package Juego;
 
-import java.util.List;
-
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import java.util.List;
 
 public interface ControladorJuego {
 
@@ -32,7 +31,5 @@ public interface ControladorJuego {
     public void teclaTypeada(int keycode);
     public void teclaSoltada(int keycode);
     public void seleccionarModo(ModoDeJuego modoDeJuego);
-    public ModoDeJuego getModoActual();
-
     
 }

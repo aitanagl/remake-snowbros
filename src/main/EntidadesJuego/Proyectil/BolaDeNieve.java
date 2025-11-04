@@ -1,11 +1,11 @@
 package EntidadesJuego.Proyectil;
 
-import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Personaje;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.Sprite;
 import Grafica.ConstantesVistas;
 import Hilos.HiloProyectil;

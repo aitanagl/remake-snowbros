@@ -86,6 +86,8 @@ public class CollisionManager {
                 mientidad.noHayColisiones();
             }
         }
+        //no es redundante con el visitor de noHayColisiones?
+        //pero eso no tiene visitor. este es el visitor.
         
     }
 }

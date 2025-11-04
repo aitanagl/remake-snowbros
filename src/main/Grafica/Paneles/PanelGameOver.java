@@ -5,11 +5,12 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import Grafica.ConstantesVistas;
-import Interfaces.ControladorVistas;
 
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+import Interfaces.ControladorVistas;
 
 public class PanelGameOver extends PanelVista{
   protected JPanel panelGameOver;

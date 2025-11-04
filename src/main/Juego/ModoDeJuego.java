@@ -24,9 +24,9 @@ public abstract class ModoDeJuego {
   public abstract List<Enemigo> obtenerEnemigosNivelActual();
   public abstract int getNumeroNivelActual();
 
-  public void setNivelActual(int nivelActual) {
-      this.nivelActual = nivelActual;
-  }
+    public void setNivelActual(int nivelActual) {
+        this.nivelActual = nivelActual;
+    }
   public String getRutaNivel(int nivel){
     return rutaNiveles.get(nivel);
   }

@@ -1,8 +1,7 @@
 package Hilos;
 
-import javax.swing.SwingUtilities;
-
 import Juego.ControladorJuego;
+import javax.swing.SwingUtilities;
 
 public class GameLoopThread extends Thread {
     private ControladorJuego controladorJuego;

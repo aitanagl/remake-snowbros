@@ -6,7 +6,6 @@ import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
-
 import java.util.ArrayList;
 import java.util.List;
 

@@ -1,10 +1,10 @@
 package Interfaces;
 
+import Observers.*;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
-import Observers.*;
 
 public interface ControladorGrafica {
 	public void registrarControladorJuego(ControladorJuego controlador_juego);

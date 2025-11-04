@@ -1,12 +1,12 @@
 package Juego;
 
 import CapaDatos.MapeoPosiciones;
-import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -14,7 +14,6 @@ import Fabricas.FabricaEntidades;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Observers.*;
-
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;

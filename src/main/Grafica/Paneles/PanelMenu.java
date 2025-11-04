@@ -8,7 +8,6 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineEvent;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-
 import CapaLogica.SoundManager;
 import Grafica.ConstantesVistas;
 import Interfaces.ControladorVistas;

@@ -15,7 +15,7 @@ public class Sprite {
         if (url != null) {
             imagen = new ImageIcon(url);
         } else {
-            System.out.println("No se encontró la imagen: " + path);
+            System.out.println("⚠ No se encontró la imagen: " + path);
             imagen = new ImageIcon(); // crea un icono vacío para evitar nulls
         }
         

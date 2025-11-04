@@ -1,3 +1,4 @@
+
 package CapaDatos;
 
 import java.awt.Rectangle;

@@ -4,7 +4,6 @@ import Fabricas.FabricaEntidades;
 import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -76,7 +75,7 @@ public class GeneradorNivelClasico extends GeneradorNivel {
         private List<String> leerArchivo(String ruta) {
         List<String> lineas = new ArrayList<>();
 
-        try (InputStream is = getClass().getResourceAsStream(ruta)) {
+        try (InputStream is = getClass().getClassLoader().getResourceAsStream(ruta)) {
             if (is == null) {
                 System.err.println("No se encontró el archivo en classpath: " + ruta);
                 return lineas;

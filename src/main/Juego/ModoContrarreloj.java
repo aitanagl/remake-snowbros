@@ -2,17 +2,13 @@ package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.Nivel.Nivel;
-
-import java.util.HashMap;
 import java.util.List;
 
-public class ModoContrarreloj extends ModoDeJuego {
+public class ModoContrarreloj extends ModoDeJuego{
   protected float tiempoLimite;
   protected float tiempoRestante;
 
-  public ModoContrarreloj(){
-    rutaNiveles=new HashMap<>();
-    rutaNiveles.put(1, "/Niveles/");
+  ModoContrarreloj(){
 
   }
   

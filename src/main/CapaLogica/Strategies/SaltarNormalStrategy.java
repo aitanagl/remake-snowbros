@@ -1,7 +1,7 @@
-package CapaLogica.Strategies.StrategiesJugador;
+package CapaLogica.Strategies;
 
-import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
 import EntidadesJuego.Personaje.Jugador;
+import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
 
 public class SaltarNormalStrategy implements SaltarStrategy {
 

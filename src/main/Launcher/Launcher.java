@@ -2,8 +2,8 @@ package Launcher;
 
 import java.awt.EventQueue;
 
-import Grafica.GUI;
 import Interfaces.ControladorGrafica;
+import Grafica.GUI;
 import Juego.Juego;
 
 public class Launcher {

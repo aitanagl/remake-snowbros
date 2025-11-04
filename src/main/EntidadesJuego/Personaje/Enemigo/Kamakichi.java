@@ -3,7 +3,6 @@ package EntidadesJuego.Personaje.Enemigo;
 import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
-
 import java.awt.Rectangle;
 
 public class Kamakichi extends Jefe {

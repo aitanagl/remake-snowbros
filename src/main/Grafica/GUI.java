@@ -1,6 +1,5 @@
 package Grafica;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.Paneles.PanelGameOver;
 import Grafica.Paneles.PanelJugable;
@@ -22,8 +21,9 @@ import Observers.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import javax.swing.JFrame;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+
+import CapaLogica.SoundManager;
 
 public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener {
   protected PanelRanking panelRanking;
@@ -229,13 +229,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void muereJugador(Jugador jugador) {
-    String nombreJugador = JOptionPane.showInputDialog("Nombre del jugador:");
-    if (nombreJugador != null && !nombreJugador.isEmpty()) {
-      long puntaje = jugador.getPuntaje();
-      //ModoDeJuego modo = controladorJuego.getModoActual();
-      Ranking.getInstance().agregarPuntaje(puntaje, null, nombreJugador);
-    }
-    mostrarPantallaFinJuego();
+    // TODO
+    //AQUI HAY QUE DETENER LA PARTIDA
   }
 
   @Override

@@ -1,7 +1,7 @@
 package EntidadesJuego.Personaje;
 
-import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Pared;
@@ -15,7 +15,6 @@ import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 import Observers.*;
-
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;

@@ -1,17 +1,15 @@
 package Juego;
-
 import CapaDatos.MapeoPosiciones;
 import CapaLogica.AdaptadorPosicionPixel;
-import CapaLogica.Direccion;
 import CapaLogica.Commands.*;
-import EntidadesJuego.Personaje.Jugador;
+import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Interfaces.ControladorGrafica;
 import Juego.Nivel.Nivel;
 import Observers.ObserverNuevasEntidades;
-
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -173,10 +171,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     public void setMiJugador() { 
         jugador = Jugador.getInstance();
-    }
-
-    public ModoDeJuego getModoActual(){
-        return modoJuego;
     }
 
     @Override

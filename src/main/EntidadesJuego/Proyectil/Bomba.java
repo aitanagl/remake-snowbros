@@ -1,8 +1,8 @@
 package EntidadesJuego.Proyectil;
 
 import CapaLogica.ClaveSkinEntidad;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 
 

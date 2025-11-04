@@ -1,6 +1,5 @@
 package CapaLogica.Estados.Enemigos;
 
-import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
@@ -10,12 +9,14 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
+import CapaLogica.ClaveSkinEntidad;
 
 public class EstadoBolaEnemigo extends EstadoEnemigo {
     private float velocidadRodando;
     private Direccion direccionRodando;
     private boolean enMovimiento;
     private int contadorEnemigosDestruidos;
+    private boolean tocoPiso; // Para detectar cuando deja de caer
     public EstadoBolaEnemigo(){
         super();
     }
@@ -28,7 +29,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         velocidadRodando = 0;
         enMovimiento = false;
         contadorEnemigosDestruidos = 0;
-        enPiso = false;
+        tocoPiso = false;
     }
 
     @Override
@@ -42,12 +43,13 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
             aplicarFriccion();
             
             // Si se detuvo completamente después de tocar el piso, morir
-            if (enPiso && velocidadRodando < 0.5f) {
+            if (tocoPiso && velocidadRodando < 0.5f) {
                 miEnemigo.morir();
             }
         }      
     }
-
+    @Override
+    public void saltar() {}
     @Override
     public void aceptarImpacto(Proyectil p) {}
 
@@ -67,7 +69,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     @Override
     public void noHayColisiones() {
         miEnemigo.setPosY(miEnemigo.getPosY() + 5); // Cae más rápido
-        enPiso = false; // Está en el aire
+        tocoPiso = false; // Está en el aire
     }
 
     @Override
@@ -91,7 +93,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     public void colisionarCon(Plataforma p) {
        // Aterrizó en una plataforma
         miEnemigo.setPosY(p.getPosY() - miEnemigo.getAlto());
-        enPiso = true;
+        tocoPiso = true;
         
         // Si no está en movimiento y ya tocó el piso, morir
         if (!enMovimiento) {

@@ -1,13 +1,10 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import java.awt.Rectangle;
-
 import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
-import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
+import java.awt.Rectangle;
 
 
 public class RanaDeFuego extends Enemigo {
@@ -21,8 +18,6 @@ public class RanaDeFuego extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        comportamientoColision= new ColisionNormal();
-        comportamientoMovimiento= new MovimientoNormal(); //reveer si hacer otro strategy especial para rana
          
     }
 

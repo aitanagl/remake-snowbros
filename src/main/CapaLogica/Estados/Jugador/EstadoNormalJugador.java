@@ -1,20 +1,22 @@
 package CapaLogica.Estados.Jugador;
 
-import CapaLogica.ClaveSkinEntidad;
+import EntidadesJuego.Personaje.Jugador;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
-import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
-import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
-import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
-import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
-import CapaLogica.Strategies.StrategiesJugador.SaltarNormalStrategy;
-import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
+import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Strategies.CaminarNormalStrategy;
+import CapaLogica.Strategies.CaminarStrategy;
+import CapaLogica.Strategies.DispararNormalStrategy;
+import CapaLogica.Strategies.DispararStrategy;
+import CapaLogica.Strategies.SaltarNormalStrategy;
+import CapaLogica.Strategies.SaltarStrategy;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Grafica.ConstantesVistas;
 import Juego.Nivel.DisparoListener;
 
 public class EstadoNormalJugador extends EstadoJugador {
@@ -169,8 +171,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(Enemigo e){
-        if(e.getClave()!=ClaveSkinEntidad.CONGELADO)
-            e.impactarJugador(getJugador());
+         e.impactarJugador(getJugador());
     }
     @Override
     public void colisionarCon(PowerUp p){
