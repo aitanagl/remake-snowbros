@@ -1,276 +1,213 @@
 package Juego;
-import CapaDatos.MapeoPosiciones;
+
 import CapaLogica.AdaptadorPosicionPixel;
 import CapaLogica.Commands.*;
 import CapaLogica.Direccion;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.Proyectil.Proyectil;
+import Helpers.SistemaFisica;
+import Helpers.SistemaInput;
+import Helpers.SistemaPowerUp;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Interfaces.ControladorGrafica;
 import Juego.Nivel.Nivel;
 import Observers.ObserverNuevasEntidades;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
+/**
+ * Controlador principal del juego
+ * Responsabilidad: ORQUESTAR los sistemas
+ */
 public class Juego implements ControladorJuego, ObserverNuevasEntidades {
-    protected ModoDeJuego modoJuego;
-    protected ControladorGrafica controladorGrafica;
-    protected Map<Integer, Command> mapeoTeclasPresionadasYSusComandos;
-    protected Map<Integer, Command> mapeoTeclasTypeadasYSusComandos;
-    protected Map<Integer, Command> mapeoTeclasSoltadasYSusComandos;
-    protected EstadoJuego estado;
-    protected Jugador jugador;
-    protected List<Enemigo> enemigos;
-    protected List<Proyectil> proyectiles;
-    protected List<PowerUp> powerUps;
-    protected Nivel nivelActual;
-    protected AdaptadorPosicionPixel adaptador;
-    protected MapeoPosiciones mapeoposiPosiciones;
+
+    private SistemaFisica sistemaFisica;
+    private SistemaInput sistemaInput;
+    private SistemaPowerUp sistemaPowerUp;
     
-    // NUEVO: Thread y control para movimiento continuo
-    protected Set<Integer> teclasPresionadas;
-    protected Thread threadMovimiento;
-    protected volatile boolean ejecutandoMovimiento;
-
-
+    private ControladorGrafica controladorGrafica;
+    private ModoDeJuego modoJuego;
+    private EstadoJuego estado;
+    private Nivel nivelActual;
+    private Jugador jugador;
+    
+    private AdaptadorPosicionPixel adaptador;
+    
     public Juego(ControladorGrafica contgrafica) {
-        controladorGrafica = contgrafica;
-        //jugador= new Jugador(); Resposabilidad de generador nivel
-        enemigos = new ArrayList<>();
-        proyectiles = new ArrayList<>();
-        powerUps = new ArrayList<>();
+        this.controladorGrafica = contgrafica;
+        this.estado = EstadoJuego.MENU_INICIAL;
+        this.modoJuego = new ModoClasico();
+        this.adaptador = new AdaptadorPosicionPixel();
+        
+        // Inicializar sistemas
+        this.sistemaInput = new SistemaInput();
+        this.sistemaInput.inicializarMapeos(
+            crearMapeoPresionadas(),
+            crearMapeoTypeadas(),
+            crearMapeoSoltadas()
+        );
+        this.sistemaPowerUp = new SistemaPowerUp(0.4f);
+    }
+
+    // ==================== MÉTODOS PRINCIPALES ====================
+
+    public void configurar() {
+        System.out.println("=== CONFIGURAR JUEGO ===");
+        controladorGrafica.mostrarPantallaMenu();
         estado = EstadoJuego.MENU_INICIAL;
-        modoJuego = new ModoClasico();
-        inicializarMapeos();
-        adaptador = new AdaptadorPosicionPixel();
-        
-        // Inicializar sistema de movimiento continuo
-        teclasPresionadas = new HashSet<>();
-        iniciarThreadMovimiento();
     }
 
-    // NUEVO: Iniciar thread de movimiento continuo
-    private void iniciarThreadMovimiento() {
-        ejecutandoMovimiento = true;
-        
-        threadMovimiento = new Thread(() -> {
-            while (ejecutandoMovimiento) {
-                try {
-                    Thread.sleep(16); // ~60 FPS (16ms entre frames)
-                    
-                    if (estado == EstadoJuego.EN_CURSO && jugador != null) {
-                        javax.swing.SwingUtilities.invokeLater(() -> {
-                            procesarMovimientoContinuo();
-                        });
-                    }
-                    
-                } catch (InterruptedException e) {
-                    System.out.println("Thread de movimiento interrumpido");
-                    break;
-                }
-            }
-        });
-        
-        threadMovimiento.setName("Thread-MovimientoContinuo");
-        threadMovimiento.start();
-    }
-
-    // NUEVO: Detener thread de movimiento (para cuando se cierra el juego)
-    public void detenerThreadMovimiento() {
-        ejecutandoMovimiento = false;
-        if (threadMovimiento != null && threadMovimiento.isAlive()) {
-            threadMovimiento.interrupt();
-        }
-    }
-    
-    // NUEVO: Procesar teclas que deben ejecutarse continuamente
-    private void procesarMovimientoContinuo() {
-        synchronized (teclasPresionadas) {
-            // Procesar movimiento horizontal
-            if (teclasPresionadas.contains(KeyEvent.VK_A)) {
-                new CommandCaminar(Direccion.IZQUIERDA).execute(jugador);
-            } else if (teclasPresionadas.contains(KeyEvent.VK_D)) {
-                new CommandCaminar(Direccion.DERECHA).execute(jugador);
-            }
-        }
-    }
-
-    private void inicializarMapeos() {
-        inicializarMapeoPresionadas();
-        inicializarMapeoTypeadas();
-        inicializarMapeoSoltadas();
-    }
-
-    private void inicializarMapeoPresionadas() {
-        mapeoTeclasPresionadasYSusComandos = new HashMap<>();
-
-        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_A, new CommandCaminar(Direccion.IZQUIERDA));
-        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_D, new CommandCaminar(Direccion.DERECHA));
-        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_W, new CommandSaltar());
-        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_SPACE, new CommandDisparar());
-        
-        //mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_1, new CommandEmote());
-        mapeoTeclasPresionadasYSusComandos.put(KeyEvent.VK_2, new CommandWink());
-    }
-
-    private void inicializarMapeoTypeadas() {
-        mapeoTeclasTypeadasYSusComandos = new HashMap<>();
-    }
-    
-    private void inicializarMapeoSoltadas() {
-        mapeoTeclasSoltadasYSusComandos = new HashMap<>();
-
-        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_A, new CommandRelease());
-        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_D, new CommandRelease());
-        mapeoTeclasSoltadasYSusComandos.put(KeyEvent.VK_SPACE, new CommandDispararRelease());
-    }
-    
     @Override
     public void iniciarPartida() {
-        enemigos.clear();
-        proyectiles.clear();
-        powerUps.clear();
+        System.out.println("=== INICIANDO PARTIDA ===");
         cargarNivel(1);
         controladorGrafica.mostrarPantallaJugable();
         controladorGrafica.registrarHUDJugador(jugador);
         controladorGrafica.registrarHUDNivel(nivelActual);
-
-        estado=EstadoJuego.EN_CURSO;
-        //to-do
+        estado = EstadoJuego.EN_CURSO;
+        System.out.println("Estado: EN_CURSO");
     }
-   
 
-    public void configurar(){
-        controladorGrafica.mostrarPantallaMenu();
-    }
     @Override
     public void actualizar(float deltaTime) {
-    if(estado == EstadoJuego.EN_CURSO) {
-        if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
-            List<EntidadJuego> todasEntidades = nivelActual.obtenerMapeo().obtenerTodasLasEntidades();
-            
-            List<EntidadJuego> entidadesACopiar = new ArrayList<>(todasEntidades);
-            
-            for (EntidadJuego entidad : entidadesACopiar) {
-                if (entidad != null && entidad.isActivo()) {
-                    entidad.actualizar();
-                }
-            }
+        if (estado != EstadoJuego.EN_CURSO) return;
+        
+        if (sistemaFisica != null) {
+            sistemaFisica.actualizar();
         }
-    }
-}
-        
-        
-    
 
-    public void setMiJugador() { 
-        jugador = Jugador.getInstance();
+        if (jugador != null && jugador.getEstadoJugador() != null) {
+        jugador.getEstadoJugador().actualizar();
+        }
+
+        if (sistemaPowerUp != null) {
+            sistemaPowerUp.actualizar();
+            sistemaPowerUp.verificarColisiones(jugador);
+        }
+        
     }
 
     @Override
     public void pausar() {
-        //TO DO
+        if (estado == EstadoJuego.EN_CURSO) {
+            estado = EstadoJuego.PAUSADO;
+            System.out.println("Juego pausado");
+        }
     }
 
     @Override
     public void reanudar() {
-        //TO DO
+        if (estado == EstadoJuego.PAUSADO) {
+            estado = EstadoJuego.EN_CURSO;
+            System.out.println("Juego reanudado");
+        }
     }
 
     @Override
     public void finalizarPartida() {
-        detenerThreadMovimiento();
-        //TO DO
+        System.out.println("=== FINALIZANDO PARTIDA ===");
+        sistemaInput.detener();
+        estado = EstadoJuego.MENU_INICIAL;
+        nivelActual = null;
+        jugador = null;
+        sistemaFisica = null;
     }
 
+    @Override
+    public void cargarNivel(int numero) {
+        System.out.println("=== CARGAR NIVEL " + numero + " ===");
+        System.out.println("Modo de juego: " + modoJuego.getClass().getSimpleName());
 
-    public void seleccionarModo(ModoDeJuego modo) {
-        modoJuego=modo;
+        try {
+            nivelActual = modoJuego.cargarNivel(numero);
+            
+            if (nivelActual == null) {
+                System.err.println("ERROR: nivelActual es NULL");
+                return;
+            }
+            
+            System.out.println("Nivel cargado exitosamente");
+            
+            // Agregar observer de nuevas entidades
+            nivelActual.agregarObserverNuevasEntidades(this);
+            
+            // Obtener o crear jugador
+            if (jugador == null) {
+                jugador = Jugador.getInstance();
+            }
+            
+            // Conectar jugador con nivel
+            jugador.setDisparoListener(nivelActual);
+            
+            // ✅ INICIALIZAR SISTEMA DE FÍSICA CON EL NUEVO NIVEL
+            sistemaFisica = new SistemaFisica(nivelActual);
+            
+            // Cargar entidades en la GUI
+            cargarEntidadesDelModo();
+            
+        } catch (Exception e) {
+            System.err.println("ERROR al cargar nivel: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
-    public void seleccionarDominio() {
-        //TO DO
-    } 
+    private void cargarEntidadesDelModo() {
+        System.out.println("==== CARGANDO ENTIDADES DEL MODO ====");
+        
+        if (nivelActual == null || nivelActual.obtenerMapeo() == null) {
+            System.err.println("ERROR: Nivel o mapeo nulo");
+            return;
+        }
+
+        List<EntidadJuego> entidades = nivelActual.obtenerMapeo().obtenerTodasLasEntidades();
+        int total = 0;
+        
+        for (EntidadJuego entidad : entidades) {
+            if (entidad != null) {
+                float x = entidad.getPosX();
+                float y = entidad.getPosY();
+                System.out.println("Registrando: " + entidad.getClass().getSimpleName() + " en (" + x + ", " + y + ")");
+                
+                controladorGrafica.registrarEntidad(entidad);
+                controladorGrafica.registrarSilueta(entidad);
+                entidad.setMapeoPosiciones(nivelActual.obtenerMapeo());
+                total++;
+            }
+        }
+        
+        System.out.println("Total de entidades registradas: " + total);
+    }
+
+    // ==================== MÉTODOS DE INPUT ====================
 
     @Override
     public void teclaPresionada(int keycode) {
-        if(jugador == null) {
-            setMiJugador();
+        if (jugador == null) {
+            jugador = Jugador.getInstance();
         }
-        
-        // Agregar al set de teclas presionadas (thread-safe)
-        synchronized (teclasPresionadas) {
-            teclasPresionadas.add(keycode);
-        }
-        
-        // Ejecutar comando inmediato (solo una vez al presionar)
-        Command comando = mapeoTeclasPresionadasYSusComandos.get(keycode);
-        if(comando != null) {
-            comando.execute(jugador);
-        }
-    }
-
-    public void teclaTypeada(int keycode) {
-        Command comando = mapeoTeclasTypeadasYSusComandos.get(keycode);
-        if(jugador==null) {setMiJugador();}
-
-        if(comando!=null) {
-            comando.execute(jugador);
-        }
-    }
-
-     public void teclaSoltada(int keycode) {
-        // Remover del set de teclas presionadas (thread-safe)
-        synchronized (teclasPresionadas) {
-            teclasPresionadas.remove(keycode);
-        }
-        
-        if(jugador == null) {
-            setMiJugador();
-        }
-        
-        Command comando = mapeoTeclasSoltadasYSusComandos.get(keycode);
-        if(comando != null) {
-            comando.execute(jugador);
-        }
+        sistemaInput.teclaPresionada(keycode, jugador);
     }
 
     @Override
-    
-    public void cargarNivel(int numero) {
-        System.out.println("=== CARGAR NIVEL ===");
-        System.out.println("modoJuego: " + modoJuego);
-        if (modoJuego != null)
-            System.out.println("modoJuego.cargarNivel -> " + modoJuego.getClass().getSimpleName());
-
-        Nivel aux = null;
-        try {
-            aux =  modoJuego.cargarNivel(numero);
-            System.out.println("nivel devuelto: " + aux);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        nivelActual = aux;
-        if (nivelActual == null) {
-            System.err.println("nivelActual es NULL -> no se cargó correctamente el nivel");
-            return;
-        }
-        nivelActual.agregarObserverNuevasEntidades(this);
+    public void teclaTypeada(int keycode) {
         if (jugador == null) {
-        setMiJugador();
-    }
-        jugador.setDisparoListener(nivelActual);
-        cargarEntidadesDelModo();
-    
+            jugador = Jugador.getInstance();
+        }
+        sistemaInput.teclaTypeada(keycode, jugador);
     }
 
+    @Override
+    public void teclaSoltada(int keycode) {
+        if (jugador == null) {
+            jugador = Jugador.getInstance();
+        }
+        sistemaInput.teclaSoltada(keycode, jugador);
+    }
+
+    // ==================== MÉTODOS DE CONVERSIÓN ====================
 
     @Override
     public float convertirXLogicaAGrafica(float posLogica) {
@@ -278,102 +215,140 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     }
 
     @Override
-    public float convertirXGraficaALogica(float posGrafica) {
-        return adaptador.transformar_xALogica(posGrafica);
-    }
-    public float convertirYGraficaALogica(float posGrafica){
-        return adaptador.transformar_yALogica(posGrafica);
-    }
-    public float convertirYLogicaAGrafica(float posLogica){
+    public float convertirYLogicaAGrafica(float posLogica) {
         return adaptador.transformar_yAGrafica(posLogica);
     }
 
-    
+    @Override
+    public float convertirXGraficaALogica(float posGrafica) {
+        return adaptador.transformar_xALogica(posGrafica);
+    }
+
+    @Override
+    public float convertirYGraficaALogica(float posGrafica) {
+        return adaptador.transformar_yALogica(posGrafica);
+    }
+
+    // ==================== MÉTODOS DE OBTENCIÓN DE DATOS ====================
 
     @Override
     public EstadoJuego obtenerEstadoJuego() {
-       return estado; 
+        return estado;
     }
 
     @Override
     public float[] obtenerPosicionJugador() {
-        Jugador jugador=Jugador.getInstance();
-        float[] pos= new float[2];
-        pos[0]=jugador.getPosX();
-        pos[1]=jugador.getPosY();
-        return pos;
-        
+        if (jugador == null) {
+            return new float[]{0, 0};
+        }
+        return new float[]{jugador.getPosX(), jugador.getPosY()};
     }
 
     @Override
     public List<Enemigo> obtenerEnemigos() {
+        if (modoJuego == null) {
+            return new ArrayList<>();
+        }
         return modoJuego.obtenerEnemigosNivelActual();
-    }
-    
-    @Override
-    public int obtenerNivelActual() {
-        return modoJuego.getNumeroNivelActual(); 
-    }
-
-
-    private void cargarEntidadesDelModo() {
-            System.out.println("==== CARGANDO ENTIDADES DEL MODO ====");
-        if (nivelActual == null) {
-            System.err.println("nivelActual es NULL");
-            return;
-        }
-        if (nivelActual.obtenerMapeo() == null) {
-            System.err.println("Mapeo de nivel es NULL");
-            return;
-        }
-        if (nivelActual.obtenerMapeo().obtenerTodasLasEntidades() == null) {
-            System.err.println("La lista de entidades del mapeo es NULL");
-            return;
-        }
-
-        int total = 0;
-        for (EntidadJuego entidad : nivelActual.obtenerMapeo().obtenerTodasLasEntidades()) {
-            
-            if (entidad == null) {
-                System.err.println("Entidad nula detectada");
-                continue;
-            }
-            //aca llega como 0
-            float x= entidad.getPosX();
-            float y= entidad.getPosY();
-            System.out.println("Registrando entidad: " + entidad.getClass().getSimpleName()  +
-                                " pos=(" + x + "," + y + ")");
-            controladorGrafica.registrarEntidad(entidad);
-            controladorGrafica.registrarSilueta(entidad);
-            entidad.setMapeoPosiciones(nivelActual.obtenerMapeo());
-            total++;
-            }
-        
-        System.out.println("Total de entidades registradas: " + total);
-        nivelActual.obtenerMapeo().imprimirEstadoGrid();
     }
 
     @Override
     public List<PowerUp> obtenerPowerUps() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'obtenerPowerUps'");
+        if (sistemaPowerUp == null) {
+            return new ArrayList<>();
+        }
+        return sistemaPowerUp.obtenerPowerUps();
     }
 
     @Override
     public int obtenerVidasJugador() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'obtenerVidasJugador'");
+        if (jugador == null) {
+            return 0;
+        }
+        return jugador.getVidas();
     }
 
     @Override
     public int obtenerPuntuacion() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'obtenerPuntuacion'");
+        if (jugador == null) {
+            return 0;
+        }
+        return jugador.getPuntaje();
     }
 
     @Override
+    public int obtenerNivelActual() {
+        if (modoJuego == null) {
+            return 0;
+        }
+        return modoJuego.getNumeroNivelActual();
+    }
+
+    // ==================== MODO DE JUEGO ====================
+
+    @Override
+    public void seleccionarModo(ModoDeJuego modo) {
+        if (modo != null) {
+            this.modoJuego = modo;
+            System.out.println("Modo seleccionado: " + modo.getClass().getSimpleName());
+        }
+    }
+
+    // ==================== OBSERVER NUEVAS ENT ====================
+
+    @Override
     public void agregarEntidadNueva(EntidadJuego e) {
-        System.out.println("DEBUG: agregarEntidadNueva - " + e.getClass().getSimpleName());
-        controladorGrafica.registrarEntidad(e);
+        if (e != null) {
+            System.out.println("DEBUG: agregarEntidadNueva - " + e.getClass().getSimpleName());
+            controladorGrafica.registrarEntidad(e);
+            controladorGrafica.registrarSilueta(e);
+            e.setMapeoPosiciones(nivelActual.obtenerMapeo());
+        }
+    }
+
+    // ==================== MAPEOS DE COMANDOS ====================
+
+    private Map<Integer, Command> crearMapeoPresionadas() {
+        Map<Integer, Command> mapeo = new HashMap<>();
+        mapeo.put(KeyEvent.VK_A, new CommandCaminar(Direccion.IZQUIERDA));
+        mapeo.put(KeyEvent.VK_D, new CommandCaminar(Direccion.DERECHA));
+        mapeo.put(KeyEvent.VK_W, new CommandSaltar());
+        mapeo.put(KeyEvent.VK_SPACE, new CommandDisparar());
+        mapeo.put(KeyEvent.VK_2, new CommandWink());
+        return mapeo;
+    }
+
+    private Map<Integer, Command> crearMapeoTypeadas() {
+        return new HashMap<>();
+    }
+
+    private Map<Integer, Command> crearMapeoSoltadas() {
+        Map<Integer, Command> mapeo = new HashMap<>();
+        mapeo.put(KeyEvent.VK_A, new CommandRelease());
+        mapeo.put(KeyEvent.VK_D, new CommandRelease());
+        mapeo.put(KeyEvent.VK_SPACE, new CommandDispararRelease());
+        return mapeo;
+    }
+
+    // ==================== GETTERS ADICIONALES ====================
+
+    public Jugador getJugador() {
+        return jugador;
+    }
+
+    public Nivel getNivelActual() {
+        return nivelActual;
+    }
+
+    public ModoDeJuego getModoJuego() {
+        return modoJuego;
+    }
+
+    public SistemaFisica getSistemaFisica() {
+        return sistemaFisica;
+    }
+
+    public SistemaPowerUp getSistemaPowerUp() {
+        return sistemaPowerUp;
     }
 }

@@ -17,8 +17,6 @@ public class Plataforma extends Estructura{
         solido=true;
         
     }
-
-   
     
     public void actualizar(){
 
@@ -29,6 +27,7 @@ public class Plataforma extends Estructura{
         j.setPosY(posY-j.getAlto());
         //j.cambiarEstadoDeCaida
         soportaEntidades=true;
+        j.setEnSuelo(true);
     }
 
     public void colisionarCon(EntidadJuego e) {

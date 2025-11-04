@@ -1,6 +1,8 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.ClaveSkinEntidad;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
@@ -58,15 +60,13 @@ public class TrollAmarillo extends Enemigo {
     public void convertirEnBola() {}
 
     @Override
-    public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    public void colisionarCon(EntidadJuego ent) {
+        ent.colisionarCon(this);
     }
 
     @Override
     public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+       System.out.println("DEBUG: DemonioRojo colisionó con proyectil");
+        proyectil.impactarEnemigo(this);
     }
-
 }

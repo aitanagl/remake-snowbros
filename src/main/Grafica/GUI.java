@@ -176,7 +176,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
 
   public void registrarHUDJugador(Jugador jugador) {
-    panelJugable.registrarJugador(jugador); // acá sí se agrega el HUD al jugador
+    panelJugable.registrarJugador(jugador);
   }
 
 @Override
@@ -185,17 +185,17 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
 
 
-  @Override
+ @Override
   public void accionarInicioJuego() {
-    SoundManager.playSound("juego", "02 Yukidama-Ondo (Stage 1, 3).wav");
-    //SoundManager.playSound("juego", "El-Reja_-Tussiwarriors-Verano-Maldito-_Video-Oficial_.wav");
-    if(controladorJuego != null) {
-      mostrarPantallaJugable();
-      registrarHUDJugador(Jugador.getInstance());
-      controladorJuego.iniciarPartida();
-    }
+      SoundManager.playSound("juego", "02 Yukidama-Ondo (Stage 1, 3).wav");
+      if(controladorJuego != null) {
+          mostrarPantallaJugable();
+          registrarHUDJugador(Jugador.getInstance());  // ✅ ESTO LLAMA A registrarJugador()
+          controladorJuego.iniciarPartida();
+      }
   }
-    @Override
+
+  @Override
   public void accionarPantallaPuntajes() {
     mostrarPantallaRanking();
   }

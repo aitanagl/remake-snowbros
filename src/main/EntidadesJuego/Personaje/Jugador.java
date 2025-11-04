@@ -119,6 +119,14 @@ public class Jugador extends Personaje {
         }
         return instancia;
     }
+
+    public boolean isInvulnerable(){
+        return invulnerable;
+    }
+
+    public void setInvulnerable(boolean inv){
+        this.invulnerable = inv;
+    }
     
     // Sobrecarga sin parámetros (usa posición por defecto)
     public static synchronized Jugador getInstance() {
@@ -229,7 +237,12 @@ public class Jugador extends Personaje {
     
     public void aplicarPocionAzul(float incrementoVelocidad) {
         velocidadMovimiento += incrementoVelocidad;
-        //quiza para eso, cada pocion deberia mandar por parametro su tiempoEfecto
+    }
+
+    public void recogerPowerUp(int puntosDelPowerUp) {
+        this.puntaje += puntosDelPowerUp;
+        System.out.println("POWER-UP RECOGIDO! +" + puntosDelPowerUp + " puntos. Total: " + this.puntaje);
+        notificarCambioPuntaje(); // ✅ NOTIFICA AL HUD
     }
 
     public void colisionarCon(EntidadJuego e) {
@@ -245,7 +258,6 @@ public class Jugador extends Personaje {
         estadoJugador.colisionarCon(p);
     }
     public void colisionarCon(Pared p){
-
         estadoJugador.colisionarCon(p);
     }
     public void colisionarCon(Plataforma p) {
@@ -273,9 +285,5 @@ public class Jugador extends Personaje {
         
         setSpriteActual(nuevosprite);
     }
-
-    
-    
-
     
 }

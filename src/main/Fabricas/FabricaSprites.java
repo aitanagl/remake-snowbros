@@ -78,8 +78,8 @@ public class FabricaSprites {
         roperodemoniorojo = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "DemonioRojo/";
 
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "demonio_rojo_quieto_derecha.png");
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "demonio_rojo_quieto_izquierda.png");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "demonio_rojo_caminando_derecha.gif");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "demonio_rojo_caminando_izquierda.gif");
 
         roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO), ruta + "demonio_rojo_caminando_derecha.gif");
         roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAMINANDO), ruta + "demonio_rojo_caminando_izquierda.gif");
@@ -241,22 +241,22 @@ public class FabricaSprites {
     }
 
     public Sprite crearPocionAzul() {
-        String rutaCompleta = rutaACarpeta + "PoWerUp/PocionAzul/pocion_azul.png";
+        String rutaCompleta = rutaACarpeta + "PoWerUp/pocion_azul.gif";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPocionVerde() {
-        String rutaCompleta = rutaACarpeta + "PowerUp/PocionVerde/pocion_verde.png";
+        String rutaCompleta = rutaACarpeta + "PowerUp/pocion_verde.gif";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPocionRoja() {
-        String rutaCompleta = rutaACarpeta + "PocionRoja/";
+        String rutaCompleta = rutaACarpeta + "PowerUp/pocion_roja.gif";
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearVida() {
-        String rutaCompleta = rutaACarpeta + "Vida/";
+        String rutaCompleta = rutaACarpeta + "Vida/vida.png";
         return new Sprite(rutaCompleta);
     }
 
@@ -318,7 +318,7 @@ public class FabricaSprites {
                 return rutaACarpeta + "TrollAmarillo/troll_amarillo_quieto_izquierda.png";
 
             case "DemonioRojo":
-                return rutaACarpeta + "DemonioRojo/demonio_rojo_quieto_derecha.png";
+                return rutaACarpeta + "DemonioRojo/demonio_rojo_caminando_derecha.gif";
 
             case "Pared":
                 return rutaACarpeta + "Pared/pared.png";

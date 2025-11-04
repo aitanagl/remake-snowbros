@@ -12,5 +12,6 @@ public class Vida extends PowerUp {
     @Override
     public void visitarJugador(Jugador jugador) {
         jugador.ganarUnaVida();
+        jugador.recogerPowerUp(150);
     }   
 }
