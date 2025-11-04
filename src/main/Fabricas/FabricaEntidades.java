@@ -1,11 +1,30 @@
 package Fabricas;
 
 import CapaLogica.Direccion;
-import EntidadesJuego.Estructura.*;
-import EntidadesJuego.Personaje.*;
-import EntidadesJuego.Personaje.Enemigo.*;
-import EntidadesJuego.PowerUp.*;
-import EntidadesJuego.Proyectil.*;
+import EntidadesJuego.Estructura.Escalera;
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.PlataformaMovil;
+import EntidadesJuego.Estructura.PlataformaQuebradiza;
+import EntidadesJuego.Estructura.PlataformaResbaladiza;
+import EntidadesJuego.Estructura.PlataformaTrampa;
+import EntidadesJuego.Personaje.Enemigo.Calabaza;
+import EntidadesJuego.Personaje.Enemigo.DemonioRojo;
+import EntidadesJuego.Personaje.Enemigo.Fantasma;
+import EntidadesJuego.Personaje.Enemigo.Kamakichi;
+import EntidadesJuego.Personaje.Enemigo.Moghera;
+import EntidadesJuego.Personaje.Enemigo.RanaDeFuego;
+import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.PowerUp.Fruta;
+import EntidadesJuego.PowerUp.PocionAzul;
+import EntidadesJuego.PowerUp.PocionRoja;
+import EntidadesJuego.PowerUp.PocionVerde;
+import EntidadesJuego.PowerUp.Vida;
+import EntidadesJuego.Proyectil.BolaDeNieve;
+import EntidadesJuego.Proyectil.Bomba;
+import EntidadesJuego.Proyectil.EnemigoBola;
+import EntidadesJuego.Proyectil.Fuego;
 import Juego.EntidadJuego;
 
 public class FabricaEntidades {
@@ -49,7 +68,7 @@ public class FabricaEntidades {
 
     public DemonioRojo crearDemonioRojo(float x, float y) {
         DemonioRojo demoniorojo = new DemonioRojo(nuevaPos(x, y));
-        demoniorojo.iniciarMovimiento();
+      
         return demoniorojo;
     }
 
