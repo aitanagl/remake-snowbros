@@ -33,6 +33,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     private EstadoJuego estado;
     private Nivel nivelActual;
     private Jugador jugador;
+    private Thread threadMovimiento;
+    private volatile boolean ejecutando;
     
     private AdaptadorPosicionPixel adaptador;
     
@@ -41,6 +43,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         this.estado = EstadoJuego.MENU_INICIAL;
         this.modoJuego = new ModoClasico();
         this.adaptador = new AdaptadorPosicionPixel();
+        iniciarThreadMovimiento();
         
         // Inicializar sistemas
         this.sistemaInput = new SistemaInput();
@@ -109,7 +112,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     @Override
     public void finalizarPartida() {
         System.out.println("=== FINALIZANDO PARTIDA ===");
-        sistemaInput.detener();
+        detenerThreadMovimiento();
         estado = EstadoJuego.MENU_INICIAL;
         nivelActual = null;
         jugador = null;
@@ -188,7 +191,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         if (jugador == null) {
             jugador = Jugador.getInstance();
         }
-        sistemaInput.teclaPresionada(keycode, jugador);
+        sistemaInput.teclaPresionada(keycode);
     }
 
     @Override
@@ -196,7 +199,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         if (jugador == null) {
             jugador = Jugador.getInstance();
         }
-        sistemaInput.teclaTypeada(keycode, jugador);
+        sistemaInput.teclaTypeada(keycode);
     }
 
     @Override
@@ -204,7 +207,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         if (jugador == null) {
             jugador = Jugador.getInstance();
         }
-        sistemaInput.teclaSoltada(keycode, jugador);
+        sistemaInput.teclaSoltada(keycode);
     }
 
     // ==================== MÉTODOS DE CONVERSIÓN ====================
@@ -328,6 +331,38 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         mapeo.put(KeyEvent.VK_D, new CommandRelease());
         mapeo.put(KeyEvent.VK_SPACE, new CommandDispararRelease());
         return mapeo;
+    }
+
+    private void iniciarThreadMovimiento() {
+        ejecutando = true;
+        
+        threadMovimiento = new Thread(() -> {
+            while (ejecutando) {
+                try {
+                    Thread.sleep(16); // ~60 FPS (16ms entre frames)
+                    
+                    if (estado == EstadoJuego.EN_CURSO && jugador != null) {
+                        javax.swing.SwingUtilities.invokeLater(() -> {
+                            sistemaInput.procesarMovimientoContinuo();
+                        });
+                    }
+                    
+                } catch (InterruptedException e) {
+                    System.out.println("Thread de movimiento interrumpido");
+                    break;
+                }
+            }
+        });
+        
+        threadMovimiento.setName("Thread-MovimientoContinuo");
+        threadMovimiento.start();
+    }
+
+    public void detenerThreadMovimiento() {
+        ejecutando = false;
+        if (threadMovimiento != null && threadMovimiento.isAlive()) {
+            threadMovimiento.interrupt();
+        }
     }
 
     // ==================== GETTERS ADICIONALES ====================
