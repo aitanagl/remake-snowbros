@@ -40,8 +40,8 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(dispararStrategy == null) {
             dispararStrategy = new DispararNormalStrategy();
         }
-
-        // Calcular posición inicial del proyectil frente al jugador usando getters
+        if(!jugador.isEmpujandoBola()){
+            // Calcular posición inicial del proyectil frente al jugador usando getters
         float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32; // 32 es el ancho aproximado del proyectil
         float offsetY = getJugador().getAlto() / 2; // Centrar verticalmente
 
@@ -59,6 +59,8 @@ public class EstadoNormalJugador extends EstadoJugador {
         if (getJugador().getClaveSkinActual() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveSkinActual() != ClaveSkinEntidad.CAYENDO) {
             getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
+        }
+        
     }
 
     @Override
