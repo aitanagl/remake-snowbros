@@ -106,7 +106,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Enemigo e){
-         e.impactarJugador(jugador);
+        e.impactarJugador(jugador);
     }
 
     @Override
@@ -128,7 +128,8 @@ public class EstadoCayendoJugador extends EstadoJugador {
     
     @Override
     public void colisionarCon(Proyectil p){
-        getJugador().aceptarImpacto(p);
+        if(p.getClass().getSimpleName() != "BolaDeNieve");
+            getJugador().aceptarImpacto(p);
     }
     
     @Override

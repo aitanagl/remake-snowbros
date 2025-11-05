@@ -18,7 +18,6 @@ public class EstadoCongelado extends EstadoEnemigo {
     private Map<Integer,ClaveSkinEntidad> mapeoSkins;
     private int skinActual;
     private int tiempoCongelado;
-    private static final int TIEMPO_MAX_CONGELADO=180;
     public EstadoCongelado() {
     
         mapeoSkins=new HashMap<>();

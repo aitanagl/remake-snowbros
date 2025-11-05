@@ -32,12 +32,6 @@ public class Moghera extends Jefe {
     }
 
     @Override
-    public void convertirEnBola() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'convertirEnBola'");
-    }
-
-    @Override
     public void colisionarCon(Proyectil proyectil) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
