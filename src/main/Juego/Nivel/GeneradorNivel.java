@@ -1,6 +1,7 @@
 package Juego.Nivel;
 
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Direccion;
 import Fabricas.FabricaEntidades;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
@@ -39,54 +40,64 @@ public abstract class GeneradorNivel{
         case 1: // Jugador
             entidad = fabricaentidades.crearJugador(x,y);
             break;
-        case 2: // Plataforma
+        case 2: // Plataforma extremo izquierda
             entidad = fabricaentidades.crearPlataforma(x,y);
-            entidad.spriteAutomatico(ClaveSkinEntidad.QUIETO);
+            entidad.setDireccionActual(Direccion.IZQUIERDA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.EXTREMO);
+            break;  
+        case 3: // Plataforma medio
+            entidad = fabricaentidades.crearPlataforma(x,y);
+            entidad.spriteAutomatico(ClaveSkinEntidad.MEDIO);
             break;
-        case 3: // Pared
+        case 4: // Plataforma extremo derecha
+            entidad = fabricaentidades.crearPlataforma(x,y);
+            entidad.setDireccionActual(Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.EXTREMO);
+            break;
+        case 5: // Pared
             entidad = fabricaentidades.crearPared(x,y);
             entidad.spriteAutomatico(ClaveSkinEntidad.PARED);
             break;
-        case 4: // Demonio rojo
+        case 6: // Demonio rojo
             entidad = fabricaentidades.crearDemonioRojo(x,y);
             break;
-        case 5: // Troll amarillo
+        case 7: // Troll amarillo
             entidad = fabricaentidades.crearTrollAmarillo(x,y);
             break;
-        case 6: // Rana de fuego
+        case 8: // Rana de fuego
             entidad = fabricaentidades.crearRanaDeFuego(x,y);
             break;
-        case 7: // Pocion azul
+        case 9: // Pocion azul
             entidad = fabricaentidades.crearPocionAzul(x,y);
             break;
-        case 8: // Pocion roja
+        case 10: // Pocion roja
             entidad = fabricaentidades.crearPocionRoja(x,y);
             break;
-        case 9: // pocion verde
+        case 11: // pocion verde
             entidad = fabricaentidades.crearPocionVerde(x, y);
             break;
-        case 10: // vida
+        case 12: // vida
             entidad = fabricaentidades.crearVida(x, y);
             break;
-        case 11: //fruta
+        case 13: //fruta
             entidad = fabricaentidades.crearFruta(x, y);
             break;
-        case 12: //calabaza
+        case 14: //calabaza
             entidad = fabricaentidades.crearCalabaza(x, y);
             break;
-        case 13: //Moghera
+        case 15: //Moghera
             entidad = fabricaentidades.crearMoghera(x, y);
             break;
-        case 14: //Kamakichi
+        case 16: //Kamakichi
             entidad = fabricaentidades.crearKamakichi(x, y);
             break;
-        case 15: //fantasma
+        case 17: //fantasma
             entidad = fabricaentidades.crearFantasma(x, y);
             break;
-        case 16: //bomba
+        case 18: //bomba
             entidad = fabricaentidades.crearBomba(x, y);
             break;
-        case 17: //suelo nivel
+        case 19: //suelo nivel
             entidad = fabricaentidades.crearPlataforma(x,y);
             entidad.spriteAutomatico(ClaveSkinEntidad.SUELO);
             break;
