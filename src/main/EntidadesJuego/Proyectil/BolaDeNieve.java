@@ -44,6 +44,7 @@ public class BolaDeNieve extends Proyectil {
       enemigo.aumentarNieve(danio);
       desaparecer();
     }
+  }
     @Override
     public void colisionarCon(Jugador j) {
         // No hacer nada - los proyectiles del jugador no le afectan
@@ -53,9 +54,7 @@ public class BolaDeNieve extends Proyectil {
     public void colisionarCon(Enemigo enemigo){
       enemigo.colisionarCon(this);
     }
-    public int getFuerza() {
-      return danio;
-    }
+    
 
   @Override
   public void actualizar() {
@@ -101,9 +100,6 @@ public class BolaDeNieve extends Proyectil {
     }
   }
 
-  @Override
-  public void colisionarCon(Jugador j) {
-  }
 
   public int getFuerza() {
     return danio;
