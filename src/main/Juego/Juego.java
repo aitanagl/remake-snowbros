@@ -1,20 +1,28 @@
 package Juego;
-import CapaDatos.MapeoPosiciones;
-import CapaLogica.AdaptadorPosicionPixel;
-import CapaLogica.Commands.*;
-import CapaLogica.Direccion;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.Proyectil.Proyectil;
-import Interfaces.ControladorGrafica;
-import Juego.Nivel.Nivel;
-import Observers.ObserverNuevasEntidades;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import CapaDatos.MapeoPosiciones;
+import CapaLogica.AdaptadorPosicionPixel;
+import CapaLogica.Commands.Command;
+import CapaLogica.Commands.CommandCaminar;
+import CapaLogica.Commands.CommandDisparar;
+import CapaLogica.Commands.CommandDispararRelease;
+import CapaLogica.Commands.CommandRelease;
+import CapaLogica.Commands.CommandSaltar;
+import CapaLogica.Commands.CommandWink;
+import CapaLogica.Direccion;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
+import Hilos.GameLoopThread;
+import Interfaces.ControladorGrafica;
+import Juego.Nivel.Nivel;
+import Observers.ObserverNuevasEntidades;
 
 public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     protected ModoDeJuego modoJuego;
@@ -30,7 +38,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     protected Nivel nivelActual;
     protected AdaptadorPosicionPixel adaptador;
     protected MapeoPosiciones mapeoposiPosiciones;
-
+    private volatile boolean ejecutando;
+    private GameLoopThread gameLoop;
+    private final Object lockActualizacion = new Object();
 
     public Juego(ControladorGrafica contgrafica) {
         controladorGrafica = contgrafica;
@@ -83,6 +93,10 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         controladorGrafica.mostrarPantallaJugable();
         controladorGrafica.registrarHUDJugador(jugador);
         controladorGrafica.registrarHUDNivel(nivelActual);
+        if(gameLoop==null || !gameLoop.isEjecutando()){
+            gameLoop= new GameLoopThread(this);
+            gameLoop.start();
+        }
 
         estado=EstadoJuego.EN_CURSO;
         //to-do
@@ -95,22 +109,26 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     @Override
     public void actualizar(float deltaTime) {
     
-        if(estado == EstadoJuego.EN_CURSO) {
-        // Actualizar todas las entidades del nivel
-        if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
-            List<EntidadJuego> todasEntidades = nivelActual.obtenerMapeo().obtenerTodasLasEntidades();
-            
-            // Crear una copia para evitar ConcurrentModificationException
-            List<EntidadJuego> entidadesACopiar = new ArrayList<>(todasEntidades);
-            
-            // Actualizar cada entidad
-            for (EntidadJuego entidad : entidadesACopiar) {
-                if (entidad != null && entidad.isActivo()) {
-                    entidad.actualizar();
+        if(estado != EstadoJuego.EN_CURSO) return;
+        if(jugador!=null && jugador.getEstadoActual()!=null){
+            jugador.getEstadoActual().actualizar();
+        }
+
+            // Actualizar todas las entidades del nivel
+            if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
+                List<EntidadJuego> todasEntidades = nivelActual.obtenerMapeo().obtenerTodasLasEntidades();
+                
+                // Crear una copia para evitar ConcurrentModificationException
+                List<EntidadJuego> entidadesACopiar = new ArrayList<>(todasEntidades);
+                
+                // Actualizar cada entidad
+                for (EntidadJuego entidad : entidadesACopiar) {
+                    if (entidad != null && entidad.isActivo()) {
+                        entidad.actualizar();
+                    }
                 }
             }
-        }
-    }
+    
     }
         
         
@@ -132,7 +150,12 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     @Override
     public void finalizarPartida() {
-        //TO DO
+        if(gameLoop!=null && gameLoop.isEjecutando()){
+            gameLoop.detener();
+        }
+        estado=EstadoJuego.MENU_INICIAL;
+        nivelActual=null;
+        jugador=null;
     }
 
 
@@ -310,5 +333,11 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     
         // Registrar gráficamente
         controladorGrafica.registrarEntidad(e);
+    }
+    @Override
+    public void repintar() {
+        if (controladorGrafica != null) {
+            controladorGrafica.repintar();
+        }
     }
 }

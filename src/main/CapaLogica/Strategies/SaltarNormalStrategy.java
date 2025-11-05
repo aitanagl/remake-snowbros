@@ -1,15 +1,12 @@
 package CapaLogica.Strategies;
 
-import EntidadesJuego.Personaje.Jugador;
-import javax.swing.Timer;
-
-import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
-import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
-import CapaLogica.Estados.Jugador.EstadoJugador;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+import javax.swing.Timer;
+
+import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
+import EntidadesJuego.Personaje.Jugador;
 
 public class SaltarNormalStrategy implements SaltarStrategy {
     public SaltarNormalStrategy() {
@@ -36,7 +33,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                         jugador.notificarObserverMovimiento();
                         paso[0]++;
                         if (paso[0] >= alturaMax) {
-                            jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
+                            jugador.setEstadoActual(new EstadoCayendoJugador());
                             ((Timer)e.getSource()).stop();
                         }
 
