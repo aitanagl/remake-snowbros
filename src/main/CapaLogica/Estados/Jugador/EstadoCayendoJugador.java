@@ -1,4 +1,7 @@
-
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 
 package CapaLogica.Estados.Jugador;
 
@@ -33,8 +36,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
         getJugador().setDireccionActual(dire);
-        getJugador().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
-        getJugador().notificarObserverMovimiento();
         if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0){
             caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
         }
@@ -49,54 +50,52 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void entrar() {
-        if(caerStrategy == null) {
-            caerStrategy = new CaerNormalStrategy(getJugador());
+        if (jugador == null) {
+            System.err.println("ERROR: jugador es null en EstadoCayendoJugador.entrar()");
+            return;
+        }
+        
+        if (caerStrategy == null) {
+            caerStrategy = new CaerNormalStrategy(jugador);
         }
         caerStrategy.ejecutar(jugador);
     }
 
     @Override
-    public void salir() {}
+    public void salir() {
+        if (jugador != null) {
+            jugador.setEnSuelo(true);
+        } else {
+            System.err.println("ERROR: jugador es null en EstadoCayendoJugador.salir()");
+        }
+    }
+   
 
     @Override
     public void saltar() {}
 
     @Override
     public void actualizar() {}
-
-    @Override
+    
     public void recibirDaño() {
-            int vidas= jugador.getVidas();
-            jugador.spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-            if(vidas>0) {
-                jugador.setVidas(vidas-1);
-                
-                if(jugador.getObserverEstadoJugador() != null) {
-                    jugador.notificarCambioVidas();
-                }
-            // Activar invulnerabilidad temporal
-            System.out.println("antes del thread");
-            Thread threadInvulnerabilidad= new Thread(()->{
-                try {
-                    Thread.sleep(2000);
-                    javax.swing.SwingUtilities.invokeLater(()->{
-                    if(vidas==0){
-                        jugador.notificarMuerte();
-                    }else{
-                        jugador.setEstadoActual(new EstadoRespawnJugador());
-                    }
-                });
-                } catch (InterruptedException e) {
-                    System.out.println("Thread invulnerabilidad interrumpidp");
-                }
-                
-            });  
-            threadInvulnerabilidad.setName("Thread-Invulnerabilidad");
-            threadInvulnerabilidad.start(); 
+        /*if (jugador.isInvulnerable()) {
+            System.out.println("DEBUG: Jugador invulnerable - daño ignorado en Cayendo");
+            return;
+        }*/
+        if(!getJugador().isInvulnerable()) {
+            int vidas = getJugador().getVidas();
             
+            if(vidas > 0) {
+                getJugador().setVidas(vidas - 1);
+                
+                if(getJugador().getObserverEstadoJugador() != null) {
+                    getJugador().notificarCambioVidas();
+                }
+
+                System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
+                getJugador().cambiarEstadoJugador(new EstadoInvulnerableJugador());
             }
-            System.out.println("DEBUG: Vidas DESPUÉS: " + vidas);
-        
+        }
     }
 
     @Override
@@ -119,14 +118,21 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Plataforma p){
-        jugador.setEnSuelo(true);
-        p.aplicarEfecto(jugador);
-        jugador.setEstadoActual(new EstadoNormalJugador());
+        p.aplicarEfecto(getJugador());
+        if(getJugador().getEstadoJugador().getClass().getSimpleName().equals("EstadoCayendoJugador")) {
+            getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
+        }
     }
     
     @Override
     public void colisionarCon(Proyectil p){
-        jugador.aceptarImpacto(p);
+        getJugador().aceptarImpacto(p);
     }
+    
+    /*@Override
+    public void noHayColisiones() {
+        getJugador().setEnSuelo(false);
+        caerStrategy.ejecutar(getJugador());
+    }*/
 
 }

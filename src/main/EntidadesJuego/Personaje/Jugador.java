@@ -32,6 +32,8 @@ public class Jugador extends Personaje {
     protected List<ObserverEstadoJugador> observadoresEstado;
     protected List<ObserverMuerte> observadoresMuerte;
     protected static Jugador instancia;
+    protected boolean disparando;
+    protected boolean invulnerabilidad;
 
 
     // ==================== CONSTRUCTOR ====================
@@ -140,6 +142,14 @@ public class Jugador extends Personaje {
 
     public void setDisparoListener(DisparoListener lis) {
         disparoListener = lis;
+    }
+
+    public boolean isInvulnerable() {
+        return invulnerabilidad;
+    }
+
+    public void setInvulnerable(boolean valor) {
+        invulnerabilidad = valor;
     }
 
     

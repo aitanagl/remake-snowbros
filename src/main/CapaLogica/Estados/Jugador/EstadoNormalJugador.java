@@ -112,7 +112,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                     if(vidas==0){
                         getJugador().notificarMuerte();
                     }else{
-                        getJugador().setEstadoActual(new EstadoRespawnJugador());
+                        getJugador().setEstadoActual(new EstadoInvulnerableJugador());
                     }
                 });
                 } catch (InterruptedException e) {
