@@ -10,7 +10,9 @@ import Juego.EntidadJuego;
  
 
 public class BolaDeNieve extends Proyectil {
-
+  private float velocidadVertical;
+  private float gravedad;
+  private float posYInicial;
     public BolaDeNieve(float[] posiciones, Direccion direccionDuenio) {
         super(posiciones);
         spriteActual = fabricasprites.crearBolaDeNieve(direccionDuenio);
@@ -25,8 +27,9 @@ public class BolaDeNieve extends Proyectil {
         duenio=Jugador.getInstance();
         activo=true;
         this.direccionActual = duenio.getDireccionActual();
-        System.out.println("DEBUG: BolaDeNieve creada en (" + posX + ", " + posY + 
-                         ") con dirección " + direccionActual);
+        this.posYInicial=posiciones[1];
+        this.velocidadVertical=-3.5f;
+        this.gravedad=0.2f;
         notificarObserverGrafico();
     }
 
@@ -37,19 +40,17 @@ public class BolaDeNieve extends Proyectil {
 
     @Override
     public void actualizar() {
-        System.out.println("DEBUG: BolaDeNieve.actualizar() - activo: " + activo + ", pos: " + posX);
-        
         if (activo) {
-            float dx = (direccionActual == Direccion.DERECHA) ? velocidad : -velocidad;
-            System.out.println("DEBUG: Moviendo proyectil - dx: " + dx + ", direccion: " + direccionActual);
-            
+            float dx = (direccionActual == Direccion.DERECHA) ? velocidad : -velocidad;            
             setPosX(posX + dx);
+            velocidadVertical+=gravedad;
+            setPosY(posY+velocidadVertical);
             actualizarHitbox();
             notificarObserverMovimiento();
             notificarObserverGrafico();
             
             // Opcional: Desaparecer si sale de pantalla
-            if (posX < -100 || posX > 900) {
+            if (posX < -100 || posX > 900 || posY>posYInicial+100) {
                 System.out.println("DEBUG: Proyectil fuera de pantalla, desapareciendo");
                 desaparecer();
             }
