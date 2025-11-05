@@ -18,7 +18,7 @@ public class Calabaza extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-         
+        resistencia = 999; //no se va a congelar nunca en teoria
     }
     
     
@@ -59,15 +59,8 @@ public class Calabaza extends Enemigo {
         b.impactarEnemigo(this);
         if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
             this.clave = ClaveSkinEntidad.CONGELADO;
-            convertirEnBola();
             b.desaparecer();
         }
-    }
-
-    @Override
-    public void convertirEnBola() {
-        this.clave = ClaveSkinEntidad.CONGELADO;
-        // Cambiar sprite a bola de nieve
     }
 
 

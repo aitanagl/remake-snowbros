@@ -17,7 +17,6 @@ public class Kamakichi extends Jefe {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-         
     }
 
     @Override
@@ -33,18 +32,9 @@ public class Kamakichi extends Jefe {
     }
 
     @Override
-    public void convertirEnBola() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'convertirEnBola'");
-    }
-
-    @Override
     public void colisionarCon(Proyectil proyectil) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-
-    
-   
+    }   
     
 }
