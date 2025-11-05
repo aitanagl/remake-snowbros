@@ -38,9 +38,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     protected Nivel nivelActual;
     protected AdaptadorPosicionPixel adaptador;
     protected MapeoPosiciones mapeoposiPosiciones;
-    private volatile boolean ejecutando;
+
     private GameLoopThread gameLoop;
-    private final Object lockActualizacion = new Object();
+    
 
     public Juego(ControladorGrafica contgrafica) {
         controladorGrafica = contgrafica;
@@ -127,8 +127,21 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
                         entidad.actualizar();
                     }
                 }
+                limpiarEntidadesInactivas(entidadesACopiar);
             }
     
+    }
+    public void limpiarEntidadesInactivas(List<EntidadJuego> entidades){
+        for(EntidadJuego entidad: entidades){
+            if(entidad!=null && !entidad.isActivo()){
+                if(nivelActual!=null && nivelActual.obtenerMapeo()!=null){
+                    nivelActual.obtenerMapeo().eliminarEntidad(entidad);
+                }
+            }
+            if(controladorGrafica!=null){
+                controladorGrafica.eliminarEntidad(entidad);
+            }
+        }
     }
         
         

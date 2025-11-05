@@ -1,5 +1,8 @@
 package Grafica.Paneles;
 
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.ConstantesVistas;
 import Hilos.GameLoopThread;
@@ -7,9 +10,9 @@ import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
-import Observers.*;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
+import Observers.ObserverGrafico;
+import Observers.ObserverHUD;
+import Observers.Silueta;
 
 public class PanelJugable extends PanelVista {
   
@@ -70,11 +73,12 @@ public class PanelJugable extends PanelVista {
   public ObserverGrafico agregarElemento(EntidadJuego entidadLogica) {
     ObserverGrafico observer = new Silueta(entidadLogica);
     this.add(observer); // Agregar al panel para que sea visible
-    observer.repaint();
-    repaint();
-    //entidadLogica.agregarObserver(observer);
     entidadLogica.agregarObserverGrafico(observer);
+    observer.actualizar();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
+    this.revalidate();
+    this.repaint();
+    
     return observer;
   }
 
@@ -88,13 +92,7 @@ public class PanelJugable extends PanelVista {
   }
 
   public ObserverGrafico agregarSilueta(EntidadJuego silueta) {
-    ObserverGrafico observer = new Silueta(silueta);
-    this.add(observer);
-    observer.repaint();
-    repaint();
-    silueta.agregarObserverGrafico(observer);
-    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
-    return observer;
+    return agregarElemento(silueta);
   }
 
   public void limpiar() {
@@ -115,4 +113,23 @@ public class PanelJugable extends PanelVista {
       System.out.println("GameLoop thread reanudado");
     }
   }
+  public void eliminarElemento(EntidadJuego entidad) {
+    
+    if (entidad.getObservadoresGrafico() != null) {
+        // getObservadoresGrafico ya devuelve una copia, así que es seguro
+        java.util.List<ObserverGrafico> observersCopy = 
+            entidad.getObservadoresGrafico();
+        
+        for (ObserverGrafico observer : observersCopy) {
+            try {
+                this.remove(observer);
+            } catch (Exception e) {
+                // Ignorar si el componente no está en el contenedor
+            }
+        }
+        
+        this.revalidate();
+        this.repaint();
+    }
+}
 }
