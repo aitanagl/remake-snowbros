@@ -16,13 +16,14 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoCongelado extends EstadoEnemigo {
     private Map<Integer,ClaveSkinEntidad> mapeoSkins;
-    private int skinActual;
+    private int cantidadNieveActual;
     private int tiempoCongelado;
+    private static final int TIEMPO_MAX_CONGELADO = 180;
+
     public EstadoCongelado() {
-    
         mapeoSkins=new HashMap<>();
        
-        skinActual=0;
+        cantidadNieveActual=1;
 
    
     }
@@ -54,13 +55,14 @@ public class EstadoCongelado extends EstadoEnemigo {
 
     @Override
     public void aumentarNieve(int fuerza) {
-        skinActual=(skinActual+fuerza);
-        if(skinActual==1*miEnemigo.getResistencia() || skinActual==2*miEnemigo.getResistencia()){
-            miEnemigo.spriteAutomatico(mapeoSkins.get(skinActual));
+        cantidadNieveActual=(cantidadNieveActual+fuerza);
+        if(mapeoSkins.get(cantidadNieveActual)!=null) {
+            ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
+            miEnemigo.spriteAutomatico(claveNieve);
         }
         
         miEnemigo.setCantidadNieveActual(miEnemigo.getCantidadNieveActual()+fuerza);
-        if(miEnemigo.getCantidadNieveActual()>=2){
+        if(miEnemigo.getCantidadNieveActual()>=3){
             miEnemigo.cambiarEstado(new EstadoBola());
         }
     }
@@ -68,7 +70,14 @@ public class EstadoCongelado extends EstadoEnemigo {
 
     @Override
     public void actualizar() {
-        
+        tiempoCongelado++;
+        if(tiempoCongelado>=TIEMPO_MAX_CONGELADO){
+            
+            if(mapeoSkins.get(cantidadNieveActual)!=null) {
+                ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
+                miEnemigo.spriteAutomatico(claveNieve);
+            }
+        }
     }
 
 

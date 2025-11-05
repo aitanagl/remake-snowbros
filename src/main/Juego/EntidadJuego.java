@@ -239,6 +239,7 @@ public abstract class EntidadJuego {
     public abstract void colisionarCon(Jugador jugador);
 
     public abstract void noHayColisiones();
+    
     public void actualizar(){}
 
  

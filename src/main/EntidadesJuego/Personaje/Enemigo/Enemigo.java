@@ -37,6 +37,7 @@ public abstract class Enemigo extends EntidadJuego {
         inicializarAtributos();
         estado.setEnemigo(this);
         estado.entrar();
+        setActivo(true);
     }
 
     private void inicializarAtributos() {
