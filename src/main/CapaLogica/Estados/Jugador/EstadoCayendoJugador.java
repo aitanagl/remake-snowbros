@@ -50,21 +50,23 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void entrar() {
-        if (jugador == null) {
+        if (getJugador() == null) {
             System.err.println("ERROR: jugador es null en EstadoCayendoJugador.entrar()");
             return;
         }
+
+        getJugador().setEnSuelo(false);
         
         if (caerStrategy == null) {
-            caerStrategy = new CaerNormalStrategy(jugador);
+            caerStrategy = new CaerNormalStrategy(getJugador());
         }
-        caerStrategy.ejecutar(jugador);
+        caerStrategy.ejecutar(getJugador());
     }
 
     @Override
     public void salir() {
-        if (jugador != null) {
-            jugador.setEnSuelo(true);
+        if (getJugador() != null) {
+            getJugador().setEnSuelo(true);
         } else {
             System.err.println("ERROR: jugador es null en EstadoCayendoJugador.salir()");
         }
@@ -129,10 +131,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
         getJugador().aceptarImpacto(p);
     }
     
-    /*@Override
-    public void noHayColisiones() {
-        getJugador().setEnSuelo(false);
-        caerStrategy.ejecutar(getJugador());
-    }*/
+    @Override
+    public void noHayColisiones() {}
 
 }

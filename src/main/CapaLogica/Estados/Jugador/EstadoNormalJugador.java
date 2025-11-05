@@ -30,12 +30,10 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(caminarStrategy == null) {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
-
-        Jugador j = getJugador();
         
-        j.setDireccionActual(dire);
-        j.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
-        j.notificarObserverMovimiento();
+        getJugador().setDireccionActual(dire);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
+        getJugador().notificarObserverMovimiento();
         caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
     }
 
@@ -199,5 +197,10 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void colisionarCon(Proyectil p){
         getJugador().aceptarImpacto(p);
+    }
+
+    @Override
+    public void noHayColisiones() {
+        getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
     }
 }

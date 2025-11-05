@@ -21,7 +21,7 @@ public class GameLoopThread extends Thread {
         ejecutando = true;
         long tiempoAnterior = System.currentTimeMillis();
         
-        System.out.println("GameLoop iniciado");
+        System.out.println("GameLoop run");
         
         while (ejecutando) {
             long tiempoActual = System.currentTimeMillis();

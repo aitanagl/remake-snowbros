@@ -17,25 +17,25 @@ public class CaerNormalStrategy implements CaerStrategy {
     }
 
     private void iniciarCaida(Jugador jugador) {
-    jugador.spriteAutomatico(ClaveSkinEntidad.CAYENDO);
+        jugador.spriteAutomatico(ClaveSkinEntidad.CAYENDO);
 
-    threadCaida = new Thread(() -> {
-        try {
-            while (!jugador.isEnSuelo()) {
-                // Movimiento hacia abajo: por ejemplo, 1 píxel cada 2 ms
-                Thread.sleep(5);
-                javax.swing.SwingUtilities.invokeLater(() -> {
-                    jugador.setPosY(jugador.getPosY() + 2); // cae 1 píxel
-                    jugador.notificarObserverGrafico();
-                    jugador.notificarObserverMovimiento();
-                });
+        threadCaida = new Thread(() -> {
+            try {
+                while (!jugador.isEnSuelo()) {
+                    // Movimiento hacia abajo: por ejemplo, 1 píxel cada 2 ms
+                    Thread.sleep(5);
+                    javax.swing.SwingUtilities.invokeLater(() -> {
+                        jugador.setPosY(jugador.getPosY() + 2); // cae 1 píxel
+                        jugador.notificarObserverGrafico();
+                        jugador.notificarObserverMovimiento();
+                    });
+                }
+            } catch (InterruptedException e) {
+                System.out.println("Thread de caída interrumpido");
             }
-        } catch (InterruptedException e) {
-            System.out.println("Thread de caída interrumpido");
-        }
-    });
+        });
 
-    threadCaida.setName("Thread-CaidaJugador");
-    threadCaida.start();
-}
+        threadCaida.setName("Thread-CaidaJugador");
+        threadCaida.start();
+    }
 }

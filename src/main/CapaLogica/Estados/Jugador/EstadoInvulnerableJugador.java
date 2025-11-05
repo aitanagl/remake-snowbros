@@ -158,6 +158,6 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
     @Override
     public void colisionarCon(Pared p) {}
 
-    //@Override
-    //public void noHayColisiones() {}
+    @Override
+    public void noHayColisiones() {}
 }

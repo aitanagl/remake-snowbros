@@ -23,7 +23,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
 
                         javax.swing.SwingUtilities.invokeLater(() -> {
                             jugador.setPosY(jugador.getPosY() - 5);
-                            jugador.actualizarHitbox();  // ⭐ CRÍTICO: actualizar hitbox
+                            jugador.actualizarHitbox();
                             jugador.notificarObserverMovimiento();
                             jugador.notificarObserverGrafico();
                         });
@@ -32,6 +32,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                     }
 
                     javax.swing.SwingUtilities.invokeLater(() -> {
+                        System.out.println("entro al invokelater de saltando");
                         jugador.setEstadoActual(new EstadoCayendoJugador());
                     });
 

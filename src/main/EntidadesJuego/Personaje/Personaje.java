@@ -17,7 +17,6 @@ public abstract class Personaje extends EntidadJuego {
     private static final int VIDA_MINIMA = 0;
     //atributos
     protected int vidas;
-    protected boolean enSuelo;
     protected float velocidadMovimiento;
     protected Plataforma plataformaActual;
     protected float posYInicial; // Posición Y cuando comenzó el salto
@@ -31,14 +30,6 @@ public abstract class Personaje extends EntidadJuego {
 
     public void setVidas(int vidas) {
         this.vidas = vidas;
-    }
-
-    public boolean isEnSuelo() {
-        return enSuelo;
-    }
-
-    public void setEnSuelo(boolean enSuelo) {
-        this.enSuelo = enSuelo;
     }
 
     public float getVelocidadMovimiento() {

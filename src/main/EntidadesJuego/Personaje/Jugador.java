@@ -6,6 +6,7 @@ import java.util.List;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Pared;
@@ -129,15 +130,6 @@ public class Jugador extends Personaje {
 
     public void setPuntaje(int puntaje) {
         this.puntaje = puntaje;
-    }
-
-    public boolean isEnSuelo() {
-        return enSuelo;
-    }
-
-    public void setEnSuelo(boolean valor) {
-        enSuelo = valor;
-        System.out.println("enSuelo cambiado (" + enSuelo + ")");
     }
 
     public void setDisparoListener(DisparoListener lis) {
@@ -328,10 +320,8 @@ public class Jugador extends Personaje {
         estadoActual.colisionarCon(p);
     }
 
-    /* public void noHayColisiones() {
-        if(estadoActual == EstadoEntidad.CAYENDO) {
-            caer();
-        }
-    } */
+    public void noHayColisiones() {
+        estadoActual.noHayColisiones();
+    }
        
 }

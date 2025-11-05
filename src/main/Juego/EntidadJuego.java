@@ -32,6 +32,7 @@ public abstract class EntidadJuego {
     protected ClaveSkinEntidad estadoActual;
     protected MapeoPosiciones mapeoPosiciones;
     protected boolean visible;
+    protected boolean enSuelo;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
@@ -100,6 +101,15 @@ public abstract class EntidadJuego {
     public void setDireccionActual(Direccion dir){
         direccionActual=dir;
         System.out.println("direccion seteada a: " + dir);
+    }
+
+    public boolean isEnSuelo() {
+        return enSuelo;
+    }
+
+    public void setEnSuelo(boolean valor) {
+        enSuelo = valor;
+        System.out.println("enSuelo cambiado (" + enSuelo + ")");
     }
 
     public abstract void spriteAutomatico(ClaveSkinEntidad estado);
