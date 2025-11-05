@@ -216,7 +216,6 @@ public class Jugador extends Personaje {
     
     // ==================== ACCIONES DEL JUGADOR ====================
     public void caminar(Direccion direccion) {
-        System.out.println("estado actual: " + estadoActual.getClass().getSimpleName());
         estadoActual.caminar(direccion);
     }
 
