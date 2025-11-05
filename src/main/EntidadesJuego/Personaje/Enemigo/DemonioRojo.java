@@ -24,8 +24,8 @@ public class DemonioRojo extends Enemigo {
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
 

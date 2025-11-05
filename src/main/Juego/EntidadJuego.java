@@ -29,15 +29,16 @@ public abstract class EntidadJuego {
     protected boolean activo;
     protected FabricaSprites fabricasprites;
     protected Direccion direccionActual;
-    protected ClaveSkinEntidad estadoActual;
+    protected ClaveSkinEntidad claveSkinActual;
     protected MapeoPosiciones mapeoPosiciones;
     protected boolean visible;
+    protected boolean enSuelo;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
        
-        this.estadoActual = ClaveSkinEntidad.QUIETO;
+        this.claveSkinActual = ClaveSkinEntidad.QUIETO;
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
@@ -91,7 +92,7 @@ public abstract class EntidadJuego {
     }
 
     public ClaveSkinEntidad getEstadoEntidadActual() {
-        return estadoActual;
+        return claveSkinActual;
     }
 
     public Direccion getDireccionActual(){
@@ -99,7 +100,15 @@ public abstract class EntidadJuego {
     }
     public void setDireccionActual(Direccion dir){
         direccionActual=dir;
-        System.out.println("direccion seteada a: " + dir);
+    }
+
+    public boolean isEnSuelo() {
+        return enSuelo;
+    }
+
+    public void setEnSuelo(boolean valor) {
+        enSuelo = valor;
+        System.out.println("enSuelo cambiado (" + enSuelo + ")");
     }
 
     public abstract void spriteAutomatico(ClaveSkinEntidad estado);

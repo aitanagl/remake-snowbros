@@ -6,6 +6,7 @@ import java.util.List;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Pared;
@@ -45,9 +46,10 @@ public class Jugador extends Personaje {
     
     // ==================== INICIALIZACIÓN ====================
     private void inicializarAtributos() {
-        enSuelo = true; 
+        enSuelo = true;
+        disparando = false;
+        invulnerabilidad = false;
         estadoActual = new EstadoNormalJugador();
-        estadoActual=new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
         this.fuerza = 10;
@@ -131,15 +133,6 @@ public class Jugador extends Personaje {
         this.puntaje = puntaje;
     }
 
-    public boolean isEnSuelo() {
-        return enSuelo;
-    }
-
-    public void setEnSuelo(boolean valor) {
-        enSuelo = valor;
-        System.out.println("enSuelo cambiado (" + enSuelo + ")");
-    }
-
     public void setDisparoListener(DisparoListener lis) {
         disparoListener = lis;
     }
@@ -150,6 +143,14 @@ public class Jugador extends Personaje {
 
     public void setInvulnerable(boolean valor) {
         invulnerabilidad = valor;
+    }
+
+    public boolean isDisparando() {
+        return disparando;
+    }
+
+    public void setDisparando(boolean valor) {
+        disparando = valor;
     }
 
     
@@ -215,7 +216,6 @@ public class Jugador extends Personaje {
     
     // ==================== ACCIONES DEL JUGADOR ====================
     public void caminar(Direccion direccion) {
-        System.out.println("estado actual: " + estadoActual.getClass().getSimpleName());
         estadoActual.caminar(direccion);
     }
 
@@ -224,7 +224,10 @@ public class Jugador extends Personaje {
     }
 
     public void disparar() {
-        estadoActual.disparar(disparoListener);
+        if(!isDisparando()) {
+            setDisparando(true);
+            estadoActual.disparar(disparoListener);
+        }
     }
 
     public void bailar(String codigo) {
@@ -246,8 +249,8 @@ public class Jugador extends Personaje {
     public void actualizarHitbox() {
         hitbox.setLocation((int)posX, (int)posY);
         hitbox.setSize(ancho, alto);
-        System.out.println("DEBUG: Hitbox actualizado en (" + (int)posX + ", " + (int)posY + 
-                         ") tamaño: " + ancho + "x" + alto);
+        /*System.out.println("DEBUG: Hitbox actualizado en (" + (int)posX + ", " + (int)posY + 
+                         ") tamaño: " + ancho + "x" + alto);*/
     }
 
     
@@ -328,10 +331,8 @@ public class Jugador extends Personaje {
         estadoActual.colisionarCon(p);
     }
 
-    /* public void noHayColisiones() {
-        if(estadoActual == EstadoEntidad.CAYENDO) {
-            caer();
-        }
-    } */
+    public void noHayColisiones() {
+        estadoActual.noHayColisiones();
+    }
        
 }

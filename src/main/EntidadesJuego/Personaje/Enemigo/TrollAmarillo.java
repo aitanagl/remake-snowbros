@@ -29,8 +29,8 @@ public class TrollAmarillo extends Enemigo {
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoTrollAmarillo(direccionActual, estadoActual);
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoTrollAmarillo(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
 

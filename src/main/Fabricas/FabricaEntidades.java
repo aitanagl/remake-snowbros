@@ -137,13 +137,6 @@ public class FabricaEntidades {
         return bomba;
     }
 
-    public EnemigoBola crearEnemigoBola(float x, float y) {
-        EnemigoBola enemigobola = new EnemigoBola(nuevaPos(x, y));
-   
-        //enemigobola.agregarObserverGrafico(new Silueta(enemigobola));
-        return enemigobola;
-    }
-
     public Plataforma crearPlataforma(float x, float y) {
         Plataforma plataforma = new Plataforma(nuevaPos(x, y));
         

@@ -34,8 +34,8 @@ public abstract class Estructura extends EntidadJuego {
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoEstructura(direccionActual, estadoActual);
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoEstructura(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
 

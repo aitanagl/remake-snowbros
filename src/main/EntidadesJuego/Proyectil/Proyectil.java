@@ -1,4 +1,5 @@
 package EntidadesJuego.Proyectil;
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
@@ -7,6 +8,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Personaje;
 import EntidadesJuego.PowerUp.PowerUp;
+import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
  
@@ -36,6 +38,13 @@ public abstract class Proyectil extends EntidadJuego {
     @Override
     public void eliminarObserverGrafico(ObserverGrafico o) {
         observadoresGrafico.remove(o);
+    }
+
+    @Override
+    public void spriteAutomatico(ClaveSkinEntidad estado) {
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoProyectil(direccionActual, claveSkinActual);
+        setSpriteActual(nuevosprite);
     }
 
 

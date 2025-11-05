@@ -29,8 +29,8 @@ public class RanaDeFuego extends Enemigo {
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoRanaDeFuego(direccionActual, estadoActual);
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoRanaDeFuego(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
 
