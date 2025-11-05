@@ -4,14 +4,12 @@ import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
 import EntidadesJuego.Personaje.Jugador;
 
 public class SaltarNormalStrategy implements SaltarStrategy {
-
     protected Thread threadSalto;
 
     public SaltarNormalStrategy() {}
 
     @Override
     public void ejecutar(Jugador jugador) {
-
         if (jugador.isEnSuelo()) {
             jugador.setEnSuelo(false);
             threadSalto = new Thread(() -> {
@@ -25,17 +23,16 @@ public class SaltarNormalStrategy implements SaltarStrategy {
 
                         javax.swing.SwingUtilities.invokeLater(() -> {
                             jugador.setPosY(jugador.getPosY() - 5);
+                            jugador.actualizarHitbox();  // ⭐ CRÍTICO: actualizar hitbox
                             jugador.notificarObserverMovimiento();
-                            jugador.actualizarHitbox();
                             jugador.notificarObserverGrafico();
                         });
 
                         paso++;
                     }
 
-                    // cuando llega a la altura máxima, cambia a cayendo
                     javax.swing.SwingUtilities.invokeLater(() -> {
-                        jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
+                        jugador.setEstadoActual(new EstadoCayendoJugador());
                     });
 
                 } catch (InterruptedException e) {

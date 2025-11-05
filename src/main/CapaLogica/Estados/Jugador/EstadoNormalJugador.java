@@ -1,6 +1,5 @@
 package CapaLogica.Estados.Jugador;
 
-import EntidadesJuego.Personaje.Jugador;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
@@ -13,10 +12,10 @@ import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Grafica.ConstantesVistas;
 import Juego.Nivel.DisparoListener;
 
 public class EstadoNormalJugador extends EstadoJugador {
@@ -66,7 +65,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         // Asegurar que el jugador vuelve a estado normal después de disparar
-        if (getJugador().getEstadoActual() != ClaveSkinEntidad.SALTANDO && getJugador().getEstadoActual() != ClaveSkinEntidad.CAYENDO) {
+        if (getJugador().getClaveJugador() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveJugador() != ClaveSkinEntidad.CAYENDO) {
             getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
     }
@@ -113,7 +112,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                     if(vidas==0){
                         getJugador().notificarMuerte();
                     }else{
-                        getJugador().cambiarEstadoJugador(new EstadoRespawnJugador());
+                        getJugador().setEstadoActual(new EstadoRespawnJugador());
                     }
                 });
                 } catch (InterruptedException e) {
@@ -176,19 +175,25 @@ public class EstadoNormalJugador extends EstadoJugador {
                 break;
         }    
     }
+
     @Override
     public void colisionarCon(Enemigo e){
          e.impactarJugador(getJugador());
     }
+
     @Override
     public void colisionarCon(PowerUp p){
         getJugador().recogerPowerUp(p);
     }
+
     @Override
     public void colisionarCon(Pared p){
     }
+    
     @Override
-    public void colisionarCon(Plataforma p){
+    public void colisionarCon(Plataforma p) {
+        // El jugador ya está en suelo, no hace nada
+        // Esto previene comportamientos raros
     }
     
     @Override

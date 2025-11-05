@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 
 package CapaLogica.Estados.Jugador;
 
@@ -86,7 +83,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
                     if(vidas==0){
                         jugador.notificarMuerte();
                     }else{
-                        jugador.cambiarEstadoJugador(new EstadoRespawnJugador());
+                        jugador.setEstadoActual(new EstadoRespawnJugador());
                     }
                 });
                 } catch (InterruptedException e) {
@@ -124,7 +121,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
     public void colisionarCon(Plataforma p){
         jugador.setEnSuelo(true);
         p.aplicarEfecto(jugador);
-        jugador.cambiarEstadoJugador(new EstadoNormalJugador());
+        jugador.setEstadoActual(new EstadoNormalJugador());
     }
     
     @Override
