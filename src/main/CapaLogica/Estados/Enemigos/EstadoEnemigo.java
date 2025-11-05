@@ -1,5 +1,6 @@
 package CapaLogica.Estados.Enemigos;
 
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -29,7 +30,7 @@ public abstract class EstadoEnemigo {
     
    
     
-    public abstract void cambiarEstado(EstadoEnemigoClave nuevoEstado);
+    public abstract void cambiarEstado(ClaveSkinEntidad nuevoEstado);
 
     public abstract void morir();
     
