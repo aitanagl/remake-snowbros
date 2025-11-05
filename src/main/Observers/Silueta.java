@@ -44,8 +44,6 @@ public class Silueta extends ObserverGrafico{
 			
 			// Debug solo para proyectiles (opcional)
 			if (entidadObservada.getClass().getSimpleName().equals("BolaDeNieve")) {
-				System.out.println("DEBUG Silueta: Proyectil actualizado a pos (" + 
-								(int)entidadObservada.getPosX() + ", " + (int)entidadObservada.getPosY() + ")");
 			}
 		}
 	}

@@ -42,10 +42,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     
     private AdaptadorPosicionPixel adaptador;
     
-    // ✅ ÚNICO HILO DEL JUEGO
     private GameLoopThread gameLoop;
     
-    // ✅ SINCRONIZACIÓN: Lock para evitar ConcurrentModificationException
     private final Object lockActualizacion = new Object();
     
     public Juego(ControladorGrafica contgrafica) {
@@ -88,7 +86,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         System.out.println("Estado: EN_CURSO");
     }
 
-    @Override
+   @Override
     public void actualizar(float deltaTime) {
         if (estado != EstadoJuego.EN_CURSO) return;
         
@@ -97,17 +95,22 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
                 jugador.getEstadoJugador().actualizar();
             }
             
-            // Crear una COPIA de la lista para iterar de forma segura
             if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
+                // ✅ Copiar lista ANTES de iterar
                 List<EntidadJuego> entidades = new ArrayList<>(
                     nivelActual.obtenerMapeo().obtenerTodasLasEntidades()
                 );
                 
+                // ✅ Solo actualizar entidades activas
                 for (EntidadJuego entidad : entidades) {
                     if (entidad != null && entidad.isActivo()) {
                         entidad.actualizar();
                     }
                 }
+                
+                // ✅ LIMPIEZA PERIÓDICA (cada ciertos frames, no cada frame)
+                // Esto evita iterar constantemente
+                limpiarEntidadesInactivas();
             }
             
             if (sistemaFisica != null) {
@@ -117,6 +120,42 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             if (sistemaPowerUp != null) {
                 sistemaPowerUp.actualizar();
                 sistemaPowerUp.verificarColisiones(jugador);
+            }
+        }
+    }
+
+    // ✅ NUEVO MÉTODO: Limpieza segura
+    private int contadorLimpieza = 0;
+    private void limpiarEntidadesInactivas() {
+        contadorLimpieza++;
+        
+        // Solo limpiar cada 60 frames (~1 segundo a 60 FPS)
+        if (contadorLimpieza < 60) return;
+        
+        contadorLimpieza = 0;
+        
+        if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
+            List<EntidadJuego> todasLasEntidades = nivelActual.obtenerMapeo().obtenerTodasLasEntidades();
+            List<EntidadJuego> inactivas = new ArrayList<>();
+            
+            // Identificar inactivas
+            for (EntidadJuego e : todasLasEntidades) {
+                if (e != null && !e.isActivo()) {
+                    // ✅ Solo eliminar proyectiles y power-ups, NO paredes ni jugador
+                    String clase = e.getClass().getSuperclass().getSimpleName();
+                    if (clase.equals("Proyectil") || clase.equals("PowerUp")) {
+                        inactivas.add(e);
+                    }
+                }
+            }
+            
+            // Eliminar inactivas
+            for (EntidadJuego e : inactivas) {
+                nivelActual.obtenerMapeo().eliminarEntidad(e);
+            }
+            
+            if (!inactivas.isEmpty()) {
+                System.out.println("🗑️ Limpiadas " + inactivas.size() + " entidades inactivas");
             }
         }
     }

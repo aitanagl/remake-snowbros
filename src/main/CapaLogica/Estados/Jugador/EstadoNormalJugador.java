@@ -157,7 +157,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(Enemigo e){
-         e.impactarJugador(getJugador());
+        e.impactarJugador(getJugador());
     }
     @Override
     public void colisionarCon(PowerUp p){
