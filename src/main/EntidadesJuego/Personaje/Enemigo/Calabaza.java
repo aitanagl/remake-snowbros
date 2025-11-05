@@ -58,7 +58,7 @@ public class Calabaza extends Enemigo {
     public void colisionarCon(BolaDeNieve b) {
         b.impactarEnemigo(this);
         if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
-            this.estado = ClaveSkinEntidad.CONGELADO;
+            this.clave = ClaveSkinEntidad.CONGELADO;
             convertirEnBola();
             b.desaparecer();
         }
@@ -66,7 +66,7 @@ public class Calabaza extends Enemigo {
 
     @Override
     public void convertirEnBola() {
-        this.estado = ClaveSkinEntidad.CONGELADO;
+        this.clave = ClaveSkinEntidad.CONGELADO;
         // Cambiar sprite a bola de nieve
     }
 

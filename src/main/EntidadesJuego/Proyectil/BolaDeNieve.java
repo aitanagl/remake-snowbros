@@ -75,6 +75,10 @@ public class BolaDeNieve extends Proyectil {
         // No hacer nada - los proyectiles del jugador no le afectan
         System.out.println("DEBUG: BolaDeNieve ignorando colisión con Jugador");
     }
+    @Override
+    public void colisionarCon(Enemigo enemigo){
+      enemigo.colisionarCon(this);
+    }
     public int getFuerza() {
       return danio;
     }

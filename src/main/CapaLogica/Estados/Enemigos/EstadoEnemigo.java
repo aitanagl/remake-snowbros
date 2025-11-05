@@ -1,11 +1,10 @@
 package CapaLogica.Estados.Enemigos;
 
-import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -14,10 +13,19 @@ import Juego.EntidadJuego;
 public abstract class EstadoEnemigo {
     protected Enemigo miEnemigo;
 
-    protected EstadoEnemigo(Enemigo e) {
-        miEnemigo = e;
+    protected EstadoEnemigo() {
+        
     }
-    
+    public void setEnemigo(Enemigo e){
+        if (miEnemigo != null) {
+            throw new IllegalStateException("Enemigo ya asignado!");
+        }
+        miEnemigo=e;
+    }
+
+    public Enemigo getEnemigo() {
+        return miEnemigo;
+    }
     public abstract void entrar();
     public abstract void salir();
     public abstract void saltar();
@@ -27,10 +35,6 @@ public abstract class EstadoEnemigo {
     public abstract void impactarJugador(Jugador j);
 
     public abstract void aumentarNieve(int fuerza);
-    
-   
-    
-    public abstract void cambiarEstado(ClaveSkinEntidad nuevoEstado);
 
     public abstract void morir();
     
