@@ -43,8 +43,8 @@ public class Jugador extends Personaje {
     
     // ==================== INICIALIZACIÓN ====================
     private void inicializarAtributos() {
-        enSuelo = true;
-        EstadoNormalJugador estadoJugador = new EstadoNormalJugador();
+        enSuelo = true; 
+        estadoActual = new EstadoNormalJugador();
         estadoActual=new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
@@ -221,15 +221,6 @@ public class Jugador extends Personaje {
         estadoActual.bailar(codigo);
     }
 
-    public void perderUnaVida() {
-        estadoActual.recibirDaño();
-    }
-
-    public void ganarUnaVida() {
-        notificarCambioVidas();
-        vidas++;
-    }
-
     
     // ==================== ACTUALIZACIÓN Y SPRITE ====================
     public void actualizar(float deltaTime) {
@@ -238,7 +229,7 @@ public class Jugador extends Personaje {
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveSkinActual);
+        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveActual);
         setSpriteActual(nuevosprite);
     }
 
@@ -258,6 +249,14 @@ public class Jugador extends Personaje {
         }
     }
 
+    public void perderUnaVida() {
+        estadoActual.recibirDaño();
+    }
+
+    public void ganarUnaVida() {
+        notificarCambioVidas();
+        vidas++;
+    }
     
     // ==================== VISITOR PATTERN - IMPACTOS ====================
     @Override
