@@ -1,8 +1,5 @@
 package Grafica;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -15,6 +12,7 @@ import Grafica.Paneles.PanelModoContraReloj;
 import Grafica.Paneles.PanelModoJuego;
 import Grafica.Paneles.PanelModoSupervivencia;
 import Grafica.Paneles.PanelRanking;
+import Helpers.InputHandler;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
@@ -25,7 +23,7 @@ import Juego.Ranking.Ranking;
 import Observers.ObserverGrafico;
 import Observers.ObserverMuerte;
 
-public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener {
+public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte {
   protected PanelRanking panelRanking;
   protected PanelJugable panelJugable;
   protected PanelModoJuego panelModoJuego;
@@ -38,10 +36,12 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected JFrame pantalla;
   protected ControladorJuego controladorJuego;
   protected Ranking ranking;
+  protected InputHandler inputHandler;
   
   public GUI(){
     controladorJuego = new Juego(this);
    
+    inputHandler = new InputHandler(controladorJuego);
     panelMenu = new PanelMenu(this);
     panelJugable = new PanelJugable(this);
     panelRanking = new PanelRanking(this);
@@ -60,7 +60,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     pantalla.setLocationRelativeTo(null);
     pantalla.setVisible(true);
     pantalla.setFocusable(true);
-    pantalla.addKeyListener(this);
+    pantalla.addKeyListener(inputHandler);
     mostrarPantalla(panelMenu);
   }
 
@@ -84,7 +84,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
     panelJugable.setFocusable(true);
     panelJugable.requestFocusInWindow();
-    panelJugable.addKeyListener(this);
+    panelJugable.addKeyListener(inputHandler);
   }
 
   public void mostrarPantallaModoJuego(){
@@ -208,24 +208,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     // Implementar cambio de modo
     System.out.println("Cambiar modo de juego: " + modo); 
   }
-
-
-//Implementacion de KeyListener
-  @Override
-  public void keyPressed(KeyEvent keyevent) {
-    controladorJuego.teclaPresionada(keyevent.getKeyCode());
-  }
-
-  @Override
-  public void keyTyped(KeyEvent keyevent) {
-    controladorJuego.teclaTypeada(keyevent.getKeyCode());
-  }
-  
-  @Override
-  public void keyReleased(KeyEvent keyevent) {
-    controladorJuego.teclaSoltada(keyevent.getKeyCode());
-  }
-
 
   @Override
   public void muereJugador(Jugador jugador) {
