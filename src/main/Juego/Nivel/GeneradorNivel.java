@@ -1,6 +1,6 @@
 package Juego.Nivel;
 
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import Fabricas.FabricaEntidades;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
@@ -41,11 +41,11 @@ public abstract class GeneradorNivel{
             break;
         case 2: // Plataforma
             entidad = fabricaentidades.crearPlataforma(x,y);
-            entidad.spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+            entidad.spriteAutomatico(ClaveSkinEntidad.QUIETO);
             break;
         case 3: // Pared
             entidad = fabricaentidades.crearPared(x,y);
-            entidad.spriteAutomatico(ClaveSkinsEntidad.PARED);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PARED);
             break;
         case 4: // Demonio rojo
             entidad = fabricaentidades.crearDemonioRojo(x,y);
@@ -88,7 +88,7 @@ public abstract class GeneradorNivel{
             break;
         case 17: //suelo nivel
             entidad = fabricaentidades.crearPlataforma(x,y);
-            entidad.spriteAutomatico(ClaveSkinsEntidad.SUELO);
+            entidad.spriteAutomatico(ClaveSkinEntidad.SUELO);
             break;
             
         default:

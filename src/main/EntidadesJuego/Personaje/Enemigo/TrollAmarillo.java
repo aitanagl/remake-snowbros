@@ -1,10 +1,11 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import java.awt.Rectangle;
+
+import CapaLogica.ClaveSkinEntidad;
 
 public class TrollAmarillo extends Enemigo {
     protected Sprite spriteActual;
@@ -27,7 +28,7 @@ public class TrollAmarillo extends Enemigo {
         return spriteActual;
     }
 
-    public void spriteAutomatico(ClaveSkinsEntidad estado) {
+    public void spriteAutomatico(ClaveSkinEntidad estado) {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoTrollAmarillo(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);

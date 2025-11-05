@@ -5,8 +5,14 @@
 
 package CapaLogica.Estados.Jugador;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaerStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
+import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -14,12 +20,6 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.Nivel.DisparoListener;
-import CapaLogica.Strategies.CaerNormalStrategy;
-import CapaLogica.Strategies.CaerStrategy;
-import CapaLogica.Strategies.CaminarNormalStrategy;
-import CapaLogica.Strategies.CaminarStrategy;
-import CapaLogica.Strategies.DispararNormalStrategy;
-import CapaLogica.Strategies.DispararStrategy;
 
 
 public class EstadoCayendoJugador extends EstadoJugador {
@@ -28,7 +28,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
 
     public EstadoCayendoJugador() {
-        System.out.println("constructor estadocayendojugador");
     }
 
     @Override
@@ -37,7 +36,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
         getJugador().setDireccionActual(dire);
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
         getJugador().notificarObserverMovimiento();
         if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0){
             caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
@@ -71,7 +70,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
     @Override
     public void recibirDaño() {
             int vidas= jugador.getVidas();
-            jugador.spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+            jugador.spriteAutomatico(ClaveSkinEntidad.MURIENDO);
             if(vidas>0) {
                 jugador.setVidas(vidas-1);
                 
@@ -123,9 +122,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Plataforma p){
-        System.out.println("Jugador hitbox: " + jugador.getHitbox());
-    System.out.println("Plataforma hitbox: " + p.getHitbox());
-        System.out.println("jugador: colisionarcon plataforma ejecutado");
         jugador.setEnSuelo(true);
         p.aplicarEfecto(jugador);
         jugador.cambiarEstadoJugador(new EstadoNormalJugador());

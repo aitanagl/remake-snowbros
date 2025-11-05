@@ -1,7 +1,7 @@
 package Fabricas;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
 
-public record ClaveSprite(Direccion direccion, ClaveSkinsEntidad estado) { 
+public record ClaveSprite(Direccion direccion, ClaveSkinEntidad estado) { 
 }

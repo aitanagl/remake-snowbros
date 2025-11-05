@@ -1,5 +1,6 @@
 package CapaLogica.Estados.Jugador;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
@@ -8,7 +9,6 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
 import javax.swing.SwingUtilities;
-import CapaLogica.Estados.ClaveSkinsEntidad;
 
 
 
@@ -19,7 +19,7 @@ public class EstadoRespawnJugador extends EstadoJugador {
     private volatile boolean parpadeando;
 
     public EstadoRespawnJugador() {
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
         contadorFrames=0;
     }
 

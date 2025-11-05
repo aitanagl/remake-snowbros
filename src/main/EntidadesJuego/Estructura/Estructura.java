@@ -1,7 +1,7 @@
 package EntidadesJuego.Estructura;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -33,7 +33,7 @@ public abstract class Estructura extends EntidadJuego {
         this.direccionActual=Direccion.DERECHA;
     }
 
-    public void spriteAutomatico(ClaveSkinsEntidad estado) {
+    public void spriteAutomatico(ClaveSkinEntidad estado) {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoEstructura(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);
