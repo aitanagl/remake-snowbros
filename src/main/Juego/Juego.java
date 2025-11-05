@@ -42,10 +42,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     
     private AdaptadorPosicionPixel adaptador;
     
-    // ✅ ÚNICO HILO DEL JUEGO
     private GameLoopThread gameLoop;
     
-    // ✅ SINCRONIZACIÓN: Lock para evitar ConcurrentModificationException
     private final Object lockActualizacion = new Object();
     
     public Juego(ControladorGrafica contgrafica) {
@@ -88,7 +86,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         System.out.println("Estado: EN_CURSO");
     }
 
-    @Override
+   @Override
     public void actualizar(float deltaTime) {
         if (estado != EstadoJuego.EN_CURSO) return;
         
@@ -97,18 +95,18 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
                 jugador.getEstadoJugador().actualizar();
             }
             
-            // Crear una COPIA de la lista para iterar de forma segura
             if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
+                // ✅ Copiar lista ANTES de iterar
                 List<EntidadJuego> entidades = new ArrayList<>(
                     nivelActual.obtenerMapeo().obtenerTodasLasEntidades()
                 );
                 
+                // ✅ Solo actualizar entidades activas
                 for (EntidadJuego entidad : entidades) {
                     if (entidad != null && entidad.isActivo()) {
                         entidad.actualizar();
                     }
                 }
-               
             }
             
             if (sistemaFisica != null) {
@@ -121,9 +119,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             }
         }
     }
-    
-        
-        
     
     @Override
     public void repintar() {

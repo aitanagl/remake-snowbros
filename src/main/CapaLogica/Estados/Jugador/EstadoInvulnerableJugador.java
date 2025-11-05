@@ -68,20 +68,6 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
         parpadeando = false;
                     
         getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
-                    
-                    /*
-                    // Desactivar invulnerabilidad después de 2 segundos
-                    Thread threadDesactivarInv = new Thread(() -> {
-                        try {
-                            Thread.sleep(2000);
-                            getJugador().setInvulnerable(false);
-                            System.out.println("DEBUG: Invulnerabilidad desactivada después del respawn");
-                        } catch (InterruptedException e) {
-                            System.out.println("Thread desactivar invulnerabilidad interrumpido");
-                        }
-                    });
-                    threadDesactivarInv.start();
-                    */
 
         // Thread parpadeo (sin cambios)
         threadParpadeo = new Thread(() -> {

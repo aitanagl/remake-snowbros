@@ -84,6 +84,7 @@ public abstract class Proyectil extends EntidadJuego {
         desaparecer();
     }
     public void desaparecer(){
+        if(!activo) return;
         activo = false;
     }
 
