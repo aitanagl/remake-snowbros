@@ -34,6 +34,7 @@ public class Jugador extends Personaje {
     protected static Jugador instancia;
     protected boolean disparando;
     protected boolean invulnerabilidad;
+    protected boolean empujandoBola;
 
 
     // ==================== CONSTRUCTOR ====================
@@ -332,6 +333,14 @@ public class Jugador extends Personaje {
 
     public void noHayColisiones() {
         estadoActual.noHayColisiones();
+    }
+
+    public boolean isEmpujandoBola() {
+        return empujandoBola;
+    }
+
+    public void setEmpujandoBola(boolean empujandoBola) {
+        this.empujandoBola = empujandoBola;
     }
        
 }
