@@ -58,8 +58,8 @@ public class BolaDeNieve extends Proyectil {
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
-      estadoActual = estado;
-      Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
+      claveSkinActual = estado;
+      Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, claveSkinActual);
       setSpriteActual(nuevosprite);
     }
 

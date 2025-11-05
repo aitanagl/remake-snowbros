@@ -1,5 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.*;
 import EntidadesJuego.Personaje.Jugador;
@@ -73,8 +74,7 @@ public abstract class Enemigo extends EntidadJuego {
     }
     //metodos 
     public void convertirEnBola(){
-        estado=EstadoEnemigoClave.CONGELADO;
-        spriteActual=fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
+        spriteAutomatico(ClaveSkinEntidad.CONGELADO);
         actualizarHitbox();
         empujable=true;
         velocidadRodando=0;
