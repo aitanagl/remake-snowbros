@@ -2,8 +2,8 @@ package CapaLogica.Estados.Jugador;
 
 import javax.swing.SwingUtilities;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;

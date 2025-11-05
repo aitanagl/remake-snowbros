@@ -1,14 +1,14 @@
 package CapaLogica.Estados.Jugador;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
 import CapaLogica.SoundManager;
-import CapaLogica.Strategies.CaminarNormalStrategy;
-import CapaLogica.Strategies.CaminarStrategy;
-import CapaLogica.Strategies.DispararNormalStrategy;
-import CapaLogica.Strategies.DispararStrategy;
-import CapaLogica.Strategies.SaltarNormalStrategy;
-import CapaLogica.Strategies.SaltarStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
+import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
+import CapaLogica.Strategies.StrategiesJugador.SaltarNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -65,8 +65,8 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         // Asegurar que el jugador vuelve a estado normal después de disparar
-        if (getJugador().getClaveJugador() != ClaveSkinsEntidad.SALTANDO && getJugador().getClaveJugador() != ClaveSkinsEntidad.CAYENDO) {
-            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+        if (getJugador().getClaveJugador() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveJugador() != ClaveSkinEntidad.CAYENDO) {
+            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
     }
 

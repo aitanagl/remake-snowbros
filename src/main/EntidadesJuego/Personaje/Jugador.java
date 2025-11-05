@@ -4,6 +4,7 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
@@ -24,9 +25,12 @@ public class Jugador extends Personaje {
 //ATRIBUTOS
     protected int fuerza;
     protected int puntaje;
-    protected ClaveSkinsEntidad claveActual;
+    protected ClaveSkinEntidad claveActual;
     protected EstadoJugador estadoActual;
     protected DisparoListener disparoListener;
+    protected List<ObserverEstadoJugador> observadoresEstado;
+    protected List<ObserverMuerte> observadoresMuerte;
+    protected static Jugador instancia;
 
 
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
@@ -74,15 +78,13 @@ public class Jugador extends Personaje {
         this.estadoActual = nuevoestado;
         estadoActual.entrar();
     }
-    public void cambiarClaveJugador(ClaveSkinsEntidad estado){
+    public void cambiarClaveJugador(ClaveSkinEntidad estado){
          claveActual=estado;
     }
-    public ClaveSkinsEntidad getClaveJugador(){
+    public ClaveSkinEntidad getClaveJugador(){
         return claveActual;
     }
-    public ClaveSkinEntidad getClaveSkinActual() {
-        return claveSkinActual;
-    }
+    
 
     public boolean isEnSuelo() {
         return enSuelo;
@@ -257,10 +259,10 @@ public class Jugador extends Personaje {
     public int getPuntaje() {
        return puntaje;
     }
-
+    
     public void spriteAutomatico(ClaveSkinEntidad estado) {
-        claveSkinActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveSkinActual);
+        claveActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveActual);
         
         setSpriteActual(nuevosprite);
     }

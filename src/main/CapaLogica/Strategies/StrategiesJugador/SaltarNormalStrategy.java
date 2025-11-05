@@ -35,7 +35,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
 
                     // cuando llega a la altura máxima, cambia a cayendo
                     javax.swing.SwingUtilities.invokeLater(() -> {
-                        jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
+                        jugador.setEstadoActual(new EstadoCayendoJugador());
                     });
 
                 } catch (InterruptedException e) {

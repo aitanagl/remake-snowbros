@@ -15,7 +15,7 @@ public class CaminarNormalStrategy implements CaminarStrategy {
     public void ejecutar(Jugador jugador, Direccion dir) {
         
         if(jugador.getPosX()<ConstantesVistas.PANEL_ANCHO && jugador.getPosX()>0) {
-            if(jugador.getClaveSkinActual()!=ClaveSkinEntidad.SALTANDO && jugador.getClaveSkinActual()!=ClaveSkinEntidad.CAYENDO)
+            if(jugador.getClaveJugador()!=ClaveSkinEntidad.SALTANDO && jugador.getClaveJugador()!=ClaveSkinEntidad.CAYENDO)
                 jugador.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
             int multiplicadorDireccion = (dir == Direccion.IZQUIERDA) ? -1 : 1;
