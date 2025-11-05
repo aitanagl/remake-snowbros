@@ -38,12 +38,16 @@ public class BolaDeNieve extends Proyectil {
     
     notificarObserverGrafico();
   }
-
+  @Override
   public void impactarEnemigo(Enemigo enemigo) {
     if (activo) {
       enemigo.aumentarNieve(danio);
       desaparecer();
     }
+  }
+  @Override
+  public void impactarJugador(Jugador j){
+    
   }
     @Override
     public void colisionarCon(Jugador j) {
