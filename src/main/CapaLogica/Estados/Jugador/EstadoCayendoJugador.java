@@ -123,9 +123,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Plataforma p){
-        System.out.println("Jugador hitbox: " + jugador.getHitbox());
-    System.out.println("Plataforma hitbox: " + p.getHitbox());
-        System.out.println("jugador: colisionarcon plataforma ejecutado");
         jugador.setEnSuelo(true);
         p.aplicarEfecto(jugador);
         jugador.cambiarEstadoJugador(new EstadoNormalJugador());

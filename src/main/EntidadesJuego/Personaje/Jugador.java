@@ -18,7 +18,6 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 
-//CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje {
 //ATRIBUTOS
     protected int fuerza;

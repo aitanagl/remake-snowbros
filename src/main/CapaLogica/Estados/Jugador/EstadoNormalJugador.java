@@ -180,17 +180,21 @@ public class EstadoNormalJugador extends EstadoJugador {
                 break;
         }    
     }
+    
     @Override
     public void colisionarCon(Enemigo e){
          e.impactarJugador(getJugador());
     }
+
     @Override
     public void colisionarCon(PowerUp p){
         getJugador().recogerPowerUp(p);
     }
+
     @Override
     public void colisionarCon(Pared p){
     }
+    
     @Override
     public void colisionarCon(Plataforma p){
     }
