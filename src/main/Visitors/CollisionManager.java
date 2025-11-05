@@ -2,7 +2,6 @@ package Visitors;
 
 import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
-import CapaLogica.Estados.ClaveSkinsEntidad;
 import CapaLogica.ClaveSkinEntidad;
 import Juego.EntidadJuego;
 import java.util.List;
@@ -70,7 +69,7 @@ public class CollisionManager {
             }
         }
         
-        if(!colisioneConAlgo && mientidad.getEstadoEntidadActual() == ClaveSkinsEntidad.CAYENDO) {
+        if(!colisioneConAlgo && mientidad.getEstadoEntidadActual() == ClaveSkinEntidad.CAYENDO) {
             mientidad.noHayColisiones();
         }
     }
