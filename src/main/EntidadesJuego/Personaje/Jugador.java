@@ -46,9 +46,10 @@ public class Jugador extends Personaje {
     
     // ==================== INICIALIZACIÓN ====================
     private void inicializarAtributos() {
-        enSuelo = true; 
+        enSuelo = true;
+        disparando = false;
+        invulnerabilidad = false;
         estadoActual = new EstadoNormalJugador();
-        estadoActual=new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
         this.fuerza = 10;
@@ -144,6 +145,14 @@ public class Jugador extends Personaje {
         invulnerabilidad = valor;
     }
 
+    public boolean isDisparando() {
+        return disparando;
+    }
+
+    public void setDisparando(boolean valor) {
+        disparando = valor;
+    }
+
     
     // ==================== GESTIÓN DE ESTADOS ====================
     public EstadoJugador getEstadoJugador() {
@@ -216,7 +225,10 @@ public class Jugador extends Personaje {
     }
 
     public void disparar() {
-        estadoActual.disparar(disparoListener);
+        if(!isDisparando()) {
+            setDisparando(true);
+            estadoActual.disparar(disparoListener);
+        }
     }
 
     public void bailar(String codigo) {
@@ -238,8 +250,8 @@ public class Jugador extends Personaje {
     public void actualizarHitbox() {
         hitbox.setLocation((int)posX, (int)posY);
         hitbox.setSize(ancho, alto);
-        System.out.println("DEBUG: Hitbox actualizado en (" + (int)posX + ", " + (int)posY + 
-                         ") tamaño: " + ancho + "x" + alto);
+        /*System.out.println("DEBUG: Hitbox actualizado en (" + (int)posX + ", " + (int)posY + 
+                         ") tamaño: " + ancho + "x" + alto);*/
     }
 
     

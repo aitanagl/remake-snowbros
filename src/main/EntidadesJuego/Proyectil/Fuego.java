@@ -16,16 +16,7 @@ public class Fuego extends Proyectil {
     public void impactarJugador(Jugador jugador) {
       jugador.aceptarImpacto(this);
     }
-
     
-   
-
-    public void spriteAutomatico(ClaveSkinEntidad estado) {
-      estadoActual = estado;
-      Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
-      setSpriteActual(nuevosprite);
-    }
-
     /*@Override
   public void notificarObservers() {
     // TODO Auto-generated method stub

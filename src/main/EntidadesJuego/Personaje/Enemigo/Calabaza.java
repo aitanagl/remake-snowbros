@@ -33,8 +33,8 @@ public class Calabaza extends Enemigo {
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoCalabaza(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
 

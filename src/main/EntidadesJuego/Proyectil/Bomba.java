@@ -19,15 +19,6 @@ public class Bomba extends Proyectil {
         jugador.perderUnaVida();    
     }
 
-
- 
-
-      public void spriteAutomatico(ClaveSkinEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, estadoActual);
-        setSpriteActual(nuevosprite);
-    }
-
     @Override
     public void impactarEnemigo(Enemigo enemigo) {
     }

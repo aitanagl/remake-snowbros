@@ -29,8 +29,8 @@ public class Fantasma extends Enemigo {
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoFantasma(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
 
