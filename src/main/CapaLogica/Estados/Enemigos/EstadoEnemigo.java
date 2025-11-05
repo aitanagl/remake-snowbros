@@ -5,10 +5,8 @@ import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Juego.EntidadJuego;
 
 public abstract class EstadoEnemigo {
     protected Enemigo miEnemigo;
@@ -36,7 +34,6 @@ public abstract class EstadoEnemigo {
 
     public abstract void aumentarNieve(int fuerza);
 
-    public abstract void morir();
     
     public abstract void actualizar();
     
@@ -44,14 +41,13 @@ public abstract class EstadoEnemigo {
         posY += 2; 
     }*/
     
-    public abstract void colisionarCon(EntidadJuego e);
 
     public abstract void colisionarCon(Enemigo otroEnemigo);
 
 
     public abstract void colisionarCon(BolaDeNieve b);
 
-    public abstract void colisionarCon(PowerUp powerup);
+   
 
     public abstract void colisionarCon(Plataforma p);
 

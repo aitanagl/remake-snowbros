@@ -80,27 +80,13 @@ public abstract class Enemigo extends EntidadJuego {
         this.cantidadNieveActual = cantidadNieveActual;
     }
     //metodos 
-    public void convertirEnBola(){
-        spriteAutomatico(ClaveSkinEntidad.CONGELADO);
-        actualizarHitbox();
-        empujable=true;
-        velocidadRodando=0;
-        mapeoPosiciones.actualizarEntidad(this);
-    }
-    public void recibirEmpuje(float velocidad,Direccion dir){
-        if(empujable){
-            this.velocidadRodando=(dir==Direccion.IZQUIERDA ? -1: 1);
-            clave=ClaveSkinEntidad.CONGELADO;
-        }
-    }
-
+   
     public void aceptarImpacto(Proyectil p) {
-        p.impactarEnemigo(this);
+        estado.aceptarImpacto(p);
     }
 
     public void impactarJugador(Jugador j) {
-        System.out.println("DEBUG: ¡impactarJugador EJECUTADO!"); // ← AGREGAR DEBUG
-        j.perderUnaVida();
+        estado.impactarJugador(j);
     }
 
     public void aumentarNieve(int fuerza) {
@@ -109,15 +95,11 @@ public abstract class Enemigo extends EntidadJuego {
     
 
     public void morir() {
-        this.clave = ClaveSkinEntidad.CONGELADO;
-        //notificarObserversMuerte();
-
-        //MUERO CUANDO ME TRANSFORMO EN ENEMIGOBOLA, O CUANDO UNA
-        //ENEMIGOBOLA ME GOLPEA
+        
     }
     
-    public void actualizar(float deltaTime) {
-        
+    public void actualizar() {
+        estado.actualizar();
     }
     
     /*private void aplicarGravedad() {
@@ -158,8 +140,7 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
    public void colisionarCon(Jugador j) {
-        System.out.println("DEBUG: ¡Enemigo.colisionarCon(Jugador) EJECUTADO!"); // ← CAMBIAR MENSAJE
-        impactarJugador(j);
+        estado.colisionarCon(j);
     }
 
     public void colisionarCon(ParedDestructible p){
