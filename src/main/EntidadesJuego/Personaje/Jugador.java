@@ -1,5 +1,9 @@
 package EntidadesJuego.Personaje;
 
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.List;
+
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Jugador.EstadoJugador;
@@ -13,24 +17,21 @@ import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-import Observers.*;
-import java.awt.Rectangle;
-import java.util.ArrayList;
-import java.util.List;
+import Observers.Observer;
+import Observers.ObserverEstadoJugador;
+import Observers.ObserverMuerte;
 
 public class Jugador extends Personaje {
     
     // ==================== ATRIBUTOS ====================
     protected int fuerza;
     protected int puntaje;
-    protected ClaveSkinEntidad claveSkinActual;
-    protected EstadoJugador estadoJugador;
-    
-    protected static Jugador instancia;
-    
-    protected List<ObserverMuerte> observadoresMuerte;
-    protected List<ObserverEstadoJugador> observadoresEstado;
+    protected ClaveSkinEntidad claveActual;
+    protected EstadoJugador estadoActual;
     protected DisparoListener disparoListener;
+    protected List<ObserverEstadoJugador> observadoresEstado;
+    protected List<ObserverMuerte> observadoresMuerte;
+    protected static Jugador instancia;
 
 
     // ==================== CONSTRUCTOR ====================
@@ -43,7 +44,8 @@ public class Jugador extends Personaje {
     // ==================== INICIALIZACIÓN ====================
     private void inicializarAtributos() {
         enSuelo = true;
-        estadoJugador = new EstadoNormalJugador();
+        EstadoNormalJugador estadoJugador = new EstadoNormalJugador();
+        estadoActual=new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
         this.fuerza = 10;
@@ -84,17 +86,32 @@ public class Jugador extends Personaje {
 
     
     // ==================== GETTERS Y SETTERS BÁSICOS ====================
-    public ClaveSkinEntidad getEstadoActual() {
-        return claveSkinActual;
+    public EstadoJugador getEstadoActual() {
+        return estadoActual;
     }
 
     public void setEstadoActual(ClaveSkinEntidad nuevoestado) {
-        this.claveSkinActual = nuevoestado;
+        this.claveActual = nuevoestado;
     }
 
     public ClaveSkinEntidad getClaveSkinActual() {
-        return claveSkinActual;
+        return claveActual;
     }
+
+    public void setEstadoActual(EstadoJugador nuevoestado) {
+        if(estadoActual!=null){
+            estadoActual.salir();
+        }
+        this.estadoActual = nuevoestado;
+        estadoActual.entrar();
+    }
+    public void cambiarClaveJugador(ClaveSkinEntidad estado){
+         claveActual=estado;
+    }
+    public ClaveSkinEntidad getClaveJugador(){
+        return claveActual;
+    }
+
 
     public int getFuerza() {
         return fuerza;
@@ -128,14 +145,14 @@ public class Jugador extends Personaje {
     
     // ==================== GESTIÓN DE ESTADOS ====================
     public EstadoJugador getEstadoJugador() {
-        return estadoJugador;
+        return estadoActual;
     }
 
     public void cambiarEstadoJugador(EstadoJugador estado) {
-        if (estadoJugador != null)
-            estadoJugador.salir();   // Limpia efectos del estado anterior
-        estadoJugador = estado;
-        estadoJugador.entrar();      // Activa el nuevo estado
+        if (estadoActual != null)
+            estadoActual.salir();   // Limpia efectos del estado anterior
+        estadoActual = estado;
+        estadoActual.entrar();      // Activa el nuevo estado
     }
 
     
@@ -188,24 +205,24 @@ public class Jugador extends Personaje {
     
     // ==================== ACCIONES DEL JUGADOR ====================
     public void caminar(Direccion direccion) {
-        System.out.println("estado actual: " + estadoJugador.getClass().getSimpleName());
-        estadoJugador.caminar(direccion);
+        System.out.println("estado actual: " + estadoActual.getClass().getSimpleName());
+        estadoActual.caminar(direccion);
     }
 
     public void saltar() {
-        estadoJugador.saltar();
+        estadoActual.saltar();
     }
 
     public void disparar() {
-        estadoJugador.disparar(disparoListener);
+        estadoActual.disparar(disparoListener);
     }
 
     public void bailar(String codigo) {
-        estadoJugador.bailar(codigo);
+        estadoActual.bailar(codigo);
     }
 
     public void perderUnaVida() {
-        estadoJugador.recibirDaño();
+        estadoActual.recibirDaño();
     }
 
     public void ganarUnaVida() {
@@ -220,7 +237,7 @@ public class Jugador extends Personaje {
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
-        claveSkinActual = estado;
+        claveActual = estado;
         Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveSkinActual);
         setSpriteActual(nuevosprite);
     }
@@ -283,22 +300,29 @@ public class Jugador extends Personaje {
     }
     
     public void colisionarCon(Enemigo e) {
-        estadoJugador.colisionarCon(e);
+        estadoActual.colisionarCon(e);
     }
 
     public void colisionarCon(PowerUp p) {
-        estadoJugador.colisionarCon(p);
+        estadoActual.colisionarCon(p);
     }
 
     public void colisionarCon(Pared p) {
-        estadoJugador.colisionarCon(p);
+        estadoActual.colisionarCon(p);
     }
 
     public void colisionarCon(Plataforma p) {
-        estadoJugador.colisionarCon(p);
+        estadoActual.colisionarCon(p);
     }
 
     public void colisionarCon(Proyectil p) {
-        estadoJugador.colisionarCon(p);
+        estadoActual.colisionarCon(p);
     }
+
+    /* public void noHayColisiones() {
+        if(estadoActual == EstadoEntidad.CAYENDO) {
+            caer();
+        }
+    } */
+       
 }
