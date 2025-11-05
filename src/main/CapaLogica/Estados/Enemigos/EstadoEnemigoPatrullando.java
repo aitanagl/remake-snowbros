@@ -13,7 +13,7 @@ import Juego.EntidadJuego;
 
 public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     private float distanciaRecorrida;
-    private static final float DISTANCIA_MAX_PATRULLA = 100f;
+    private static final float DISTANCIA_MAX_PATRULLA = 200f;
     private static final float RANGO_DETECCION = 200f;
 
     public EstadoEnemigoPatrullando(){
@@ -23,6 +23,7 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     public void entrar() {
         miEnemigo.setClave(ClaveSkinEntidad.CAMINANDO);
         distanciaRecorrida=0;
+        enPiso=true;
     }
 
 
@@ -112,10 +113,8 @@ public class EstadoEnemigoPatrullando extends EstadoEnemigo{
     @Override
     public void patrullar() {
         float dx=0;
-        if(enPiso){
-            miEnemigo.getComportamientoMovimiento().ejecutar(miEnemigo);
-            dx=Math.abs(miEnemigo.getVelocidadMovimiento());
-        }
+        miEnemigo.getComportamientoMovimiento().ejecutar(miEnemigo);
+        dx=Math.abs(miEnemigo.getVelocidadMovimiento());
         distanciaRecorrida+=Math.abs(dx);
         if(distanciaRecorrida>=DISTANCIA_MAX_PATRULLA){
             cambiarDireccion();

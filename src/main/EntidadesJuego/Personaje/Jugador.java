@@ -1,7 +1,11 @@
 package EntidadesJuego.Personaje;
 
-import CapaLogica.Direccion;
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.List;
+
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Direccion;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Pared;
@@ -14,10 +18,9 @@ import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-import Observers.*;
-import java.awt.Rectangle;
-import java.util.ArrayList;
-import java.util.List;
+import Observers.Observer;
+import Observers.ObserverEstadoJugador;
+import Observers.ObserverMuerte;
 
 //CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje {
@@ -39,6 +42,7 @@ public class Jugador extends Personaje {
     private Jugador(float[] posiciones) { //privado porque jugador es un singleton
         super(posiciones);
         inicializarAtributos();
+        estadoJugador.setJugador(this);
     }
     
 
@@ -81,6 +85,7 @@ public class Jugador extends Personaje {
          if (estadoJugador != null)
             estadoJugador.salir();   // Limpia efectos del estado anterior
         estadoJugador = estado;
+        estado.setJugador(this);
         estadoJugador.entrar();      // Activa el nuevo estado
     }
     public EstadoJugador getEstadoJugador(){
@@ -210,9 +215,7 @@ public class Jugador extends Personaje {
         }
     }
 
-    public void actualizar(float deltaTime) {   
-        //System.out.println("Actualizar con deltatime, en clase: " + spriteActual.getRuta());
-    }
+    
     //visitors
     @Override
     public void aceptarImpacto(Proyectil proyectil) {

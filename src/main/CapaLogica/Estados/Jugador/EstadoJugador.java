@@ -15,12 +15,18 @@ public abstract class EstadoJugador {
     protected EstadoJugador() {
     }
 
+    
+    public void setJugador(Jugador j) {
+        this.jugador = j;
+    }
+
+   
     protected Jugador getJugador() {
         if (jugador == null) {
-            jugador = Jugador.getInstance();
-            if (jugador == null) {
-                throw new IllegalStateException("Jugador no ha sido inicializado!");
-            }
+            throw new IllegalStateException(
+                "ERROR: Jugador no asignado al estado " + this.getClass().getSimpleName() + 
+                ". Asegúrate de llamar setJugador() o usar cambiarEstadoJugador() correctamente."
+            );
         }
         return jugador;
     }

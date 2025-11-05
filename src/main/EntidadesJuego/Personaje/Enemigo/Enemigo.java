@@ -18,19 +18,17 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
- 
 
 public abstract class Enemigo extends EntidadJuego {
     
     protected ClaveSkinEntidad clave;
-    //protected int puntosAlEliminar; lo deberia manejar un manager
     protected int cantidadNieveActual;
-    //protected int puntosAlCongelar;
     protected int umbralEstadoEnemigo;
     protected float velocidadMovimiento;
     protected boolean empujable;
 
-    private Hilos.HiloMovimientoEnemigo hiloMovimiento;
+    // ✅ YA NO TIENE HILO PROPIO
+    // private Hilos.HiloMovimientoEnemigo hiloMovimiento; // ❌ ELIMINADO
 
     protected EstadoEnemigo estado; 
     protected int resistencia;
@@ -50,30 +48,36 @@ public abstract class Enemigo extends EntidadJuego {
     private void inicializarAtributos() {
         this.umbralEstadoEnemigo = 5;
         this.cantidadNieveActual = 0;
-        this.empujable=false;
+        this.empujable = false;
         this.velocidadMovimiento = 2.0f;
-        this.direccionActual=Direccion.DERECHA;
-        this.activo=true;
-        this.resistencia=1; //por defecto
-        this.estado= new EstadoEnemigoPatrullando();
+        this.direccionActual = Direccion.DERECHA;
+        this.activo = true;
+        this.resistencia = 1;
+        this.estado = new EstadoEnemigoPatrullando();
     }
-    //manejo de estado
+
+    // ==================== ESTADO ====================
+    
     public void cambiarEstado(EstadoEnemigo nuevoEstado) {
-        if(estado!=null){
+        if (estado != null) {
             estado.salir();
         }
         nuevoEstado.setEnemigo(this);
-        estado=nuevoEstado;
+        estado = nuevoEstado;
         estado.entrar();
     }
 
-    //actualizacion 
+    // ✅ ACTUALIZACIÓN SINCRÓNICA (llamada desde GameLoop)
     public void actualizar() {
-        if(estado!=null && activo){
+        if (estado != null && activo) {
             estado.actualizar();
+            // ✅ Notificar cambios gráficos directamente
+            notificarObserverGrafico();
         }
     }
-    //comportamiento delegado a estado
+
+    // ==================== COMPORTAMIENTO DELEGADO ====================
+    
     public void aceptarImpacto(Proyectil p) {
         estado.aceptarImpacto(p);
     }
@@ -83,21 +87,24 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
     public void aumentarNieve(int fuerza) {
-       estado.aumentarNieve(fuerza);
+        estado.aumentarNieve(fuerza);
     }
 
-    public void colisionarCon(EntidadJuego e){
-       estado.colisionarCon(e);
+    // ==================== COLISIONES ====================
+    
+    public void colisionarCon(EntidadJuego e) {
+        estado.colisionarCon(e);
     }
-    public void colisionarCon(Enemigo otroEnemigo){
-       estado.colisionarCon(otroEnemigo);
+    
+    public void colisionarCon(Enemigo otroEnemigo) {
+        estado.colisionarCon(otroEnemigo);
     }
     
     public void colisionarCon(BolaDeNieve b) {
         estado.colisionarCon(b);
     }
 
-    public void colisionarCon(PowerUp powerup){}
+    public void colisionarCon(PowerUp powerup) {}
 
     public void colisionarCon(Plataforma p) {
         estado.colisionarCon(p);
@@ -107,49 +114,39 @@ public abstract class Enemigo extends EntidadJuego {
         estado.colisionarCon(p);
     }
 
-   public void colisionarCon(Jugador j) {
+    public void colisionarCon(Jugador j) {
         estado.colisionarCon(j);
     }
 
-    public void colisionarCon(ParedDestructible p){
-       estado.colisionarCon(p);
-       
+    public void colisionarCon(ParedDestructible p) {
+        estado.colisionarCon(p);
     }
-    public void colisionarCon(Proyectil p){}
+    
+    public void colisionarCon(Proyectil p) {}
 
     public void noHayColisiones() {
         estado.noHayColisiones();
     }
 
-    //comportamiento propio
-    public void morir(){
-        Jugador jugador= Jugador.getInstance();
-        //managerPuntaje.aplicarPuntaje(jugador);
-        this.activo=false;
-        detenerMovimiento();
-        if(mapeoPosiciones!=null){
+    // ==================== MUERTE ====================
+    
+    public void morir() {
+        Jugador jugador = Jugador.getInstance();
+        this.activo = false;
+        
+        if (mapeoPosiciones != null) {
             mapeoPosiciones.eliminarEntidad(this);
         }
     }
-    public void detectoJugador(){
-        cambiarEstado(new EstadoPersiguiendoEnemigo()); //comportamiento default
-    }
-    //hilo movimiento
-
-    public void iniciarMovimiento() {
-        if (hiloMovimiento == null) {
-            hiloMovimiento = new Hilos.HiloMovimientoEnemigo(this);
-            hiloMovimiento.start();
-        }
+    
+    public void detectoJugador() {
+        cambiarEstado(new EstadoPersiguiendoEnemigo());
     }
 
-    public void detenerMovimiento() {
-        if (hiloMovimiento != null) {
-            hiloMovimiento.detener();
-        }
-    }
+   
 
-    //setters y getters
+    // ==================== GETTERS Y SETTERS ====================
+    
     public ComportamientoMovimiento getComportamientoMovimiento() {
         return comportamientoMovimiento;
     }
@@ -165,11 +162,13 @@ public abstract class Enemigo extends EntidadJuego {
     public void setComportamientoColision(ComportamientoColision c) {
         this.comportamientoColision = c;
     }
-    public int getResistencia(){
+    
+    public int getResistencia() {
         return resistencia;
     }
-    public void setResistencia(int res){
-        resistencia=res;
+    
+    public void setResistencia(int res) {
+        resistencia = res;
     }
 
     public float getVelocidadMovimiento() {
@@ -191,36 +190,24 @@ public abstract class Enemigo extends EntidadJuego {
     public void setClave(ClaveSkinEntidad estado) {
         this.clave = estado;
     }
+    
     public int getCantidadNieveActual() {
         return cantidadNieveActual;
     }
 
     public void setCantidadNieveActual(int masNieve) {
-        this.cantidadNieveActual+=masNieve;
+        this.cantidadNieveActual += masNieve;
     }
-     public int getUmbralEstadoEnemigo() {
+    
+    public int getUmbralEstadoEnemigo() {
         return umbralEstadoEnemigo;
     }
 
     public void setUmbralEstadoEnemigo(int umbralEstadoEnemigo) {
         this.umbralEstadoEnemigo = umbralEstadoEnemigo;
     }
-    //metodos 
-    /* public void convertirEnBola(){
-        clave = ClaveSkinEntidad.CONGELADO;
-        claveSkinActual = ClaveSkinEntidad.CONGELADO; 
-        setSpriteActual(fabricasprites.roperoBolaDeNieve(direccionActual, claveSkinActual)); // ← actualiza sprite, hitbox y notifica
-        empujable = true;
-        velocidadRodando = 0;
-        detenerMovimiento(); 
-        if (mapeoPosiciones != null) {
-            mapeoPosiciones.actualizarEntidad(this);
-        }
-        System.out.println("DEBUG: Enemigo convertido en bola (estado CONGELADO)");
-    } */
 
     public void spriteAutomaticoEnemigo(Enemigo enemigo, ClaveSkinEntidad clave) {
         enemigo.spriteAutomatico(clave);
     }
 }
-
