@@ -106,7 +106,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Enemigo e){
-         e.impactarJugador(jugador);
+        e.impactarJugador(jugador);
     }
 
     @Override
