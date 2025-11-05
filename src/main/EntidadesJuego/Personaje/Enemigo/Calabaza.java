@@ -62,6 +62,7 @@ public class Calabaza extends Enemigo {
         if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
             this.estado = EstadoEnemigoClave.CONGELADO;
             convertirEnBola();
+            b.desaparecer();
         }
     }
 

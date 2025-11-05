@@ -148,6 +148,7 @@ public abstract class Enemigo extends EntidadJuego {
         if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
             this.estado = EstadoEnemigoClave.CONGELADO;
             convertirEnBola();
+            b.desaparecer();
         }
     }
 
