@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 
 package CapaLogica.Estados.Jugador;
 
@@ -86,7 +83,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
                     if(vidas==0){
                         jugador.notificarMuerte();
                     }else{
-                        jugador.cambiarEstadoJugador(new EstadoRespawnJugador());
+                        jugador.setEstadoActual(new EstadoRespawnJugador());
                     }
                 });
                 } catch (InterruptedException e) {
@@ -121,16 +118,10 @@ public class EstadoCayendoJugador extends EstadoJugador {
     }
 
     @Override
-    public void colisionarCon(Plataforma p) {
-        // Verificar que el jugador viene desde arriba
-        float posYAnterior = getJugador().getPosY() - 2; // Compensar por último movimiento
-        
-        if (posYAnterior <= p.getPosY()) { // Viene desde arriba
-            getJugador().setEnSuelo(true);
-            p.aplicarEfecto(getJugador());
-            getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
-        }
-        // Si viene desde el lado, no hace nada (permite atravesar desde los lados)
+    public void colisionarCon(Plataforma p){
+        jugador.setEnSuelo(true);
+        p.aplicarEfecto(jugador);
+        jugador.setEstadoActual(new EstadoNormalJugador());
     }
     
     @Override

@@ -32,7 +32,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                     }
 
                     javax.swing.SwingUtilities.invokeLater(() -> {
-                        jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
+                        jugador.setEstadoActual(new EstadoCayendoJugador());
                     });
 
                 } catch (InterruptedException e) {
