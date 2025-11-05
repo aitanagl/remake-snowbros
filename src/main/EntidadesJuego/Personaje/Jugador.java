@@ -1,7 +1,7 @@
 package EntidadesJuego.Personaje;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Pared;
@@ -22,7 +22,7 @@ public class Jugador extends Personaje {
 //ATRIBUTOS
     protected int fuerza;
     protected int puntaje;
-    protected ClaveSkinsEntidad estadoActual;
+    protected ClaveSkinEntidad claveSkinActual;
     protected EstadoJugador estadoJugador;
     
     protected static Jugador instancia;
@@ -66,12 +66,12 @@ public class Jugador extends Personaje {
     public void setDisparoListener(DisparoListener lis){
         disparoListener=lis;
     }
-    public ClaveSkinsEntidad getEstadoActual() {
-        return estadoActual;
+    public ClaveSkinEntidad getEstadoActual() {
+        return claveSkinActual;
     }
 
-    public void setEstadoActual(ClaveSkinsEntidad nuevoestado) {
-        this.estadoActual = nuevoestado;
+    public void setEstadoActual(ClaveSkinEntidad nuevoestado) {
+        this.claveSkinActual = nuevoestado;
     }
     public void cambiarEstadoJugador(EstadoJugador estado){
          if (estadoJugador != null)
@@ -79,8 +79,13 @@ public class Jugador extends Personaje {
         estadoJugador = estado;
         estadoJugador.entrar();      // Activa el nuevo estado
     }
+
     public EstadoJugador getEstadoJugador(){
         return estadoJugador;
+    }
+    
+    public ClaveSkinEntidad getClaveSkinActual() {
+        return claveSkinActual;
     }
 
     public void setEnSuelo(boolean valor) {
@@ -203,7 +208,9 @@ public class Jugador extends Personaje {
     public void actualizar(float deltaTime) {   
         //System.out.println("Actualizar con deltatime, en clase: " + spriteActual.getRuta());
     }
+
     //visitors
+
     @Override
     public void aceptarImpacto(Proyectil proyectil) {
         proyectil.impactarJugador(this);
@@ -255,7 +262,6 @@ public class Jugador extends Personaje {
     }
 
     /* public void noHayColisiones() {
-        System.out.println("estoy cayendoo");
         if(estadoActual == EstadoEntidad.CAYENDO) {
             caer();
         }
@@ -266,14 +272,9 @@ public class Jugador extends Personaje {
        return puntaje;
     }
 
-    public void spriteAutomatico(ClaveSkinsEntidad estado) {
-        estadoActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), estadoActual);
-        System.out.println("Sprite elegido: " + nuevosprite.getRuta() 
-                        + " para direccion=" + direccionActual 
-                        + " estado=" + estadoActual);
-
-        System.out.println("direccion actual con getter: " + getDireccionActual());
+    public void spriteAutomatico(ClaveSkinEntidad estado) {
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveSkinActual);
         
         setSpriteActual(nuevosprite);
     }

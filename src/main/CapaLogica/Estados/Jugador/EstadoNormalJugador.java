@@ -1,15 +1,15 @@
 package CapaLogica.Estados.Jugador;
 
 import EntidadesJuego.Personaje.Jugador;
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
-import CapaLogica.Estados.ClaveSkinsEntidad;
-import CapaLogica.Strategies.CaminarNormalStrategy;
-import CapaLogica.Strategies.CaminarStrategy;
-import CapaLogica.Strategies.DispararNormalStrategy;
-import CapaLogica.Strategies.DispararStrategy;
-import CapaLogica.Strategies.SaltarNormalStrategy;
-import CapaLogica.Strategies.SaltarStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
+import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
+import CapaLogica.Strategies.StrategiesJugador.SaltarNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -35,9 +35,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         Jugador j = getJugador();
         
         j.setDireccionActual(dire);
-        System.out.println("caminar en direccion: " + dire);
-        System.out.println("estado actual: " + j.getEstadoActual());
-        j.spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
+        j.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
         j.notificarObserverMovimiento();
         caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
     }
@@ -68,8 +66,8 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         // Asegurar que el jugador vuelve a estado normal después de disparar
-        if (getJugador().getEstadoActual() != ClaveSkinsEntidad.SALTANDO && getJugador().getEstadoActual() != ClaveSkinsEntidad.CAYENDO) {
-            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+        if (getJugador().getEstadoActual() != ClaveSkinEntidad.SALTANDO && getJugador().getEstadoActual() != ClaveSkinEntidad.CAYENDO) {
+            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
     }
 
@@ -78,7 +76,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         caminarStrategy=new CaminarNormalStrategy(getJugador().getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
     }
 
     @Override
@@ -89,7 +87,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(saltarStrategy == null) {
             saltarStrategy = new SaltarNormalStrategy();
         }
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.SALTANDO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.SALTANDO);
         saltarStrategy.ejecutar(getJugador());
     }
 
@@ -99,7 +97,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void recibirDaño() {
             int vidas= getJugador().getVidas();
-            getJugador().spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+            getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
             if(vidas>0) {
                 getJugador().setVidas(vidas-1);
                 
@@ -135,16 +133,15 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void bailar(String codigo) {
         switch (codigo) {
             case "Emote1": {
-                getJugador().spriteAutomatico(ClaveSkinsEntidad.BAILANDO);
+                getJugador().spriteAutomatico(ClaveSkinEntidad.BAILANDO);
                 SoundManager.playSound("jetset", "jetSetEmote.wav");
-                System.out.println("sprite gif emote");
 
                 Thread threadEmote= new Thread(()->{
                     try {
                         Thread.sleep(2000);
 
                         javax.swing.SwingUtilities.invokeLater(()->{
-                            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
                         });
                     } catch (InterruptedException e) {
                         System.out.println("Thread emote interrumpido");
@@ -155,16 +152,15 @@ public class EstadoNormalJugador extends EstadoJugador {
             }
 
             case "Guiño": {
-                getJugador().spriteAutomatico(ClaveSkinsEntidad.GUIÑANDO);
+                getJugador().spriteAutomatico(ClaveSkinEntidad.GUIÑANDO);
                 SoundManager.playSound("wink", "wink.wav");
-                System.out.println("wink wink");
 
                 Thread threadWink = new Thread(() -> {
                     try {
                         Thread.sleep(850); // 850ms
                         
                         javax.swing.SwingUtilities.invokeLater(() -> {
-                            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
                         });
                     } catch (InterruptedException e) {
                         System.out.println("Thread wink interrumpido");
