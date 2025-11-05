@@ -23,7 +23,7 @@ public class EstadoPatrullando extends EstadoEnemigo{
 
     @Override
     public void salir() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        
     }
 
     @Override

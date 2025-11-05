@@ -1,11 +1,11 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
-import Juego.EntidadJuego;
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
+import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
+import Juego.EntidadJuego;
 
 public class DemonioRojo extends Enemigo {
 
@@ -17,6 +17,7 @@ public class DemonioRojo extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
+        resistencia=1;
     }
 
     public Sprite getSpriteActual() {

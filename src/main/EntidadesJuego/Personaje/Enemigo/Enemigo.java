@@ -104,11 +104,7 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
     public void aumentarNieve(int fuerza) {
-        cantidadNieveActual += fuerza;
-        //si el jugador tomo una pocion azul, la bola de nieve aumenta mas nieve
-        if(cantidadNieveActual>=umbralEstadoEnemigo){
-            convertirEnBola();
-        }
+       estado.aumentarNieve(fuerza);
     }
     
 
