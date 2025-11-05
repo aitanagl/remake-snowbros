@@ -108,7 +108,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
                         entidad.actualizar();
                     }
                 }
-                limpiarEntidadesInactivas(entidades);
+               
             }
             
             if (sistemaFisica != null) {
@@ -121,18 +121,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             }
         }
     }
-    public void limpiarEntidadesInactivas(List<EntidadJuego> entidades){
-        for(EntidadJuego entidad: entidades){
-            if(entidad!=null && !entidad.isActivo()){
-                if(nivelActual!=null && nivelActual.obtenerMapeo()!=null){
-                    nivelActual.obtenerMapeo().eliminarEntidad(entidad);
-                }
-            }
-            if(controladorGrafica!=null){
-                controladorGrafica.eliminarEntidad(entidad);
-            }
-        }
-    }
+    
         
         
     
