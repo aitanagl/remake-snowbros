@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import CapaLogica.Direccion;
-import CapaLogica.Estados.ClaveSkinsEntidad;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Pared;
@@ -21,18 +20,12 @@ import Observers.Observer;
 import Observers.ObserverEstadoJugador;
 import Observers.ObserverMuerte;
 
-//CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje {
 //ATRIBUTOS
     protected int fuerza;
     protected int puntaje;
     protected ClaveSkinsEntidad claveActual;
     protected EstadoJugador estadoActual;
-    
-    protected static Jugador instancia;
-    
-    protected List<ObserverMuerte> observadoresMuerte;
-    protected List<ObserverEstadoJugador> observadoresEstado;
     protected DisparoListener disparoListener;
 
 
@@ -87,10 +80,8 @@ public class Jugador extends Personaje {
     public ClaveSkinsEntidad getClaveJugador(){
         return claveActual;
     }
-
-    public void setEnSuelo(boolean valor) {
-        enSuelo = valor;
-        System.out.println("enSuelo cambiado (" + enSuelo + ")");
+    public ClaveSkinEntidad getClaveSkinActual() {
+        return claveSkinActual;
     }
 
     public boolean isEnSuelo() {
@@ -205,6 +196,7 @@ public class Jugador extends Personaje {
         }
     }
     //visitors
+
     @Override
     public void aceptarImpacto(Proyectil proyectil) {
         proyectil.impactarJugador(this);
@@ -256,7 +248,6 @@ public class Jugador extends Personaje {
     }
 
     /* public void noHayColisiones() {
-        System.out.println("estoy cayendoo");
         if(estadoActual == EstadoEntidad.CAYENDO) {
             caer();
         }
@@ -267,14 +258,9 @@ public class Jugador extends Personaje {
        return puntaje;
     }
 
-    public void spriteAutomatico(ClaveSkinsEntidad estado) {
-        claveActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveActual);
-        System.out.println("Sprite elegido: " + nuevosprite.getRuta() 
-                        + " para direccion=" + direccionActual 
-                        + " estado=" + claveActual);
-
-        System.out.println("direccion actual con getter: " + getDireccionActual());
+    public void spriteAutomatico(ClaveSkinEntidad estado) {
+        claveSkinActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveSkinActual);
         
         setSpriteActual(nuevosprite);
     }

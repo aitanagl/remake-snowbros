@@ -34,8 +34,4 @@ public class Plataforma extends Estructura{
     public void colisionarCon(EntidadJuego e) {
         e.colisionarCon(this);
     }
-    
-    public void colisionarCon(Jugador jugador) {
-        jugador.colisionarCon(this);
-    }
 }

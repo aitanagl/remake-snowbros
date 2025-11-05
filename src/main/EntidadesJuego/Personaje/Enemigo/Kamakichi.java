@@ -1,9 +1,10 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import CapaLogica.Estados.ClaveSkinsEntidad;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import java.awt.Rectangle;
+
+import CapaLogica.ClaveSkinEntidad;
 
 public class Kamakichi extends Jefe {
     protected Sprite spriteActual;
@@ -25,7 +26,7 @@ public class Kamakichi extends Jefe {
         return spriteActual;
     }
 
-    public void spriteAutomatico(ClaveSkinsEntidad estado) {
+    public void spriteAutomatico(ClaveSkinEntidad estado) {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);

@@ -1,6 +1,6 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.Estados.ClaveSkinsEntidad;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -24,7 +24,7 @@ public abstract class PowerUp extends EntidadJuego{
   private void inicializarAtributos() {
     }
 
-      public void spriteAutomatico(ClaveSkinsEntidad estado) {
+      public void spriteAutomatico(ClaveSkinEntidad estado) {
         estadoActual = estado;
         Sprite nuevosprite = fabricasprites.roperoPowerUp(direccionActual, estadoActual);
         setSpriteActual(nuevosprite);

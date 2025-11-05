@@ -20,7 +20,7 @@ public class EstadoRespawnJugador extends EstadoJugador {
     private volatile boolean parpadeando;
 
     public EstadoRespawnJugador() {
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
         contadorFrames=0;
     }
 

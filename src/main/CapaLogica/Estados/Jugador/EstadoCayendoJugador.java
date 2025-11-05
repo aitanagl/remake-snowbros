@@ -5,6 +5,7 @@
 
 package CapaLogica.Estados.Jugador;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.ClaveSkinsEntidad;
 import CapaLogica.Strategies.CaerNormalStrategy;
@@ -28,7 +29,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
 
     public EstadoCayendoJugador() {
-        System.out.println("constructor estadocayendojugador");
     }
 
     @Override
@@ -37,7 +37,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
         getJugador().setDireccionActual(dire);
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
         getJugador().notificarObserverMovimiento();
         if(getJugador().getPosX()<ConstantesVistas.PANEL_ANCHO && getJugador().getPosX()>0){
             caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
@@ -71,7 +71,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
     @Override
     public void recibirDaño() {
             int vidas= jugador.getVidas();
-            jugador.spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+            jugador.spriteAutomatico(ClaveSkinEntidad.MURIENDO);
             if(vidas>0) {
                 jugador.setVidas(vidas-1);
                 
@@ -123,9 +123,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Plataforma p){
-        System.out.println("Jugador hitbox: " + jugador.getHitbox());
-    System.out.println("Plataforma hitbox: " + p.getHitbox());
-        System.out.println("jugador: colisionarcon plataforma ejecutado");
         jugador.setEnSuelo(true);
         p.aplicarEfecto(jugador);
         jugador.setEstadoActual(new EstadoNormalJugador());

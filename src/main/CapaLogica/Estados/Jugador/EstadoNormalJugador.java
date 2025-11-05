@@ -34,9 +34,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         Jugador j = getJugador();
         
         j.setDireccionActual(dire);
-        System.out.println("caminar en direccion: " + dire);
-        System.out.println("estado actual: " + j.getEstadoActual());
-        j.spriteAutomatico(ClaveSkinsEntidad.CAMINANDO);
+        j.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
         j.notificarObserverMovimiento();
         caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
     }
@@ -77,7 +75,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         caminarStrategy=new CaminarNormalStrategy(getJugador().getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
     }
 
     @Override
@@ -88,7 +86,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(saltarStrategy == null) {
             saltarStrategy = new SaltarNormalStrategy();
         }
-        getJugador().spriteAutomatico(ClaveSkinsEntidad.SALTANDO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.SALTANDO);
         saltarStrategy.ejecutar(getJugador());
     }
 
@@ -98,7 +96,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void recibirDaño() {
             int vidas= getJugador().getVidas();
-            getJugador().spriteAutomatico(ClaveSkinsEntidad.MURIENDO);
+            getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
             if(vidas>0) {
                 getJugador().setVidas(vidas-1);
                 
@@ -134,16 +132,15 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void bailar(String codigo) {
         switch (codigo) {
             case "Emote1": {
-                getJugador().spriteAutomatico(ClaveSkinsEntidad.BAILANDO);
+                getJugador().spriteAutomatico(ClaveSkinEntidad.BAILANDO);
                 SoundManager.playSound("jetset", "jetSetEmote.wav");
-                System.out.println("sprite gif emote");
 
                 Thread threadEmote= new Thread(()->{
                     try {
                         Thread.sleep(2000);
 
                         javax.swing.SwingUtilities.invokeLater(()->{
-                            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
                         });
                     } catch (InterruptedException e) {
                         System.out.println("Thread emote interrumpido");
@@ -154,16 +151,15 @@ public class EstadoNormalJugador extends EstadoJugador {
             }
 
             case "Guiño": {
-                getJugador().spriteAutomatico(ClaveSkinsEntidad.GUIÑANDO);
+                getJugador().spriteAutomatico(ClaveSkinEntidad.GUIÑANDO);
                 SoundManager.playSound("wink", "wink.wav");
-                System.out.println("wink wink");
 
                 Thread threadWink = new Thread(() -> {
                     try {
                         Thread.sleep(850); // 850ms
                         
                         javax.swing.SwingUtilities.invokeLater(() -> {
-                            getJugador().spriteAutomatico(ClaveSkinsEntidad.QUIETO);
+                            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
                         });
                     } catch (InterruptedException e) {
                         System.out.println("Thread wink interrumpido");
@@ -179,17 +175,21 @@ public class EstadoNormalJugador extends EstadoJugador {
                 break;
         }    
     }
+    
     @Override
     public void colisionarCon(Enemigo e){
          e.impactarJugador(getJugador());
     }
+
     @Override
     public void colisionarCon(PowerUp p){
         getJugador().recogerPowerUp(p);
     }
+
     @Override
     public void colisionarCon(Pared p){
     }
+    
     @Override
     public void colisionarCon(Plataforma p){
     }
