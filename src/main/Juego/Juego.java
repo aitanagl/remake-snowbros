@@ -107,6 +107,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
                         entidad.actualizar();
                     }
                 }
+               
                 
                 // ✅ LIMPIEZA PERIÓDICA (cada ciertos frames, no cada frame)
                 // Esto evita iterar constantemente
@@ -123,6 +124,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             }
         }
     }
+    
+        
+        
 
     // ✅ NUEVO MÉTODO: Limpieza segura
     private int contadorLimpieza = 0;

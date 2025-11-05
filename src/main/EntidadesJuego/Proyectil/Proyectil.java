@@ -86,10 +86,6 @@ public abstract class Proyectil extends EntidadJuego {
     public void desaparecer(){
         if(!activo) return;
         activo = false;
-        if (mapeoPosiciones != null) {
-            mapeoPosiciones.eliminarEntidad(this);
-        }
-        notificarObserverGrafico();
     }
 
     public abstract void impactarEnemigo(Enemigo enemigo);

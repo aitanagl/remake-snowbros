@@ -132,7 +132,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
  
   public ObserverGrafico registrarEntidad(EntidadJuego entidadJuego){
     ObserverGrafico obs = panelJugable.agregarElemento(entidadJuego);
-    entidadJuego.agregarObserverGrafico(obs);
+   
     obs.actualizar();
     pantalla.revalidate();
     pantalla.repaint();
@@ -149,11 +149,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
   @Override
   public ObserverGrafico registrarSilueta(EntidadJuego entidadLogica) {
-    ObserverGrafico obs = panelJugable.agregarSilueta(entidadLogica);
-    obs.actualizar();
-    pantalla.revalidate();
-    pantalla.repaint();
-    return obs;
+    return registrarEntidad(entidadLogica);
   }
   protected void registrarOyentesVentana(){}
 
@@ -227,4 +223,22 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
         panelJugable.repaint();
     }
   }
+  public void eliminarEntidad(EntidadJuego entidad){
+    // Primero remover visualmente
+    panelJugable.eliminarElemento(entidad);
+    
+    // Luego limpiar los observers de la entidad
+    if (entidad.getObservadoresGrafico() != null) {
+        java.util.List<ObserverGrafico> observersCopy = 
+            entidad.getObservadoresGrafico();
+        
+        for (ObserverGrafico obs : observersCopy) {
+            entidad.eliminarObserverGrafico(obs);
+        }
+    }
+    
+    // Forzar actualización visual
+    pantalla.revalidate();
+    pantalla.repaint();
+}
 }

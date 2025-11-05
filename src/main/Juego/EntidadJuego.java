@@ -177,10 +177,22 @@ public abstract class EntidadJuego {
     }
 
     
-    public void eliminarObserverGrafico(ObserverGrafico o) {
-        observadoresGrafico.remove(o);
+   public void eliminarObserverGrafico(ObserverGrafico observador) {
+        if (observadoresGrafico != null) {
+            synchronized (observadoresGrafico) {
+                observadoresGrafico.remove(observador);
+            }
+        }
     }
-
+    public List<ObserverGrafico> getObservadoresGrafico() {
+        if (observadoresGrafico == null) {
+            return null;
+        }
+        synchronized (observadoresGrafico) {
+            // Devolver una copia para evitar modificación concurrente
+            return new ArrayList<>(observadoresGrafico);
+        }
+    }
     
     public void notificarObserverGrafico() {
         for (ObserverGrafico o : observadoresGrafico) {
@@ -228,4 +240,10 @@ public abstract class EntidadJuego {
 
     public abstract void noHayColisiones();
     public void actualizar(){}
+
+ 
+
+    public void setObservadoresGrafico(List<ObserverGrafico> observadoresGrafico) {
+        this.observadoresGrafico = observadoresGrafico;
+    }
 }

@@ -18,4 +18,5 @@ public interface ControladorGrafica {
 	public void registrarHUDJugador(Jugador jugador);
 	public void registrarHUDNivel(Nivel nivel);
 	public void repintar();
+	public void eliminarEntidad(EntidadJuego entidad);
 }
