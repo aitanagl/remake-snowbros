@@ -175,7 +175,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                 break;
         }    
     }
-    
+
     @Override
     public void colisionarCon(Enemigo e){
          e.impactarJugador(getJugador());
@@ -191,7 +191,9 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     
     @Override
-    public void colisionarCon(Plataforma p){
+    public void colisionarCon(Plataforma p) {
+        // El jugador ya está en suelo, no hace nada
+        // Esto previene comportamientos raros
     }
     
     @Override
