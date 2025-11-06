@@ -49,6 +49,7 @@ public class Jugador extends Personaje {
         enSuelo = true;
         disparando = false;
         invulnerabilidad = false;
+        empujandoBola = false;
         estadoActual = new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
@@ -224,10 +225,7 @@ public class Jugador extends Personaje {
     }
 
     public void disparar() {
-        if(!isDisparando()) {
-            setDisparando(true);
-            estadoActual.disparar(disparoListener);
-        }
+        estadoActual.disparar(disparoListener);
     }
 
     public void bailar(String codigo) {
@@ -312,7 +310,7 @@ public class Jugador extends Personaje {
     }
     
     public void colisionarCon(Enemigo e) {
-        estadoActual.colisionarCon(e);
+        e.colisionarCon(this);
     }
 
     public void colisionarCon(PowerUp p) {

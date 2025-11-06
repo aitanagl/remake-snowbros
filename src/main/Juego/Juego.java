@@ -132,8 +132,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
                 for (EntidadJuego entidad : entidadesAEliminar) {
                     nivelActual.obtenerMapeo().limpiarEntidad(entidad);
                     controladorGrafica.eliminarEntidad(entidad);
-                    System.out.println("DEBUG: Eliminada entidad inactiva - " + 
-                    entidad.getClass().getSimpleName());
+                    //System.out.println("DEBUG: Eliminada entidad inactiva - " + 
+                    //entidad.getClass().getSimpleName());
                 }
     }
     

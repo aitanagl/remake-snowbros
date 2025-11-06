@@ -46,7 +46,7 @@ public abstract class EntidadJuego {
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         fabricasprites = FabricaSprites.getfabricasprites();
         visible=true;
-        activo=true;
+        setActivo(true);
         
     }
     

@@ -3,6 +3,7 @@ package EntidadesJuego.Proyectil;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
@@ -26,18 +27,19 @@ public class BolaDeNieve extends Proyectil {
     }
     
     danio=1;
-    velocidad=5;
+    velocidad=4;
     duenio=Jugador.getInstance();
     activo=true;
     this.direccionActual = duenio.getDireccionActual();
     this.posYInicial=posiciones[1];
-    this.velocidadVertical=-3.5f;
+    this.velocidadVertical=-3f;
     this.gravedad=0.2f;
     tiempoTranscurrido = 0.0f;
     tiempoVida = 3.0f;
     
     notificarObserverGrafico();
   }
+
   @Override
   public void impactarEnemigo(Enemigo enemigo) {
     if (activo) {

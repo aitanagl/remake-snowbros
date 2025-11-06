@@ -50,11 +50,7 @@ public class EstadoBola extends EstadoEnemigo {
 
     @Override
     public void impactarJugador(Jugador j) {
-        if(rodando){
-            if(!j.isInvulnerable()){
-                j.perderUnaVida();
-            }
-        }
+    
     }
 
     @Override
@@ -70,6 +66,7 @@ public class EstadoBola extends EstadoEnemigo {
             miEnemigo.setPosX(nuevaPosX);
             
         } else if (jugadorEmpujando) {
+            getEnemigo().notificarObserverMovimiento();
             // Empuje lento: determinar dirección según posición del jugador
             Direccion direccionEmpuje = (Jugador.getInstance().getPosX() < miEnemigo.getPosX()) ? Direccion.DERECHA : Direccion.IZQUIERDA;
             float desplazamiento = (direccionEmpuje == Direccion.DERECHA) ? velocidadEmpuje : -velocidadEmpuje;
@@ -79,6 +76,8 @@ public class EstadoBola extends EstadoEnemigo {
         } else {
             // No hay movimiento horizontal
             Jugador.getInstance().setEmpujandoBola(false);
+            jugadorEmpujando = false;
+            miEnemigo.spriteAutomatico(ClaveSkinEntidad.CONGELADO);
         }
         miEnemigo.notificarObserverMovimiento();
         jugadorEmpujando=false; //reset para siguiente frame
@@ -124,17 +123,23 @@ public class EstadoBola extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Jugador j) {
-        if(rodando){
-            impactarJugador(j);
-        }else{
-            jugadorEmpujando=true;
-            boolean disparo=j.isDisparando();
-            if (disparo && !disparoAnterior) {
-                // ¡El jugador ACABA de presionar disparo!
-                System.out.println("¡Disparo detectado! Lanzando bola..."); // Debug
-                lanzarBola(j.getDireccionActual());
+        if(!rodando) {
+            System.out.println("no estoy rodando y colisiono con jugador");
+            if(!jugadorEmpujando) {
+                System.out.println("me empezo a empujar el jugador");
+                miEnemigo.spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
+                jugadorEmpujando=true;
+                j.setEmpujandoBola(true);
             }
-            disparoAnterior=disparo;
+            else {
+                if(j.isDisparando()) {
+                    System.out.println("me disparo el jugador!");
+                    lanzarBola(j.getDireccionActual());
+                }
+            }
+        }
+        else {
+            rodando = true;
         }
     
     }

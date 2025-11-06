@@ -83,9 +83,8 @@ public abstract class Proyectil extends EntidadJuego {
         j.perderUnaVida();
         desaparecer();
     }
-    public void desaparecer(){
-        if(!activo) return;
-        activo = false;
+    public void desaparecer() {
+        setActivo(false);
     }
 
     public abstract void impactarEnemigo(Enemigo enemigo);

@@ -40,8 +40,18 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(dispararStrategy == null) {
             dispararStrategy = new DispararNormalStrategy();
         }
-        if(!jugador.isEmpujandoBola()){
-            // Calcular posición inicial del proyectil frente al jugador usando getters
+        if(!getJugador().isEmpujandoBola() && !jugador.isDisparando()){
+            getJugador().setDisparando(true);
+            dispararBolaDeNieve(disparoListener);
+        }
+        else {
+            getJugador().setDisparando(true);
+            dispararBolaEnemigo();
+        } 
+    }
+
+    private void dispararBolaDeNieve(DisparoListener disparoListener) {
+        // Calcular posición inicial del proyectil frente al jugador usando getters
         float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32; // 32 es el ancho aproximado del proyectil
         float offsetY = getJugador().getAlto() / 2; // Centrar verticalmente
 
@@ -59,8 +69,9 @@ public class EstadoNormalJugador extends EstadoJugador {
         if (getJugador().getClaveSkinActual() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveSkinActual() != ClaveSkinEntidad.CAYENDO) {
             getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
-        }
-        
+    }
+
+    private void dispararBolaEnemigo() {
     }
 
     @Override
@@ -178,6 +189,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void noHayColisiones() {
+        getJugador().setEmpujandoBola(false);
         getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
     }
 }
