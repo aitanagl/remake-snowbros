@@ -124,7 +124,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             }
             
             if (sistemaPowerUp != null) {
-                sistemaPowerUp.actualizar();
+                sistemaPowerUp.actualizar(deltaTime);
                 sistemaPowerUp.verificarColisiones(jugador);
             }
         }

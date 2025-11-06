@@ -13,7 +13,8 @@ import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
 public abstract class PowerUp extends EntidadJuego {
-    protected float tiempoDesaparicion;
+    protected static final int tiempoEnPantalla = 3000;
+    protected int tiempoTranscurrido;
 
     public PowerUp(float[] posiciones) {
         super(posiciones);
@@ -21,7 +22,7 @@ public abstract class PowerUp extends EntidadJuego {
     }
 
     private void inicializarAtributos() {
-        tiempoDesaparicion = 15.0f; // Por defecto
+        tiempoTranscurrido = 0;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
@@ -43,7 +44,7 @@ public abstract class PowerUp extends EntidadJuego {
     }
 
     public void actualizar() {
-        // Lógica de actualización del power-up
+        incrementarTiempoDeVida();
     }
 
     /**
@@ -51,7 +52,7 @@ public abstract class PowerUp extends EntidadJuego {
      * Los threads se encargan de cambiar tiempoDesaparicion
      */
     public boolean estaActiva() {
-        return tiempoDesaparicion > 0;
+        return activa && tiempoTranscurrido < tiempoEnPantalla;
     }
 
     /**
@@ -99,6 +100,7 @@ public abstract class PowerUp extends EntidadJuego {
      */
     public void colisionarCon(Jugador j) {
         this.visitarJugador(j);
+        this.activo = false;
     }
 
     public void colisionarCon(ParedDestructible p) {
@@ -110,10 +112,13 @@ public abstract class PowerUp extends EntidadJuego {
     }
 
     public float getTiempoDesaparicion() {
-        return tiempoDesaparicion;
+        return tiempoEnPantalla;
     }
 
-    public void setTiempoDesaparicion(float tiempo) {
-        this.tiempoDesaparicion = tiempo;
+    public void incrementarTiempoDeVida() {
+        tiempoTranscurrido++;
+        if (tiempoTranscurrido == tiempoEnPantalla) {
+            activo = false;
+        }
     }
 }

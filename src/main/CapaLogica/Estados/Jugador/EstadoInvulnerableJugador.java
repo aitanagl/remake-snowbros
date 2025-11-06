@@ -79,7 +79,7 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
                         if (parpadeando) {
                             contadorFrames++;
                             if (contadorFrames % 2 == 0) {
-                                getJugador().setVisible(!getJugador().isVisible());
+                                getJugador().setActiva(!getJugador().isActiva());
                             }
                         }
                     });
@@ -112,7 +112,7 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
     public void salir() {
         parpadeando=false;
         getJugador().setInvulnerable(false);
-        getJugador().setVisible(true);
+        getJugador().setActiva(true);
 
         if(threadParpadeo!=null && threadParpadeo.isAlive()){
             threadParpadeo.interrupt();

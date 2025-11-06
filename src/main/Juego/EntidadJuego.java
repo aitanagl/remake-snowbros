@@ -33,7 +33,7 @@ public abstract class EntidadJuego {
     protected Direccion direccionActual;
     protected ClaveSkinEntidad claveSkinActual;
     protected MapeoPosiciones mapeoPosiciones;
-    protected boolean visible;
+    protected boolean activa;
     protected boolean enSuelo;
 
     public EntidadJuego(float[] posiciones) {
@@ -45,7 +45,7 @@ public abstract class EntidadJuego {
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         fabricasprites = FabricaSprites.getfabricasprites();
-        visible=true;
+        activa=true;
         setActivo(true);
         
     }
@@ -159,12 +159,12 @@ public abstract class EntidadJuego {
     public float getAlto(){
         return alto;
     }
-    public boolean isVisible() {
-        return visible;
+    public boolean isActiva() {
+        return activa;
     }
 
-    public void setVisible(boolean visible) {
-        this.visible = visible;
+    public void setActiva(boolean visible) {
+        this.activa = visible;
         notificarObserverGrafico(); // para que la GUI actualice el sprite
     }
     
