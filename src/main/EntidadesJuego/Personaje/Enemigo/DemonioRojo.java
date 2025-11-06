@@ -55,13 +55,4 @@ public class DemonioRojo extends Enemigo {
     }*/
 
     public void convertirEnBola() {}
-
-    @Override
-    public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-
-  
-
 }

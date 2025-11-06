@@ -111,7 +111,6 @@ public abstract class EntidadJuego {
 
     public void setEnSuelo(boolean valor) {
         enSuelo = valor;
-        System.out.println("enSuelo cambiado (" + enSuelo + ")");
     }
 
     public abstract void spriteAutomatico(ClaveSkinEntidad estado);

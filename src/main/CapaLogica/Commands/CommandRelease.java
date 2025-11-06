@@ -9,6 +9,6 @@ public class CommandRelease implements Command {
 
     @Override
     public void execute(Jugador jugador) {
-        jugador.spriteAutomatico(ClaveSkinEntidad.QUIETO);
+        jugador.quieto();
     }
 }

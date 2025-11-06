@@ -105,6 +105,7 @@ public class EstadoNormalJugador extends EstadoJugador {
             return;
         }*/
         if(!getJugador().isInvulnerable()) {
+            getJugador().setInvulnerable(true);
             int vidas = getJugador().getVidas();
             
             if(vidas > 0) {
@@ -168,6 +169,11 @@ public class EstadoNormalJugador extends EstadoJugador {
                 break;
         }    
     }
+
+    public void jugadorQuieto() {
+        getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+    }
+
     @Override
     public void colisionarCon(Enemigo e){
         e.impactarJugador(getJugador());

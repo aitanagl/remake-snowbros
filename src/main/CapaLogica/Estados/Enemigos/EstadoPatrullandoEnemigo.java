@@ -12,10 +12,10 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
-public class EstadoPatrullando extends EstadoEnemigo{
+public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     private Map<Integer,ClaveSkinEntidad> mapeoSkins;
 
-    public EstadoPatrullando() {
+    public EstadoPatrullandoEnemigo() {
         mapeoSkins = new HashMap<>();
         
     }
@@ -53,7 +53,7 @@ public class EstadoPatrullando extends EstadoEnemigo{
         if(miEnemigo.getCantidadNieveActual()>=1){
             System.out.println("me estoy congelando");
             miEnemigo.setCantidadNieveActual(1);
-            miEnemigo.cambiarEstado(new EstadoCongelado(miEnemigo.getCantidadNieveActual()));
+            miEnemigo.cambiarEstado(new EstadoCongeladoEnemigo(miEnemigo.getCantidadNieveActual()));
         }
     }
 
@@ -93,7 +93,7 @@ public class EstadoPatrullando extends EstadoEnemigo{
 
     @Override
     public void colisionarCon(Jugador j) {
-        
+        impactarJugador(j);
     }
 
     @Override

@@ -78,6 +78,9 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void actualizar() {}
+
+    @Override
+    public void jugadorQuieto() {}
     
     public void recibirDaño() {
         /*if (jugador.isInvulnerable()) {

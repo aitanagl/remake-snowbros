@@ -123,8 +123,10 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
     public void saltar() {}
 
     @Override
-    public void actualizar() { 
-    }
+    public void actualizar() {}
+
+    @Override
+    public void jugadorQuieto() {}
 
     @Override
     public void bailar(String codigo) {}

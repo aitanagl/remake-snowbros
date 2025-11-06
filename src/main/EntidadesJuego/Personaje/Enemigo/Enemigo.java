@@ -3,7 +3,7 @@ package EntidadesJuego.Personaje.Enemigo;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
-import CapaLogica.Estados.Enemigos.EstadoPatrullando;
+import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -46,7 +46,7 @@ public abstract class Enemigo extends EntidadJuego {
         this.cantidadNieveActual = 0;
         this.empujable=false;
         this.direccionActual=Direccion.DERECHA;
-        this.estado=new EstadoPatrullando();
+        this.estado=new EstadoPatrullandoEnemigo();
     }
     //setters y getters
     public ClaveSkinEntidad getClave() {
@@ -118,15 +118,14 @@ public abstract class Enemigo extends EntidadJuego {
        if(otroEnemigo.getClave()==ClaveSkinEntidad.CONGELADO){
             morir();
        }
-       if(clave==ClaveSkinEntidad.CONGELADO){
-            otroEnemigo.morir();
-       }
     }
     
 
     public void colisionarCon(BolaDeNieve b) {
         estado.colisionarCon(b);
     }
+
+    public void colisionarCon(Proyectil p) {}
 
     public void colisionarCon(PowerUp powerup){
         //nada

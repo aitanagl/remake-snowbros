@@ -30,6 +30,7 @@ public abstract class EstadoJugador {
     public abstract void salir();
     public abstract void saltar();
     public abstract void actualizar();
+    public abstract void jugadorQuieto();
     public abstract void recibirDaño();
     public abstract void bailar(String codigo);
     public abstract void colisionarCon(Enemigo e);
