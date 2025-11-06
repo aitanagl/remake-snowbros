@@ -35,6 +35,7 @@ public class Jugador extends Personaje {
     protected boolean disparando;
     protected boolean invulnerabilidad;
     protected boolean empujandoBola;
+    protected boolean saltando;
 
 
     // ==================== CONSTRUCTOR ====================
@@ -50,6 +51,7 @@ public class Jugador extends Personaje {
         disparando = false;
         invulnerabilidad = false;
         empujandoBola = false;
+        saltando = false;
         estadoActual = new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
@@ -146,6 +148,14 @@ public class Jugador extends Personaje {
         invulnerabilidad = valor;
     }
 
+    public boolean isSaltando() {
+        return saltando;
+    }
+
+    public void setSaltando(boolean valor) {
+        saltando = valor;
+    }
+
     public boolean isDisparando() {
         return disparando;
     }
@@ -235,7 +245,7 @@ public class Jugador extends Personaje {
     
     // ==================== ACTUALIZACIÓN Y SPRITE ====================
     public void actualizar(float deltaTime) {
-        // Método de actualización por frame si es necesario
+        estadoActual.actualizar();
     }
 
     public void quieto () {

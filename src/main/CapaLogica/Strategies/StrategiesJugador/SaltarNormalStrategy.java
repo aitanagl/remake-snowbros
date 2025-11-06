@@ -13,33 +13,37 @@ public class SaltarNormalStrategy implements SaltarStrategy {
     public void ejecutar(Jugador jugador) {
         if (jugador.isEnSuelo()) {
             jugador.setEnSuelo(false);
+            jugador.setSaltando(true);
             SoundManager.playSound("jump", "jump.wav");
+            
             threadSalto = new Thread(() -> {
                 try {
                     final int alturaMax = 21;
-                    int paso = 0;
-
-                    while (paso < alturaMax) {
+                    
+                    for (int paso = 0; paso < alturaMax; paso++) {
                         Thread.sleep(15);
-                        final int pasoFinal = paso;
-
+                        
                         javax.swing.SwingUtilities.invokeLater(() -> {
                             jugador.setPosY(jugador.getPosY() - 5);
                             jugador.actualizarHitbox();
                             jugador.notificarObserverMovimiento();
                             jugador.notificarObserverGrafico();
                         });
-
-                        paso++;
                     }
-
+                    
+                    // Después de completar todas las iteraciones
                     javax.swing.SwingUtilities.invokeLater(() -> {
-                        System.out.println("entro al invokelater de saltando");
-                        jugador.setEstadoActual(new EstadoCayendoJugador());
+                        System.out.println("Salto completado, cambiando a cayendo");
+                        jugador.setSaltando(false);
                     });
-
+                    
                 } catch (InterruptedException e) {
                     System.out.println("Thread de salto interrumpido");
+                    // Si se interrumpe, también cambiar a cayendo
+                    javax.swing.SwingUtilities.invokeLater(() -> {
+                        jugador.setSaltando(false);
+                        jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
+                    });
                 }
             });
 

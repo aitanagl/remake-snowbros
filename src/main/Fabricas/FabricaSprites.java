@@ -71,6 +71,9 @@ public class FabricaSprites {
         roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "nick_muriendo.gif");
         roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "nick_muriendo.gif");
         
+        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MUERTO), ruta + "muerte.png");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MUERTO), ruta + "muerte.png");
+        
         roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.INVISIBLE), ruta + "nick_quieto_der.png");
         roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.INVISIBLE), ruta + "nick_quieto_der.png");
 
