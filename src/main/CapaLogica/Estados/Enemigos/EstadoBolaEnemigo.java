@@ -24,7 +24,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     //atributos para que se descongele
     private int cantidadNieveActual;
     private int tiempoCongelado;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 40;
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 30; //es mas chico porque por algun motivo tarda mas
     private boolean descongelando;
     
 
@@ -108,9 +108,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
                 // CORRECCIÓN: Asegurar que el sprite vuelva a CONGELADO
                 miEnemigo.spriteAutomatico(ClaveSkinEntidad.CONGELADO);
             }
-            
-            tiempoCongelado++;
-            
             // CORRECCIÓN: Verificar descongelamiento
             if (tiempoCongelado >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
                 System.out.println("me estoy descongelamdo estadoBola");

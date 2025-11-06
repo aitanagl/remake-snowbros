@@ -18,8 +18,8 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     private Map<Integer,ClaveSkinEntidad> mapeoSkins;
     private int cantidadNieveActual;
     private int tiempoCongelado;
-    private static final int TIEMPO_MAX_CONGELADO = 180;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 120;
+    private static final int TIEMPO_MAX_CONGELADO = 200;
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 250;
 
     private int contadorDescongelamiento;
     private boolean descongelando;
