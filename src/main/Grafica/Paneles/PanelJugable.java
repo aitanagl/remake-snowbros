@@ -1,5 +1,8 @@
 package Grafica.Paneles;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -114,22 +117,23 @@ public class PanelJugable extends PanelVista {
     }
   }
   public void eliminarElemento(EntidadJuego entidad) {
+    if (entidad == null || entidad.getObservadoresGrafico() == null) {
+        return;
+    }
     
-    if (entidad.getObservadoresGrafico() != null) {
-        // getObservadoresGrafico ya devuelve una copia, así que es seguro
-        java.util.List<ObserverGrafico> observersCopy = 
-            entidad.getObservadoresGrafico();
-        
-        for (ObserverGrafico observer : observersCopy) {
-            try {
-                this.remove(observer);
-            } catch (Exception e) {
-                // Ignorar si el componente no está en el contenedor
-            }
-        }
-        
+    // Obtener copia de la lista
+    List<ObserverGrafico> observersCopy = 
+        new ArrayList<>(entidad.getObservadoresGrafico());
+    
+    // Remover componentes del panel
+    for (ObserverGrafico observer : observersCopy) {
+        // Usar polimorfismo: el observer sabe cómo removerse
+        observer.removerDelContenedor(this);
+    }
+    
+    // Actualizar layout solo si había observers
+    if (!observersCopy.isEmpty()) {
         this.revalidate();
-        this.repaint();
     }
 }
 }

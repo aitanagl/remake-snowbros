@@ -3,8 +3,10 @@ package Juego;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import CapaLogica.AdaptadorPosicionPixel;
 import CapaLogica.Commands.Command;
@@ -89,24 +91,32 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
    @Override
     public void actualizar(float deltaTime) {
         if (estado != EstadoJuego.EN_CURSO) return;
-        
+        // Lista de entidades a eliminar
+            Set<EntidadJuego> entidadesAEliminar = new HashSet<>();
         synchronized (lockActualizacion) {
             if (jugador != null && jugador.getEstadoJugador() != null) {
                 jugador.getEstadoJugador().actualizar();
             }
             
             if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
-                // ✅ Copiar lista ANTES de iterar
                 List<EntidadJuego> entidades = new ArrayList<>(
                     nivelActual.obtenerMapeo().obtenerTodasLasEntidades()
                 );
                 
-                // ✅ Solo actualizar entidades activas
+                
+                
                 for (EntidadJuego entidad : entidades) {
-                    if (entidad != null && entidad.isActivo()) {
-                        entidad.actualizar();
+                    if (entidad != null) {
+                        if (!entidad.isActivo()) {
+                            //  Marcar para eliminación
+                            entidadesAEliminar.add(entidad);
+                        } else {
+                            entidad.actualizar();
+                        }
                     }
                 }
+                
+               
             }
             
             if (sistemaFisica != null) {
@@ -118,6 +128,13 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
                 sistemaPowerUp.verificarColisiones(jugador);
             }
         }
+         //  Eliminar entidades inactivas
+                for (EntidadJuego entidad : entidadesAEliminar) {
+                    nivelActual.obtenerMapeo().limpiarEntidad(entidad);
+                    controladorGrafica.eliminarEntidad(entidad);
+                    System.out.println("DEBUG: Eliminada entidad inactiva - " + 
+                    entidad.getClass().getSimpleName());
+                }
     }
     
     @Override

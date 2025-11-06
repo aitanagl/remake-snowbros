@@ -1,7 +1,11 @@
 package Grafica;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.Paneles.PanelGameOver;
@@ -223,22 +227,28 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
         panelJugable.repaint();
     }
   }
-  public void eliminarEntidad(EntidadJuego entidad){
-    // Primero remover visualmente
-    panelJugable.eliminarElemento(entidad);
-    
-    // Luego limpiar los observers de la entidad
-    if (entidad.getObservadoresGrafico() != null) {
-        java.util.List<ObserverGrafico> observersCopy = 
-            entidad.getObservadoresGrafico();
-        
-        for (ObserverGrafico obs : observersCopy) {
-            entidad.eliminarObserverGrafico(obs);
-        }
-    }
-    
-    // Forzar actualización visual
-    pantalla.revalidate();
-    pantalla.repaint();
-}
+  @Override
+ 
+  public void eliminarEntidad(EntidadJuego entidad) {
+      if (entidad == null) return;
+      
+      //  Ejecutar en el Event Dispatch Thread
+      SwingUtilities.invokeLater(() -> {
+          // Remover visualmente
+          panelJugable.eliminarElemento(entidad);
+          
+          // Limpiar observers
+          if (entidad.getObservadoresGrafico() != null) {
+              List<ObserverGrafico> observersCopy = 
+                  new ArrayList<>(entidad.getObservadoresGrafico());
+              
+              for (ObserverGrafico obs : observersCopy) {
+                  entidad.eliminarObserverGrafico(obs);
+              }
+          }
+          
+          // Actualizar pantalla
+          pantalla.repaint();
+      });
+  }
 }

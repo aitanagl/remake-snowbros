@@ -1,5 +1,9 @@
 package Juego;
 
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.List;
+
 import CapaDatos.MapeoPosiciones;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
@@ -11,10 +15,8 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
-import Observers.*;
-import java.awt.Rectangle;
-import java.util.ArrayList;
-import java.util.List;
+import Observers.ObserverGrafico;
+import Observers.ObserverMovimiento;
 
 public abstract class EntidadJuego {
     protected float posX;
@@ -44,6 +46,7 @@ public abstract class EntidadJuego {
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         fabricasprites = FabricaSprites.getfabricasprites();
         visible=true;
+        activo=true;
         
     }
     

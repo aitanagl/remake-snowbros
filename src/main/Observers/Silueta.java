@@ -1,11 +1,13 @@
 package Observers;
 
+import javax.swing.ImageIcon;
+import javax.swing.JPanel;
+
 import CapaLogica.AdaptadorPosicionPixel;
 import CapaLogica.ClaveSkinEntidad;
 import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import javax.swing.ImageIcon;
 
 public class Silueta extends ObserverGrafico{
 	
@@ -113,5 +115,10 @@ public class Silueta extends ObserverGrafico{
 
     setBounds((int)x, (int)y, ancho, alto);
 }
-
+	@Override
+	public void removerDelContenedor(JPanel contenedor){
+		if (this.getParent() == contenedor) {
+        	contenedor.remove(this);
+    	}
+	}
 }

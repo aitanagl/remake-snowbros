@@ -1,7 +1,9 @@
 package Observers;
 
-import Juego.EntidadJuego;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+import Juego.EntidadJuego;
 
 public class ObserverGrafico extends JLabel implements Observer{
 	
@@ -45,5 +47,6 @@ public class ObserverGrafico extends JLabel implements Observer{
 			}
 			
 	}*/
-
+	public void removerDelContenedor(JPanel contenedor) {
+	}
 }
