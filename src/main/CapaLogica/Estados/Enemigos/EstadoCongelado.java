@@ -19,13 +19,16 @@ public class EstadoCongelado extends EstadoEnemigo {
     private int cantidadNieveActual;
     private int tiempoCongelado;
     private static final int TIEMPO_MAX_CONGELADO = 180;
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 60;
+
+    private int contadorDescongelamiento;
+    private boolean descongelando;
 
     public EstadoCongelado() {
-        mapeoSkins=new HashMap<>();
-       
-        cantidadNieveActual=1;
-
-   
+        mapeoSkins = new HashMap<>();
+        cantidadNieveActual = 1;
+        descongelando = false;
+        contadorDescongelamiento = 0;   
     }
 
     @Override
@@ -34,7 +37,9 @@ public class EstadoCongelado extends EstadoEnemigo {
         miEnemigo.spriteAutomatico(ClaveSkinEntidad.BOLA1);
         mapeoSkins.put(1*miEnemigo.getResistencia(),ClaveSkinEntidad.BOLA1);
         mapeoSkins.put(2*miEnemigo.getResistencia(),ClaveSkinEntidad.BOLA2);
-        tiempoCongelado=0;
+        tiempoCongelado = 0;
+        descongelando = false;
+        contadorDescongelamiento = 0;
     }
 
     @Override
@@ -55,44 +60,62 @@ public class EstadoCongelado extends EstadoEnemigo {
 
     @Override
     public void aumentarNieve(int fuerza) {
+        descongelando = false;
         cantidadNieveActual=(cantidadNieveActual+fuerza);
         if(mapeoSkins.get(cantidadNieveActual)!=null) {
             ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
             miEnemigo.spriteAutomatico(claveNieve);
+            System.out.println("me estoy congelando");
         }
         
         miEnemigo.setCantidadNieveActual(miEnemigo.getCantidadNieveActual()+fuerza);
         if(miEnemigo.getCantidadNieveActual()>=3){
             miEnemigo.cambiarEstado(new EstadoBola());
         }
+
+       // descongelando = false; //en teoria reseta el descongelamiento
+        tiempoCongelado = 0; //deberia resetear el contador
+        contadorDescongelamiento = 0;
     }
 
 
     @Override
     public void actualizar() {
         tiempoCongelado++;
+
         if(tiempoCongelado>=TIEMPO_MAX_CONGELADO){
-            
-            if(mapeoSkins.get(cantidadNieveActual)!=null) {
-                ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
-                miEnemigo.spriteAutomatico(claveNieve);
+            if(!descongelando){
+                descongelando = true;
+                contadorDescongelamiento=0;
+            }else {
+                contadorDescongelamiento++;
+                if (contadorDescongelamiento >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
+                    contadorDescongelamiento =0;
+                    if (cantidadNieveActual > 0) {
+                        cantidadNieveActual--;
+                        if (cantidadNieveActual != 0) {
+                            ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
+                            System.out.println("Descongelándose... Fase: " + cantidadNieveActual);
+                            miEnemigo.spriteAutomatico(claveNieve);
+                        } else {
+                            System.out.println("¡Completamente descongelado!");
+                            miEnemigo.cambiarEstado(new EstadoPatrullando());
+                        }
+                    }
+               }
             }
         }
     }
 
 
     @Override
-    public void colisionarCon(Enemigo otroEnemigo) {
-   
-    }
+    public void colisionarCon(Enemigo otroEnemigo) {}
 
     @Override
     public void colisionarCon(BolaDeNieve b) {
         System.out.println("colisiono con bola");
         aceptarImpacto(b);
     }
-
-  
 
     @Override
     public void colisionarCon(Plataforma p) {

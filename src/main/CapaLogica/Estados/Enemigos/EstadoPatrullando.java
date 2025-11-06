@@ -1,5 +1,9 @@
 package CapaLogica.Estados.Enemigos;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -9,14 +13,17 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoPatrullando extends EstadoEnemigo{
+    private Map<Integer,ClaveSkinEntidad> mapeoSkins;
 
     public EstadoPatrullando() {
+        mapeoSkins = new HashMap<>();
         
     }
 
     @Override
     public void entrar() {
         System.out.println("estado patrullando");
+        miEnemigo.spriteAutomatico(ClaveSkinEntidad.QUIETO);
     }
 
     @Override
@@ -42,9 +49,9 @@ public class EstadoPatrullando extends EstadoEnemigo{
     @Override
     public void aumentarNieve(int fuerza) {
         miEnemigo.setCantidadNieveActual(miEnemigo.getCantidadNieveActual() + fuerza/miEnemigo.getResistencia());
-        System.out.println("DEBUG: fuerza=" + fuerza + " resistencia=" + miEnemigo.getResistencia() +
-                       " nieveActual=" + miEnemigo.getCantidadNieveActual());
-        if(miEnemigo.getCantidadNieveActual()==1){
+        System.out.println("DEBUG: fuerza=" + fuerza + " resistencia=" + miEnemigo.getResistencia() + " nieveActual=" + miEnemigo.getCantidadNieveActual());
+        if(miEnemigo.getCantidadNieveActual()>=1){
+            System.out.println("me estoy congelando");
             miEnemigo.cambiarEstado(new EstadoCongelado());
         }
     }
