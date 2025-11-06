@@ -12,6 +12,7 @@ import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
@@ -25,11 +26,12 @@ import Observers.ObserverMuerte;
 public class Jugador extends Personaje {
     
     // ==================== ATRIBUTOS ====================
-    protected int fuerza;
+    protected int fuerza; //para bola de nieve, me la pide SOLO BOLA DE NIEVE
     protected int puntaje;
     protected ClaveSkinEntidad claveActual;
     protected EstadoJugador estadoActual;
     protected DisparoListener disparoListener;
+    protected List<PowerUp> misPocionesActivas;
     protected List<ObserverEstadoJugador> observadoresEstado;
     protected List<ObserverMuerte> observadoresMuerte;
     protected static Jugador instancia;
@@ -70,6 +72,7 @@ public class Jugador extends Personaje {
         observadoresGrafico = new ArrayList<>();
         observadoresEstado = new ArrayList<>();
         observadoresMuerte = new ArrayList<>();
+        misPocionesActivas = new ArrayList<>();
     }
 
     
@@ -296,7 +299,7 @@ public class Jugador extends Personaje {
 
     
     // ==================== POWERUPS Y EFECTOS ====================
-    public void aumentarPuntaje(int aumento) {
+    public void aumentarPuntaje(int aumento) { //Fruta
         puntaje += aumento;
         notificarCambioPuntaje();
     }
@@ -330,6 +333,9 @@ public class Jugador extends Personaje {
 
     public void colisionarCon(PowerUp p) {
         estadoActual.colisionarCon(p);
+        if(p.getClass().getSimpleName() == "Pocion"){
+            misPocionesActivas.add(p);
+        }
     }
 
     public void colisionarCon(Pared p) {

@@ -7,6 +7,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.Paneles.PanelGameOver;
 import Grafica.Paneles.PanelJugable;
@@ -187,8 +188,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void accionarInicioJuego() {
-    //SoundManager.playSound("juego", "02 Yukidama-Ondo (Stage 1, 3).wav");
-    //SoundManager.playSound("juego", "El-Reja_-Tussiwarriors-Verano-Maldito-_Video-Oficial_.wav");
+    SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
     if(controladorJuego != null) {
       mostrarPantallaJugable();
       registrarHUDJugador(Jugador.getInstance());
