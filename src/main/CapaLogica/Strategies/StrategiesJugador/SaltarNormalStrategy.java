@@ -1,5 +1,6 @@
 package CapaLogica.Strategies.StrategiesJugador;
 
+import CapaLogica.SoundManager;
 import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
 import EntidadesJuego.Personaje.Jugador;
 
@@ -12,6 +13,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
     public void ejecutar(Jugador jugador) {
         if (jugador.isEnSuelo()) {
             jugador.setEnSuelo(false);
+            SoundManager.playSound("jump", "jump.wav");
             threadSalto = new Thread(() -> {
                 try {
                     final int alturaMax = 21;
