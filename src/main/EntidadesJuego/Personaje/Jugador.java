@@ -310,7 +310,7 @@ public class Jugador extends Personaje {
     
     public void aplicarPocionAzul(float incrementoVelocidad) {
         velocidadMovimiento += incrementoVelocidad;
-        // TODO: Agregar tiempo de efecto según la poción
+        spriteAutomatico(claveSkinActual.CORRIENDO);    
     }
 
     
