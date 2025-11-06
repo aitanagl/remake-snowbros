@@ -98,7 +98,7 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
         threadMuriendo.interrupt();
         getJugador().setPosX(70);
         getJugador().setPosY(480);
-        getJugador().notificarObserverGrafico();
+        getJugador().spriteAutomatico(ClaveSkinEntidad.MUERTO);
         getJugador().notificarObserverMovimiento();
         System.out.println("Jugador MURIÓ. Por ahora lo hacemos respawnear porque falta que el juego refleje la muerte de Nick.");
         getJugador().notificarMuerte();

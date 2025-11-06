@@ -90,4 +90,8 @@ public abstract class Proyectil extends EntidadJuego {
     public abstract void impactarEnemigo(Enemigo enemigo);
 
     //public abstract void ImpactarParedDestructible(ParedDestructible pareddestructible);
+
+    public Personaje getDuenio() {
+      return duenio;
+    }
 }

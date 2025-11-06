@@ -96,7 +96,12 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
 
     @Override
-    public void actualizar() {}
+    public void actualizar() {
+        if(!getJugador().isSaltando() && !getJugador().isEnSuelo()) {
+            System.out.println("actualizar jugador: que caiga!");
+            getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
+        }
+    }
 
     @Override
     public void recibirDaño() {

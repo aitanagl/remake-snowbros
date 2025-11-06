@@ -71,6 +71,9 @@ public class FabricaSprites {
         roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "nick_muriendo.gif");
         roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "nick_muriendo.gif");
         
+        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MUERTO), ruta + "muerte.png");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MUERTO), ruta + "muerte.png");
+        
         roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.INVISIBLE), ruta + "nick_quieto_der.png");
         roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.INVISIBLE), ruta + "nick_quieto_der.png");
 
@@ -106,11 +109,11 @@ public class FabricaSprites {
         roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.SACUDIENDOSE), ruta + "demonio_rojo_sacudiendose.gif");
         roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.SACUDIENDOSE), ruta + "demonio_rojo_sacudiendose.gif");
 
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA1), ruta + "demonio_rojo_bola1_derecha.png");
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA1), ruta + "demonio_rojo_bola1_izquierda.png");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA1), ruta + "demonio_rojo_bola1.gif");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA1), ruta + "demonio_rojo_bola1.gif");
 
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA2), ruta + "demonio_rojo_bola2_derecha.png");
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA2), ruta + "demonio_rojo_bola2_izquierda.png");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA2), ruta + "demonio_rojo_bola2.gif");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA2), ruta + "demonio_rojo_bola2.gif");
 
         roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CONGELADO), ruta + "bola_enemigo_derecha.png");
         roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CONGELADO), ruta + "bola_enemigo_izquierda.png");  
@@ -144,11 +147,11 @@ public class FabricaSprites {
         roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.SACUDIENDOSE), ruta + "rana_de_fuego_sacudiendose.gif");
         roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.SACUDIENDOSE), ruta + "rana_de_fuego_sacudiendose.gif");
 
-        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA1), ruta + "rana_de_fuego_bola1_derecha.png");
-        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA1), ruta + "rana_de_fuego_bola1_izquierda.png");
+        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA1), ruta + "rana_de_fuego_bola1.gif");
+        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA1), ruta + "rana_de_fuego_bola1.gif");
 
-        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA2), ruta + "rana_de_fuego_bola2_derecha.png");
-        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA2), ruta + "rana_de_fuego_bola2_izquierda.png");
+        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA2), ruta + "rana_de_fuego_bola2.gif");
+        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA2), ruta + "rana_de_fuego_bola2.gif");
 
         roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CONGELADO), ruta + "bola_enemigo_derecha.png");
         roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CONGELADO), ruta + "bola_enemigo_izquierda.png");
@@ -182,11 +185,11 @@ public class FabricaSprites {
         roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.SACUDIENDOSE), ruta + "troll_amarillo_sacudiendose.gif");
         roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.SACUDIENDOSE), ruta + "troll_amarillo_sacudiendose.gif");
 
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA1), ruta + "troll_amarillo_bola1_derecha.png");
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA1), ruta + "troll_amarillo_bola1_izquierda.png");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA1), ruta + "troll_amarillo_bola1.gif");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA1), ruta + "troll_amarillo_bola1.gif");
 
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA2), ruta + "troll_amarillo_bola2_derecha.png");
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA2), ruta + "troll_amarillo_bola2_izquierda.png");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA2), ruta + "troll_amarillo_bola2.gif");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA2), ruta + "troll_amarillo_bola2.gif");
 
         roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CONGELADO), ruta + "bola_enemigo_derecha.png");
         roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CONGELADO), ruta + "bola_enemigo_izquierda.png");
