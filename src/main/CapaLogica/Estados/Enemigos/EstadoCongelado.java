@@ -19,14 +19,14 @@ public class EstadoCongelado extends EstadoEnemigo {
     private int cantidadNieveActual;
     private int tiempoCongelado;
     private static final int TIEMPO_MAX_CONGELADO = 180;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 60;
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 120;
 
     private int contadorDescongelamiento;
     private boolean descongelando;
 
-    public EstadoCongelado() {
+    public EstadoCongelado(int cantidadNieve) {
         mapeoSkins = new HashMap<>();
-        cantidadNieveActual = 1;
+        cantidadNieveActual = cantidadNieve;
         descongelando = false;
         contadorDescongelamiento = 0;   
     }
@@ -34,9 +34,11 @@ public class EstadoCongelado extends EstadoEnemigo {
     @Override
     public void entrar() {
         System.out.println("enemigo paso a estado congelado");
-        miEnemigo.spriteAutomatico(ClaveSkinEntidad.BOLA1);
         mapeoSkins.put(1*miEnemigo.getResistencia(),ClaveSkinEntidad.BOLA1);
         mapeoSkins.put(2*miEnemigo.getResistencia(),ClaveSkinEntidad.BOLA2);
+        mapeoSkins.put(3*miEnemigo.getResistencia(),ClaveSkinEntidad.CONGELADO);
+        ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
+        miEnemigo.spriteAutomatico(claveNieve);
         tiempoCongelado = 0;
         descongelando = false;
         contadorDescongelamiento = 0;
@@ -72,8 +74,6 @@ public class EstadoCongelado extends EstadoEnemigo {
         if(miEnemigo.getCantidadNieveActual()>=3){
             miEnemigo.cambiarEstado(new EstadoBola());
         }
-
-       // descongelando = false; //en teoria reseta el descongelamiento
         tiempoCongelado = 0; //deberia resetear el contador
         contadorDescongelamiento = 0;
     }

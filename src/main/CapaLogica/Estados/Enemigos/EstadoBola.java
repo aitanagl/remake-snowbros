@@ -20,19 +20,30 @@ public class EstadoBola extends EstadoEnemigo {
     private boolean jugadorEmpujando;
     private boolean disparoAnterior;
 
+    //atributos para que se descongele
+    private int cantidadNieveActual;
+    private int tiempoCongelado;
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 40;
+    private boolean descongelando;
+    
+
     public EstadoBola(){
         super();
         rodando=false;
-        
+        cantidadNieveActual = 3;
         jugadorEmpujando=false;
         contadorRebotes=0;
         disparoAnterior=false;
+        tiempoCongelado=0;
+        descongelando = false;
     }
     @Override
     public void entrar() {
         miEnemigo.spriteAutomatico(ClaveSkinEntidad.CONGELADO);
         direccion=miEnemigo.getDireccionActual();
-    
+        tiempoCongelado = 0;
+        jugadorEmpujando = false;
+        rodando = false;
     }
 
     @Override
@@ -59,13 +70,18 @@ public class EstadoBola extends EstadoEnemigo {
 
     @Override
     public void actualizar() {
+        tiempoCongelado++;
         if (rodando) {
+            descongelando = false;
+            tiempoCongelado = 0;
             // Mover la posición directamente mientras rueda
             float desplazamiento = (direccion == Direccion.DERECHA) ? velocidadRodando : -velocidadRodando;
             float nuevaPosX = miEnemigo.getPosX() + desplazamiento;
             miEnemigo.setPosX(nuevaPosX);
             
         } else if (jugadorEmpujando) {
+            descongelando = false;
+            tiempoCongelado = 0;
             getEnemigo().notificarObserverMovimiento();
             // Empuje lento: determinar dirección según posición del jugador
             Direccion direccionEmpuje = (Jugador.getInstance().getPosX() < miEnemigo.getPosX()) ? Direccion.DERECHA : Direccion.IZQUIERDA;
@@ -74,13 +90,31 @@ public class EstadoBola extends EstadoEnemigo {
             miEnemigo.setPosX(nuevaPosX);
             
         } else {
-            // No hay movimiento horizontal
             Jugador.getInstance().setEmpujandoBola(false);
-            jugadorEmpujando = false;
-            miEnemigo.spriteAutomatico(ClaveSkinEntidad.CONGELADO);
+            
+            if (!descongelando) {
+                descongelando = true;
+                tiempoCongelado = 0;
+                // CORRECCIÓN: Asegurar que el sprite vuelva a CONGELADO
+                miEnemigo.spriteAutomatico(ClaveSkinEntidad.CONGELADO);
+            }
+            
+            tiempoCongelado++;
+            
+            // CORRECCIÓN: Verificar descongelamiento
+            if (tiempoCongelado >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
+                System.out.println("me estoy descongelamdo estadoBola");
+                iniciarDescongelamiento();
+            }
         }
         miEnemigo.notificarObserverMovimiento();
-        jugadorEmpujando=false; //reset para siguiente frame
+        jugadorEmpujando=false;
+    }
+
+    private void iniciarDescongelamiento(){
+        tiempoCongelado = 0;
+        System.out.println("iniciarDescongelamiento desde estadoBola");
+        miEnemigo.cambiarEstado(new EstadoCongelado(cantidadNieveActual));
     }
 
     private void lanzarBola(Direccion direccion){

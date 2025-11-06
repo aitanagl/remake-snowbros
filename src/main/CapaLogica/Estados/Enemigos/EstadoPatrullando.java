@@ -52,7 +52,8 @@ public class EstadoPatrullando extends EstadoEnemigo{
         System.out.println("DEBUG: fuerza=" + fuerza + " resistencia=" + miEnemigo.getResistencia() + " nieveActual=" + miEnemigo.getCantidadNieveActual());
         if(miEnemigo.getCantidadNieveActual()>=1){
             System.out.println("me estoy congelando");
-            miEnemigo.cambiarEstado(new EstadoCongelado());
+            miEnemigo.setCantidadNieveActual(1);
+            miEnemigo.cambiarEstado(new EstadoCongelado(miEnemigo.getCantidadNieveActual()));
         }
     }
 
