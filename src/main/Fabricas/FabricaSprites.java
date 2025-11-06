@@ -216,7 +216,7 @@ public class FabricaSprites {
 
     public void inicializarRoperoEstructura() {
         roperoestructura = new HashMap<PairClaveSprite, String>();
-        String ruta = rutaACarpeta + "Plataforma/";
+        String ruta = rutaACarpeta + "Estructura/";
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EXTREMO), ruta + "plataforma_derecha.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXTREMO), ruta + "plataforma_izquierda.png");
@@ -414,7 +414,7 @@ public class FabricaSprites {
     }
 
     public Sprite crearPared() {
-        String rutaCompleta = rutaACarpeta + "Plataforma/pared.png";
+        String rutaCompleta = rutaACarpeta + "Estructura/pared.png";
         return new Sprite(rutaCompleta);
     }
 
@@ -435,7 +435,7 @@ public class FabricaSprites {
                 return rutaACarpeta + "Pared/pared.png";
 
             case "Plataforma":
-                return rutaACarpeta + "Plataforma/plataforma_medio.png";
+                return rutaACarpeta + "Estructura/plataforma_medio.png";
         
             default:
                 break;
