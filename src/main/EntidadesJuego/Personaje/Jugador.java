@@ -39,6 +39,7 @@ public class Jugador extends Personaje {
     protected boolean invulnerabilidad;
     protected boolean empujandoBola;
     protected boolean saltando;
+    protected Enemigo enemigoQueEmpujo;
 
 
     // ==================== CONSTRUCTOR ====================
@@ -55,6 +56,7 @@ public class Jugador extends Personaje {
         invulnerabilidad = false;
         empujandoBola = false;
         saltando = false;
+        enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
         this.vidas = 3;
@@ -123,13 +125,20 @@ public class Jugador extends Personaje {
         return claveActual;
     }
 
-
     public int getFuerza() {
         return fuerza;
     }
 
     public void setFuerza(int fuerza) {
         this.fuerza = fuerza;
+    }
+
+    public Enemigo getEnemigoQueEmpujo() {
+        return enemigoQueEmpujo;
+    }
+
+    public void setEnemigoQueEmpujo(Enemigo e) {
+        enemigoQueEmpujo = e;
     }
 
     public int getPuntaje() {

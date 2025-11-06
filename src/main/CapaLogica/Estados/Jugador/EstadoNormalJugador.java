@@ -59,7 +59,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
 
         //BolaDeNieve proyectil = new BolaDeNieve(posProyectil, getJugador().getDireccionActual());
-        BolaDeNieve proyectil= dispararStrategy.ejecutar(getJugador());
+        EntidadJuego proyectil= dispararStrategy.ejecutar(getJugador());
         if(disparoListener != null) {
             disparoListener.onDisparoCreado(proyectil);
         } else {
@@ -99,7 +99,6 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void actualizar() {
         if(!getJugador().isSaltando() && !getJugador().isEnSuelo()) {
-            System.out.println("actualizar jugador: que caiga!");
             getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
         }
     }
@@ -202,6 +201,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void noHayColisiones() {
         getJugador().setEmpujandoBola(false);
+        getJugador().setEnemigoQueEmpujo(null);
         getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
     }
 }
