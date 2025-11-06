@@ -15,6 +15,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 
 public class EstadoNormalJugador extends EstadoJugador {

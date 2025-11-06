@@ -197,7 +197,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
                 destruirBola();
             }else{
                 direccion=(miEnemigo.getDireccionActual()==Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
-
             }
         }
     }
@@ -208,7 +207,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         miEnemigo.setPosY(miEnemigo.getPosY() + 2);
     }
     private void destruirBola(){
-
+        
     }
     
 }
