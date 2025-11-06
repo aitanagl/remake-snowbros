@@ -238,6 +238,10 @@ public class Jugador extends Personaje {
         // Método de actualización por frame si es necesario
     }
 
+    public void quieto () {
+        estadoActual.jugadorQuieto();
+    }
+
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveActual = estado;
         Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveActual);

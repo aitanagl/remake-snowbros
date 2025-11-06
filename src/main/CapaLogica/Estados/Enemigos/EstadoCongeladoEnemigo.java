@@ -14,7 +14,7 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
 
-public class EstadoCongelado extends EstadoEnemigo {
+public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     private Map<Integer,ClaveSkinEntidad> mapeoSkins;
     private int cantidadNieveActual;
     private int tiempoCongelado;
@@ -24,7 +24,7 @@ public class EstadoCongelado extends EstadoEnemigo {
     private int contadorDescongelamiento;
     private boolean descongelando;
 
-    public EstadoCongelado() {
+    public EstadoCongeladoEnemigo() {
         mapeoSkins = new HashMap<>();
         cantidadNieveActual = 1;
         descongelando = false;
@@ -70,7 +70,7 @@ public class EstadoCongelado extends EstadoEnemigo {
         
         miEnemigo.setCantidadNieveActual(miEnemigo.getCantidadNieveActual()+fuerza);
         if(miEnemigo.getCantidadNieveActual()>=3){
-            miEnemigo.cambiarEstado(new EstadoBola());
+            miEnemigo.cambiarEstado(new EstadoBolaEnemigo());
         }
 
        // descongelando = false; //en teoria reseta el descongelamiento
@@ -90,18 +90,24 @@ public class EstadoCongelado extends EstadoEnemigo {
             }else {
                 contadorDescongelamiento++;
                 if (contadorDescongelamiento >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
+
                     contadorDescongelamiento =0;
+
                     if (cantidadNieveActual > 0) {
-                        cantidadNieveActual--;
-                        if (cantidadNieveActual != 0) {
+                        cantidadNieveActual--;    
+                        if(cantidadNieveActual==0) {
+                            miEnemigo.cambiarEstado(new EstadoPatrullandoEnemigo());
+                        }
+                        else {
                             ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
                             System.out.println("Descongelándose... Fase: " + cantidadNieveActual);
                             miEnemigo.spriteAutomatico(claveNieve);
-                        } else {
-                            System.out.println("¡Completamente descongelado!");
-                            miEnemigo.cambiarEstado(new EstadoPatrullando());
                         }
                     }
+                    else {
+                            System.out.println("¡Completamente descongelado!");
+                            miEnemigo.cambiarEstado(new EstadoPatrullandoEnemigo());
+                        }
                }
             }
         }
@@ -127,6 +133,9 @@ public class EstadoCongelado extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Jugador j) {
+        if(mapeoSkins.get(cantidadNieveActual) == ClaveSkinEntidad.CONGELADO) {
+            miEnemigo.cambiarEstado(new EstadoBolaEnemigo());
+        }
     }
 
     @Override

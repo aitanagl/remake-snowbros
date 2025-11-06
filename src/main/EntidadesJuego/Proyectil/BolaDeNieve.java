@@ -51,11 +51,13 @@ public class BolaDeNieve extends Proyectil {
   public void impactarJugador(Jugador j){
     
   }
-    @Override
-    public void colisionarCon(Jugador j) {
-        // No hacer nada - los proyectiles del jugador no le afectan
-        System.out.println("DEBUG: BolaDeNieve ignorando colisión con Jugador");
-    }
+  public void colisionarCon(BolaDeNieve b) {}
+
+  @Override
+  public void colisionarCon(Jugador j) {
+      // No hacer nada - los proyectiles del jugador no le afectan
+      //System.out.println("DEBUG: BolaDeNieve ignorando colisión con Jugador");
+  }
     @Override
     public void colisionarCon(Enemigo enemigo){
       enemigo.colisionarCon(this);
