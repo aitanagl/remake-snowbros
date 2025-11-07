@@ -16,7 +16,7 @@ public class SistemaFisica {
     }
 
     /**
-     * Actualiza todas las entidades y verifica colisiones
+     *verifica colisiones
      */
     public void actualizar() {
         if (nivel == null || nivel.obtenerMapeo() == null) return;
@@ -25,14 +25,6 @@ public class SistemaFisica {
             nivel.obtenerMapeo().obtenerTodasLasEntidades()
         );
 
-        // 1. Actualizar entidades
-        for (EntidadJuego entidad : todasEntidades) {
-            if (entidad != null && entidad.isActivo()) {
-                entidad.actualizar();
-            }
-        }
-
-        // 2. Verificar colisiones
         for (EntidadJuego entidad : todasEntidades) {
             if (entidad != null && entidad.isActivo()) {
                 collisionManager.actualizarEntidad(entidad);

@@ -18,6 +18,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     private static final int MAX_REBOTES=3;
     private int contadorRebotes;
     private static final float velocidadRodando=1f;
+    private float alturaFijaY;
 
     public EstadoBolaDisparadaEnemigo(Direccion dir) {
         direccionRodar = dir;
@@ -27,6 +28,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     @Override
     public void entrar() {
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
+        alturaFijaY=getEnemigo().getPosY();
         System.out.println("entre a bola rodando");
     }
 
@@ -50,38 +52,42 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     public void aumentarNieve(int fuerza) {
     }
 
-    @Override
+   @Override
     public void actualizar() {
-        // Corregir dirección antes de mover
         float posX = getEnemigo().getPosX();
         float ancho = getEnemigo().getAncho();
-
-        // Si está fuera del borde, invertir primero
+        getEnemigo().setPosY(alturaFijaY);
+        // --- 1️⃣ Revisar colisión con bordes ---
         if (posX <= 0) {
-            System.out.println("rebote en izq");
             direccionRodar = Direccion.DERECHA;
             contadorRebotes++;
-            posX = 0;
+            posX = 0; // Lo dejamos justo al borde
         } else if (posX + ancho >= ConstantesVistas.PANEL_ANCHO) {
-            System.out.println("rebote en der");
             direccionRodar = Direccion.IZQUIERDA;
             contadorRebotes++;
             posX = ConstantesVistas.PANEL_ANCHO - ancho;
         }
 
+        // --- 2️⃣ Si se pasó del límite de rebotes, muere ---
         if (contadorRebotes >= MAX_REBOTES) {
             getEnemigo().morir();
             return;
         }
 
-        // Mover según la dirección actual
-        float desplazamiento = (direccionRodar == Direccion.DERECHA) ? velocidadRodando : -velocidadRodando;
+        // --- 3️⃣ Aplicar movimiento SOLO si no está justo pegado al borde ---
+        float desplazamiento = ((direccionRodar == Direccion.DERECHA) ? 1 : -1) * velocidadRodando;
         posX += desplazamiento;
 
+        // --- 4️⃣ Actualizar posición y hitbox ---
         getEnemigo().setPosX(posX);
+   
+
+        // --- 5️⃣ Notificar observers ---
         getEnemigo().notificarObserverGrafico();
         getEnemigo().notificarObserverMovimiento();
+        System.out.println("DEBUG EstadoBolaDisparadaEnemigo: posY=" + getEnemigo().getPosY());
     }
+
 
 
 
@@ -100,17 +106,15 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Pared p) {
-        /*contadorRebotes++;
+        contadorRebotes++;
         if(contadorRebotes==MAX_REBOTES) {
             getEnemigo().morir();
         }
         else {
-            if(direccionRodar==Direccion.DERECHA)
-                direccionRodar = Direccion.IZQUIERDA;
-            else 
-                direccionRodar = Direccion.DERECHA;
+            direccionRodar = (direccionRodar == Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
+
         }
-        */
+        
     }
 
     @Override
@@ -125,6 +129,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     @Override
     public void noHayColisiones() {
         //caer?
+        System.out.println("DEBUG noHayColisiones llamado en " + this.getClass().getSimpleName());
     }
     
 }

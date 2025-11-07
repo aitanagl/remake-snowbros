@@ -78,6 +78,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
             
             if(resultado > 0 && resultado < ConstantesVistas.PANEL_ANCHO)
                 getEnemigo().setPosX(nuevaPosX); 
+           
         }
         else {
             Jugador.getInstance().setEmpujandoBola(false);
@@ -127,15 +128,8 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     @Override
     public void colisionarCon(Pared p) {
         System.out.println("bolita colisione con pared..");
-       /*if(rodando){
-            System.out.println("boing");
-            contadorRebotes++;
-            if(contadorRebotes>=MAX_REBOTES){
-                destruirBola();
-                return;
-            }
-            direccion=(miEnemigo.getDireccionActual()==Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
-        }*/
+        miEnemigo.setPosX(p.getPosX()-miEnemigo.getAncho());
+      
     }
 
     @Override
@@ -172,6 +166,8 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     public void noHayColisiones() {
         getEnemigo().setEnSuelo(false);
         getEnemigo().setPosY(getEnemigo().getPosY() + 2);
+        System.out.println("DEBUG noHayColisiones llamado en " + this.getClass().getSimpleName());
+       
     }
     
 }

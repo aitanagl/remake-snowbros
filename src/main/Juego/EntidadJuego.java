@@ -53,23 +53,19 @@ public abstract class EntidadJuego {
     public float getPosX() {
         return posX;
     }
-    public void setPosX(float posX) {
-    this.posX = posX;
-    if (hitbox != null) 
-        hitbox.setLocation((int) posX, (int) posY);
-        actualizarHitbox();
-    }
-
-
     public float getPosY() {
         return posY;
     }
-    public void setPosY(float posY) {
-    this.posY = posY;
-    if (hitbox != null) 
-        hitbox.setLocation((int) posX, (int) posY);
+    public void setPosX(float posX) {
+        this.posX = posX;
         actualizarHitbox();
     }
+
+    public void setPosY(float posY) {
+        this.posY = posY;
+        actualizarHitbox();
+    }
+
 
 
     public List<Sprite> getSprites() {

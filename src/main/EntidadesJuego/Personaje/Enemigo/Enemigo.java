@@ -100,6 +100,9 @@ public abstract class Enemigo extends EntidadJuego {
     }
     
     public void actualizar() {
+        if(!isActiva()){
+            return;
+        }
         estado.actualizar();
     }
     
