@@ -2,6 +2,7 @@ package CapaLogica.Estados.Enemigos;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -140,6 +141,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Jugador j) {
+        tiempoCongelado = 0;
         if(!jugadorEmpujando) {
             System.out.println("me empezo a empujar el jugador");
             getEnemigo().setDireccionActual(j.getDireccionActual());
@@ -151,7 +153,8 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         else {
             if(j.isDisparando()) {
                 System.out.println("me disparo el jugador!");
-                lanzarBola(j.getDireccionActual());
+                DispararNormalStrategy dispararNormalStrategy = new DispararNormalStrategy();
+                dispararNormalStrategy.ejecutar(j); //creo que esta mal
             }
         }
     }
