@@ -86,6 +86,7 @@ public class MapeoPosiciones {
             }
         }
     } */
+
     public void eliminarEntidad(EntidadJuego e) {
         // Buscar en todas las celdas donde podría estar la entidad
         int celdaInicioX = obtenerCelda(e.getPosX());
@@ -109,6 +110,7 @@ public class MapeoPosiciones {
             }
         }
     }
+
     public void limpiarEntidad(EntidadJuego e) {
         // Eliminar la entidad de TODAS las celdas
         List<Long> keysAEliminar = new ArrayList<>();
@@ -126,10 +128,10 @@ public class MapeoPosiciones {
         }
     }
 
-
     public List<EntidadJuego> obtenerEntidadesEn(float x, float y){
         return entidades.get(hash(x,y));
     }
+
     public List<EntidadJuego> obtenerEntidadesEnArea(float x, float y, float ancho, float alto){
     
         int celdaInicioX = obtenerCelda(x);
@@ -148,22 +150,25 @@ public class MapeoPosiciones {
         // celdas múltiples
         Set<EntidadJuego> resultado = new HashSet<>();
 
-        for(int i = celdaInicioX; i <= celdaFinalX; i++){
-            for(int j = celdaInicioY; j <= celdaFinalY; j++){
-                float posX = i * tamañoCelda;
-                float posY = j * tamañoCelda;
-                long hashValue = hash(posX, posY);
-                
-                List<EntidadJuego> entidadesEnCelda = entidades.get(hashValue);
+        synchronized(entidades){//no modifico mientras recorro el mapa
+            for(int i = celdaInicioX; i <= celdaFinalX; i++){
+                for(int j = celdaInicioY; j <= celdaFinalY; j++){
+                    float posX = i * tamañoCelda;
+                    float posY = j * tamañoCelda;
+                    long hashValue = hash(posX, posY);
+                    
+                    List<EntidadJuego> entidadesEnCelda = entidades.get(hashValue);
 
-                if(entidadesEnCelda != null){
-                    resultado.addAll(entidadesEnCelda);
+                    if(entidadesEnCelda != null){
+                        resultado.addAll(new ArrayList<>(entidadesEnCelda));
+                    }
                 }
             }
         }
 
         return new ArrayList<>(resultado);
     }
+
     public void actualizarEntidad(EntidadJuego e){
         limpiarEntidad(e);
         agregarEntidad(e);
