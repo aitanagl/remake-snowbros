@@ -143,7 +143,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     public void colisionarCon(Jugador j) {
         tiempoCongelado = 0;
         if(!jugadorEmpujando) {
-            System.out.println("me empezo a empujar el jugador");
+            //System.out.println("me empezo a empujar el jugador");
             getEnemigo().setDireccionActual(j.getDireccionActual());
             getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
             jugadorEmpujando=true;
