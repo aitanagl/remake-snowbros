@@ -79,6 +79,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
             
         } else {
             Jugador.getInstance().setEmpujandoBola(false);
+            Jugador.getInstance().spriteAutomatico(ClaveSkinEntidad.QUIETO);
             Jugador.getInstance().setEnemigoQueEmpujo(null);
             
             if (!descongelando) {
@@ -148,6 +149,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
             getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
             jugadorEmpujando=true;
             j.setEmpujandoBola(true);
+            j.spriteAutomatico(ClaveSkinEntidad.EMPUJANDO);
             j.setEnemigoQueEmpujo(getEnemigo());
         }
         else {

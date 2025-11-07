@@ -16,16 +16,11 @@ public class RanaDeFuego extends Enemigo {
         spriteActual = fabricasprites.crearRanaDeFuego();
         ancho=spriteActual.getWidth();
         alto=spriteActual.getHeight();
+        resistencia = 1;
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
          
-    }
-
-    @Override
-    public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
-        return spriteActual;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
@@ -43,32 +38,6 @@ public class RanaDeFuego extends Enemigo {
 
     }
 
-
-   /*@Override
-    public void notificarObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
-    }
-
-    @Override
-    public void agregarObserver(Observer obs) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
-        */
-
     public void convertirEnBola() {}
-
-    @Override
-    public void colisionarCon(EntidadJuego j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-
-    @Override
-    public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
 
 }
