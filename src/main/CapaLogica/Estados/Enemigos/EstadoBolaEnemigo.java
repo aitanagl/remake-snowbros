@@ -10,11 +10,11 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Grafica.ConstantesVistas;
 
 public class EstadoBolaEnemigo extends EstadoEnemigo {
     private static final float velocidadEmpuje=2f;
     private boolean jugadorEmpujando;
-    private boolean movible;
 
     //atributos para que se descongele
     private int cantidadNieveActual;
@@ -29,7 +29,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         jugadorEmpujando=false;
         tiempoCongelado=0;
         descongelando = false;
-        movible = true;
     }
     
     @Override
@@ -37,7 +36,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CONGELADO);
         tiempoCongelado = 0;
         jugadorEmpujando = false;
-        movible = true;
     }
     
 
@@ -69,15 +67,19 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         if (jugadorEmpujando) {
             descongelando = false;
             tiempoCongelado = 0;
-            if(movible) {
-                // Empuje lento: determinar dirección según posición del jugador
-                Direccion direccionEmpuje = (Jugador.getInstance().getPosX() < getEnemigo().getPosX()) ? Direccion.DERECHA : Direccion.IZQUIERDA;
-                float desplazamiento = (direccionEmpuje == Direccion.DERECHA) ? velocidadEmpuje : -velocidadEmpuje;
-                float nuevaPosX = getEnemigo().getPosX() + desplazamiento;
-                getEnemigo().setPosX(nuevaPosX);
-            }
+            // Empuje lento: determinar dirección según posición del jugador
+            Direccion direccionEmpuje = (Jugador.getInstance().getPosX() < getEnemigo().getPosX()) ? Direccion.DERECHA : Direccion.IZQUIERDA;
+            float desplazamiento = (direccionEmpuje == Direccion.DERECHA) ? velocidadEmpuje : -velocidadEmpuje;
+            float nuevaPosX = getEnemigo().getPosX() + desplazamiento;
+
+            int multiplicadorDireccion = (direccionEmpuje == Direccion.IZQUIERDA) ? -1 : 1;
+
+            float resultado = nuevaPosX + ((getEnemigo().getSpriteActual().getWidth())*multiplicadorDireccion);
             
-        } else {
+            if(resultado > 0 && resultado < ConstantesVistas.PANEL_ANCHO)
+                getEnemigo().setPosX(nuevaPosX); 
+        }
+        else {
             Jugador.getInstance().setEmpujandoBola(false);
             Jugador.getInstance().spriteAutomatico(ClaveSkinEntidad.QUIETO);
             Jugador.getInstance().setEnemigoQueEmpujo(null);
@@ -124,7 +126,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Pared p) {
-        System.out.println("colisione con pared..");
+        System.out.println("bolita colisione con pared..");
        /*if(rodando){
             System.out.println("boing");
             contadorRebotes++;
@@ -133,11 +135,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
                 return;
             }
             direccion=(miEnemigo.getDireccionActual()==Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
-           
         }*/
-        if(jugadorEmpujando) {
-            movible = false;
-        }
     }
 
     @Override

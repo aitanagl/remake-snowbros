@@ -1,5 +1,7 @@
 package CapaLogica.Estados.Jugador;
 
+import java.security.GuardedObject;
+
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
@@ -15,6 +17,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 
@@ -30,10 +33,27 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(caminarStrategy == null) {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
-        
-        getJugador().setDireccionActual(dire);
-        caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
-        getJugador().notificarObserverMovimiento();
+
+        if(getJugador().isEmpujandoBola()) {
+            float xJugador = getJugador().getPosX();
+            float anchoBola = getJugador().getEnemigoQueEmpujo().getSpriteActual().getWidth();
+            int multiplicadorDireccion = (getJugador().getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
+
+            anchoBola = anchoBola*multiplicadorDireccion;
+
+            float resultado = (xJugador + anchoBola);
+
+            if(resultado < ConstantesVistas.PANEL_ANCHO && resultado > 0) {
+                getJugador().setDireccionActual(dire);
+                caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
+                getJugador().notificarObserverMovimiento();
+            }
+        }
+        else {
+            getJugador().setDireccionActual(dire);
+            caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
+            getJugador().notificarObserverMovimiento();
+        }
     }
 
     @Override
