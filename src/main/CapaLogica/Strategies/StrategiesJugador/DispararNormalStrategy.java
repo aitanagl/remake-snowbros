@@ -16,19 +16,17 @@ public class DispararNormalStrategy implements DispararStrategy {
 
     public EntidadJuego ejecutar(Jugador jugador) {
         EntidadJuego toRet = null;
-        jugador.setDisparando(true);
-        if(!jugador.isEmpujandoBola()) {
-            BolaDeNieve bola = fabricaentidades.crearBolaDeNieve(jugador.getPosX(), jugador.getPosY(), jugador.getDireccionActual());
-            toRet = bola;
-        }
-        else {
+        if(jugador.isEmpujandoBola()) {
             Enemigo enemigoALanzar = jugador.getEnemigoQueEmpujo();
             if(enemigoALanzar!=null) {
                 toRet = enemigoALanzar;
                 enemigoALanzar.cambiarEstado(new EstadoBolaDisparadaEnemigo(jugador.getDireccionActual()));
             }
         }
-
+        else {
+            BolaDeNieve bola = fabricaentidades.crearBolaDeNieve(jugador.getPosX(), jugador.getPosY(), jugador.getDireccionActual());
+            toRet = bola;
+        }
         return toRet;
     }
 }
