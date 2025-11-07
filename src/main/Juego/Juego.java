@@ -49,6 +49,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     private final Object lockActualizacion = new Object();
     
     public Juego(ControladorGrafica contgrafica) {
+        System.out.println("Juego creado: " + this);
         this.controladorGrafica = contgrafica;
         this.estado = EstadoJuego.MENU_INICIAL;
         this.modoJuego = new ModoClasico();
@@ -103,7 +104,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
                     nivelActual.obtenerMapeo().obtenerTodasLasEntidades()
                 );
                 
-                
+            if(sistemaInput!=null) {
+                sistemaInput.actualizar();
+            }
                 
                 for (EntidadJuego entidad : entidades) {
                     if (entidad != null) {
@@ -258,6 +261,11 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         }
         sistemaInput.teclaSoltada(keycode);
     }
+
+    public SistemaInput getSistemaInput() {
+        return sistemaInput;
+    }
+
 
     // ==================== CONVERSIÓN ====================
 

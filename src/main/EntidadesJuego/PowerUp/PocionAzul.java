@@ -1,6 +1,7 @@
 package EntidadesJuego.PowerUp;
 
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 
@@ -24,6 +25,7 @@ public class PocionAzul extends Pocion {
     @Override
 
     public void visitarJugador(Jugador jugador) {
+        SoundManager.playSound("pocion", "pocion.wav");
         jugador.aplicarPocionAzul(incrementoVelocidad);
     }
 

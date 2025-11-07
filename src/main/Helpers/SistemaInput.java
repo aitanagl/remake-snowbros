@@ -3,6 +3,7 @@ package Helpers;
 import CapaLogica.Commands.Command;
 import EntidadesJuego.Personaje.Jugador;
 import java.awt.event.KeyEvent;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -16,16 +17,57 @@ public class SistemaInput {
     private Map<Integer, Command> mapeoTypeadas;
     private Map<Integer, Command> mapeoSoltadas;
     protected EstadoJuego estado;
-    private Set<Integer> teclasPresionadas;
+    private final Set<Integer> teclasPresionadas = Collections.synchronizedSet(new HashSet<>());
     private Jugador jugador;
 
     public SistemaInput() {
-        this.mapeoPresionadas = new HashMap<>();
-        this.mapeoTypeadas = new HashMap<>();
-        this.mapeoSoltadas = new HashMap<>();
-        this.teclasPresionadas = new HashSet<>();
-        setMiJugador();
+    System.out.println("SistemaInput creado: " + this);
+    this.mapeoPresionadas = new HashMap<>();
+    this.mapeoTypeadas = new HashMap<>();
+    this.mapeoSoltadas = new HashMap<>();
+    
+    setMiJugador();
+}
+
+public synchronized void actualizar() {
+    if (jugador == null) setMiJugador();
+
+    //System.out.println("actualizar | this=" + this + " | tamaño=" + teclasPresionadas.size());
+
+    for (int key : teclasPresionadas) {
+        Command cmd = mapeoPresionadas.get(key);
+        if (cmd != null) {
+            cmd.execute(jugador);
+            //System.out.println("ejecutar comando " + cmd);
+        }
     }
+}
+
+public synchronized void teclaPresionada(int keycode) {
+    //System.out.println("tecla presionada: " + keycode + " | this=" + this);
+    if (jugador == null) setMiJugador();
+    if (mapeoPresionadas.containsKey(keycode)) {
+        teclasPresionadas.add(keycode);
+            //System.err.println("PRESIONADA agregue key: " + keycode);
+    }
+}
+
+public synchronized void teclaSoltada(int keycode) {
+    //System.out.println("tecla soltada: " + keycode);
+    if (jugador == null) setMiJugador();
+
+    // Ejecutar comando de "soltar"
+    Command comando = mapeoSoltadas.get(keycode);
+    if (comando != null) {
+        comando.execute(jugador);
+    }
+
+    // Quitar tecla de la lista
+    if (teclasPresionadas.remove(keycode)) {
+        //System.err.println("removi tecla: " + keycode);
+    }
+}
+
 
     public void inicializarMapeos(
         Map<Integer, Command> presionadas,
@@ -49,44 +91,11 @@ public class SistemaInput {
         }
     }
 
-    public void teclaPresionada(int keycode) {
-        if(jugador == null) {
-            setMiJugador();
-        }
-        
-        // Agregar al set de teclas presionadas (thread-safe)
-        synchronized (teclasPresionadas) {
-            teclasPresionadas.add(keycode);
-        }
-        
-        // Ejecutar comando inmediato (solo una vez al presionar)
-        Command comando = mapeoPresionadas.get(keycode);
-        if(comando != null) {
-            comando.execute(jugador);
-        }
-    }
-
     public void teclaTypeada(int keycode) {
         Command comando = mapeoTypeadas.get(keycode);
         if(jugador==null) {setMiJugador();}
 
         if(comando!=null) {
-            comando.execute(jugador);
-        }
-    }
-
-    public void teclaSoltada(int keycode) {
-        // Remover del set de teclas presionadas (thread-safe)
-        synchronized (teclasPresionadas) {
-            teclasPresionadas.remove(keycode);
-        }
-        
-        if(jugador == null) {
-            setMiJugador();
-        }
-        
-        Command comando = mapeoSoltadas.get(keycode);
-        if(comando != null) {
             comando.execute(jugador);
         }
     }

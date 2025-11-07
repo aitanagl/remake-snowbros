@@ -15,6 +15,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 
 public class EstadoNormalJugador extends EstadoJugador {
@@ -40,14 +41,16 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(dispararStrategy == null) {
             dispararStrategy = new DispararNormalStrategy();
         }
-        if(!getJugador().isEmpujandoBola() && !jugador.isDisparando()){
-            getJugador().setDisparando(true);
-            dispararBolaDeNieve(disparoListener);
+        if(!jugador.isDisparando()) {
+            if(!getJugador().isEmpujandoBola()){
+                getJugador().setDisparando(true);
+                dispararBolaDeNieve(disparoListener);
+            }
+            else {
+                getJugador().setDisparando(true);
+                dispararBolaEnemigo();
+            }
         }
-        else {
-            getJugador().setDisparando(true);
-            dispararBolaEnemigo();
-        } 
     }
 
     private void dispararBolaDeNieve(DisparoListener disparoListener) {
@@ -58,7 +61,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
 
         //BolaDeNieve proyectil = new BolaDeNieve(posProyectil, getJugador().getDireccionActual());
-        BolaDeNieve proyectil= dispararStrategy.ejecutar(getJugador());
+        EntidadJuego proyectil= dispararStrategy.ejecutar(getJugador());
         if(disparoListener != null) {
             disparoListener.onDisparoCreado(proyectil);
         } else {
@@ -98,7 +101,6 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void actualizar() {
         if(!getJugador().isSaltando() && !getJugador().isEnSuelo()) {
-            System.out.println("actualizar jugador: que caiga!");
             getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
         }
     }
@@ -201,6 +203,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void noHayColisiones() {
         getJugador().setEmpujandoBola(false);
+        getJugador().setEnemigoQueEmpujo(null);
         getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
     }
 }

@@ -7,6 +7,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.Paneles.PanelGameOver;
 import Grafica.Paneles.PanelJugable;
@@ -43,9 +44,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected InputHandler inputHandler;
   
   public GUI(){
-    controladorJuego = new Juego(this);
-   
-    inputHandler = new InputHandler(controladorJuego);
     panelMenu = new PanelMenu(this);
     panelJugable = new PanelJugable(this);
     panelRanking = new PanelRanking(this);
@@ -130,9 +128,12 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void registrarControladorJuego(ControladorJuego controladorJuego) {
-    this.controladorJuego = controladorJuego;
-    panelJugable.registrarControladorJuego(controladorJuego);
+      this.controladorJuego = controladorJuego;
+      this.inputHandler = new InputHandler(controladorJuego);
+      pantalla.addKeyListener(inputHandler);
+      panelJugable.registrarControladorJuego(controladorJuego);
   }
+
  
   public ObserverGrafico registrarEntidad(EntidadJuego entidadJuego){
     ObserverGrafico obs = panelJugable.agregarElemento(entidadJuego);
@@ -187,8 +188,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void accionarInicioJuego() {
-    //SoundManager.playSound("juego", "02 Yukidama-Ondo (Stage 1, 3).wav");
-    //SoundManager.playSound("juego", "El-Reja_-Tussiwarriors-Verano-Maldito-_Video-Oficial_.wav");
+    SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
     if(controladorJuego != null) {
       mostrarPantallaJugable();
       registrarHUDJugador(Jugador.getInstance());
