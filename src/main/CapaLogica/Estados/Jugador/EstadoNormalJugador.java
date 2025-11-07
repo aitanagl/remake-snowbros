@@ -41,14 +41,16 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(dispararStrategy == null) {
             dispararStrategy = new DispararNormalStrategy();
         }
-        if(!getJugador().isEmpujandoBola() && !jugador.isDisparando()){
-            getJugador().setDisparando(true);
-            dispararBolaDeNieve(disparoListener);
+        if(!jugador.isDisparando()) {
+            if(!getJugador().isEmpujandoBola()){
+                getJugador().setDisparando(true);
+                dispararBolaDeNieve(disparoListener);
+            }
+            else {
+                getJugador().setDisparando(true);
+                dispararBolaEnemigo();
+            }
         }
-        else {
-            getJugador().setDisparando(true);
-            dispararBolaEnemigo();
-        } 
     }
 
     private void dispararBolaDeNieve(DisparoListener disparoListener) {

@@ -44,9 +44,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected InputHandler inputHandler;
   
   public GUI(){
-    controladorJuego = new Juego(this);
-   
-    inputHandler = new InputHandler(controladorJuego);
     panelMenu = new PanelMenu(this);
     panelJugable = new PanelJugable(this);
     panelRanking = new PanelRanking(this);
@@ -131,9 +128,12 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void registrarControladorJuego(ControladorJuego controladorJuego) {
-    this.controladorJuego = controladorJuego;
-    panelJugable.registrarControladorJuego(controladorJuego);
+      this.controladorJuego = controladorJuego;
+      this.inputHandler = new InputHandler(controladorJuego);
+      pantalla.addKeyListener(inputHandler);
+      panelJugable.registrarControladorJuego(controladorJuego);
   }
+
  
   public ObserverGrafico registrarEntidad(EntidadJuego entidadJuego){
     ObserverGrafico obs = panelJugable.agregarElemento(entidadJuego);

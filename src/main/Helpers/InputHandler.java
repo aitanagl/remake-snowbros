@@ -24,6 +24,6 @@ public class InputHandler implements KeyListener {
 
     @Override
     public void keyTyped(KeyEvent e) {
-        controladorJuego.teclaTypeada(e.getKeyCode());
+        //controladorJuego.teclaTypeada(e.getKeyCode());
     }
 }
