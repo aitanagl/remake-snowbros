@@ -11,6 +11,7 @@ import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.TreparEscaleraStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
