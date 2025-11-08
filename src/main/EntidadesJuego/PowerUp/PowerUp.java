@@ -2,7 +2,6 @@ package EntidadesJuego.PowerUp;
 
 import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Escalera;
-import EntidadesJuego.Estructura.Estructura;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -69,11 +68,17 @@ public abstract class PowerUp extends EntidadJuego {
 
     public void colisionarCon(BolaDeNieve boladenieve) {}
 
-    public void colisionarCon(Plataforma p) {}
+    public void colisionarCon(Plataforma p) {
+        this.setActivo(false);
+    }
 
-    public void colisionarCon(Escalera e) {}
+    public void colisionarCon(Escalera e) {
+        this.setActivo(false);
+    }
 
-    public void colisionarCon(Pared p) {}
+    public void colisionarCon(Pared p) {
+        this.setActivo(false);
+    }
 
     public void colisionarCon(Jugador j) {
         System.out.println(">>> COLISION detectada con " + this.getClass().getSimpleName() + 
@@ -86,7 +91,9 @@ public abstract class PowerUp extends EntidadJuego {
     }
 
 
-    public void colisionarCon(ParedDestructible p) {}
+    public void colisionarCon(ParedDestructible p) {
+        this.setActivo(false);
+    }
 
     public void noHayColisiones() {}
 

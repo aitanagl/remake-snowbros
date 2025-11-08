@@ -294,7 +294,7 @@ public class Jugador extends Personaje {
 
     
     // ==================== GESTIÓN DE VIDAS Y MUERTE ====================
-    private void morir() {
+    public void morir() {
         System.out.println("MORI!");
         for (ObserverMuerte obsmuerte : observadoresMuerte) {
             obsmuerte.muereJugador(this);

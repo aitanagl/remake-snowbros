@@ -101,8 +101,13 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
         getJugador().setPosY(480);
         getJugador().spriteAutomatico(ClaveSkinEntidad.MUERTO);
         getJugador().notificarObserverMovimiento();
-        getJugador().notificarMuerte();
+
+        SwingUtilities.invokeLater(() -> {
+            getJugador().notificarMuerte();
+            getJugador().morir();
+        });
     }
+
 
     @Override
     public void recibirDaño() {

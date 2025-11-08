@@ -16,6 +16,7 @@ import Grafica.Paneles.PanelModoClasico;
 import Grafica.Paneles.PanelModoContraReloj;
 import Grafica.Paneles.PanelModoJuego;
 import Grafica.Paneles.PanelModoSupervivencia;
+import Grafica.Paneles.PanelNombreJugador;
 import Grafica.Paneles.PanelRanking;
 import Helpers.InputHandler;
 import Interfaces.ControladorGrafica;
@@ -23,6 +24,7 @@ import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
+import Juego.Ranking.PuntajeJugador;
 import Juego.Ranking.Ranking;
 import Observers.ObserverGrafico;
 import Observers.ObserverMuerte;
@@ -35,12 +37,16 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected PanelModoContraReloj PanelModoContraReloj;
   protected PanelModoSupervivencia panelModoSupervivencia;
   protected PanelGameOver panelGameOver;
+  protected PanelNombreJugador panelNombreJugador;
+
   protected JPanel panelPruebas;
   protected PanelMenu panelMenu;
   protected JFrame pantalla;
   protected ControladorJuego controladorJuego;
   protected Ranking ranking;
   protected InputHandler inputHandler;
+
+  private String modoActual;
   
   public GUI(){
     panelMenu = new PanelMenu(this);
@@ -126,12 +132,23 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     pantalla.repaint();
   }
 
+  public void mostrarPantallaPanelNombreJugador(PuntajeJugador nuevo) {
+    panelNombreJugador = new PanelNombreJugador(nuevo, () -> {
+      mostrarPantallaRanking();
+    });
+
+    pantalla.setContentPane(panelNombreJugador);
+    pantalla.revalidate();
+    pantalla.repaint();
+}
+
+
   @Override
   public void registrarControladorJuego(ControladorJuego controladorJuego) {
-      this.controladorJuego = controladorJuego;
-      this.inputHandler = new InputHandler(controladorJuego);
-      pantalla.addKeyListener(inputHandler);
-      panelJugable.registrarControladorJuego(controladorJuego);
+    this.controladorJuego = controladorJuego;
+    this.inputHandler = new InputHandler(controladorJuego);
+    pantalla.addKeyListener(inputHandler);
+    panelJugable.registrarControladorJuego(controladorJuego);
   }
 
  
@@ -158,6 +175,9 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
   protected void registrarOyentesVentana(){}
 
+  private void setModoActual(String modo){
+    modoActual = modo;
+  }
 
   public void accionarPantallaMenu() {
     mostrarPantallaMenu();
@@ -165,16 +185,18 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void accionarPanelClasico() {
+    setModoActual("Clasico");
     mostrarPantallaClasico();
   }
 
   public void accionarPanelContraReloj() {
+    setModoActual("Contrarreloj");
     mostrarPantallaContraReloj();
   }
   public void accionarPanelSupervivencia() {
+    setModoActual("Supervivencia");
     mostrarPantallaSupervivencia();
   }
-
 
   public void registrarHUDJugador(Jugador jugador) {
     panelJugable.registrarJugador(jugador); // acá sí se agrega el HUD al jugador
@@ -189,13 +211,19 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public void accionarInicioJuego() {
     //SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
-    if(controladorJuego != null) {
+    if (controladorJuego != null) {
       mostrarPantallaJugable();
-      registrarHUDJugador(Jugador.getInstance());
+
+      Jugador jugador = Jugador.getInstance();
+
+      registrarJugador(jugador);
+      registrarHUDJugador(jugador);
+
       controladorJuego.iniciarPartida();
-    }
+    } 
   }
-    @Override
+
+  @Override
   public void accionarPantallaPuntajes() {
     mostrarPantallaRanking();
   }
@@ -211,7 +239,26 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void muereJugador(Jugador jugador) {
+    System.out.println("DEBUG GUI.muereJugador() ejecutándose en hilo: " + Thread.currentThread().getName());
+    long puntaje = jugador.getPuntaje();
+    String modo = modoActual;
+
+    PuntajeJugador nuevo = new PuntajeJugador("???", puntaje, modo);
+    Ranking ranking = Ranking.getInstancia();
+
+    if (ranking.calificaParaTop5(modo, nuevo)) {
+      accionarPanelIngresoNombre(nuevo);
+    } else {
+      accionarPanelGameOver();
+    }
+  }
+
+  private void accionarPanelGameOver() {
     mostrarPantallaFinJuego();
+  }
+
+  private void accionarPanelIngresoNombre(PuntajeJugador nuevo){
+    mostrarPantallaPanelNombreJugador(nuevo);
   }
 
   @Override

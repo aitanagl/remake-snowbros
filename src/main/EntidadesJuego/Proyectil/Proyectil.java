@@ -5,6 +5,7 @@ import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.PlataformaTrampa;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Personaje;
@@ -68,12 +69,20 @@ public abstract class Proyectil extends EntidadJuego {
 
     public void colisionarCon(Escalera e) {}
 
-    public void colisionarCon(Pared p) {}
+    public void colisionarCon(Pared p) {
+        desaparecer();
+    }
+
+    public void colisionarCon(PlataformaTrampa t){
+        desaparecer();
+    }
 
     public void colisionarCon(Jugador j) {
         j.colisionarCon(this);
     }
-    public void colisionarCon(ParedDestructible p) {}
+    public void colisionarCon(ParedDestructible p) {
+        desaparecer();
+    }
 
     public void noHayColisiones() {}
 
