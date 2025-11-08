@@ -9,18 +9,16 @@ import CapaLogica.ClaveSkinEntidad;
 
 
 public class RanaDeFuego extends Enemigo {
-    protected Sprite spriteActual;
 
     public RanaDeFuego(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearRanaDeFuego();
         ancho=spriteActual.getWidth();
         alto=spriteActual.getHeight();
-        resistencia = 1;
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-         
+        resistencia=1;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
@@ -30,6 +28,12 @@ public class RanaDeFuego extends Enemigo {
     }
 
 //Metodos
+
+    public void colisionarCon(EntidadJuego ent) {
+        if(ent!=this)
+            ent.colisionarCon(this);
+    }
+
     public void colisionarConEnemigo(Enemigo otroEnemigo) {
 
     }

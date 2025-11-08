@@ -6,21 +6,23 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 
 public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     protected Direccion direccionRodar;
+    private volatile boolean derritiendose;
     private static final int MAX_REBOTES=3;
-    private int contadorRebotes;
+    private static final int DURACION_DERRETIR=900;
+    private float velocidadBola;
+    private int contadorRebotes, contadorFrames;
     private static final float velocidadRodando=1f;
     private float alturaFijaY;
     private static final float gravedad=0.8f;
     private float velocidadY;
-
 
     public EstadoBolaDisparadaEnemigo(Direccion dir) {
         direccionRodar = dir;
@@ -29,6 +31,9 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void entrar() {
+        contadorFrames = 0;
+        derritiendose = false;
+        setVelocidad(velocidadRodando);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
         alturaFijaY=getEnemigo().getPosY();
         getEnemigo().setEnSuelo(true);
@@ -43,7 +48,13 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     public void saltar() {}
 
     @Override
-    public void morir() {}
+    public void morir() {
+        derritiendose = true;
+        setVelocidad(0);
+        velocidadY = 0;
+        getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLACHOCA);
+        getEnemigo().setEnSuelo(true); // asegura que no caiga
+    }
 
     @Override
     public void aceptarImpacto(Proyectil p) {}
@@ -54,62 +65,85 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     @Override
     public void aumentarNieve(int fuerza) {}
 
-   @Override
+    public float getVelocidad() {
+        return velocidadBola;
+    }
+
+    public void setVelocidad(float valor) {
+        velocidadBola = valor;
+    }
+
+ @Override
     public void actualizar() {
-        float posX = getEnemigo().getPosX();
-        float posY=getEnemigo().getPosY();
-        float ancho = getEnemigo().getAncho();
-        
-        
-        //rebote horizontal
-        if (posX <= 0) {
-            direccionRodar = Direccion.DERECHA;
-            contadorRebotes++;
-            posX = 0; // Lo dejamos justo al borde
-        } else if (posX + ancho >= ConstantesVistas.PANEL_ANCHO) {
-            direccionRodar = Direccion.IZQUIERDA;
-            contadorRebotes++;
-            posX = ConstantesVistas.PANEL_ANCHO - ancho;
+        if (contadorRebotes == MAX_REBOTES) {
+            morir();
         }
+        if(getEnemigo().getPosY()>=ConstantesVistas.PANEL_ALTO-10)
+            if(getEnemigo().getPosX()<=0 || getEnemigo().getPosX()>=ConstantesVistas.PANEL_ANCHO)
+                if(contadorFrames==MAX_REBOTES)
+                    morir();
 
-        if (contadorRebotes >= MAX_REBOTES) {
-            getEnemigo().morir();
-            return;
+        if (derritiendose) {
+            //System.out.println("derritiendose("+derritiendose+")");
+            getEnemigo().setPosX(getEnemigo().getPosX());
+
+            contadorFrames++;
+
+            if (contadorFrames >= DURACION_DERRETIR) {
+                getEnemigo().setActivo(false);
+            }
+            return; // corta para no ejecutar más abajo
         }
+        // comportamiento normal de movimiento y rebote
+        else {
+            //System.out.println("derritiendose("+derritiendose+")");
+            float posX = getEnemigo().getPosX();
+            float posY = getEnemigo().getPosY();
+            float ancho = getEnemigo().getAncho();
+            
+            
+            //rebote horizontal
+            if (posX <= 0) {
+                direccionRodar = Direccion.DERECHA;
+                contadorRebotes++;
+                posX = 0;
+            } else if (posX + ancho >= ConstantesVistas.PANEL_ANCHO) {
+                direccionRodar = Direccion.IZQUIERDA;
+                contadorRebotes++;
+                posX = ConstantesVistas.PANEL_ANCHO - ancho;
+            }
 
-        //movimiento hotizontal
-        float desplazamiento = ((direccionRodar == Direccion.DERECHA) ? 1 : -1) * velocidadRodando;
-        posX += desplazamiento;
+            float desplazamiento = ((direccionRodar == Direccion.DERECHA) ? 1 : -1) * getVelocidad();
+            posX += desplazamiento;
+            
+            // Movimiento vertical
+            float nuevaY = getEnemigo().getPosY() + velocidadY;
+            getEnemigo().setPosY(nuevaY);
 
-        
-        // Movimiento vertical
-        float nuevaY = getEnemigo().getPosY() + velocidadY;
-        getEnemigo().setPosY(nuevaY);
+            // Aplicar gravedad solo si no está en el suelo
+            if (!getEnemigo().isEnSuelo()) {
+                velocidadY += gravedad;
+            } else {
+                velocidadY = 0;
+            }
 
-        // Aplicar gravedad solo si no está en el suelo
-        if (!getEnemigo().isEnSuelo()) {
-            velocidadY += gravedad;
-        } else {
-            velocidadY = 0;
+            getEnemigo().setPosX(posX);
+    
+            getEnemigo().notificarObserverGrafico();
+            getEnemigo().notificarObserverMovimiento();
+            //System.out.println("DEBUG EstadoBolaDisparadaEnemigo: posY=" + getEnemigo().getPosY());
         }
-
-        getEnemigo().setPosX(posX);
-        
-
-        // --- 5️⃣ Notificar observers ---
-        getEnemigo().notificarObserverGrafico();
-        getEnemigo().notificarObserverMovimiento();
     }
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
         if(getEnemigo() != otroEnemigo)
-            otroEnemigo.morir();
+            if(otroEnemigo.isActivo()) 
+                otroEnemigo.morir();
     }
 
     @Override
     public void colisionarCon(BolaDeNieve b) {}
-
 
     @Override
     public void colisionarCon(Plataforma p) {
@@ -125,9 +159,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
             alturaFijaY = posPlataforma - alto;
         }
     }
-
-    
-
 
     @Override
     public void colisionarCon(Pared p) {

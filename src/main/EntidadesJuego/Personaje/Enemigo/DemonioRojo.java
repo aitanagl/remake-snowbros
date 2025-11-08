@@ -20,10 +20,6 @@ public class DemonioRojo extends Enemigo {
         resistencia=1;
     }
 
-    public Sprite getSpriteActual() {
-        return this.spriteActual;
-    }
-
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveSkinActual = estado;
         Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, claveSkinActual);
@@ -31,7 +27,8 @@ public class DemonioRojo extends Enemigo {
     }
 
     public void colisionarCon(EntidadJuego ent) {
-        ent.colisionarCon(this);
+        if(ent!=this)
+            ent.colisionarCon(this);
     }
 
     public void colisionarConEnemigo(Enemigo otroEnemigo) {
@@ -41,18 +38,6 @@ public class DemonioRojo extends Enemigo {
     public void colisionarConProyectil(Proyectil proyectil) {
 
     }
-
-    /*@Override
-    public void notificarObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
-    }
-
-    @Override
-    public void agregarObserver(Observer obs) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }*/
 
     public void convertirEnBola() {}
 }
