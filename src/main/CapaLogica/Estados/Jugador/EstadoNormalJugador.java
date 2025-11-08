@@ -65,7 +65,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(dispararStrategy == null) {
             dispararStrategy = new DispararNormalStrategy();
         }
-        if(!jugador.isDisparando()) {
+        if(!getJugador().isDisparando()) {
             if(!getJugador().isEmpujandoBola()){
                 getJugador().setDisparando(true);
                 dispararBolaDeNieve(disparoListener);

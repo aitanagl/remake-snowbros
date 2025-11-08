@@ -4,6 +4,8 @@ import EntidadesJuego.Personaje.Jugador;
 
 public class PlataformaQuebradiza extends Plataforma {
     protected float tiempoHastaDesaparecer;
+    protected static final int puntos = 300;
+
     public PlataformaQuebradiza(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearPlataformaQuebradiza();

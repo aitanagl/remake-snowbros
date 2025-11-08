@@ -5,7 +5,7 @@ import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 
 public class Fruta extends PowerUp {
-    protected int puntos;
+    protected static final int puntos = 500;
 
     public Fruta(float[] posiciones) {
         super(posiciones);

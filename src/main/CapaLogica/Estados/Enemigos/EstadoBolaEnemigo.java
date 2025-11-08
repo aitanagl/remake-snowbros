@@ -3,6 +3,7 @@ package CapaLogica.Estados.Enemigos;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -148,8 +149,8 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         else {
             if(j.isDisparando()) {
                 System.out.println("me disparo el jugador!");
-                DispararNormalStrategy dispararNormalStrategy = new DispararNormalStrategy();
-                dispararNormalStrategy.ejecutar(j); //creo que esta mal
+                DispararStrategy dispararStrategy = new DispararNormalStrategy();
+                dispararStrategy.ejecutar(j); //creo que esta mal
             }
         }
     }

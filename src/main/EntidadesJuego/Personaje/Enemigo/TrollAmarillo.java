@@ -8,6 +8,8 @@ import java.awt.Rectangle;
 import CapaLogica.ClaveSkinEntidad;
 
 public class TrollAmarillo extends Enemigo {
+    protected static final int puntosAlCongelar = 300;
+    protected static final int puntosAlEmpujar = 500;
     protected Sprite spriteActual;
 
     public TrollAmarillo(float[] posiciones) {
@@ -19,8 +21,6 @@ public class TrollAmarillo extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-         
-
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
@@ -32,6 +32,4 @@ public class TrollAmarillo extends Enemigo {
 //Metodos
 
     public void convertirEnBola() {}
-
-
 }

@@ -185,9 +185,10 @@ public class Jugador extends Personaje {
     }
 
     public void setDisparando(boolean valor) {
+        //SoundManager.playSound("disparo bros", "snowshot.wav");
+        //lo comento porque se traba mucho el juego
         disparando = valor;
     }
-
     
     // ==================== GESTIÓN DE ESTADOS ====================
     public EstadoJugador getEstadoJugador() {
@@ -336,7 +337,7 @@ public class Jugador extends Personaje {
     
     public void aplicarPocionAzul(float incrementoVelocidad) {
         velocidadMovimiento += incrementoVelocidad;
-        spriteAutomatico(claveSkinActual.CORRIENDO);    
+        spriteAutomatico(ClaveSkinEntidad.CORRIENDO);    
     }
 
     
