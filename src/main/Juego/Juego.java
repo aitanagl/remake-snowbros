@@ -19,7 +19,6 @@ import CapaLogica.Commands.CommandWink;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
 import Helpers.SistemaFisica;
 import Helpers.SistemaInput;
 import Helpers.SistemaPowerUp;
@@ -134,7 +133,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         }
          //  Eliminar entidades inactivas
                 for (EntidadJuego entidad : entidadesAEliminar) {
-                    nivelActual.obtenerMapeo().limpiarEntidad(entidad);
+                    nivelActual.eliminarEntidad(entidad);
                     controladorGrafica.eliminarEntidad(entidad);
                     //System.out.println("DEBUG: Eliminada entidad inactiva - " + 
                     //entidad.getClass().getSimpleName());
@@ -194,6 +193,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             
             System.out.println("Nivel cargado exitosamente");
             nivelActual.agregarObserverNuevasEntidades(this);
+            nivelActual.agregarObserverNivel(this);
             
             if (jugador == null) {
                 jugador = Jugador.getInstance();

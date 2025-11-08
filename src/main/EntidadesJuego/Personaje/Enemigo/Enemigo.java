@@ -50,6 +50,7 @@ public abstract class Enemigo extends EntidadJuego {
         this.direccionActual=Direccion.DERECHA;
         this.estado=new EstadoPatrullandoEnemigo();
         this.enSuelo=true;
+        this.relevanteEnPasajeDeNivel=true;
     }
     //setters y getters
     public ClaveSkinEntidad getClave() {
