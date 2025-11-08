@@ -20,7 +20,6 @@ import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-import Observers.Observer;
 import Observers.ObserverEstadoJugador;
 import Observers.ObserverMuerte;
 
@@ -230,24 +229,24 @@ public class Jugador extends Personaje {
     }
 
     private void notificarCambioPuntaje() {
-        System.out.println("DEBUG: Notificando cambio de puntaje...");
+        //System.out.println("DEBUG: Notificando cambio de puntaje...");
         for (ObserverEstadoJugador obs : observadoresEstado) {
-            System.out.println("DEBUG: Notificando a: " + obs.getClass().getSimpleName());
+            //System.out.println("DEBUG: Notificando a: " + obs.getClass().getSimpleName());
             obs.actualizarPuntaje(puntaje);
         }
     }
 
     public void notificarCambioVidas() {
-        System.out.println("DEBUG: Notificando cambio de vidas...");
+        //System.out.println("DEBUG: Notificando cambio de vidas...");
         for (ObserverEstadoJugador obs : observadoresEstado) {
-            System.out.println("DEBUG: Notificando a: " + obs.getClass().getSimpleName());
+            //System.out.println("DEBUG: Notificando a: " + obs.getClass().getSimpleName());
             obs.actualizarVidas(vidas);
         }
     }
 
     public void notificarMuerte() {
-        for (Observer obs : observadoresMuerte) {
-            obs.actualizar();
+        for (ObserverMuerte obs : observadoresMuerte) {
+            obs.muereJugador(instancia);
         }
     }
 

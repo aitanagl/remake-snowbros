@@ -233,14 +233,17 @@ public class FabricaSprites {
         roperoestructura = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Estructura/";
 
-        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EXTREMO), ruta + "plataforma_derecha.png");
-        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXTREMO), ruta + "plataforma_izquierda.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PLATAFORMAEXTREMO), ruta + "plataforma_derecha.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PLATAFORMAEXTREMO), ruta + "plataforma_izquierda.png");
         
-        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MEDIO), ruta + "plataforma_medio.png");
-        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MEDIO), ruta + "plataforma_medio.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PLATAFORMAMEDIO), ruta + "plataforma_medio.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PLATAFORMAMEDIO), ruta + "plataforma_medio.png");
         
-        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PARED), ruta + "pared.png");
-        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PARED), ruta + "pared.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PAREDMEDIO), ruta + "pared_medio.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PAREDMEDIO), ruta + "pared_medio.png");
+        
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PAREDTOPE), ruta + "pared_tope.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PAREDTOPE), ruta + "pared_tope.png");
         
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.ESCALERA), ruta + "escalera.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.ESCALERA), ruta + "escalera.png");
@@ -415,7 +418,7 @@ public class FabricaSprites {
     }
    
     public Sprite crearPlataforma() {
-        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.MEDIO);
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.PLATAFORMAMEDIO);
     }
 
     public Sprite crearPlataformaMovil() {

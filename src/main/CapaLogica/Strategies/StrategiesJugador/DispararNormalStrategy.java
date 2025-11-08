@@ -16,7 +16,9 @@ public class DispararNormalStrategy implements DispararStrategy {
 
     public EntidadJuego ejecutar(Jugador jugador) {
         EntidadJuego toRet = null;
+        jugador.setDisparando(true);
         if(jugador.isEmpujandoBola()) {
+            jugador.setEmpujandoBola(false);
             Enemigo enemigoALanzar = jugador.getEnemigoQueEmpujo();
             if(enemigoALanzar!=null) {
                 toRet = enemigoALanzar;

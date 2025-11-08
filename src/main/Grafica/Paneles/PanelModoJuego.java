@@ -96,7 +96,7 @@ public class PanelModoJuego extends PanelVista{
     botonSupervivencia.addActionListener(new ActionListener() {
         @Override
         public void actionPerformed(ActionEvent e) {
-            SoundManager.playSound("start", "/01 Start.wav", () -> {
+            SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
                 controladorVistas.accionarPanelSupervivencia();
             });
         }
@@ -106,7 +106,7 @@ public class PanelModoJuego extends PanelVista{
     botonContraReloj.addActionListener(new ActionListener() {
         @Override
         public void actionPerformed(ActionEvent e) {
-            SoundManager.playSound("start", "/01 Start.wav", () -> {
+            SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
                 controladorVistas.accionarPanelContraReloj();
             });
         }
@@ -116,7 +116,7 @@ public class PanelModoJuego extends PanelVista{
     botonClasico.addActionListener(new ActionListener() {
         @Override
         public void actionPerformed(ActionEvent e) {
-            SoundManager.playSound("start", "/01 Start.wav", () -> {
+            SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
                 controladorVistas.accionarPanelClasico();
             });
         }

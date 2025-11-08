@@ -1,6 +1,6 @@
 package Observers;
 
-public interface ObserverNivel extends Observer {
+public interface ObserverNivel {
    public void actualizarNumeroNivel(int numeroNivel);
    
 }

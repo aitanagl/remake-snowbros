@@ -16,7 +16,7 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
 
   @Override
   public void entrar() {
-    SoundManager.playSound("enemigo muere", "winddead.wav");
+    SoundManager.playSound(this.toString(), "winddead.wav");
     getEnemigo().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
     contadorFrames = 0;
     /*subiendo = true;

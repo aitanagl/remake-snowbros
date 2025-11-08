@@ -261,8 +261,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     mostrarPantallaPanelNombreJugador(nuevo);
   }
 
-  @Override
-  public void actualizar() {}
+ 
 
   @Override
   public void repintar() {
