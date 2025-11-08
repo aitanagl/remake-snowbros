@@ -51,7 +51,9 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     public void saltar() {}
 
     @Override
-    public void morir() {}
+    public void morir() {
+        getEnemigo().cambiarEstado(new EstadoMuriendoEnemigo());
+    }
 
     @Override
     public void aceptarImpacto(Proyectil p) {
@@ -69,6 +71,9 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
             ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
             miEnemigo.spriteAutomatico(claveNieve);
             System.out.println("me estoy congelando");
+
+            Jugador jugador = Jugador.getInstance();
+            jugador.aumentarPuntaje(miEnemigo.getPuntosAlCongelar());
         }
         
         miEnemigo.setCantidadNieveActual(miEnemigo.getCantidadNieveActual()+fuerza);

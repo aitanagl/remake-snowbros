@@ -3,6 +3,7 @@ package EntidadesJuego.Personaje.Enemigo;
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
@@ -35,11 +36,11 @@ public class DemonioRojo extends Enemigo {
     }
 
     public void colisionarConEnemigo(Enemigo otroEnemigo) {
-
+        estado.colisionarCon(otroEnemigo);
     }
 
-    public void colisionarConProyectil(Proyectil proyectil) {
-
+    public void colisionarConProyectil(BolaDeNieve b) {
+        estado.colisionarCon(b);
     }
 
     /*@Override

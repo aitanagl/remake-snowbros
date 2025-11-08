@@ -79,51 +79,7 @@ public abstract class Personaje extends EntidadJuego {
 
     }
 
-/*  lo dejo comentado porque creo que asi no se hace.. para eso usamos la estrategia de salto.
-    es justamente dentro de ella que se implementa el salto.
-    
-    public void saltar() {
-    if (enSuelo) {  // Solo si ESTÁ en el suelo
-        posY++ ;  // mover hacia arriba
-        enSuelo = false;    // Ya no está en el suelo
-        }
-    }
-*/
-
-    /*public void saltar() {
-        if (enSuelo) {
-            // Iniciar salto
-            estaSaltando = true;
-            enSuelo = false;
-            tiempoSalto = 0;
-            posYInicial = posY;
-            plataformaActual = null;
-        }
-    }
-    
-    public void actualizar(float deltaTime) {
-        if (estaSaltando) {
-            // Incrementar tiempo de salto
-            tiempoSalto += deltaTime;
-            
-            // OPCIÓN 1: Parábola (movimiento parabólico realista)
-            // y(t) = -4h(t/T)(t/T - 1) donde h = altura máxima, T = duración
-            float progreso = tiempoSalto / DURACION_SALTO; // Valor entre 0 y 1
-            
-            if (progreso <= 1.0f) {
-                // Fórmula de parábola invertida
-                float desplazamiento = -4 * ALTURA_MAXIMA_SALTO * progreso * (progreso - 1);
-                posY = posYInicial - desplazamiento;
-            } else {
-                // Salto completado, volver al suelo
-                posY = posYInicial;
-                estaSaltando = false;
-                enSuelo = true;
-            }
-        }
-    } */
-
-     public boolean estaVivo() {
+    public boolean estaVivo() {
         return vidas > VIDA_MINIMA;
     }
 
@@ -149,6 +105,7 @@ public abstract class Personaje extends EntidadJuego {
 
     public void colisionarCon(Jugador j) {
     }
+    
     public void colisionarCon(ParedDestructible p){
     }
 

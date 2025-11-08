@@ -61,6 +61,9 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
             System.out.println("me estoy congelando");
             miEnemigo.setCantidadNieveActual(1);
             miEnemigo.cambiarEstado(new EstadoCongeladoEnemigo(miEnemigo.getCantidadNieveActual()));
+
+            Jugador jugador = Jugador.getInstance();
+            jugador.aumentarPuntaje(miEnemigo.getPuntosAlCongelar());
         }
     }
 

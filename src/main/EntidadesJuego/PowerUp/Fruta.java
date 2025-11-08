@@ -20,6 +20,8 @@ public class Fruta extends PowerUp {
     @Override
     public void visitarJugador(Jugador jugador) {
         SoundManager.playSound("pocion", "pocion.wav");
+        if(!isActivo()) return;
+        
         jugador.aumentarPuntaje(puntos);
         setActivo(false);   
     }
