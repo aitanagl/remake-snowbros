@@ -26,9 +26,10 @@ import Helpers.SistemaPowerUp;
 import Hilos.GameLoopThread;
 import Interfaces.ControladorGrafica;
 import Juego.Nivel.Nivel;
+import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 
-public class Juego implements ControladorJuego, ObserverNuevasEntidades {
+public class Juego implements ControladorJuego, ObserverNuevasEntidades, ObserverNivel {
 
     private SistemaFisica sistemaFisica;
     private SistemaInput sistemaInput;
@@ -404,5 +405,12 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     public SistemaPowerUp getSistemaPowerUp() {
         return sistemaPowerUp;
+    }
+
+    @Override
+    public void actualizarNumeroNivel(int numeroNivel) {
+        //cargarNivel(numeroNivel); 
+        //cosas para que cargue bien graficamente
+        System.out.println("====NIVEL COMPLETADO====");
     }
 }

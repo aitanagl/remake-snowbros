@@ -20,7 +20,6 @@ import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-import Observers.Observer;
 import Observers.ObserverEstadoJugador;
 import Observers.ObserverMuerte;
 
@@ -246,8 +245,8 @@ public class Jugador extends Personaje {
     }
 
     public void notificarMuerte() {
-        for (Observer obs : observadoresMuerte) {
-            obs.actualizar();
+        for (ObserverMuerte obs : observadoresMuerte) {
+            obs.muereJugador(instancia);
         }
     }
 
