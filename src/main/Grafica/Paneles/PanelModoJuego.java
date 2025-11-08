@@ -94,55 +94,33 @@ public class PanelModoJuego extends PanelVista{
 
   private void registrarOyenteBotonSupervivencia() {
     botonSupervivencia.addActionListener(new ActionListener() {
-      @Override
-      public void actionPerformed(ActionEvent e) {
-      	//Reproduce el sonido de inicio
-        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
-       	if (startClip != null) {
-        	startClip.addLineListener(event -> {
-						if (event.getType() == LineEvent.Type.STOP) {
-							controladorVistas.accionarPanelSupervivencia();
-
-						}
-        	});
-      	}
-      }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            SoundManager.playSound("start", "/01 Start.wav", () -> {
+                controladorVistas.accionarPanelSupervivencia();
+            });
+        }
     });
   }
-
   private void registrarOyenteBotonContraReloj() {
     botonContraReloj.addActionListener(new ActionListener() {
-      @Override
-      public void actionPerformed(ActionEvent e) {
-      	//Reproduce el sonido de inicio
-        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
-       	if (startClip != null) {
-        	startClip.addLineListener(event -> {
-						if (event.getType() == LineEvent.Type.STOP) {
-							controladorVistas.accionarPanelContraReloj();
-
-						}
-        	});
-      	}
-      }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            SoundManager.playSound("start", "/01 Start.wav", () -> {
+                controladorVistas.accionarPanelContraReloj();
+            });
+        }
     });
   }
   private void registrarOyenteBotonClasico() {
-   botonClasico.addActionListener(new ActionListener() {
-    	@Override
-      public void actionPerformed(ActionEvent e) {
-      	//Reproduce el sonido de inicio
-        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
-       	if (startClip != null) {
-        	startClip.addLineListener(event -> {
-						if (event.getType() == LineEvent.Type.STOP) {
-							controladorVistas.accionarPanelClasico();
-
-						}
-        	});
-      	}
-      }
+    botonClasico.addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            SoundManager.playSound("start", "/01 Start.wav", () -> {
+                controladorVistas.accionarPanelClasico();
+            });
+        }
     });
-  }
+}
   
 }
