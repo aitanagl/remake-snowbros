@@ -1,13 +1,14 @@
 package Juego.Nivel;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Nivel extends ObserverMovimiento implements DisparoListener {
     protected MapeoPosiciones mapeoEntidades;
@@ -17,6 +18,7 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
     protected int numeroNivel;
     protected List<ObserverNivel> observadoresNivel; 
     protected List<ObserverNuevasEntidades> observerNuevasEntidades;
+    protected int entidadesRestantes; //restantes para que se complete el nivel  
     
     public Nivel(int ancho, int alto, int cellSize, int numero){
         mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
@@ -58,10 +60,21 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
     
     public void agregarEntidad(EntidadJuego e){
         mapeoEntidades.agregarEntidad(e);
+        if(e.isRelevanteEnPasajeDeNivel()){
+            entidadesRestantes++;
+        }
     }
 
     public void eliminarEntidad(EntidadJuego e){
-        mapeoEntidades.eliminarEntidad(e);
+        mapeoEntidades.limpiarEntidad(e);
+        if(e.isRelevanteEnPasajeDeNivel()){
+            entidadesRestantes--;
+            if(entidadesRestantes==0){
+                numeroNivel++;
+                notificarCambioNivel();
+            }
+        }
+        
     }
 
     @Override

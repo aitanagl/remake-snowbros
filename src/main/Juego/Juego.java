@@ -19,16 +19,16 @@ import CapaLogica.Commands.CommandWink;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
 import Helpers.SistemaFisica;
 import Helpers.SistemaInput;
 import Helpers.SistemaPowerUp;
 import Hilos.GameLoopThread;
 import Interfaces.ControladorGrafica;
 import Juego.Nivel.Nivel;
+import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 
-public class Juego implements ControladorJuego, ObserverNuevasEntidades {
+public class Juego implements ControladorJuego, ObserverNuevasEntidades, ObserverNivel {
 
     private SistemaFisica sistemaFisica;
     private SistemaInput sistemaInput;
@@ -133,7 +133,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         }
          //  Eliminar entidades inactivas
                 for (EntidadJuego entidad : entidadesAEliminar) {
-                    nivelActual.obtenerMapeo().limpiarEntidad(entidad);
+                    nivelActual.eliminarEntidad(entidad);
                     controladorGrafica.eliminarEntidad(entidad);
                     //System.out.println("DEBUG: Eliminada entidad inactiva - " + 
                     //entidad.getClass().getSimpleName());
@@ -193,6 +193,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             
             System.out.println("Nivel cargado exitosamente");
             nivelActual.agregarObserverNuevasEntidades(this);
+            nivelActual.agregarObserverNivel(this);
             
             if (jugador == null) {
                 jugador = Jugador.getInstance();
@@ -404,5 +405,12 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     public SistemaPowerUp getSistemaPowerUp() {
         return sistemaPowerUp;
+    }
+
+    @Override
+    public void actualizarNumeroNivel(int numeroNivel) {
+        //cargarNivel(numeroNivel); 
+        //cosas para que cargue bien graficamente
+        System.out.println("====NIVEL COMPLETADO====");
     }
 }

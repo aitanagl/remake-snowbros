@@ -5,7 +5,7 @@ import javax.swing.JPanel;
 
 import Juego.EntidadJuego;
 
-public class ObserverGrafico extends JLabel implements Observer{
+public class ObserverGrafico extends JLabel {
 	
 	private static final long serialVersionUID = 1L;
 	protected EntidadJuego entidadObservada;

@@ -35,6 +35,7 @@ public abstract class EntidadJuego {
     protected ClaveSkinEntidad claveSkinActual;
     protected MapeoPosiciones mapeoPosiciones;
     protected boolean enSuelo;
+    protected boolean relevanteEnPasajeDeNivel;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
@@ -47,6 +48,7 @@ public abstract class EntidadJuego {
         fabricasprites = FabricaSprites.getfabricasprites();
         activo=true;
         setActivo(true);
+        relevanteEnPasajeDeNivel=false; //false por defecto
     }
     
     public float getPosX() {
@@ -237,5 +239,13 @@ public abstract class EntidadJuego {
 
     public void setObservadoresGrafico(List<ObserverGrafico> observadoresGrafico) {
         this.observadoresGrafico = observadoresGrafico;
+    }
+
+    public boolean isRelevanteEnPasajeDeNivel() {
+        return relevanteEnPasajeDeNivel;
+    }
+
+    public void setRelevanteEnPasajeDeNivel(boolean relevanteEnPasajeDeNivel) {
+        this.relevanteEnPasajeDeNivel = relevanteEnPasajeDeNivel;
     }
 }

@@ -4,7 +4,7 @@ import Juego.EntidadJuego;
 
 import javax.swing.JLabel;
 
-public class ObserverMovimiento extends JLabel implements Observer{
+public class ObserverMovimiento extends JLabel {
 	
 	private static final long serialVersionUID = 1L;
 	
