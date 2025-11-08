@@ -12,7 +12,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoMuriendoEnemigo extends EstadoEnemigo {
   private int contadorFrames;
-  private static final int DURACION_MUERTE = 60; // depende del framerate
+  private static final int DURACION_MUERTE = 100; // depende del framerate
 
   @Override
   public void entrar() {
@@ -57,11 +57,10 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
     */
 
     if(contadorFrames >= DURACION_MUERTE) {
-      System.out.println("clave MUERTO");
       getEnemigo().spriteAutomatico(ClaveSkinEntidad.MUERTO);
     }
 
-    if (contadorFrames >= (DURACION_MUERTE+40)) {
+    if (contadorFrames >= (DURACION_MUERTE+80)) {
       getEnemigo().setActivo(false); // ahora sí desaparece
     }
 
