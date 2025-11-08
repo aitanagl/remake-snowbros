@@ -6,8 +6,8 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
@@ -173,11 +173,14 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     }
 
     @Override
-    public void colisionarCon(Jugador j) {}
+    public void colisionarCon(Jugador j) {
+        //
+    }
 
     @Override
     public void colisionarCon(ParedDestructible p) {
         p.desaparecer(); //hacer mejor ajio ajio
+        
     }
 
     @Override
