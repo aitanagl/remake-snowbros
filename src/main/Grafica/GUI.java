@@ -215,9 +215,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
 
   @Override
-  public void actualizar() {
-    // TODO Auto-generated method stub
-  }
+  public void actualizar() {}
 
   @Override
   public void repintar() {
@@ -226,8 +224,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
         panelJugable.repaint();
     }
   }
+  
   @Override
- 
   public void eliminarEntidad(EntidadJuego entidad) {
       if (entidad == null) return;
       //  Ejecutar en el Event Dispatch Thread
@@ -243,7 +241,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
             entidad.eliminarObserverGrafico(obs);
           }
         }
-        
         // Actualizar pantalla
         pantalla.repaint();
     });

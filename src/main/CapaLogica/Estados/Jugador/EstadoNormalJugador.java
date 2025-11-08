@@ -126,10 +126,6 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
-        /*if (jugador.isInvulnerable()) {
-            System.out.println("DEBUG: Jugador invulnerable - daño ignorado en Cayendo");
-            return;
-        }*/
         if(!getJugador().isInvulnerable()) {
             getJugador().setInvulnerable(true);
             int vidas = getJugador().getVidas();
