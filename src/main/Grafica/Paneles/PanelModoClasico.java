@@ -81,19 +81,12 @@ public class PanelModoClasico extends PanelVista {
 
   private void registrarOyenteBotonInicio() {
     botonInicio.addActionListener(new ActionListener() {
-    	@Override
-      public void actionPerformed(ActionEvent e) {
-      	//Reproduce el sonido de inicio
-        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
-       	if (startClip != null) {
-        	startClip.addLineListener(event -> {
-						if (event.getType() == LineEvent.Type.STOP) {
-							controladorVistas.accionarInicioJuego();
-
-						}
-        	});
-      	}
-      }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            SoundManager.playSound("start", "/01 Start.wav", () -> {
+                controladorVistas.accionarInicioJuego();
+            });
+        }
     });
   }
   
