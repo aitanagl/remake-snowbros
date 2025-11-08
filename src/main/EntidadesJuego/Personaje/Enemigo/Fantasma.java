@@ -59,7 +59,4 @@ public class Fantasma extends Enemigo {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
-
-   
-    
 }

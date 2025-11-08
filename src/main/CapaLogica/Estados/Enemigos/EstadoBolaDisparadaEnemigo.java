@@ -36,20 +36,16 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     }
 
     @Override
-    public void saltar() {
-    }
+    public void saltar() {}
 
     @Override
-    public void aceptarImpacto(Proyectil p) {
-    }
+    public void aceptarImpacto(Proyectil p) {}
 
     @Override
-    public void impactarJugador(Jugador j) {
-    }
+    public void impactarJugador(Jugador j) {}
 
     @Override
-    public void aumentarNieve(int fuerza) {
-    }
+    public void aumentarNieve(int fuerza) {}
 
    @Override
     public void actualizar() {
@@ -96,12 +92,10 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     }
 
     @Override
-    public void colisionarCon(BolaDeNieve b) {
-    }
+    public void colisionarCon(BolaDeNieve b) {}
 
     @Override
-    public void colisionarCon(Plataforma p) {
-    }
+    public void colisionarCon(Plataforma p) {}
 
     @Override
     public void colisionarCon(Pared p) {
@@ -111,18 +105,15 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         }
         else {
             direccionRodar = (direccionRodar == Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
-
         }
-        
     }
 
     @Override
-    public void colisionarCon(Jugador j) {
-    }
+    public void colisionarCon(Jugador j) {}
 
     @Override
     public void colisionarCon(ParedDestructible p) {
-        //romper la pared?
+        p.desaparecer(); //hacer mejor ajio ajio
     }
 
     @Override
