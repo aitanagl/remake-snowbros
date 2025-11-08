@@ -82,9 +82,6 @@ public class FabricaSprites {
 
         roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CORRIENDO), ruta + "nick_corriendo_derecha.gif");
         roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CORRIENDO), ruta + "nick_corriendo_derecha.gif");
-
-        roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EMPUJANDO), ruta + "nick_empujando_derecha.gif");
-        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EMPUJANDO), ruta + "nick_empujando_izquierda.gif");
     }
 
     public void inicializarRoperoDemonioRojo() {
@@ -243,8 +240,20 @@ public class FabricaSprites {
         roperopowerup = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "PowerUp/";
 
-        roperopowerup.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "pocion_verde.png");
-        roperopowerup.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "pocion_verde.png");
+        roperopowerup.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.VERDE), ruta + "pocion_verde.gif");
+        roperopowerup.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.VERDE), ruta + "pocion_verde.gif");
+
+        roperopowerup.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.AZUL), ruta + "pocion_azul.gif");
+        roperopowerup.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.AZUL), ruta + "pocion_azul.gif");
+
+        roperopowerup.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.ROJO), ruta + "pocion_roja.gif");
+        roperopowerup.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.ROJO), ruta + "pocion_roja.gif");
+
+        roperopowerup.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.VIDA), ruta + "vida.png");
+        roperopowerup.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.VIDA), ruta + "vida.png");
+
+        roperopowerup.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.FRUTA), ruta + "fruta.png");
+        roperopowerup.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.FRUTA), ruta + "fruta.png");
     }
 
     public void inicializarRoperoProyectil() {
@@ -354,23 +363,23 @@ public class FabricaSprites {
     }
 
     public Sprite crearPocionAzul() {
-        String rutaCompleta = rutaACarpeta + "PoWerUp/pocion_azul.gif";
-        return new Sprite(rutaCompleta);
+        return roperoPowerUp(Direccion.DERECHA, ClaveSkinEntidad.AZUL);
     }
 
     public Sprite crearPocionVerde() {
-        String rutaCompleta = rutaACarpeta + "PowerUp/pocion_verde.gif";
-        return new Sprite(rutaCompleta);
+        return roperoPowerUp(Direccion.DERECHA, ClaveSkinEntidad.VERDE);
     }
 
     public Sprite crearPocionRoja() {
-        String rutaCompleta = rutaACarpeta + "PowerUp/pocion_roja.gif";
-        return new Sprite(rutaCompleta);
+        return roperoPowerUp(Direccion.DERECHA, ClaveSkinEntidad.ROJO);
     }
 
     public Sprite crearVida() {
-        String rutaCompleta = rutaACarpeta + "Vida/vida.png";
-        return new Sprite(rutaCompleta);
+        return roperoPowerUp(Direccion.DERECHA, ClaveSkinEntidad.VIDA);
+    }
+
+    public Sprite crearFruta() {
+        return roperoPowerUp(Direccion.DERECHA, ClaveSkinEntidad.FRUTA);
     }
 
     public Sprite crearBolaDeNieve(Direccion direccionDuenio) {
@@ -420,8 +429,6 @@ public class FabricaSprites {
         String rutaCompleta = rutaACarpeta + "Estructura/pared.png";
         return new Sprite(rutaCompleta);
     }
-
-
 
     public String crearPathIcon(String nombreclase) {
         switch (nombreclase) {

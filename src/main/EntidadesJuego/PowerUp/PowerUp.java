@@ -13,7 +13,7 @@ import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
 public abstract class PowerUp extends EntidadJuego {
-    protected static final int tiempoEnPantalla = 3000;
+    protected static final int tiempoEnPantalla = 1000;
     protected int tiempoTranscurrido;
 
     public PowerUp(float[] posiciones) {
@@ -44,30 +44,27 @@ public abstract class PowerUp extends EntidadJuego {
     }
 
     public void actualizar() {
-        incrementarTiempoDeVida();
+        tiempoTranscurrido++;
+        if(tiempoTranscurrido >= tiempoEnPantalla){
+            System.out.println("soy un power up y me borro!");
+            setActivo(false);
+        }
     }
 
     /**
      * Verifica si el power-up sigue activo
      * Los threads se encargan de cambiar tiempoDesaparicion
      */
-    public boolean estaActiva() {
-        return activa && tiempoTranscurrido < tiempoEnPantalla;
-    }
-
-    /**
-     * Verifica colisión con otra entidad
-     */
-    public boolean colisiona(EntidadJuego e) {
-        return hitbox != null && e.getHitbox() != null && 
-               hitbox.intersects(e.getHitbox());
+    public boolean isActivo() {
+        activo = activo && tiempoTranscurrido < tiempoEnPantalla;
+        return activo;
     }
 
     // Métodos de colisión con Double Dispatch (Visitor)
     // Solo implementamos los necesarios
 
     public void colisionarCon(EntidadJuego e) {
-        // Método por defecto - no hace nada
+        e.colisionarCon(this);
     }
 
     public void colisionarCon(Enemigo otroEnemigo) {
@@ -94,10 +91,6 @@ public abstract class PowerUp extends EntidadJuego {
         // Podría usarse para física de paredes
     }
 
-    /**
-     * Este es el método más importante - Visitor Pattern
-     * Cada poción implementa esto de forma diferente
-     */
     public void colisionarCon(Jugador j) {
         this.visitarJugador(j);
         this.activo = false;
@@ -113,12 +106,5 @@ public abstract class PowerUp extends EntidadJuego {
 
     public float getTiempoDesaparicion() {
         return tiempoEnPantalla;
-    }
-
-    public void incrementarTiempoDeVida() {
-        tiempoTranscurrido++;
-        if (tiempoTranscurrido == tiempoEnPantalla) {
-            activo = false;
-        }
     }
 }

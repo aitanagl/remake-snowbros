@@ -6,7 +6,12 @@ public class Vida extends PowerUp {
     
     public Vida(float[] posiciones) {
         super(posiciones);
-        //TODO Auto-generated constructor stub
+        spriteActual = fabricasprites.crearVida();
+        ancho=spriteActual.getWidth();  
+        alto=spriteActual.getHeight();
+        posX-=ancho/2;          
+        posY-=alto/2;
+        hitbox = new java.awt.Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
     @Override

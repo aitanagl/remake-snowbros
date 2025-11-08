@@ -23,8 +23,6 @@ public interface ControladorJuego {
     public EstadoJuego obtenerEstadoJuego();
     public float[] obtenerPosicionJugador();
     public List<Enemigo> obtenerEnemigos();
-    //public List<Proyectiles> obtenerProyectiles();
-    public List<PowerUp> obtenerPowerUps();
     public int obtenerVidasJugador();
     public int obtenerPuntuacion(); 
     public int obtenerNivelActual();

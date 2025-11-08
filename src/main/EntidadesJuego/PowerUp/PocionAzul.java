@@ -7,7 +7,7 @@ import Fabricas.Sprite;
 
 public class PocionAzul extends Pocion {
     protected Sprite spriteActual;
-    protected float incrementoVelocidad;
+    protected static final float incrementoVelocidad = 2.0f;
 
     public PocionAzul(float[] posiciones) {
         super(posiciones);
@@ -17,7 +17,6 @@ public class PocionAzul extends Pocion {
         posX-=ancho/2;          
         posY-=alto/2;
         hitbox = new java.awt.Rectangle((int)posX, (int)posY, ancho, alto);
-        incrementoVelocidad = 2.0f;
         //this.incrementoVelocidad = incrementoVelocidad;
         //como lo saque del parametro, no se donde pasar ese atributo incrementovelocidad..
     }

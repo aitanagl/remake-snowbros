@@ -41,7 +41,7 @@ public class MapeoPosiciones {
         return (int) Math.floor(n/tamañoCelda);
     }
 
-    public void agregarEntidad(EntidadJuego e){
+    public synchronized void agregarEntidad(EntidadJuego e){
         long key=hash(e.getPosX(),e.getPosY());
         entidades.computeIfAbsent(key, k -> new ArrayList<>());
         List<EntidadJuego> lista = entidades.get(key);
@@ -87,7 +87,7 @@ public class MapeoPosiciones {
         }
     } */
 
-    public void eliminarEntidad(EntidadJuego e) {
+    public synchronized void eliminarEntidad(EntidadJuego e) {
         // Buscar en todas las celdas donde podría estar la entidad
         int celdaInicioX = obtenerCelda(e.getPosX());
         int celdaInicioY = obtenerCelda(e.getPosY());
@@ -111,7 +111,7 @@ public class MapeoPosiciones {
         }
     }
 
-    public void limpiarEntidad(EntidadJuego e) {
+    public synchronized void limpiarEntidad(EntidadJuego e) {
         // Eliminar la entidad de TODAS las celdas
         List<Long> keysAEliminar = new ArrayList<>();
         
@@ -177,7 +177,7 @@ public class MapeoPosiciones {
         entidades.clear();
     }
     
-    public List<EntidadJuego> obtenerTodasLasEntidades() {
+    public synchronized List<EntidadJuego> obtenerTodasLasEntidades() {
         List<EntidadJuego> resultado = new ArrayList<>();
         for (List<EntidadJuego> lista : entidades.values()) {
             resultado.addAll(lista);

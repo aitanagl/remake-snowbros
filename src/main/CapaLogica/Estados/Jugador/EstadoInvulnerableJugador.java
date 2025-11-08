@@ -79,7 +79,7 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
                         if (parpadeando) {
                             contadorFrames++;
                             if (contadorFrames % 2 == 0) {
-                                getJugador().setActiva(!getJugador().isActiva());
+                                getJugador().setActivo(!getJugador().isActivo());
                             }
                         }
                     });
@@ -100,7 +100,6 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
         getJugador().setPosY(480);
         getJugador().spriteAutomatico(ClaveSkinEntidad.MUERTO);
         getJugador().notificarObserverMovimiento();
-        System.out.println("Jugador MURIÓ. Por ahora lo hacemos respawnear porque falta que el juego refleje la muerte de Nick.");
         getJugador().notificarMuerte();
     }
 
@@ -112,7 +111,7 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
     public void salir() {
         parpadeando=false;
         getJugador().setInvulnerable(false);
-        getJugador().setActiva(true);
+        getJugador().setActivo(true);
 
         if(threadParpadeo!=null && threadParpadeo.isAlive()){
             threadParpadeo.interrupt();

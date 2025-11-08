@@ -12,11 +12,12 @@ import java.awt.event.ActionListener;
 
 import Interfaces.ControladorVistas;
 
-public class PanelGameOver extends PanelVista{
+public class PanelGameOver extends PanelVista {
   protected JPanel panelGameOver;
   protected JButton botonInicio;
 	protected ImageIcon botonInicioImagen;
-  protected PanelGameOver(ControladorVistas controladorVistas) {
+
+  public PanelGameOver(ControladorVistas controladorVistas) {
     super(controladorVistas);
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);

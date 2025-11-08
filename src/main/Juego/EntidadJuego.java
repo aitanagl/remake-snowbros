@@ -33,7 +33,6 @@ public abstract class EntidadJuego {
     protected Direccion direccionActual;
     protected ClaveSkinEntidad claveSkinActual;
     protected MapeoPosiciones mapeoPosiciones;
-    protected boolean activa;
     protected boolean enSuelo;
 
     public EntidadJuego(float[] posiciones) {
@@ -45,28 +44,29 @@ public abstract class EntidadJuego {
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         fabricasprites = FabricaSprites.getfabricasprites();
-        activa=true;
+        activo=true;
         setActivo(true);
-        
     }
     
     public float getPosX() {
         return posX;
     }
+    public void setPosX(float posX) {
+    this.posX = posX;
+    if (hitbox != null) 
+        hitbox.setLocation((int) posX, (int) posY);
+        actualizarHitbox();
+    }
+
     public float getPosY() {
         return posY;
     }
-    public void setPosX(float posX) {
-        this.posX = posX;
-        actualizarHitbox();
-    }
-
     public void setPosY(float posY) {
-        this.posY = posY;
+    this.posY = posY;
+    if (hitbox != null) 
+        hitbox.setLocation((int) posX, (int) posY);
         actualizarHitbox();
     }
-
-
 
     public List<Sprite> getSprites() {
         return sprites;
@@ -141,13 +141,6 @@ public abstract class EntidadJuego {
         this.observadoresGrafico = obs;
     }
 
-    public boolean isActivo() {
-        return activo;
-    }
-    public void setActivo(boolean activo) {
-        this.activo = activo;
-    }
-
     public float getAncho(){
         return ancho;
     }
@@ -155,12 +148,12 @@ public abstract class EntidadJuego {
     public float getAlto(){
         return alto;
     }
-    public boolean isActiva() {
-        return activa;
+    public boolean isActivo() {
+        return activo;
     }
 
-    public void setActiva(boolean visible) {
-        this.activa = visible;
+    public void setActivo(boolean visible) {
+        this.activo = visible;
         notificarObserverGrafico(); // para que la GUI actualice el sprite
     }
     
@@ -214,10 +207,6 @@ public abstract class EntidadJuego {
         o.actualizar(this);
         }
     }
-
-    
-
-    
 
     public void colisionarCon(EntidadJuego e) {
         System.out.println("colisionarcon entidad ejecutado");

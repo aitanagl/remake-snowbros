@@ -62,7 +62,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             crearMapeoTypeadas(),
             crearMapeoSoltadas()
         );
-        this.sistemaPowerUp = new SistemaPowerUp(0.4f);
+        this.sistemaPowerUp = new SistemaPowerUp(0.4f, 0.9f, 30f, this);
     }
 
     public void configurar() {
@@ -128,7 +128,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             
             if (sistemaPowerUp != null) {
                 sistemaPowerUp.actualizar(deltaTime);
-                sistemaPowerUp.verificarColisiones(jugador);
+               //sistemaPowerUp.verificarColisiones(jugador);
             }
         }
          //  Eliminar entidades inactivas
@@ -313,14 +313,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     }
 
     @Override
-    public List<PowerUp> obtenerPowerUps() {
-        if (sistemaPowerUp == null) {
-            return new ArrayList<>();
-        }
-        return sistemaPowerUp.obtenerPowerUps();
-    }
-
-    @Override
     public int obtenerVidasJugador() {
         if (jugador == null) {
             return 0;
@@ -354,16 +346,21 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     @Override
     public void agregarEntidadNueva(EntidadJuego e) {
-        // ✅ SINCRONIZAR: Agregar entidades de forma segura
         synchronized (lockActualizacion) {
             if (e != null) {
                 System.out.println("DEBUG: agregarEntidadNueva - " + e.getClass().getSimpleName());
+                e.setMapeoPosiciones(nivelActual.obtenerMapeo());
+                
+                // ✅ Agregar al mapeo del nivel
+                nivelActual.obtenerMapeo().agregarEntidad(e);
+
+                // ✅ Registrar en la parte gráfica
                 controladorGrafica.registrarEntidad(e);
                 controladorGrafica.registrarSilueta(e);
-                e.setMapeoPosiciones(nivelActual.obtenerMapeo());
             }
         }
     }
+
 
     // ==================== MAPEOS ====================
 

@@ -51,6 +51,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     panelModoClasico = new PanelModoClasico(this);
     PanelModoContraReloj = new PanelModoContraReloj(this);
     panelModoSupervivencia = new PanelModoSupervivencia(this);
+    panelGameOver = new PanelGameOver(this);
     configurarPantalla();
   }
 
@@ -211,8 +212,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void muereJugador(Jugador jugador) {
-    // TODO
-    //AQUI HAY QUE DETENER LA PARTIDA
+    mostrarPantallaFinJuego();
   }
 
   @Override
@@ -231,24 +231,22 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
  
   public void eliminarEntidad(EntidadJuego entidad) {
       if (entidad == null) return;
-      
       //  Ejecutar en el Event Dispatch Thread
       SwingUtilities.invokeLater(() -> {
-          // Remover visualmente
-          panelJugable.eliminarElemento(entidad);
+        // Remover visualmente
+        panelJugable.eliminarElemento(entidad);
+        
+        // Limpiar observers
+        if (entidad.getObservadoresGrafico() != null) {
+          List<ObserverGrafico> observersCopy = new ArrayList<>(entidad.getObservadoresGrafico());
           
-          // Limpiar observers
-          if (entidad.getObservadoresGrafico() != null) {
-              List<ObserverGrafico> observersCopy = 
-                  new ArrayList<>(entidad.getObservadoresGrafico());
-              
-              for (ObserverGrafico obs : observersCopy) {
-                  entidad.eliminarObserverGrafico(obs);
-              }
+          for (ObserverGrafico obs : observersCopy) {
+            entidad.eliminarObserverGrafico(obs);
           }
-          
-          // Actualizar pantalla
-          pantalla.repaint();
-      });
+        }
+        
+        // Actualizar pantalla
+        pantalla.repaint();
+    });
   }
 }

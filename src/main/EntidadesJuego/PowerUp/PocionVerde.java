@@ -1,15 +1,24 @@
 package EntidadesJuego.PowerUp;
 
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 
 public class PocionVerde extends Pocion {
 
     public PocionVerde(float[] posiciones) {
         super(posiciones);
+        
+        spriteActual = fabricasprites.crearPocionVerde();
+        ancho=spriteActual.getWidth();  
+        alto=spriteActual.getHeight();
+        posX-=ancho/2;          
+        posY-=alto/2;
+        hitbox = new java.awt.Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
     @Override
     public void visitarJugador(Jugador jugador) {
+        SoundManager.playSound("pocion", "pocion.wav");
         jugador.aplicarPocionVerde();    
     }
    

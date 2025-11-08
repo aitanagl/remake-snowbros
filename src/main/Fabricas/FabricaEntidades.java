@@ -6,7 +6,6 @@ import EntidadesJuego.Personaje.*;
 import EntidadesJuego.Personaje.Enemigo.*;
 import EntidadesJuego.PowerUp.*;
 import EntidadesJuego.Proyectil.*;
-import Juego.EntidadJuego;
 
 public class FabricaEntidades {
     private static FabricaEntidades fabricaentidades;
@@ -35,160 +34,116 @@ public class FabricaEntidades {
         jugador.setSpriteActual(fabricasprites.crearJugador());
         jugador.setPosX(x);
         jugador.setPosY(y);
-        //jugador.agregarObserverGrafico(new Silueta(jugador));
         
         return jugador;
     }
 
     public TrollAmarillo crearTrollAmarillo(float x, float y) {
         TrollAmarillo trollamarillo = new TrollAmarillo(nuevaPos(x, y));
-    
-        //trollamarillo.agregarObserverGrafico(new Silueta(trollamarillo));
         return trollamarillo;
     }
 
     public DemonioRojo crearDemonioRojo(float x, float y) {
         DemonioRojo demoniorojo = new DemonioRojo(nuevaPos(x, y));
-        
-        //demoniorojo.agregarObserverGrafico(new Silueta(demoniorojo));
         return demoniorojo;
     }
 
     public RanaDeFuego crearRanaDeFuego(float x, float y) {
         RanaDeFuego ranadefuego = new RanaDeFuego(nuevaPos(x, y));
-       
-        //ranadefuego.agregarObserverGrafico(new Silueta(ranadefuego));
         return ranadefuego;
     }
     public Calabaza crearCalabaza(float x, float y) {
         Calabaza calabaza = new Calabaza(nuevaPos(x, y));
-       
-        //calabaza.agregarObserverGrafico(new Silueta(calabaza));
         return calabaza;
     }
 
     public Fantasma crearFantasma(float x, float y) {
         Fantasma fantasma = new Fantasma(nuevaPos(x, y));
-    
-        //fantasma.agregarObserverGrafico(new Silueta(fantasma));
         return fantasma;
     }
 
     public Kamakichi crearKamakichi(float x, float y) {
         Kamakichi kamakichi = new Kamakichi(nuevaPos(x, y));
-     
-        //kamakichi.agregarObserverGrafico(new Silueta(kamakichi));
         return kamakichi;
     }
 
     public Moghera crearMoghera(float x, float y) {
         Moghera moghera = new Moghera(nuevaPos(x, y));
-     
-        //moghera.agregarObserverGrafico(new Silueta(moghera));
         return moghera;
     }
 
     public PocionAzul crearPocionAzul(float x, float y) {
         PocionAzul pocionazul = new PocionAzul(nuevaPos(x, y));
-    
-        //pocionazul.agregarObserverGrafico(new Silueta(pocionazul));
         return pocionazul;
     }
 
     public PocionVerde crearPocionVerde(float x, float y) {
         PocionVerde pocionverde = new PocionVerde(nuevaPos(x, y));
-    
-       // pocionverde.agregarObserverGrafico(new Silueta(pocionverde));
         return pocionverde;
     }
 
     public PocionRoja crearPocionRoja(float x, float y) {
         PocionRoja pocionroja = new PocionRoja(nuevaPos(x, y));
-    
-        //pocionroja.agregarObserverGrafico(new Silueta(pocionroja));
         return pocionroja;
     }
 
     public Vida crearVida(float x, float y) {
         Vida vida = new Vida(nuevaPos(x, y));
-      
-        //vida.agregarObserverGrafico(new Silueta(vida));
         return vida;
     }
 
     public BolaDeNieve crearBolaDeNieve(float x, float y, Direccion direccionDuenio) {
         BolaDeNieve boladenieve = new BolaDeNieve(nuevaPos(x, y), direccionDuenio);
-        
-        //boladenieve.agregarObserverGrafico(new Silueta(boladenieve));
         return boladenieve;
     }
 
     public Fuego crearFuego(float x, float y) {
         Fuego fuego = new Fuego(nuevaPos(x, y));
-       
-        //fuego.agregarObserverGrafico(new Silueta(fuego));
         return fuego;
     }
 
     public Bomba crearBomba(float x, float y) {
         Bomba bomba = new Bomba(nuevaPos(x, y));
- 
-        //bomba.agregarObserverGrafico(new Silueta(bomba));
         return bomba;
     }
 
     public Plataforma crearPlataforma(float x, float y) {
         Plataforma plataforma = new Plataforma(nuevaPos(x, y));
-        
-       // plataforma.agregarObserverGrafico(new Silueta(plataforma));
         return plataforma;
     }
 
     public PlataformaMovil crearPlataformaMovil(float x, float y) {
         PlataformaMovil plataformamovil = new PlataformaMovil(nuevaPos(x, y));
-     
-       // plataformamovil.agregarObserverGrafico(new Silueta(plataformamovil));
         return plataformamovil;
     }
 
     public PlataformaQuebradiza crearPlataformaQuebradiza(float x, float y) {
         PlataformaQuebradiza plataformaquebradiza = new PlataformaQuebradiza(nuevaPos(x, y));
-        
-        //plataformaquebradiza.agregarObserverGrafico(new Silueta(plataformaquebradiza));
         return plataformaquebradiza;
     }
 
     public PlataformaTrampa crearPlataformaTrampa(float x, float y) {
         PlataformaTrampa plataformatrampa = new PlataformaTrampa(nuevaPos(x, y));
-      
-        //plataformatrampa.agregarObserverGrafico(new Silueta(plataformatrampa));
         return plataformatrampa;
     }
 
     public PlataformaResbaladiza crearPlataformaResbaladiza(float x, float y) {
         PlataformaResbaladiza plataformaresbaladiza = new PlataformaResbaladiza(nuevaPos(x, y));
-      
-        //plataformaresbaladiza.agregarObserverGrafico(new Silueta(plataformaresbaladiza));
         return plataformaresbaladiza;
     }
 
     public Escalera crearEscalera(float x, float y) {
         Escalera escalera = new Escalera(nuevaPos(x, y));
-        
-        //escalera.agregarObserverGrafico(new Silueta(escalera));
         return escalera;
     }
 
     public Pared crearPared(float x, float y) {
         Pared pared = new Pared(nuevaPos(x, y));
-    
-       // pared.agregarObserverGrafico(new Silueta(pared));
         return pared;
     }
 
-    public EntidadJuego crearFruta(float x, float y) {
+    public PowerUp crearFruta(float x, float y) {
         Fruta fruta = new Fruta(nuevaPos(x, y));
-        //fruta.agregarObserverGrafico(new Silueta(fruta));
         return fruta;
     }
 }

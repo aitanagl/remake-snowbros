@@ -7,15 +7,16 @@ public class Fruta extends PowerUp {
 
     public Fruta(float[] posiciones) {
         super(posiciones);
-        //this.puntos = puntos;
-        //como lo saque del parametro, no se donde pasar ese atributo
+        spriteActual = fabricasprites.crearFruta();
+        ancho=spriteActual.getWidth();  
+        alto=spriteActual.getHeight();
+        posX-=ancho/2;          
+        posY-=alto/2;
+        hitbox = new java.awt.Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
     @Override
     public void visitarJugador(Jugador jugador) {
         jugador.aumentarPuntaje(puntos);    
     }
-
-
-    
 }
