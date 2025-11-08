@@ -24,7 +24,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     private boolean descongelando;
     
 
-    public EstadoBolaEnemigo(){
+    public EstadoBolaEnemigo() {
         super();
         cantidadNieveActual = 3;
         jugadorEmpujando=false;
@@ -49,12 +49,13 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     public void saltar() {}
 
     @Override
+    public void morir() {}
+
+    @Override
     public void aceptarImpacto(Proyectil p) {}
 
     @Override
-    public void impactarJugador(Jugador j) {
-    
-    }
+    public void impactarJugador(Jugador j) {}
 
     @Override
     public void aumentarNieve(int fuerza) {}

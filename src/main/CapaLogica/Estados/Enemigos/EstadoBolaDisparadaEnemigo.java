@@ -14,9 +14,12 @@ import Grafica.ConstantesVistas;
 
 public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     protected Direccion direccionRodar;
+    private volatile boolean chocando;
     private static final int MAX_REBOTES=3;
-    private int contadorRebotes;
+    private static final int DURACION_DERRETIR=40;
+    private int contadorRebotes, contadorFrames;
     private static final float velocidadRodando=1f;
+    private float velocidadBola;
     private float alturaFijaY;
 
     public EstadoBolaDisparadaEnemigo(Direccion dir) {
@@ -26,17 +29,26 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void entrar() {
+        contadorFrames = 0;
+        chocando = false;
+        setVelocidad(velocidadRodando);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
         alturaFijaY=getEnemigo().getPosY();
         System.out.println("entre a bola rodando");
     }
 
     @Override
-    public void salir() {
-    }
+    public void salir() {}
 
     @Override
     public void saltar() {}
+
+    @Override
+    public void morir() {
+        setVelocidad(0);
+        getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLACHOCA);
+        chocando = true;
+    }
 
     @Override
     public void aceptarImpacto(Proyectil p) {}
@@ -47,40 +59,53 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     @Override
     public void aumentarNieve(int fuerza) {}
 
+    public float getVelocidad() {
+        return velocidadBola;
+    }
+
+    public void setVelocidad(float valor) {
+        velocidadBola = valor;
+    }
+
    @Override
     public void actualizar() {
-        float posX = getEnemigo().getPosX();
-        float ancho = getEnemigo().getAncho();
-        getEnemigo().setPosY(alturaFijaY);
-        // --- 1️⃣ Revisar colisión con bordes ---
-        if (posX <= 0) {
-            direccionRodar = Direccion.DERECHA;
-            contadorRebotes++;
-            posX = 0; // Lo dejamos justo al borde
-        } else if (posX + ancho >= ConstantesVistas.PANEL_ANCHO) {
-            direccionRodar = Direccion.IZQUIERDA;
-            contadorRebotes++;
-            posX = ConstantesVistas.PANEL_ANCHO - ancho;
+        if(chocando) {
+            System.out.println("chocando("+chocando+")");
+            contadorFrames++;
+            if(contadorFrames>=DURACION_DERRETIR) {
+                getEnemigo().setActivo(false);
+            }
         }
+        else {
+            if (contadorRebotes >= MAX_REBOTES) {
+                morir();
+            }
+            else {
+                System.out.println("chocando("+chocando+")");
+                float posX = getEnemigo().getPosX();
+                float ancho = getEnemigo().getAncho();
+                getEnemigo().setPosY(alturaFijaY);
+                
+                if (posX <= 0) {
+                    direccionRodar = Direccion.DERECHA;
+                    contadorRebotes++;
+                    posX = 0;
+                } else if (posX + ancho >= ConstantesVistas.PANEL_ANCHO) {
+                    direccionRodar = Direccion.IZQUIERDA;
+                    contadorRebotes++;
+                    posX = ConstantesVistas.PANEL_ANCHO - ancho;
+                }
 
-        // --- 2️⃣ Si se pasó del límite de rebotes, muere ---
-        if (contadorRebotes >= MAX_REBOTES) {
-            getEnemigo().morir();
-            return;
+                float desplazamiento = ((direccionRodar == Direccion.DERECHA) ? 1 : -1) * getVelocidad();
+                posX += desplazamiento;
+
+                getEnemigo().setPosX(posX);
+        
+                getEnemigo().notificarObserverGrafico();
+                getEnemigo().notificarObserverMovimiento();
+                //System.out.println("DEBUG EstadoBolaDisparadaEnemigo: posY=" + getEnemigo().getPosY());
+            }
         }
-
-        // --- 3️⃣ Aplicar movimiento SOLO si no está justo pegado al borde ---
-        float desplazamiento = ((direccionRodar == Direccion.DERECHA) ? 1 : -1) * velocidadRodando;
-        posX += desplazamiento;
-
-        // --- 4️⃣ Actualizar posición y hitbox ---
-        getEnemigo().setPosX(posX);
-   
-
-        // --- 5️⃣ Notificar observers ---
-        getEnemigo().notificarObserverGrafico();
-        getEnemigo().notificarObserverMovimiento();
-        System.out.println("DEBUG EstadoBolaDisparadaEnemigo: posY=" + getEnemigo().getPosY());
     }
 
     @Override

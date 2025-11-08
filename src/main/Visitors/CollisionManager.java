@@ -1,9 +1,10 @@
 package Visitors;
 
-import CapaDatos.MapeoPosiciones;
-import Juego.EntidadJuego;
 import java.awt.Rectangle;
 import java.util.List;
+
+import CapaDatos.MapeoPosiciones;
+import Juego.EntidadJuego;
  
 public class CollisionManager {
     private static final float MARGEN_BUSQUEDA = 0f;

@@ -1,6 +1,7 @@
 package CapaLogica.Estados.Enemigos;
 
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.SoundManager;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -11,20 +12,61 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoMuriendoEnemigo extends EstadoEnemigo {
   private int contadorFrames;
-  private static final int DURACION_MUERTE = 30; // depende del framerate
+  private static final int DURACION_MUERTE = 100; // depende del framerate
 
   @Override
   public void entrar() {
+    SoundManager.playSound("enemigo muere", "winddead.wav");
     getEnemigo().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
     contadorFrames = 0;
+    /*subiendo = true;
+    maxAltura =(int) getEnemigo().getPosY() - 16;
+    minAltura = (int) getEnemigo().getPosY();*/
   }
 
   @Override
   public void actualizar() {
     contadorFrames++;
-    if (contadorFrames >= DURACION_MUERTE) {
+
+    /*if(getEnemigo().getPosY() <= maxAltura)
+      subiendo = false;
+
+    if(subiendo) {
+        float nuevoY = getEnemigo().getPosY() - 2;
+        getEnemigo().setPosY(nuevoY);
+        System.out.println("subiendo true");
+    }
+    else {
+        System.out.println("subiendo false");
+      if(getEnemigo().getPosY() > minAltura) {
+        float nuevoY = getEnemigo().getPosY() + 2;
+        getEnemigo().setPosY(nuevoY);
+
+        if(nuevoY == (minAltura-2))
+          getEnemigo().spriteAutomatico(ClaveSkinEntidad.MUERTO);
+      }
+      else
+      System.out.println("posy: "+getEnemigo().getPosY() + "es menor a minaltura " +minAltura);
+    }
+
+    System.out.println("subiendo("+subiendo+"), posy("+getEnemigo().getPosY()+")");
+    
+    if(!subiendo && getEnemigo().getPosY()==minAltura) {
+      getEnemigo().setActivo(false);
+    }
+    */
+
+    if(contadorFrames >= DURACION_MUERTE) {
+      getEnemigo().spriteAutomatico(ClaveSkinEntidad.MUERTO);
+    }
+
+    if (contadorFrames >= (DURACION_MUERTE+80)) {
       getEnemigo().setActivo(false); // ahora sí desaparece
     }
+
+
+    getEnemigo().notificarObserverGrafico();
+    getEnemigo().notificarObserverMovimiento();
   }
 
   @Override
@@ -32,6 +74,9 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
 
   @Override
   public void saltar() {}
+
+  @Override
+  public void morir() {}
 
   @Override
   public void aceptarImpacto(Proyectil p) {}
