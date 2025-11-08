@@ -17,7 +17,7 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         // Crear etiquetas
         lblNivel = crearEtiqueta("Nivel 1");
         lblPuntaje = crearEtiqueta("Puntaje 0000");
-        lblVidas = crearEtiqueta("Vidas 3");
+        lblVidas = crearEtiqueta("❤️ 3");
 
         ImageIcon iconoCorazon = new ImageIcon("src/main/resources/Assets/Sprites/Vida/vida.png");
         Image imgEscalada = iconoCorazon.getImage().getScaledInstance(25, 25, Image.SCALE_SMOOTH);
@@ -44,7 +44,7 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
     @Override
     public void actualizarPuntaje(int puntaje) {
         SwingUtilities.invokeLater(() -> {
-            lblPuntaje.setText(String.format("Puntaje %04d", puntaje));
+            lblPuntaje.setText(String.format("Puntaje %06d", puntaje));
             repaint();
         });
     }
@@ -52,7 +52,7 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
     @Override
     public void actualizarVidas(int vidas) {
         SwingUtilities.invokeLater(() -> {
-            lblVidas.setText("Vidas " + vidas);
+            lblVidas.setText("❤️ " + vidas);
             repaint();
         });
     }

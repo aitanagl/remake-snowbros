@@ -20,9 +20,9 @@ public abstract class Enemigo extends EntidadJuego {
     
     protected ClaveSkinEntidad clave;
     protected EstadoEnemigo estado;
-    protected int puntosAlEliminar;
+    protected static final int puntosAlEmpujar = 300;
+    protected static final int puntosAlCongelar = 150;
     protected int cantidadNieveActual;
-    protected int puntosAlCongelar;
     protected int umbralEstadoEnemigo;
     protected float velocidadMovimiento;
     protected float velocidadRodando;
@@ -63,16 +63,8 @@ public abstract class Enemigo extends EntidadJuego {
         return puntosAlCongelar;
     }
 
-    public void setPuntosAlCongelar(int puntosAlCongelar) {
-        this.puntosAlCongelar = puntosAlCongelar;
-    }
-
-    public int getPuntosAlEliminar() {
-        return puntosAlEliminar;
-    }
-
-    public void setPuntosAlEliminar(int puntosAlEliminar) {
-        this.puntosAlEliminar = puntosAlEliminar;
+    public int getPuntosAlEmpujar() {
+        return puntosAlEmpujar;
     }
 
     public int getCantidadNieveActual() {

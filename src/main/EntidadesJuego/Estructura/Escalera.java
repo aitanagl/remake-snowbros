@@ -24,7 +24,7 @@ public class Escalera extends Estructura {
 
 
     public void colisionarCon(EntidadJuego e) {
-        colisionarCon(this);
+        e.colisionarCon(this);
     }
 
     @Override

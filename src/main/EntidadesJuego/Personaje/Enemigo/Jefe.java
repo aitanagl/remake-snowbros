@@ -2,33 +2,10 @@ package EntidadesJuego.Personaje.Enemigo;
 
 public abstract class Jefe extends Enemigo {
 
+    protected static final int puntosAlCongelar = 1000;
+    protected static final int puntosAlEmpujar = 5000;
+
     public Jefe(float[] posiciones) {
         super(posiciones);
     }
-
-/*    public Kamakichi/moghera(float x, float y, int vidaMaxima, float velocidad, EstadoEnemigo estado, int puntosCongelar, int umbral, int puntosMuerte, Direccion direccion){
-        this.posX = x;
-        this.posY = y;
-        //this.vida = vida;
-        this.velocidadMovimiento = velocidad;
-        this.estado = estado;
-        this.puntosAlEliminar = puntosMuerte;
-        this.puntosAlCongelar = puntosCongelar;
-        this.umbral = umbral;
-        this.cantidadNieveActual = 0;
-        //this.direccionActual = direccion;
-    }
- */
-    
-    /*@Override
-    public void agregarObserver(Observer obs) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
-
-    @Override
-    public void notificarObservers() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-        */
 }

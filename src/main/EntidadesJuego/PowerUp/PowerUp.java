@@ -15,7 +15,7 @@ import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
 public abstract class PowerUp extends EntidadJuego {
-    protected static final int tiempoEnPantalla = 1000;
+    protected static final int tiempoEnPantalla = 1500; //1.5 segundos mas o menos
     protected int tiempoTranscurrido;
 
     public PowerUp(float[] posiciones) {
@@ -48,22 +48,14 @@ public abstract class PowerUp extends EntidadJuego {
     public void actualizar() {
         tiempoTranscurrido++;
         if(tiempoTranscurrido >= tiempoEnPantalla){
-            System.out.println("soy un power up y me borro!");
             setActivo(false);
         }
     }
 
-    /**
-     * Verifica si el power-up sigue activo
-     * Los threads se encargan de cambiar tiempoDesaparicion
-     */
     public boolean isActivo() {
         activo = activo && tiempoTranscurrido < tiempoEnPantalla;
         return activo;
     }
-
-    // Métodos de colisión con Double Dispatch (Visitor)
-    // Solo implementamos los necesarios
 
     public void colisionarCon(EntidadJuego e) {
         e.colisionarCon(this);
