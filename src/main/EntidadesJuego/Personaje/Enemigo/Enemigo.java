@@ -98,7 +98,7 @@ public abstract class Enemigo extends EntidadJuego {
     
 
     public void morir() {
-        cambiarEstado(new EstadoMuriendoEnemigo());
+        estado.morir();
     }
     
     public void actualizar() {

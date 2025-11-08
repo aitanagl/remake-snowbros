@@ -32,11 +32,13 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     }
 
     @Override
-    public void salir() {
-    }
+    public void salir() {}
 
     @Override
     public void saltar() {}
+
+    @Override
+    public void morir() {}
 
     @Override
     public void aceptarImpacto(Proyectil p) {}
@@ -80,7 +82,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         // --- 5️⃣ Notificar observers ---
         getEnemigo().notificarObserverGrafico();
         getEnemigo().notificarObserverMovimiento();
-        System.out.println("DEBUG EstadoBolaDisparadaEnemigo: posY=" + getEnemigo().getPosY());
+        //System.out.println("DEBUG EstadoBolaDisparadaEnemigo: posY=" + getEnemigo().getPosY());
     }
 
     @Override
