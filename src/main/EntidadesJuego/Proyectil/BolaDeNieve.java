@@ -108,7 +108,6 @@ public class BolaDeNieve extends Proyectil {
     }
   }
 
-
   public int getFuerza() {
     return danio;
   }

@@ -24,6 +24,7 @@ public abstract class EstadoEnemigo {
     public Enemigo getEnemigo() {
         return miEnemigo;
     }
+    
     public abstract void entrar();
     public abstract void salir();
     public abstract void saltar();

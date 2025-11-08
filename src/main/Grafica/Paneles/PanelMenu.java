@@ -60,21 +60,17 @@ public class PanelMenu extends PanelVista {
 	}*/
 
 	protected void registrarOyenteBotonModoJuego() {
-    botonModoJuego.addActionListener(new ActionListener() {
-    	@Override
-      public void actionPerformed(ActionEvent e) {
-      	//Reproduce el sonido de inicio
-        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
-       	if (startClip != null) {
-        	startClip.addLineListener(event -> {
-						if (event.getType() == LineEvent.Type.STOP) {
-							controladorVistas.accionarPantallaModoJuego();
-						}
-        	});
-      	}
-      }
-    });
-}
+		botonModoJuego.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				// Reproduce el sonido y espera a que termine
+				SoundManager.playSound("start", "/01 Start.wav", () -> {
+					// Este código se ejecuta cuando el sonido termina
+					controladorVistas.accionarPantallaModoJuego();
+				});
+			}
+		});
+	}
 	
 	/*protected void registrarOyenteBotonPuntajes() {
 		botonPuntajes.addActionListener(new ActionListener() {

@@ -18,7 +18,7 @@ public abstract class Proyectil extends EntidadJuego {
     protected int danio;
     protected float velocidad;
     protected float tiempoVida;
-    protected Personaje duenio;
+    protected Jugador duenio;
 
     public Proyectil(float[] posiciones) {
         super(posiciones);
@@ -89,7 +89,7 @@ public abstract class Proyectil extends EntidadJuego {
 
     //public abstract void ImpactarParedDestructible(ParedDestructible pareddestructible);
 
-    public Personaje getDuenio() {
+    public Jugador getDuenio() {
       return duenio;
     }
 }

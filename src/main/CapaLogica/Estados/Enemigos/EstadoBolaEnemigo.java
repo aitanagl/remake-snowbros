@@ -49,7 +49,9 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     public void saltar() {}
 
     @Override
-    public void morir() {}
+    public void morir() {
+        getEnemigo().cambiarEstado(new EstadoMuriendoEnemigo());
+    }
 
     @Override
     public void aceptarImpacto(Proyectil p) {}
@@ -151,6 +153,8 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
                 System.out.println("me disparo el jugador!");
                 DispararStrategy dispararStrategy = new DispararNormalStrategy();
                 dispararStrategy.ejecutar(j); //creo que esta mal
+
+                j.aumentarPuntaje(getEnemigo().getPuntosAlEmpujar());
             }
         }
     }
