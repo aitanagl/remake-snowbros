@@ -7,6 +7,7 @@ import java.util.List;
 import CapaDatos.MapeoPosiciones;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -121,6 +122,7 @@ public abstract class EntidadJuego {
     public void setHitbox(Rectangle hitbox) {
         this.hitbox = hitbox;
     }
+
     public void actualizarHitbox() {
     if (hitbox == null) {
         hitbox = new Rectangle((int) posX, (int) posY, ancho, alto);
@@ -137,6 +139,7 @@ public abstract class EntidadJuego {
     public List<ObserverGrafico> getObs() {
         return observadoresGrafico;
     }
+
     public void setObs(List<ObserverGrafico> obs) {
         this.observadoresGrafico = obs;
     }
@@ -148,6 +151,7 @@ public abstract class EntidadJuego {
     public float getAlto(){
         return alto;
     }
+
     public boolean isActivo() {
         return activo;
     }
@@ -175,6 +179,7 @@ public abstract class EntidadJuego {
             }
         }
     }
+
     public List<ObserverGrafico> getObservadoresGrafico() {
         if (observadoresGrafico == null) {
             return null;
@@ -195,12 +200,10 @@ public abstract class EntidadJuego {
         observadoresMovimiento.add(o);
     }
 
-    
     public void eliminarObserverMovimiento(ObserverMovimiento o) {
         observadoresMovimiento.remove(o);
     }
 
-    
     public void notificarObserverMovimiento() {
         actualizarHitbox();
         for (ObserverMovimiento o : observadoresMovimiento) {
@@ -209,15 +212,16 @@ public abstract class EntidadJuego {
     }
 
     public void colisionarCon(EntidadJuego e) {
-        System.out.println("colisionarcon entidad ejecutado");
         e.colisionarCon(this);
-    } // general, por defecto no hace nada
+    }
 
     public abstract void colisionarCon(Enemigo enemigo);
 
     public abstract void colisionarCon(Proyectil proyectil);
 
     public abstract void colisionarCon(PowerUp powerup);
+
+    public abstract void colisionarCon(Escalera escalera);
 
     public abstract void colisionarCon(Plataforma plataforma);
 

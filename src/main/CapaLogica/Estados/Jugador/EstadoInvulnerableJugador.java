@@ -4,6 +4,7 @@ import javax.swing.SwingUtilities;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -138,6 +139,9 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Plataforma p) {}
+
+    @Override
+    public void colisionarCon(Escalera e) {}
 
     @Override
     public void colisionarCon(PowerUp p) {}

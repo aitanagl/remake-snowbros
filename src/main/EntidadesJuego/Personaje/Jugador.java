@@ -9,6 +9,7 @@ import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
+import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -39,6 +40,7 @@ public class Jugador extends Personaje {
     protected boolean invulnerabilidad;
     protected boolean empujandoBola;
     protected boolean saltando;
+    protected boolean trepando;
     protected Enemigo enemigoQueEmpujo;
 
 
@@ -56,6 +58,7 @@ public class Jugador extends Personaje {
         invulnerabilidad = false;
         empujandoBola = false;
         saltando = false;
+        trepando = false;
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
         fabricasprites = FabricaSprites.getfabricasprites();
@@ -167,6 +170,14 @@ public class Jugador extends Personaje {
 
     public void setSaltando(boolean valor) {
         saltando = valor;
+    }
+
+    public boolean isTrepando() {
+        return trepando;
+    }
+
+    public void setTrepando(boolean valor) {
+        this.trepando = valor;
     }
 
     public boolean isDisparando() {
@@ -357,6 +368,10 @@ public class Jugador extends Personaje {
 
     public void colisionarCon(Proyectil p) {
         estadoActual.colisionarCon(p);
+    }
+
+    public void colisionarCon(Escalera e) {
+        estadoActual.colisionarCon(e);
     }
 
     public void noHayColisiones() {

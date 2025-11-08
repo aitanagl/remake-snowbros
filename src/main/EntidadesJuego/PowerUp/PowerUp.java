@@ -1,6 +1,8 @@
 package EntidadesJuego.PowerUp;
 
 import CapaLogica.ClaveSkinEntidad;
+import EntidadesJuego.Estructura.Escalera;
+import EntidadesJuego.Estructura.Estructura;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -67,42 +69,28 @@ public abstract class PowerUp extends EntidadJuego {
         e.colisionarCon(this);
     }
 
-    public void colisionarCon(Enemigo otroEnemigo) {
-        // Los power-ups no colisionan significativamente con enemigos
-    }
+    public void colisionarCon(Enemigo otroEnemigo) {}
 
-    public void colisionarCon(Proyectil proyectil) {
-        // Los power-ups no son afectados por proyectiles
-    }
+    public void colisionarCon(Proyectil proyectil) {}
 
-    public void colisionarCon(PowerUp powerup) {
-        // Los power-ups no colisionan entre ellos
-    }
+    public void colisionarCon(PowerUp powerup) {}
 
-    public void colisionarCon(BolaDeNieve boladenieve) {
-        // Los power-ups no son afectados por bolas de nieve
-    }
+    public void colisionarCon(BolaDeNieve boladenieve) {}
 
-    public void colisionarCon(Plataforma p) {
-        // Podría usarse para física de plataformas
-    }
+    public void colisionarCon(Plataforma p) {}
 
-    public void colisionarCon(Pared p) {
-        // Podría usarse para física de paredes
-    }
+    public void colisionarCon(Escalera e) {}
+
+    public void colisionarCon(Pared p) {}
 
     public void colisionarCon(Jugador j) {
         this.visitarJugador(j);
         this.activo = false;
     }
 
-    public void colisionarCon(ParedDestructible p) {
-        // Los power-ups no destruyen paredes
-    }
+    public void colisionarCon(ParedDestructible p) {}
 
-    public void noHayColisiones() {
-        // Opcional: lógica cuando no hay colisiones
-    }
+    public void noHayColisiones() {}
 
     public float getTiempoDesaparicion() {
         return tiempoEnPantalla;

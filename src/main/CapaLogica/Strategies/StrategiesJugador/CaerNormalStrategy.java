@@ -6,7 +6,7 @@ import EntidadesJuego.Personaje.Jugador;
 public class CaerNormalStrategy implements CaerStrategy {
     protected Thread threadCaida;
 
-    public CaerNormalStrategy(Jugador jugador) {
+    public CaerNormalStrategy() {
     }
 
     public void ejecutar(Jugador jugador) {

@@ -33,7 +33,7 @@ public class PanelJugable extends PanelVista {
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null);
 
-    agregarImagenFondo("src/main/resources/Assets/Sprites/fondo_niveles.png");
+    agregarImagenFondo("src/main/resources/Assets/Sprites/clasico_fondo_nivel_1.png");
     inicializarPanelSuperior();
     
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);

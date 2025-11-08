@@ -13,6 +13,7 @@ import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
+import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -27,7 +28,8 @@ public class EstadoCayendoJugador extends EstadoJugador {
     protected DispararStrategy dispararStrategy;
     protected CaminarStrategy caminarStrategy;
 
-    public EstadoCayendoJugador() {
+    public EstadoCayendoJugador(CaerStrategy caerstrat) {
+        caerStrategy = caerstrat;
     }
 
     @Override
@@ -57,9 +59,10 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
         getJugador().setEnSuelo(false);
         
-        if (caerStrategy == null) {
+        /*if (caerStrategy == null) {
             caerStrategy = new CaerNormalStrategy(getJugador());
-        }
+        }*/
+        
         caerStrategy.ejecutar(getJugador());
     }
 
@@ -104,33 +107,33 @@ public class EstadoCayendoJugador extends EstadoJugador {
     }
 
     @Override
-    public void bailar(String codigo) {
-    }
+    public void bailar(String codigo) {}
 
     @Override
-    public void colisionarCon(Enemigo e){
+    public void colisionarCon(Enemigo e) {
         e.impactarJugador(jugador);
     }
 
     @Override
-    public void colisionarCon(PowerUp p){
+    public void colisionarCon(PowerUp p) {
         jugador.recogerPowerUp(p);
     }
 
     @Override
-    public void colisionarCon(Pared p){
-    }
+    public void colisionarCon(Pared p) {}
 
     @Override
-    public void colisionarCon(Plataforma p){
+    public void colisionarCon(Escalera e) {}
+
+    @Override
+    public void colisionarCon(Plataforma p) {
         p.aplicarEfecto(getJugador());
-        if(getJugador().getEstadoJugador().getClass().getSimpleName().equals("EstadoCayendoJugador")) {
-            getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
-        }
+        getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
+
     }
     
     @Override
-    public void colisionarCon(Proyectil p){
+    public void colisionarCon(Proyectil p) {
         if(p.getClass().getSimpleName() != "BolaDeNieve");
             getJugador().aceptarImpacto(p);
     }
