@@ -58,7 +58,9 @@ public class CollisionManager {
         
         for (EntidadJuego otra : entidades) {
             if (debeIgnorarEntidad(mientidad, otra)) {
-                continue;
+                if (!otra.isActivo()){
+                    continue;
+                }
             }
             
             if (verificarColisionDirecta(miHitbox, otra)) {

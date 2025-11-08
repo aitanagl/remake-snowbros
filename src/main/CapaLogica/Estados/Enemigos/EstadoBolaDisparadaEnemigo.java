@@ -1,6 +1,5 @@
 package CapaLogica.Estados.Enemigos;
 
-import java.awt.image.DirectColorModel;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
