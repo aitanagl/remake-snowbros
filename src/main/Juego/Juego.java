@@ -62,7 +62,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             crearMapeoTypeadas(),
             crearMapeoSoltadas()
         );
-        this.sistemaPowerUp = new SistemaPowerUp(0.4f, 0.9f, 30f, this);
+        this.sistemaPowerUp = new SistemaPowerUp(0.4f, 0.9f, 5f, this);
     }
 
     public void configurar() {

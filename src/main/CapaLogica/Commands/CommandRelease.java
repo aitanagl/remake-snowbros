@@ -1,6 +1,5 @@
 package CapaLogica.Commands;
 
-import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Personaje.Jugador;
 
 public class CommandRelease implements Command {   

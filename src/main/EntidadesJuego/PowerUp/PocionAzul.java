@@ -26,6 +26,7 @@ public class PocionAzul extends Pocion {
     public void visitarJugador(Jugador jugador) {
         SoundManager.playSound("pocion", "pocion.wav");
         jugador.aplicarPocionAzul(incrementoVelocidad);
+        setActivo(false); 
     }
 
     public Sprite getSpriteActual() {

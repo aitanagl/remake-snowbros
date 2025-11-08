@@ -2,6 +2,7 @@ package EntidadesJuego.PowerUp;
 
 import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.Sprite;
 
 public class PocionVerde extends Pocion {
 
@@ -19,7 +20,12 @@ public class PocionVerde extends Pocion {
     @Override
     public void visitarJugador(Jugador jugador) {
         SoundManager.playSound("pocion", "pocion.wav");
-        jugador.aplicarPocionVerde();    
+        jugador.aplicarPocionVerde(); 
+        setActivo(false); 
+    }
+
+    public Sprite getSpriteActual() {
+        return spriteActual;
     }
    
 }

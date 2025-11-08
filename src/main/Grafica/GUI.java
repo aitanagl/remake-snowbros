@@ -22,7 +22,6 @@ import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
-import Juego.Juego;
 import Juego.Nivel.Nivel;
 import Juego.Ranking.Ranking;
 import Observers.ObserverGrafico;
@@ -51,7 +50,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     panelModoClasico = new PanelModoClasico(this);
     PanelModoContraReloj = new PanelModoContraReloj(this);
     panelModoSupervivencia = new PanelModoSupervivencia(this);
-    panelGameOver = new PanelGameOver(this);
+    //panelGameOver = new PanelGameOver(this);
     configurarPantalla();
   }
 
@@ -189,7 +188,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void accionarInicioJuego() {
-    SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
+    //SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
     if(controladorJuego != null) {
       mostrarPantallaJugable();
       registrarHUDJugador(Jugador.getInstance());
