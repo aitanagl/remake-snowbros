@@ -66,25 +66,7 @@ public class MapeoPosiciones {
         }
         System.out.println("Total celdas ocupadas: " + entidades.size());
     }
-    /* public void eliminarEntidad(EntidadJuego e) {
-    int celdaInicioX = obtenerCelda(e.getPosX());
-    int celdaInicioY = obtenerCelda(e.getPosY());
-    int celdaFinalX = obtenerCelda(e.getPosX() + e.getAncho());
-    int celdaFinalY = obtenerCelda(e.getPosY() + e.getAlto());
 
-    for (int i = celdaInicioX; i <= celdaFinalX; i++) {
-        float posX = i * tamañoCelda;
-        for (int j = celdaInicioY; j <= celdaFinalY; j++) {
-            float posY = j * tamañoCelda;
-            long key = hash(posX, posY);
-            List<EntidadJuego> lista = entidades.get(key);
-            if (lista != null) {
-                lista.remove(e);
-                if (lista.isEmpty()) entidades.remove(key);
-                }
-            }
-        }
-    } */
 
     public synchronized void eliminarEntidad(EntidadJuego e) {
         // Buscar en todas las celdas donde podría estar la entidad
