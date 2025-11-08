@@ -83,9 +83,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         System.out.println("DEBUG EstadoBolaDisparadaEnemigo: posY=" + getEnemigo().getPosY());
     }
 
-
-
-
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
         otroEnemigo.morir();
