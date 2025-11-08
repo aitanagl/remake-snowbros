@@ -6,21 +6,21 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 
 public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     protected Direccion direccionRodar;
-    private volatile boolean chocando;
     private static final int MAX_REBOTES=3;
-    private static final int DURACION_DERRETIR=40;
-    private int contadorRebotes, contadorFrames;
+    private int contadorRebotes;
     private static final float velocidadRodando=1f;
-    private float velocidadBola;
     private float alturaFijaY;
+    private static final float gravedad=0.8f;
+    private float velocidadY;
+
 
     public EstadoBolaDisparadaEnemigo(Direccion dir) {
         direccionRodar = dir;
@@ -29,11 +29,10 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void entrar() {
-        contadorFrames = 0;
-        chocando = false;
-        setVelocidad(velocidadRodando);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
         alturaFijaY=getEnemigo().getPosY();
+        getEnemigo().setEnSuelo(true);
+        velocidadY=0;
         System.out.println("entre a bola rodando");
     }
 
@@ -44,11 +43,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     public void saltar() {}
 
     @Override
-    public void morir() {
-        setVelocidad(0);
-        getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLACHOCA);
-        chocando = true;
-    }
+    public void morir() {}
 
     @Override
     public void aceptarImpacto(Proyectil p) {}
@@ -59,53 +54,51 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     @Override
     public void aumentarNieve(int fuerza) {}
 
-    public float getVelocidad() {
-        return velocidadBola;
-    }
-
-    public void setVelocidad(float valor) {
-        velocidadBola = valor;
-    }
-
    @Override
     public void actualizar() {
-        if(chocando) {
-            System.out.println("chocando("+chocando+")");
-            contadorFrames++;
-            if(contadorFrames>=DURACION_DERRETIR) {
-                getEnemigo().setActivo(false);
-            }
-        }
-        else {
-            if (contadorRebotes >= MAX_REBOTES) {
-                morir();
-            }
-            else {
-                System.out.println("chocando("+chocando+")");
-                float posX = getEnemigo().getPosX();
-                float ancho = getEnemigo().getAncho();
-                getEnemigo().setPosY(alturaFijaY);
-                
-                if (posX <= 0) {
-                    direccionRodar = Direccion.DERECHA;
-                    contadorRebotes++;
-                    posX = 0;
-                } else if (posX + ancho >= ConstantesVistas.PANEL_ANCHO) {
-                    direccionRodar = Direccion.IZQUIERDA;
-                    contadorRebotes++;
-                    posX = ConstantesVistas.PANEL_ANCHO - ancho;
-                }
-
-                float desplazamiento = ((direccionRodar == Direccion.DERECHA) ? 1 : -1) * getVelocidad();
-                posX += desplazamiento;
-
-                getEnemigo().setPosX(posX);
+        float posX = getEnemigo().getPosX();
+        float posY=getEnemigo().getPosY();
+        float ancho = getEnemigo().getAncho();
         
-                getEnemigo().notificarObserverGrafico();
-                getEnemigo().notificarObserverMovimiento();
-                //System.out.println("DEBUG EstadoBolaDisparadaEnemigo: posY=" + getEnemigo().getPosY());
-            }
+        
+        //rebote horizontal
+        if (posX <= 0) {
+            direccionRodar = Direccion.DERECHA;
+            contadorRebotes++;
+            posX = 0; // Lo dejamos justo al borde
+        } else if (posX + ancho >= ConstantesVistas.PANEL_ANCHO) {
+            direccionRodar = Direccion.IZQUIERDA;
+            contadorRebotes++;
+            posX = ConstantesVistas.PANEL_ANCHO - ancho;
         }
+
+        if (contadorRebotes >= MAX_REBOTES) {
+            getEnemigo().morir();
+            return;
+        }
+
+        //movimiento hotizontal
+        float desplazamiento = ((direccionRodar == Direccion.DERECHA) ? 1 : -1) * velocidadRodando;
+        posX += desplazamiento;
+
+        
+        // Movimiento vertical
+        float nuevaY = getEnemigo().getPosY() + velocidadY;
+        getEnemigo().setPosY(nuevaY);
+
+        // Aplicar gravedad solo si no está en el suelo
+        if (!getEnemigo().isEnSuelo()) {
+            velocidadY += gravedad;
+        } else {
+            velocidadY = 0;
+        }
+
+        getEnemigo().setPosX(posX);
+        
+
+        // --- 5️⃣ Notificar observers ---
+        getEnemigo().notificarObserverGrafico();
+        getEnemigo().notificarObserverMovimiento();
     }
 
     @Override
@@ -117,11 +110,28 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     @Override
     public void colisionarCon(BolaDeNieve b) {}
 
+
     @Override
-    public void colisionarCon(Plataforma p) {}
+    public void colisionarCon(Plataforma p) {
+        float posY = getEnemigo().getPosY();
+        float alto = getEnemigo().getAlto();
+        float posPlataforma = p.getPosY();
+
+        // Si viene cayendo y toca la plataforma desde arriba
+        if (velocidadY >= 0 && posY + alto >= posPlataforma && posY + alto - velocidadY <= posPlataforma) {
+            getEnemigo().setPosY(posPlataforma - alto);
+            getEnemigo().setEnSuelo(true);
+            velocidadY = 0;
+            alturaFijaY = posPlataforma - alto;
+        }
+    }
+
+    
+
 
     @Override
     public void colisionarCon(Pared p) {
+        velocidadY=0;
         contadorRebotes++;
         if(contadorRebotes==MAX_REBOTES) {
             getEnemigo().morir();
@@ -141,8 +151,10 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void noHayColisiones() {
-        //caer?
-        System.out.println("DEBUG noHayColisiones llamado en " + this.getClass().getSimpleName());
+        if (getEnemigo().isEnSuelo()) {
+            getEnemigo().setEnSuelo(false);
+            System.out.println("DEBUG: bola ya no está en el suelo, empieza a caer");
+        }
     }
     
 }
