@@ -43,20 +43,20 @@ public abstract class GeneradorNivel{
         case 2: // Plataforma extremo izquierda
             entidad = fabricaentidades.crearPlataforma(x,y);
             entidad.setDireccionActual(Direccion.IZQUIERDA);
-            entidad.spriteAutomatico(ClaveSkinEntidad.EXTREMO);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
             break;  
         case 3: // Plataforma medio
             entidad = fabricaentidades.crearPlataforma(x,y);
-            entidad.spriteAutomatico(ClaveSkinEntidad.MEDIO);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAMEDIO);
             break;
         case 4: // Plataforma extremo derecha
             entidad = fabricaentidades.crearPlataforma(x,y);
             entidad.setDireccionActual(Direccion.DERECHA);
-            entidad.spriteAutomatico(ClaveSkinEntidad.EXTREMO);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
             break;
         case 5: // Pared
             entidad = fabricaentidades.crearPared(x,y);
-            entidad.spriteAutomatico(ClaveSkinEntidad.PARED);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAMEDIO);
             break;
         case 6: // Demonio rojo
             entidad = fabricaentidades.crearDemonioRojo(x,y);
@@ -104,6 +104,14 @@ public abstract class GeneradorNivel{
         case 20: //suelo nivel
             entidad = fabricaentidades.crearEscalera(x,y);
             entidad.spriteAutomatico(ClaveSkinEntidad.ESCALERA);
+            break;
+        case 21: //pared medio
+            entidad = fabricaentidades.crearPared(x,y);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PAREDMEDIO);
+            break;
+        case 22: //pared tope
+            entidad = fabricaentidades.crearPared(x,y);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PAREDTOPE);
             break;
             
         default:

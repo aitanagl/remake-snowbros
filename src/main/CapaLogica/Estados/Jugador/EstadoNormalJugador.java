@@ -66,12 +66,13 @@ public class EstadoNormalJugador extends EstadoJugador {
             dispararStrategy = new DispararNormalStrategy();
         }
         if(!getJugador().isDisparando()) {
+            getJugador().setDisparando(true);
             if(!getJugador().isEmpujandoBola()){
                 getJugador().setDisparando(true);
                 dispararBolaDeNieve(disparoListener);
             }
             else {
-                getJugador().setDisparando(true);
+                dispararEnemigo();
             }
         }
     }
@@ -95,6 +96,11 @@ public class EstadoNormalJugador extends EstadoJugador {
         if (getJugador().getClaveSkinActual() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveSkinActual() != ClaveSkinEntidad.CAYENDO) {
             getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
+    }
+
+    private void dispararEnemigo() {
+        getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+        dispararStrategy.ejecutar(getJugador());
     }
 
     @Override

@@ -154,7 +154,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
                 DispararStrategy dispararStrategy = new DispararNormalStrategy();
                 dispararStrategy.ejecutar(j); //creo que esta mal
 
-                j.aumentarPuntaje(getEnemigo().getPuntosAlEmpujar());
             }
         }
     }

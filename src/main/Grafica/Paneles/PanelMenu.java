@@ -64,7 +64,7 @@ public class PanelMenu extends PanelVista {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				// Reproduce el sonido y espera a que termine
-				SoundManager.playSound("start", "/01 Start.wav", () -> {
+				SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
 					// Este código se ejecuta cuando el sonido termina
 					controladorVistas.accionarPantallaModoJuego();
 				});

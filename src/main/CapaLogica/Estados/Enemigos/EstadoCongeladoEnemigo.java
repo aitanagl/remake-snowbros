@@ -19,7 +19,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     private int cantidadNieveActual;
     private int tiempoCongelado;
     private static final int TIEMPO_MAX_CONGELADO = 200;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 250;
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 50;
 
     private int contadorDescongelamiento;
     private boolean descongelando;
@@ -97,7 +97,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
                 contadorDescongelamiento++;
                 if (contadorDescongelamiento >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
 
-                    contadorDescongelamiento =0;
+                    contadorDescongelamiento = 0;
 
                     if (cantidadNieveActual > 0) {
                         cantidadNieveActual--;    
