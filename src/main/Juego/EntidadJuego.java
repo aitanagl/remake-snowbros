@@ -7,6 +7,7 @@ import java.util.List;
 import CapaDatos.MapeoPosiciones;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -53,19 +54,23 @@ public abstract class EntidadJuego {
     public float getPosX() {
         return posX;
     }
+    public void setPosX(float posX) {
+    this.posX = posX;
+    if (hitbox != null) 
+        hitbox.setLocation((int) posX, (int) posY);
+        actualizarHitbox();
+    }
+
+
     public float getPosY() {
         return posY;
     }
-    public void setPosX(float posX) {
-        this.posX = posX;
-        actualizarHitbox();
-    }
-
     public void setPosY(float posY) {
-        this.posY = posY;
+    this.posY = posY;
+    if (hitbox != null) 
+        hitbox.setLocation((int) posX, (int) posY);
         actualizarHitbox();
     }
-
 
 
     public List<Sprite> getSprites() {
@@ -220,15 +225,16 @@ public abstract class EntidadJuego {
     
 
     public void colisionarCon(EntidadJuego e) {
-        System.out.println("colisionarcon entidad ejecutado");
         e.colisionarCon(this);
-    } // general, por defecto no hace nada
+    }
 
     public abstract void colisionarCon(Enemigo enemigo);
 
     public abstract void colisionarCon(Proyectil proyectil);
 
     public abstract void colisionarCon(PowerUp powerup);
+
+    public abstract void colisionarCon(Escalera escalera);
 
     public abstract void colisionarCon(Plataforma plataforma);
 

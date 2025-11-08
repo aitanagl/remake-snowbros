@@ -4,6 +4,7 @@ import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
+import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -130,13 +131,14 @@ public abstract class Enemigo extends EntidadJuego {
 
     public void colisionarCon(Proyectil p) {}
 
-    public void colisionarCon(PowerUp powerup){
-        //nada
-    }
+    public void colisionarCon(PowerUp powerup) {}
 
     public void colisionarCon(Plataforma p) {
         setPosY(p.getPosY()-alto);
     }
+
+    public void colisionarCon(Escalera e) {}
+    
 
     public void colisionarCon(Pared p) {
         setPosY(p.getPosY()-alto);

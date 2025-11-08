@@ -33,6 +33,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
     @Override
     public void saltar() {
+        //TODO
         throw new UnsupportedOperationException("Not supported yet.");
     }
 

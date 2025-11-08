@@ -72,6 +72,8 @@ public abstract class Estructura extends EntidadJuego {
 
     public void colisionarCon(Plataforma plataforma) {}
 
+    public void colisionarCon(Escalera e) {}
+
     public void colisionarCon(Pared pared) {}
 
     public void colisionarCon(Jugador jugador) {}

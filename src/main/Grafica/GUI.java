@@ -218,8 +218,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public void actualizar() {
     // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
   }
+
   @Override
   public void repintar() {
     // Solo repinta si estamos en la pantalla jugable

@@ -5,12 +5,14 @@ import java.security.GuardedObject;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
+import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
+import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -68,7 +70,6 @@ public class EstadoNormalJugador extends EstadoJugador {
             }
             else {
                 getJugador().setDisparando(true);
-                dispararBolaEnemigo();
             }
         }
     }
@@ -92,9 +93,6 @@ public class EstadoNormalJugador extends EstadoJugador {
         if (getJugador().getClaveSkinActual() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveSkinActual() != ClaveSkinEntidad.CAYENDO) {
             getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
-    }
-
-    private void dispararBolaEnemigo() {
     }
 
     @Override
@@ -121,7 +119,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void actualizar() {
         if(!getJugador().isSaltando() && !getJugador().isEnSuelo()) {
-            getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
+            getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));
         }
     }
 
@@ -224,6 +222,10 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void noHayColisiones() {
         getJugador().setEmpujandoBola(false);
         getJugador().setEnemigoQueEmpujo(null);
-        getJugador().cambiarEstadoJugador(new EstadoCayendoJugador());
+        getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));
+    }
+    @Override
+    public void colisionarCon(Escalera p) {
+        getJugador().cambiarEstadoJugador(new EstadoTrepandoJugador());
     }
 }
