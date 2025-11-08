@@ -27,6 +27,7 @@ public abstract class EstadoEnemigo {
     public abstract void entrar();
     public abstract void salir();
     public abstract void saltar();
+    public abstract void morir();
 
     public abstract void aceptarImpacto(Proyectil p);
 

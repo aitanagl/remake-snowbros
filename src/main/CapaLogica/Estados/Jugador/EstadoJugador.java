@@ -25,6 +25,7 @@ public abstract class EstadoJugador {
         }
         return jugador;
     }
+    
     public abstract void caminar(Direccion dire);
     public abstract void disparar(DisparoListener disparoListener);
     public abstract void entrar(); //seteos de cambio de estado

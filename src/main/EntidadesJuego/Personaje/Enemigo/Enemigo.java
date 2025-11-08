@@ -3,6 +3,7 @@ package EntidadesJuego.Personaje.Enemigo;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
+import CapaLogica.Estados.Enemigos.EstadoMuriendoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
@@ -98,9 +99,7 @@ public abstract class Enemigo extends EntidadJuego {
     
 
     public void morir() {
-        spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-        setActivo(false);
-
+        estado.morir();
     }
     
     public void actualizar() {

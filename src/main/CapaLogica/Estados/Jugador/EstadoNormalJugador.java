@@ -11,6 +11,7 @@ import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.TreparEscaleraStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
@@ -36,14 +37,15 @@ public class EstadoNormalJugador extends EstadoJugador {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
 
+        float resultado = getJugador().getPosX();
+        int multiplicadorDireccion = (dire == Direccion.IZQUIERDA) ? -1 : 1;
+
         if(getJugador().isEmpujandoBola()) {
-            float xJugador = getJugador().getPosX();
             float anchoBola = getJugador().getEnemigoQueEmpujo().getSpriteActual().getWidth();
-            int multiplicadorDireccion = (getJugador().getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
 
             anchoBola = anchoBola*multiplicadorDireccion;
 
-            float resultado = (xJugador + anchoBola);
+            resultado += anchoBola;
 
             if(resultado < ConstantesVistas.PANEL_ANCHO && resultado > 0) {
                 getJugador().setDireccionActual(dire);
@@ -125,10 +127,6 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
-        /*if (jugador.isInvulnerable()) {
-            System.out.println("DEBUG: Jugador invulnerable - daño ignorado en Cayendo");
-            return;
-        }*/
         if(!getJugador().isInvulnerable()) {
             getJugador().setInvulnerable(true);
             int vidas = getJugador().getVidas();

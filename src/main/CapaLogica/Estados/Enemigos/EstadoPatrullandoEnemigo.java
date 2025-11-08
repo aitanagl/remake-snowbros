@@ -38,6 +38,11 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     }
 
     @Override
+    public void morir() {
+        getEnemigo().cambiarEstado(new EstadoMuriendoEnemigo());
+    }
+
+    @Override
     public void aceptarImpacto(Proyectil p) {
         p.impactarEnemigo(miEnemigo);
     }

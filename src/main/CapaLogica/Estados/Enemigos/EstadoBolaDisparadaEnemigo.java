@@ -37,11 +37,13 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     }
 
     @Override
-    public void salir() {
-    }
+    public void salir() {}
 
     @Override
     public void saltar() {}
+
+    @Override
+    public void morir() {}
 
     @Override
     public void aceptarImpacto(Proyectil p) {}
@@ -99,12 +101,10 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         getEnemigo().notificarObserverMovimiento();
     }
 
-
-
-
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        otroEnemigo.morir();
+        if(getEnemigo() != otroEnemigo)
+            otroEnemigo.morir();
     }
 
     @Override
