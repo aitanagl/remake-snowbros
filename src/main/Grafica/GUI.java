@@ -189,7 +189,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void accionarInicioJuego() {
-    SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
+    //SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
     if(controladorJuego != null) {
       mostrarPantallaJugable();
       registrarHUDJugador(Jugador.getInstance());

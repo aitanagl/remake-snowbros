@@ -96,6 +96,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     @Override
     public void colisionarCon(Jugador j) {
         impactarJugador(j);
+        j.notificarCambioVidas();
     }
 
     @Override

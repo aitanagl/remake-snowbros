@@ -113,7 +113,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(ParedDestructible p) {
-        //romper la pared?
+        p.desaparecer(); //hacer mejor ajio ajio
     }
 
     @Override

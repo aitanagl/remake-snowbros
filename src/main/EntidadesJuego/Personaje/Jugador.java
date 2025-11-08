@@ -305,8 +305,8 @@ public class Jugador extends Personaje {
     }
 
     public void ganarUnaVida() {
-        notificarCambioVidas();
         vidas++;
+        notificarCambioVidas();
     }
     
     // ==================== VISITOR PATTERN - IMPACTOS ====================

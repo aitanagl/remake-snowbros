@@ -97,7 +97,8 @@ public abstract class Enemigo extends EntidadJuego {
     
 
     public void morir() {
-        
+        setActivo(false);
+
     }
     
     public void actualizar() {
@@ -144,7 +145,7 @@ public abstract class Enemigo extends EntidadJuego {
 
     public void colisionarCon(ParedDestructible p){
         if(clave==ClaveSkinEntidad.BOLA1){
-             p.desaparecer();
+            p.desaparecer();
         }
        
     }
