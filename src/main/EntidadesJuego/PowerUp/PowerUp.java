@@ -84,10 +84,15 @@ public abstract class PowerUp extends EntidadJuego {
     public void colisionarCon(Pared p) {}
 
     public void colisionarCon(Jugador j) {
-        if (!activo) return; // ya fue recogido
+        System.out.println(">>> COLISION detectada con " + this.getClass().getSimpleName() + 
+                        " activo=" + activo + 
+                        " en pos=" + getPosX() + "," + getPosY());
+        if (!activo) return;
+
         this.visitarJugador(j);
-        this.activo = false;
+        System.out.println(">>> PowerUp DESACTIVADO: " + this.getClass().getSimpleName());
     }
+
 
     public void colisionarCon(ParedDestructible p) {}
 

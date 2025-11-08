@@ -112,18 +112,12 @@ public abstract class Enemigo extends EntidadJuego {
     }*/
     
     public void colisionarCon(EntidadJuego e){
-        //System.out.println("DEBUG: Enemigo.colisionarCon(EntidadJuego) llamado con " + e.getClass().getSimpleName());
-        // Doble dispatch: redirigir al método específico
         e.colisionarCon(this);
-        //System.out.println("DEBUG: Después de e.colisionarCon(this)"); // ← AGREGAR ESTE DEBUG
     
     }
     public void colisionarCon(Enemigo otroEnemigo){
-       if(otroEnemigo.getClave()==ClaveSkinEntidad.CONGELADO){
-            morir();
-       }
+       estado.colisionarCon(otroEnemigo);
     }
-    
 
     public void colisionarCon(BolaDeNieve b) {
         estado.colisionarCon(b);

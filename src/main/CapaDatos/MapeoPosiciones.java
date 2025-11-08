@@ -16,6 +16,7 @@ public class MapeoPosiciones {
     protected float tamañoCelda;
     protected int anchoGrilla;
     protected int altoGrilla;
+
     public MapeoPosiciones(int anchoMundo, int altoMundo, float sizeCelda){
         entidades= new HashMap<Long,List<EntidadJuego>>();
         tamañoCelda=sizeCelda;
@@ -47,26 +48,24 @@ public class MapeoPosiciones {
         List<EntidadJuego> lista = entidades.get(key);
         if (!lista.contains(e)){
             lista.add(e);
-            
         }
-        
     }
+
     public void imprimirEstadoGrid() {
-    System.out.println("=== ESTADO DEL GRID ===");
-    Map<String, Integer> contadores = new HashMap<>();
-    
-    for (Map.Entry<Long, List<EntidadJuego>> entry : entidades.entrySet()) {
-        for (EntidadJuego e : entry.getValue()) {
-            String tipo = e.getClass().getSimpleName();
-            contadores.put(tipo, contadores.getOrDefault(tipo, 0) + 1);
+        System.out.println("=== ESTADO DEL GRID ===");
+        Map<String, Integer> contadores = new HashMap<>();
+        
+        for (Map.Entry<Long, List<EntidadJuego>> entry : entidades.entrySet()) {
+            for (EntidadJuego e : entry.getValue()) {
+                String tipo = e.getClass().getSimpleName();
+                contadores.put(tipo, contadores.getOrDefault(tipo, 0) + 1);
+            }
         }
+        for (Map.Entry<String, Integer> entry : contadores.entrySet()) {
+            System.out.println(entry.getKey() + ": " + entry.getValue() + " instancias");
+        }
+        System.out.println("Total celdas ocupadas: " + entidades.size());
     }
-    
-    for (Map.Entry<String, Integer> entry : contadores.entrySet()) {
-        System.out.println(entry.getKey() + ": " + entry.getValue() + " instancias");
-    }
-    System.out.println("Total celdas ocupadas: " + entidades.size());
-}
     /* public void eliminarEntidad(EntidadJuego e) {
     int celdaInicioX = obtenerCelda(e.getPosX());
     int celdaInicioY = obtenerCelda(e.getPosY());

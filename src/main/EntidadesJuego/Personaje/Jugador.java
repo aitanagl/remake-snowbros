@@ -229,7 +229,9 @@ public class Jugador extends Personaje {
     }
 
     private void notificarCambioPuntaje() {
+        System.out.println("DEBUG: Notificando cambio de puntaje...");
         for (ObserverEstadoJugador obs : observadoresEstado) {
+            System.out.println("DEBUG: Notificando a: " + obs.getClass().getSimpleName());
             obs.actualizarPuntaje(puntaje);
         }
     }
