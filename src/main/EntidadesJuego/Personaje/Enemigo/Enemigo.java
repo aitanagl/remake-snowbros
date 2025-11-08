@@ -97,6 +97,7 @@ public abstract class Enemigo extends EntidadJuego {
     
 
     public void morir() {
+        spriteAutomatico(ClaveSkinEntidad.MURIENDO);
         setActivo(false);
 
     }
