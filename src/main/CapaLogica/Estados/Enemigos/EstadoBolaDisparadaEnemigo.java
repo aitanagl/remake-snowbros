@@ -87,7 +87,8 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        otroEnemigo.morir();
+        if(getEnemigo() != otroEnemigo)
+            otroEnemigo.morir();
     }
 
     @Override
