@@ -49,6 +49,7 @@ public abstract class Enemigo extends EntidadJuego {
         this.empujable=false;
         this.direccionActual=Direccion.DERECHA;
         this.estado=new EstadoPatrullandoEnemigo();
+        this.enSuelo=true;
     }
     //setters y getters
     public ClaveSkinEntidad getClave() {
@@ -129,14 +130,14 @@ public abstract class Enemigo extends EntidadJuego {
     public void colisionarCon(PowerUp powerup) {}
 
     public void colisionarCon(Plataforma p) {
-        setPosY(p.getPosY()-alto);
+        estado.colisionarCon(p);
     }
 
     public void colisionarCon(Escalera e) {}
     
 
     public void colisionarCon(Pared p) {
-        setPosY(p.getPosY()-alto);
+        
     }
 
    public void colisionarCon(Jugador j) {
@@ -149,7 +150,10 @@ public abstract class Enemigo extends EntidadJuego {
         }
        
     }
-    public void noHayColisiones() {}
+    @Override
+    public void noHayColisiones() {
+        estado.noHayColisiones();
+    }
 
     public int getResistencia() {
         return resistencia;

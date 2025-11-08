@@ -14,7 +14,7 @@ import Grafica.ConstantesVistas;
 
 public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     protected Direccion direccionRodar;
-    private volatile boolean derritiendose;
+    private volatile boolean chocando;
     private static final int MAX_REBOTES=3;
     private static final int DURACION_DERRETIR=40;
     private int contadorRebotes, contadorFrames;
@@ -30,7 +30,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     @Override
     public void entrar() {
         contadorFrames = 0;
-        derritiendose = false;
+        chocando = false;
         setVelocidad(velocidadRodando);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
         alturaFijaY=getEnemigo().getPosY();
@@ -47,7 +47,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     public void morir() {
         setVelocidad(0);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLACHOCA);
-        derritiendose = true;
+        chocando = true;
     }
 
     @Override
@@ -69,8 +69,8 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
    @Override
     public void actualizar() {
-        if(derritiendose) {
-            System.out.println("derritiendose("+derritiendose+")");
+        if(chocando) {
+            System.out.println("chocando("+chocando+")");
             contadorFrames++;
             if(contadorFrames>=DURACION_DERRETIR) {
                 getEnemigo().setActivo(false);
@@ -81,7 +81,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
                 morir();
             }
             else {
-                System.out.println("derritiendose("+derritiendose+")");
+                System.out.println("chocando("+chocando+")");
                 float posX = getEnemigo().getPosX();
                 float ancho = getEnemigo().getAncho();
                 getEnemigo().setPosY(alturaFijaY);
