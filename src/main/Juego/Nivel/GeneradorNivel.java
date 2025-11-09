@@ -113,6 +113,9 @@ public abstract class GeneradorNivel{
             entidad = fabricaentidades.crearPared(x,y);
             entidad.spriteAutomatico(ClaveSkinEntidad.PAREDTOPE);
             break;
+        case 23: //trampa
+            entidad = fabricaentidades.crearPlataformaTrampa(x, y);
+            entidad.spriteAutomatico(ClaveSkinEntidad.TRAMPA);
             
         default:
             System.err.println("Tipo de entidad desconocido: " + tipo);

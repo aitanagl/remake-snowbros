@@ -247,6 +247,9 @@ public class FabricaSprites {
         
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.ESCALERA), ruta + "escalera.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.ESCALERA), ruta + "escalera.png");
+
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.TRAMPA), ruta + "trampa.gif");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.TRAMPA), ruta + "trampa.gif");
     }
 
     public void inicializarRoperoBolaDeNieve() {
@@ -422,22 +425,21 @@ public class FabricaSprites {
     }
 
     public Sprite crearPlataformaMovil() {
-        String rutaCompleta = rutaACarpeta + "PlataformaMovil/";
+        String rutaCompleta = rutaACarpeta + "Estructura/plataforma_medio.png"; //lo hice asi pq no tengo el cosito
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPlataformaQuebradiza() {
-        String rutaCompleta = rutaACarpeta + "PlataformaQuebradiza/";
+        String rutaCompleta = rutaACarpeta + "Estructura/plataforma_destructible.png";//idem lo d arriba
         return new Sprite(rutaCompleta);
     }
 
     public Sprite crearPlataformaTrampa() {
-        String rutaCompleta = rutaACarpeta + "PlataformaTrampa/";
-        return new Sprite(rutaCompleta);
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.TRAMPA);
     }
 
     public Sprite crearPlataformaResbaladiza() {
-        String rutaCompleta = rutaACarpeta + "PlataformaResbaladiza/";
+        String rutaCompleta = rutaACarpeta + "Estructura/";
         return new Sprite(rutaCompleta);
     }
 
