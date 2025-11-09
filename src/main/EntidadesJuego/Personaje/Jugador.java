@@ -6,13 +6,14 @@ import java.util.List;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.SoundManager;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Estructura.PlataformaTrampa;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
@@ -377,9 +378,6 @@ public class Jugador extends Personaje {
 
     public void noHayColisiones() {
         estadoActual.noHayColisiones();
-    }
-    public void colisionarCon(PlataformaTrampa t){
-        t.aplicarEfecto(instancia);
     }
 
     public boolean isEmpujandoBola() {
