@@ -6,6 +6,9 @@ import java.awt.event.ActionListener;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineEvent;
+import CapaLogica.SoundManager;
 
 import Grafica.ConstantesVistas;
 import Interfaces.ControladorVistas;
@@ -32,7 +35,7 @@ public class PanelModoContraReloj extends PanelVista {
   private void agregarBotonInicio() {
     botonInicio = new JButton("INICIO");
     decorarBotonInicio();
-    //registrarOyenteBotonInicio();
+    registrarOyenteBotonInicio();
     this.add(botonInicio);
   }
 
@@ -61,8 +64,26 @@ public class PanelModoContraReloj extends PanelVista {
     botonRankings.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 200, 200 , 50);
   }
 
-  //private void registrarOyenteBotonInicio() {
-  //}
+  private void registrarOyenteBotonInicio() {
+    botonInicio.addActionListener(new ActionListener() {
+    	@Override
+      public void actionPerformed(ActionEvent e) {
+      	//Reproduce el sonido de inicio
+        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
+       	if (startClip != null) {
+        	startClip.addLineListener(event -> {
+						if (event.getType() == LineEvent.Type.STOP) {
+							controladorVistas.accionarInicioJuego(); // <-- Esto inicia el juego
+
+						}
+        	});
+      	} else {
+          // Fallback por si el sonido falla
+          controladorVistas.accionarInicioJuego();
+        }
+      }
+    });
+  }
 
   private void registrarOyenteBotonRanking() {
     botonRankings.addActionListener(new ActionListener() {

@@ -16,6 +16,7 @@ public abstract class ModoDeJuego {
   protected Map<Integer,String> rutaNiveles;
   protected Ranking ranking;
   protected FabricaEntidades fabrica;
+  protected String rutaFondo;
 
   public abstract boolean verificarFin();
   public abstract void iniciar(Nivel Nivel);
@@ -29,5 +30,8 @@ public abstract class ModoDeJuego {
     }
   public String getRutaNivel(int nivel){
     return rutaNiveles.get(nivel);
+  }
+  public String getRutaFondo() { 
+    return rutaFondo;
   }
 }

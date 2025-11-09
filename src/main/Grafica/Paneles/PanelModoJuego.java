@@ -101,8 +101,8 @@ public class PanelModoJuego extends PanelVista{
        	if (startClip != null) {
         	startClip.addLineListener(event -> {
 						if (event.getType() == LineEvent.Type.STOP) {
+              controladorVistas.cambiarModoJuego(3);
 							controladorVistas.accionarPanelSupervivencia();
-
 						}
         	});
       	}
@@ -119,8 +119,8 @@ public class PanelModoJuego extends PanelVista{
        	if (startClip != null) {
         	startClip.addLineListener(event -> {
 						if (event.getType() == LineEvent.Type.STOP) {
+              controladorVistas.cambiarModoJuego(2);
 							controladorVistas.accionarPanelContraReloj();
-
 						}
         	});
       	}
@@ -136,6 +136,7 @@ public class PanelModoJuego extends PanelVista{
        	if (startClip != null) {
         	startClip.addLineListener(event -> {
 						if (event.getType() == LineEvent.Type.STOP) {
+              controladorVistas.cambiarModoJuego(1);
 							controladorVistas.accionarPanelClasico();
 
 						}

@@ -17,7 +17,7 @@ public class ModoClasico extends ModoDeJuego{
     nivelActual=1;
     rutaNiveles=new HashMap<>();
     rutaNiveles.put(1, "resources/Niveles/PrimerNivelClasico.txt");
-
+    rutaFondo = "src/main/resources/Assets/Sprites/fondo_niveles.png";
   }
   
   @Override

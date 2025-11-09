@@ -3,13 +3,21 @@ package Juego;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.Nivel.Nivel;
 import java.util.List;
+import java.util.HashMap;
+import Fabricas.FabricaEntidades;
+import Juego.Nivel.GeneradorNivelContrarreloj;
 
 public class ModoContrarreloj extends ModoDeJuego{
   protected float tiempoLimite;
   protected float tiempoRestante;
 
-  ModoContrarreloj(){
-
+  public ModoContrarreloj(){
+    fabrica = FabricaEntidades.getfabricaentidades();
+    generadorNivel = new GeneradorNivelContrarreloj(); // Usa el generador correcto
+    nivelActual = 1;
+    rutaNiveles = new HashMap<>();
+    rutaNiveles.put(1, "resources/Niveles/PrimerNivelContrarreloj.txt"); // Ruta del nivel
+    rutaFondo = "src/main/resources/Assets/Sprites/fondo_contrareloj.png"; // Ruta del fondo
   }
   
   @Override

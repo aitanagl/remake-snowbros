@@ -27,10 +27,10 @@ public class PanelJugable extends PanelVista {
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null);
 
-    agregarImagenFondo("src/main/resources/Assets/Sprites/fondo_niveles.png");
+    //agregarImagenFondo("src/main/resources/Assets/Sprites/fondo_niveles.png");
     inicializarPanelSuperior();
     
-    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
+    //this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     setComponentZOrder(panelHUD, 0);
     panelHUD.repaint();
   }
@@ -114,5 +114,16 @@ public class PanelJugable extends PanelVista {
       gameLoopThread.start();
       System.out.println("GameLoop thread reanudado");
     }
+  }
+  public void setFondo(String ruta) {
+    // Si ya hay un fondo, lo quita
+    if (imagenFondo != null) {
+        this.remove(imagenFondo);
+    }
+    // Agrega el nuevo fondo
+    agregarImagenFondo(ruta);
+    // Lo envía atrás de todo
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
+    this.repaint();
   }
 }

@@ -23,6 +23,10 @@ import Juego.EntidadJuego;
 import Juego.Juego;
 import Juego.Nivel.Nivel;
 import Juego.Ranking.Ranking;
+import Juego.ModoClasico;
+import Juego.ModoContrarreloj;
+import Juego.ModoSupervivencia;
+import Juego.ModoDeJuego;
 import Observers.ObserverGrafico;
 import Observers.ObserverMuerte;
 
@@ -190,6 +194,15 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   public void accionarInicioJuego() {
       SoundManager.playSound("juego", "02 Yukidama-Ondo (Stage 1, 3).wav");
       if(controladorJuego != null) {
+          // Obtiene el modo de juego actual (que ya fue seleccionado)
+          ModoDeJuego modo = controladorJuego.getModoJuego();
+          if (modo != null && modo.getRutaFondo() != null) {
+            // Establece el fondo correcto en el panel jugable
+            panelJugable.setFondo(modo.getRutaFondo());
+          } else {
+            // Fallback por si algo falla
+            panelJugable.setFondo("src/main/resources/Assets/Sprites/fondo_niveles.png");
+          }
           mostrarPantallaJugable();
           registrarHUDJugador(Jugador.getInstance());  // ✅ ESTO LLAMA A registrarJugador()
           controladorJuego.iniciarPartida();
@@ -206,10 +219,25 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
   @Override
   public void cambiarModoJuego(int modo) {
-    // Implementar cambio de modo
-    System.out.println("Cambiar modo de juego: " + modo); 
+    ModoDeJuego nuevoModo = null;
+        switch (modo) {
+            case 1: // 1 = Clasico
+                nuevoModo = new ModoClasico();
+                break;
+            case 2: // 2 = Contrarreloj
+                nuevoModo = new ModoContrarreloj();
+                break;
+            case 3: // 3 = Supervivencia
+                nuevoModo = new ModoSupervivencia();
+                break;
+        }
+        
+        if (nuevoModo != null && controladorJuego != null) {
+            controladorJuego.seleccionarModo(nuevoModo);
+        } else {
+            System.err.println("Error: No se pudo seleccionar el modo de juego.");
+        }
   }
-
 
 //Implementacion de KeyListener
   @Override
