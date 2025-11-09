@@ -24,7 +24,7 @@ public class PlataformaTrampa extends Plataforma {
         b.desaparecer();
     }
 
-
+    @Override
     public void aplicarEfecto(Jugador j) {
         j.perderUnaVida();
         j.setPosY(posY-j.getAlto());

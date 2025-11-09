@@ -36,7 +36,7 @@ public class PlataformaQuebradiza extends Plataforma {
         solido=false;
         setActivo(false);
     }
-
+    @Override
     public void aplicarEfecto(Jugador j){
         j.setPosY(posY-j.getAlto());
         desaparecer();

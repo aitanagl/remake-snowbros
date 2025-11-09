@@ -40,7 +40,7 @@ public class PlataformaMovil extends Plataforma {
         direccionMovimiento = (direccionMovimiento == Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
     }
 
-  
+    @Override
     public void aplicarEfecto(Jugador j){
         j.setPosX(posX-j.getAncho());
         j.setPosY(posY-j.getAlto());
