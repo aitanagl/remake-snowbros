@@ -29,5 +29,8 @@ public class PlataformaTrampa extends Plataforma {
         j.perderUnaVida();
         j.setPosY(posY-j.getAlto());
     }
+    public void colisionarCon(Jugador j){
+        j.colisionarCon(this);
+    }
     
 }
