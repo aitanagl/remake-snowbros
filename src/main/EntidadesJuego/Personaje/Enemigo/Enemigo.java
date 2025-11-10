@@ -106,7 +106,8 @@ public abstract class Enemigo extends EntidadJuego {
     public void morir() {
         estado.morir();
         Jugador jugador = Jugador.getInstance();
-        jugador.aumentarPuntaje(puntosAlEmpujar);//equivalente al puntaje al eliminar :)
+        System.out.println("sume 300 ptos");
+        jugador.aumentarPuntaje(puntosAlEmpujar);
     }
 
     public void dropearPocion() {

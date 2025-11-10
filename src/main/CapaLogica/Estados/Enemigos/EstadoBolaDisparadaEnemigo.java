@@ -141,6 +141,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
                 otroEnemigo.morir();
                 
                 Jugador jugador = Jugador.getInstance();
+                System.out.println("sume 300 ptos");
                 jugador.aumentarPuntaje(300);
             }
         }
@@ -183,6 +184,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     public void colisionarCon(ParedDestructible p) {
         p.desaparecer();
         Jugador jugador = Jugador.getInstance();
+        System.out.println("sume 150 ptos");
         jugador.aumentarPuntaje(p.getPuntos());
     }
 

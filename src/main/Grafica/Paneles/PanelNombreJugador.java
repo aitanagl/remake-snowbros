@@ -125,7 +125,7 @@ public class PanelNombreJugador extends JPanel {
         add(botonAceptar);
 
         // Límite de caracteres
-        JLabel labelLimite = new JLabel("(MAX 10 CARACTERES)", SwingConstants.CENTER);
+        JLabel labelLimite = new JLabel("MAX 10 CARACTERES", SwingConstants.CENTER);
         labelLimite.setFont(fuenteCustom.deriveFont(Font.PLAIN, 12f));
         labelLimite.setForeground(new Color(150, 150, 150));
         labelLimite.setBounds(0, 405, anchoPanel, 20);
