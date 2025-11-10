@@ -21,7 +21,6 @@ public class Kamakichi extends Jefe {
 
     @Override
     public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
         return spriteActual;
     }
 
@@ -33,8 +32,6 @@ public class Kamakichi extends Jefe {
 
     @Override
     public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }   
     
 }

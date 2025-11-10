@@ -1,6 +1,5 @@
 package EntidadesJuego.Estructura;
 
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public class ParedDestructible extends Pared {

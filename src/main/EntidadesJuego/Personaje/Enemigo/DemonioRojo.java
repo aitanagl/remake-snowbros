@@ -4,7 +4,6 @@ import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Proyectil.BolaDeNieve;
-import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 

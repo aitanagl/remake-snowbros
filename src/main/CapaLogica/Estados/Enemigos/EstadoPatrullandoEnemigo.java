@@ -1,8 +1,6 @@
 package CapaLogica.Estados.Enemigos;
 
 import java.awt.Rectangle;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Random;
 
 import CapaLogica.ClaveSkinEntidad;
@@ -15,15 +13,12 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
-public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
-    private Map<Integer,ClaveSkinEntidad> mapeoSkins;
+public class EstadoPatrullandoEnemigo extends EstadoEnemigo {
     private Direccion direccion;
     private Plataforma plataformaActual;
     private static final float velocidadCaminando=1f;
 
     public EstadoPatrullandoEnemigo() {
-        mapeoSkins = new HashMap<>();
-        
         Random random = new Random();
         int valor = random.nextInt(2) + 1; // devuelve 1 o 2
         direccion = (valor == 1)? Direccion.DERECHA : Direccion.IZQUIERDA;
@@ -34,17 +29,13 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         System.out.println("estado patrullando");
         getEnemigo().setPosY(getEnemigo().getPosY() + 5);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.QUIETO);
-        // si no tiene dirección, arrancamos hacia la derecha por defecto
     }
 
     @Override
-    public void salir() {
-        
-    }
+    public void salir() {}
 
     @Override
-    public void saltar() {
-    }
+    public void saltar() {}
 
     @Override
     public void morir() {
@@ -116,15 +107,11 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
 
     @Override
-    public void noHayColisiones() {
-        
-    }
+    public void noHayColisiones() {}
 
 
     @Override
-    public void colisionarCon(Enemigo otroEnemigo) {
-        
-    }
+    public void colisionarCon(Enemigo otroEnemigo) {}
 
     @Override
     public void colisionarCon(BolaDeNieve b) {
@@ -153,10 +140,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
 
     @Override
-    public void colisionarCon(Pared p) {
-        
-        
-    }
+    public void colisionarCon(Pared p) {}
 
     @Override
     public void colisionarCon(Jugador j) {

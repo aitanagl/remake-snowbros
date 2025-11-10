@@ -1,7 +1,5 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import java.util.Random;
-
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
@@ -15,11 +13,9 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.FabricaEntidades;
 import Helpers.PowerUpManager;
 import Juego.EntidadJuego;
  

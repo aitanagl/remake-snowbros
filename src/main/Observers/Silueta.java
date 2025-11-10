@@ -43,16 +43,12 @@ public class Silueta extends ObserverGrafico{
 			// Forzar repaint
 			revalidate();
 			repaint();
-			
-			if (entidadObservada.getClass().getSimpleName().equals("BolaDeNieve")) {
-			}
 		}
 	}
 
 	protected void actualizarImagen() {
 		if(entidadObservada != null) {
 			// ruta relativa al classpath
-			//String ruta = FabricaSprites.getfabricasprites().crearPathIcon(entidadObservada.getClass().getSimpleName());
 			String ruta = entidadObservada.getSpriteActual().getRuta();
 			if(entidadObservada.getEstadoEntidadActual() == ClaveSkinEntidad.INVISIBLE) setVisible(false);
 			else setVisible(true);
@@ -80,7 +76,6 @@ public class Silueta extends ObserverGrafico{
 
     ImageIcon icon = (ImageIcon) getIcon();
     if (icon == null) {
-        System.err.println("⚠️ Icono no cargado para " + entidadObservada.getClass().getSimpleName());
         return;
     }
 

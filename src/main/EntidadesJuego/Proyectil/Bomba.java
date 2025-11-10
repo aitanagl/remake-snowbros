@@ -1,39 +1,24 @@
 package EntidadesJuego.Proyectil;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Personaje.Jugador;
-import Fabricas.Sprite;
 
 
 public class Bomba extends Proyectil {
-    protected int radio;
-    protected float tiempoExplosion;
+  protected int radio;
+  protected float tiempoExplosion;
 
-    public Bomba(float[] posiciones) {
-        super(posiciones);
-    }
-    
-   
-    public void impactarJugador(Jugador jugador) {
-        jugador.perderUnaVida();    
-    }
-
-    @Override
-    public void impactarEnemigo(Enemigo enemigo) {
-    }
-
-    /*@Override
-  public void notificarObservers() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
+  public Bomba(float[] posiciones) {
+    super(posiciones);
+  }
+  
+  
+  public void impactarJugador(Jugador jugador) {
+    jugador.perderUnaVida();    
   }
 
   @Override
-  public void agregarObserver(Observer obs) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
+  public void impactarEnemigo(Enemigo enemigo) {
   }
-    */
     
 }

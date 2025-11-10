@@ -20,7 +20,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     private float velocidadBola;
     private int contadorRebotes, contadorFrames;
     private static final float velocidadRodando=1f;
-    private float alturaFijaY;
+    //private float alturaFijaY;
     private static final float gravedad=0.8f;
     private float velocidadY;
 
@@ -35,7 +35,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         derritiendose = false;
         setVelocidad(velocidadRodando);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
-        alturaFijaY=getEnemigo().getPosY();
+        //alturaFijaY=getEnemigo().getPosY();
         getEnemigo().setEnSuelo(true);
         velocidadY=0;
         System.out.println("entre a bola rodando");
@@ -98,7 +98,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         else {
             //System.out.println("derritiendose("+derritiendose+")");
             float posX = getEnemigo().getPosX();
-            float posY = getEnemigo().getPosY();
+            //float posY = getEnemigo().getPosY();
             float ancho = getEnemigo().getAncho();
             
             
@@ -136,13 +136,14 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        if(getEnemigo() != otroEnemigo)
+        if(getEnemigo() != otroEnemigo){
             if(!otroEnemigo.getEstado().getClass().getSimpleName().equals("EstadoMuriendoEnemigo")) {
                 otroEnemigo.morir();
                 
                 Jugador jugador = Jugador.getInstance();
                 jugador.aumentarPuntaje(300);
             }
+        }
     }
 
     @Override
@@ -159,7 +160,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
             getEnemigo().setPosY(posPlataforma - alto);
             getEnemigo().setEnSuelo(true);
             velocidadY = 0;
-            alturaFijaY = posPlataforma - alto;
+            //alturaFijaY = posPlataforma - alto;
         }
     }
 
@@ -176,13 +177,10 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     }
 
     @Override
-    public void colisionarCon(Jugador j) {
-        //
-    }
+    public void colisionarCon(Jugador j) {}
 
     @Override
     public void colisionarCon(ParedDestructible p) {
-        //p.SpriteActual = ClaveSkinEntidad.PAREDDESTRUIDA;
         p.desaparecer();
         Jugador jugador = Jugador.getInstance();
         jugador.aumentarPuntaje(p.getPuntos());

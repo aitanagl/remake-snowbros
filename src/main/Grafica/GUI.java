@@ -7,7 +7,6 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.Paneles.PanelGameOver;
 import Grafica.Paneles.PanelJugable;
@@ -247,68 +246,62 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void muereJugador(Jugador jugador) {
-      long puntaje = jugador.getPuntaje();
-      String modo = modoActual;
+    long puntaje = jugador.getPuntaje();
+    String modo = modoActual;
 
-      PuntajeJugador nuevo = new PuntajeJugador("???", puntaje, modo);
-      Ranking ranking = Ranking.getInstancia();
+    PuntajeJugador nuevo = new PuntajeJugador("???", puntaje, modo);
+    Ranking ranking = Ranking.getInstancia();
 
-      if (ranking.calificaParaTop5(modo, nuevo)) {
-          // Crear el callback con el modo correcto
-          Runnable callback = () -> {
-              panelRanking.setModoYActualizar(modo); // ✅ Actualizar el modo antes de mostrar
-              mostrarPantallaRanking();
-          };
-          panelNombreJugador = new PanelNombreJugador(nuevo, callback);
-          mostrarPantallaPanelNombreJugador(nuevo);
-      } else {
-          accionarPanelGameOver();
-      }
+    if (ranking.calificaParaTop5(modo, nuevo)) {
+      // Crear el callback con el modo correcto
+      Runnable callback = () -> {
+        panelRanking.setModoYActualizar(modo); // ✅ Actualizar el modo antes de mostrar
+        mostrarPantallaRanking();
+      };
+      panelNombreJugador = new PanelNombreJugador(nuevo, callback);
+      mostrarPantallaPanelNombreJugador(nuevo);
+    } else {
+      accionarPanelGameOver();
+    }
   }
 
   private void accionarPanelGameOver() {
     mostrarPantallaFinJuego();
   }
 
-  private void accionarPanelIngresoNombre(PuntajeJugador nuevo){
-    mostrarPantallaPanelNombreJugador(nuevo);
-  }
-
- 
-
   @Override
   public void repintar() {
-    // Solo repinta si estamos en la pantalla jugable
     if (pantalla.getContentPane() == panelJugable) {
-        panelJugable.repaint();
+      panelJugable.repaint();
     }
   }
   
   @Override
   public void eliminarEntidad(EntidadJuego entidad) {
-      if (entidad == null) return;
-      //  Ejecutar en el Event Dispatch Thread
-      SwingUtilities.invokeLater(() -> {
-        // Remover visualmente
-        panelJugable.eliminarElemento(entidad);
+    if (entidad == null) return;
+    //  Ejecutar en el Event Dispatch Thread
+    SwingUtilities.invokeLater(() -> {
+      // Remover visualmente
+      panelJugable.eliminarElemento(entidad);
+      
+      // Limpiar observers
+      if (entidad.getObservadoresGrafico() != null) {
+        List<ObserverGrafico> observersCopy = new ArrayList<>(entidad.getObservadoresGrafico());
         
-        // Limpiar observers
-        if (entidad.getObservadoresGrafico() != null) {
-          List<ObserverGrafico> observersCopy = new ArrayList<>(entidad.getObservadoresGrafico());
-          
-          for (ObserverGrafico obs : observersCopy) {
-            entidad.eliminarObserverGrafico(obs);
-          }
+        for (ObserverGrafico obs : observersCopy) {
+          entidad.eliminarObserverGrafico(obs);
         }
-        // Actualizar pantalla
-        pantalla.repaint();
+      }
+      // Actualizar pantalla
+      pantalla.repaint();
     });
   }
 
   @Override
   public void mostrarTransicion(Runnable cambioDeNivel) {
-      if (transicionManager != null) {
-          transicionManager.reproducirTransicion(cambioDeNivel);
-      }
+    if (transicionManager != null) {
+      transicionManager.reproducirTransicion(cambioDeNivel);
+    }
   }
+  
 }
