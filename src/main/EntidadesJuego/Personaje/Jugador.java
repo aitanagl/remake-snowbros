@@ -12,6 +12,9 @@ import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.PlataformaMovil;
+import EntidadesJuego.Estructura.PlataformaQuebradiza;
+import EntidadesJuego.Estructura.PlataformaResbaladiza;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -231,9 +234,6 @@ public class Jugador extends Personaje {
     public void agregarObserverEstado(ObserverEstadoJugador obs) {
         if (obs != null && !observadoresEstado.contains(obs)) {
             observadoresEstado.add(obs);
-            System.out.println("DEBUG: Observer agregado -> " + obs.getClass().getSimpleName());
-        } else {
-            System.out.println("DEBUG: NO se agregó observer (ya estaba o era null)");
         }
     }
 
@@ -242,17 +242,13 @@ public class Jugador extends Personaje {
     }
 
     private void notificarCambioPuntaje() {
-        //System.out.println("DEBUG: Notificando cambio de puntaje...");
         for (ObserverEstadoJugador obs : observadoresEstado) {
-            //System.out.println("DEBUG: Notificando a: " + obs.getClass().getSimpleName());
             obs.actualizarPuntaje(puntaje);
         }
     }
 
     public void notificarCambioVidas() {
-        //System.out.println("DEBUG: Notificando cambio de vidas...");
         for (ObserverEstadoJugador obs : observadoresEstado) {
-            //System.out.println("DEBUG: Notificando a: " + obs.getClass().getSimpleName());
             obs.actualizarVidas(vidas);
         }
     }
@@ -300,8 +296,6 @@ public class Jugador extends Personaje {
     public void actualizarHitbox() {
         hitbox.setLocation((int)posX, (int)posY);
         hitbox.setSize(ancho, alto);
-        /*System.out.println("DEBUG: Hitbox actualizado en (" + (int)posX + ", " + (int)posY + 
-                         ") tamaño: " + ancho + "x" + alto);*/
     }
 
     
@@ -387,6 +381,18 @@ public class Jugador extends Personaje {
 
     public void colisionarCon(Escalera e) {
         estadoActual.colisionarCon(e);
+    }
+
+    public void colisionarCon(PlataformaMovil p){
+        estadoActual.colisionarCon(p);
+    }
+
+    public void colisionarCon(PlataformaQuebradiza p){
+        estadoActual.colisionarCon(p);
+    }
+
+    public void colisionarCon(PlataformaResbaladiza p){
+        estadoActual.colisionarCon(p);
     }
 
     public void noHayColisiones() {

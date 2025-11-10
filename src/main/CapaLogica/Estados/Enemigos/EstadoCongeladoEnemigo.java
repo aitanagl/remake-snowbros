@@ -70,7 +70,6 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
         if(mapeoSkins.get(cantidadNieveActual)!=null) {
             ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
             miEnemigo.spriteAutomatico(claveNieve);
-            System.out.println("me estoy congelando");
 
             Jugador jugador = Jugador.getInstance();
             jugador.aumentarPuntaje(miEnemigo.getPuntosAlCongelar());
@@ -106,12 +105,10 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
                         }
                         else {
                             ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
-                            System.out.println("Descongelándose... Fase: " + cantidadNieveActual);
                             miEnemigo.spriteAutomatico(claveNieve);
                         }
                     }
                     else {
-                            System.out.println("¡Completamente descongelado!");
                             miEnemigo.cambiarEstado(new EstadoPatrullandoEnemigo());
                         }
                }
@@ -125,7 +122,6 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(BolaDeNieve b) {
-        System.out.println("colisiono con bola");
         aceptarImpacto(b);
     }
 

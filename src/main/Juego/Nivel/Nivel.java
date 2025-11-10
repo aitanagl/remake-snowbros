@@ -119,10 +119,7 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
 
     @Override
     public void onDisparoCreado(EntidadJuego proyectil) {
-        System.out.println("DEBUG: Nuevo disparo creado en Nivel");
-    
         mapeoEntidades.agregarEntidad(proyectil);
-    
         collisionManager.registrarEntidad(proyectil);
     
         proyectil.setMapeoPosiciones(mapeoEntidades);

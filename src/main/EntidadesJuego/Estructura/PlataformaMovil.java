@@ -8,7 +8,7 @@ import Grafica.ConstantesVistas;
 
 public class PlataformaMovil extends Plataforma {
     protected static final int puntos = 200;
-    private static final float velocidadEmpuje=2f;
+    private static final float velocidadMovimiento=0.5f;
     private Direccion direccionMovimiento;
 
 
@@ -24,15 +24,15 @@ public class PlataformaMovil extends Plataforma {
     }
 
     public void actualizar(){
-        float desplazamiento = (direccionMovimiento == Direccion.DERECHA) ? velocidadEmpuje : -velocidadEmpuje;
+        float desplazamiento = (direccionMovimiento == Direccion.DERECHA) ? velocidadMovimiento : -velocidadMovimiento;
         float nuevaPosX = this.getPosX() + desplazamiento;
 
         int multiplicadorDireccion = (direccionMovimiento == Direccion.IZQUIERDA) ? -1 : 1;
 
-            float resultado = nuevaPosX + ((this.getSpriteActual().getWidth())*multiplicadorDireccion);
-            
-            if(resultado > 0 && resultado < ConstantesVistas.PANEL_ANCHO)
-                this.setPosX(nuevaPosX); 
+        float resultado = nuevaPosX + ((this.getSpriteActual().getWidth())*multiplicadorDireccion);
+        
+        if(resultado > 0 && resultado < ConstantesVistas.PANEL_ANCHO)
+            this.setPosX(nuevaPosX); 
         
     }
 
@@ -44,7 +44,9 @@ public class PlataformaMovil extends Plataforma {
     public void aplicarEfecto(Jugador j){
         j.setPosX(posX-j.getAncho());
         j.setPosY(posY-j.getAlto());
-        //estado caida falso
+        j.actualizarHitbox();  //Actualizar hitbox después de cambiar posición
+        j.notificarObserverGrafico();
+        soportaEntidades = true;
     }
     
 }

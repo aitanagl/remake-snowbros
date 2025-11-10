@@ -220,6 +220,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(!getJugador().isTrepando()) {
             getJugador().setEnEscalera(false);
         }
+        p.aplicarEfecto(getJugador());
     }
     
     @Override

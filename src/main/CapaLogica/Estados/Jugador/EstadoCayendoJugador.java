@@ -119,10 +119,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
     public void jugadorQuieto() {}
     
     public void recibirDaño() {
-        /*if (jugador.isInvulnerable()) {
-            System.out.println("DEBUG: Jugador invulnerable - daño ignorado en Cayendo");
-            return;
-        }*/
         if(!getJugador().isInvulnerable()) {
             int vidas = getJugador().getVidas();
             
