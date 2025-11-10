@@ -1,7 +1,5 @@
 package CapaLogica.Estados.Enemigos;
 
-import java.util.Random;
-
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.SoundManager;
 import EntidadesJuego.Estructura.Pared;
@@ -9,11 +7,8 @@ import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.FabricaEntidades;
-
 public class EstadoMuriendoEnemigo extends EstadoEnemigo {
   private int contadorFrames;
   private static final int DURACION_MUERTE = 100; // depende del framerate

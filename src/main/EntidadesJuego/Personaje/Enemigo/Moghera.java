@@ -1,27 +1,31 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.FabricaSprites;
+import Fabricas.FabricaSpritesManager;
 import Fabricas.Sprite;
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Estados.Enemigos.EstadoCongeladoEnemigo;
 
 public class Moghera extends Jefe {
+    private FabricaSprites fabricaSpritesManager;
 
     public Moghera(float[] posiciones) {
         super(posiciones);
-        spriteActual = fabricasprites.crearMoghera();
+        fabricaSpritesManager = FabricaSpritesManager.getfabricasprites();
+        spriteActual = fabricaSpritesManager.crearMoghera();
         ancho=spriteActual.getWidth();
         alto=spriteActual.getHeight();
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-         
     }
 
     @Override
     public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
         return spriteActual;
     }
 
@@ -32,11 +36,16 @@ public class Moghera extends Jefe {
     }
 
     @Override
-    public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    public void colisionarCon(Proyectil p) {
+        this.colisionarCon(p);
     }
 
+    public void colisionarCon(BolaDeNieve b){
+        contadorNieve++;
+        if(contadorNieve >= resistencia){
+            this.cambiarEstado(new EstadoCongeladoEnemigo(contadorNieve));
+        }
+    }
    
 
   

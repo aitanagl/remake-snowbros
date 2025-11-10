@@ -1,5 +1,6 @@
 package EntidadesJuego.Estructura;
 
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public class ParedDestructible extends Pared {
@@ -14,6 +15,8 @@ public class ParedDestructible extends Pared {
        //spriteAutomatico(claveSkinActual.PAREDDESTRUIDA); 
        setActivo(false);
        notificarObserverGrafico();
+       Jugador jugador = Jugador.getInstance();
+       jugador.aumentarPuntaje(puntos);
     }
     public void colisionarCon(Enemigo e){
         e.colisionarCon(this);

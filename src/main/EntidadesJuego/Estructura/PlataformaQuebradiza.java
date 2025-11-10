@@ -36,15 +36,16 @@ public class PlataformaQuebradiza extends Plataforma {
     public void aplicarEfecto(Jugador j){
         if(!(tiempoTranscurrido >= TIEMPO_MAX)){
             j.setPosY(posY-j.getAlto());
-            j.actualizarHitbox();  //Actualizar hitbox después de cambiar posición
-            j.notificarObserverGrafico();
             soportaEntidades = true;
         }
         else{
             j.aumentarPuntaje(puntos);
+            soportaEntidades = false;
             desaparecer();
             CaerStrategy caerStrategy = new CaerNormalStrategy();
             j.cambiarEstadoJugador(new EstadoCayendoJugador(caerStrategy));
         }
+        j.actualizarHitbox();  //por las dudas hago estas dos cosas
+        j.notificarObserverGrafico();
     }
 }
