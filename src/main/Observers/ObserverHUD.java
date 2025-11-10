@@ -19,7 +19,7 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         lblPuntaje = crearEtiqueta("Puntaje 0000");
         lblVidas = crearEtiqueta("❤️ 3");
 
-        ImageIcon iconoCorazon = new ImageIcon("src/main/resources/Assets/Sprites/Vida/vida.png");
+        ImageIcon iconoCorazon = new ImageIcon("src/main/resources/Assets/Sprites/Originales/Vida/vida.png");
         Image imgEscalada = iconoCorazon.getImage().getScaledInstance(25, 25, Image.SCALE_SMOOTH);
         iconoCorazon = new ImageIcon(imgEscalada);
 
