@@ -15,6 +15,9 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
+import Fabricas.ClaveFabricaSprites;
+import Fabricas.FabricaSpritesManager;
+import Fabricas.FabricaSpritesOriginales;
 import Fabricas.Sprite;
 import Observers.ObserverGrafico;
 import Observers.ObserverMovimiento;
@@ -45,7 +48,7 @@ public abstract class EntidadJuego {
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
-        fabricasprites = FabricaSprites.getfabricasprites();
+        fabricasprites = FabricaSpritesManager.getfabricasprites(ClaveFabricaSprites.ORIGINALES);
         activo=true;
         setActivo(true);
         relevanteEnPasajeDeNivel=false; //false por defecto

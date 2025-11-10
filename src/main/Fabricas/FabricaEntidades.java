@@ -12,7 +12,7 @@ public class FabricaEntidades {
     protected FabricaSprites fabricasprites;
     
     private FabricaEntidades() {
-        fabricasprites = FabricaSprites.getfabricasprites();
+        fabricasprites = FabricaSpritesManager.getfabricasprites(ClaveFabricaSprites.ORIGINALES);
     }
     
     public static synchronized FabricaEntidades getfabricaentidades() {
