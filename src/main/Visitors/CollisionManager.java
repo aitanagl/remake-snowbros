@@ -43,9 +43,9 @@ public class CollisionManager {
     private List<EntidadJuego> obtenerEntidadesCercanas(EntidadJuego entidad) {
         return grid.obtenerEntidadesEnArea(
             entidad.getPosX() - MARGEN_BUSQUEDA, 
-            entidad.getPosY() - MARGEN_BUSQUEDA, 
+            entidad.getPosY() - MARGEN_BUSQUEDA + 2, 
             entidad.getAncho() + (MARGEN_BUSQUEDA * 2),
-            entidad.getAlto() + (MARGEN_BUSQUEDA * 2)
+            entidad.getAlto() + (MARGEN_BUSQUEDA * 4)
         );
     }
     

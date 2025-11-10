@@ -214,9 +214,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(Plataforma p){
-        if(!getJugador().isTrepando()) {
-            getJugador().setEnEscalera(false);
-        }
+        getJugador().setEnEscalera(false);
         p.aplicarEfecto(getJugador());
     }
     

@@ -6,6 +6,8 @@ import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 
 public class Plataforma extends Estructura {
+    protected int largoReal;
+
     public Plataforma(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearPlataforma();
@@ -26,6 +28,16 @@ public class Plataforma extends Estructura {
         j.actualizarHitbox();  //Actualizar hitbox después de cambiar posición
         j.notificarObserverGrafico();
         soportaEntidades = true;
+    }
+
+    public void setLargoReal(int largo) {
+        largoReal = largo;
+        //System.out.println("largo real!: " + getLargoReal());
+    }
+
+    public float getLargoReal() {
+        float resultado = (largoReal*(getSpriteActual().getWidth()));
+        return resultado;
     }
 
     @Override

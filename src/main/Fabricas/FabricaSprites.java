@@ -29,7 +29,10 @@ public interface FabricaSprites {
     public void inicializarRoperoPowerUp();
 
     public void inicializarRoperoProyectil();
-
+    
+    public void inicializarRoperoMoghera();
+        
+    public void inicializarRoperoKamakichi();
 
 //===========ROPEROS ENTIDADES===========
     
@@ -52,6 +55,10 @@ public interface FabricaSprites {
     public Sprite roperoPowerUp(Direccion direccion, ClaveSkinEntidad estado);
 
     public Sprite roperoProyectil(Direccion direccion, ClaveSkinEntidad estado);
+
+    public Sprite roperoKamakichi(Direccion direccion, ClaveSkinEntidad estado);
+
+    public Sprite roperoMoghera(Direccion direccion, ClaveSkinEntidad estado);
 
     
 //===========METODOS CREAR ENTIDAD===========

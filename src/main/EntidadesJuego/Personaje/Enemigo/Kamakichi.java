@@ -5,12 +5,16 @@ import Fabricas.Sprite;
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Estados.Enemigos.EstadoJefeEnemigo;
+import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
 
 public class Kamakichi extends Jefe {
     protected Sprite spriteActual;
 
     public Kamakichi(float[] posiciones) {
+        System.out.println("new kamakichi");
         super(posiciones);
+        this.estado=new EstadoJefeEnemigo();
         spriteActual = fabricasprites.crearKamakichi();
         ancho=spriteActual.getWidth();
         alto=spriteActual.getHeight();
@@ -19,22 +23,10 @@ public class Kamakichi extends Jefe {
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
-    @Override
-    public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
-        return spriteActual;
-    }
-
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveSkinActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, claveSkinActual);
+        Sprite nuevosprite = fabricasprites.roperoKamakichi(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
 
-    @Override
-    public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }   
-    
 }

@@ -11,6 +11,8 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
+import EntidadesJuego.Estructura.Plataforma;
+
 public class GeneradorNivelClasico extends GeneradorNivel {
     protected final int cellSizePorDefecto=32;
 
@@ -34,6 +36,8 @@ public class GeneradorNivelClasico extends GeneradorNivel {
         System.out.println("Dimensiones: ancho=" + ancho + ", alto=" + alto);
         int anchoPantalla=ConstantesVistas.PANEL_ANCHO;
         int altoPantalla=ConstantesVistas.PANEL_ALTO;
+        List<EntidadJuego> plataformaEntera = new ArrayList<>();
+        int contLargoPlataforma = 0;
 
         int cellSize = Math.min(anchoPantalla /ancho,altoPantalla /alto);
 
@@ -47,9 +51,26 @@ public class GeneradorNivelClasico extends GeneradorNivel {
                     int tipo = Integer.parseInt(valores[x]);
                     float posX = x * cellSize;
                     float posY = y * cellSize;
+                    
                     EntidadJuego entidad = null;
                     if(tipo!=0) {
                         entidad = crearEntidad(tipo, posX, posY);
+                        if(tipo==2) {
+                            contLargoPlataforma = 0;
+                            plataformaEntera = new ArrayList<>();
+                        }
+                        if(tipo==2 || tipo==3 || tipo==4) {
+                            contLargoPlataforma++;
+                            plataformaEntera.add(entidad);
+                            //System.out.println("contador largo plataforma: " + contLargoPlataforma);
+                        }
+
+                        if(tipo==4) {
+                            for(EntidadJuego ent : plataformaEntera) {
+                                Plataforma plataforma = (Plataforma) ent;
+                                plataforma.setLargoReal(contLargoPlataforma);
+                            }
+                        }
                     }
                     if (entidad != null) {
                         System.out.println("Entidad creada tipo " + tipo + " en (" + posX + ", " + posY + ")"+"ancho= "+entidad.getAncho() +"alto= "+entidad.getAlto());

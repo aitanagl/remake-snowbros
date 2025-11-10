@@ -9,6 +9,7 @@ import CapaLogica.ClaveSkinEntidad;
 public class Moghera extends Jefe {
 
     public Moghera(float[] posiciones) {
+        System.out.println("new moghera");
         super(posiciones);
         spriteActual = fabricasprites.crearMoghera();
         ancho=spriteActual.getWidth();
@@ -19,25 +20,9 @@ public class Moghera extends Jefe {
          
     }
 
-    @Override
-    public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
-        return spriteActual;
-    }
-
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveSkinActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, claveSkinActual);
+        Sprite nuevosprite = fabricasprites.roperoMoghera(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
-
-    @Override
-    public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
-
-   
-
-  
 }

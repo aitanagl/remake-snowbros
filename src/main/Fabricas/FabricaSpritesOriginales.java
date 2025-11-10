@@ -20,6 +20,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
     protected Map<PairClaveSprite, String> roperoboladenieve;
     protected Map<PairClaveSprite, String> roperopowerup;
     protected Map<PairClaveSprite, String> roperoproyectil;
+    protected Map<PairClaveSprite, String> roperomoghera;
+    protected Map<PairClaveSprite, String> roperokamakichi;
 
     public FabricaSpritesOriginales() {
         rutaACarpeta = "resources/Assets/Sprites/Originales/";
@@ -46,6 +48,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         inicializarRoperoBolaDeNieve();
         inicializarRoperoPowerUp();
         inicializarRoperoProyectil();
+        inicializarRoperoKamakichi();
+        inicializarRoperoMoghera();
     }
 
 //===========INICIALIZACION ROPEROS INVIDIVIDUALES===========
@@ -295,6 +299,37 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXPLOSION), ruta + "fuego_izquierda.png");
     }
 
+    public void inicializarRoperoKamakichi() {
+        roperokamakichi = new HashMap<PairClaveSprite, String>();
+        String ruta = rutaACarpeta + "Kamakichi/";
+
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.APARECIENDO), ruta + "kamakichi_aparece.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.APARECIENDO), ruta + "kamakichi_aparece.gif");
+
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "kamakichi_quieto.gif");
+
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_ruge.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_ruge.gif");
+    }
+
+    public void inicializarRoperoMoghera() {
+        roperomoghera = new HashMap<PairClaveSprite, String>();
+        String ruta = rutaACarpeta + "Moghera/";
+
+        roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "moghera_agachado_derecha.png");
+        roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "moghera_agachado_izquierda.png");
+
+        roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.SALTANDO), ruta + "moghera_saltando_derecha.png");
+        roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.SALTANDO), ruta + "moghera_saltando_izquierda.png");
+
+        roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DISPARANDO), ruta + "moghera_dispara_derecha.png");
+        roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DISPARANDO), ruta + "moghera_dispara_izquierda.png");
+
+        roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "moghera_muere_derecha.gif");
+        roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "moghera_muere_izquierda.gif");
+    }
+
 
 //===========ROPEROS ENTIDADES===========
     
@@ -348,6 +383,16 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         return new Sprite(ruta);
     }
 
+    public Sprite roperoKamakichi(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperokamakichi.get(new PairClaveSprite(direccion, estado));
+        return new Sprite(ruta);
+    }
+
+    public Sprite roperoMoghera(Direccion direccion, ClaveSkinEntidad estado) {
+        String ruta = roperomoghera.get(new PairClaveSprite(direccion, estado));
+        return new Sprite(ruta);
+    }
+
     
 //===========METODOS CREAR ENTIDAD===========
 
@@ -378,13 +423,11 @@ public class FabricaSpritesOriginales implements FabricaSprites {
     }
 
     public Sprite crearKamakichi() {
-        String rutaCompleta = rutaACarpeta + "Kamakichi/";
-        return new Sprite(rutaCompleta);
+        return roperoKamakichi(Direccion.DERECHA, ClaveSkinEntidad.QUIETO);
     }
 
     public Sprite crearMoghera() {
-        String rutaCompleta = rutaACarpeta + "Moghera/";
-        return new Sprite(rutaCompleta);
+        return roperoMoghera(Direccion.DERECHA, ClaveSkinEntidad.QUIETO);
     }
 
     public Sprite crearPocionAzul() {
