@@ -15,6 +15,7 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
+import Fabricas.FabricaSpritesManager;
 import Fabricas.Sprite;
 import Observers.ObserverGrafico;
 import Observers.ObserverMovimiento;

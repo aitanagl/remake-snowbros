@@ -1,6 +1,7 @@
 package Observers;
 
 import java.awt.*;
+import java.io.File;
 import javax.swing.*;
 
 public class ObserverHUD extends JPanel implements ObserverEstadoJugador, ObserverNivel {
@@ -9,18 +10,20 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
     private JLabel lblPuntaje;
     private JLabel lblVidas;
     private JLabel lblTiempo;
+    private Font fuenteCustom;
     
     public ObserverHUD() {
         super();
-        setLayout(null); // Usamos posicionamiento absoluto para más control
-        setBackground(new Color(20, 20, 30)); // Fondo oscuro elegante
+        cargarFuente();
+        setLayout(null);
+        setBackground(new Color(20, 20, 30));
         setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(0, 0, 3, 0, new Color(100, 100, 255)), // Borde inferior azul
-            BorderFactory.createEmptyBorder(5, 10, 5, 10) // Padding interno
+            BorderFactory.createMatteBorder(0, 0, 2, 0, new Color(100, 100, 255)),
+            BorderFactory.createEmptyBorder(8, 15, 8, 15)
         ));
         
-        // Crear contenedores para cada elemento
-        JPanel panelNivel = crearPanelInfo("NIVEL", "1", 10);
+        // Distribuir paneles uniformemente en el ancho disponible (650px)
+        JPanel panelNivel = crearPanelInfo("NIVEL", "1", 20);
         JPanel panelPuntaje = crearPanelInfo("PUNTAJE", "000000", 180);
         JPanel panelVidas = crearPanelVidas(380);
         JPanel panelTiempo = crearPanelInfo("TIEMPO", "000", 520);
@@ -31,25 +34,51 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         add(panelTiempo);
     }
     
+    private void cargarFuente() {
+        try {
+            // Intenta cargar la fuente desde resources
+            File archivoFuente = new File("src/main/resources/Assets/Fonts/ArcadeClassic.ttf");
+            if (!archivoFuente.exists()) {
+                archivoFuente = new File("src/main/resources/Assets/Fonts/PressStart2P.ttf");
+            }
+            if (!archivoFuente.exists()) {
+                archivoFuente = new File("src/main/resources/Assets/Fonts/RetroGaming.ttf");
+            }
+            
+            if (archivoFuente.exists()) {
+                fuenteCustom = Font.createFont(Font.TRUETYPE_FONT, archivoFuente);
+                GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+                ge.registerFont(fuenteCustom);
+            } else {
+                // Fuente fallback
+                fuenteCustom = new Font("Monospaced", Font.BOLD, 12);
+            }
+        } catch (Exception e) {
+            fuenteCustom = new Font("Monospaced", Font.BOLD, 12);
+            System.err.println("No se pudo cargar la fuente custom: " + e.getMessage());
+        }
+    }
+    
     private JPanel crearPanelInfo(String titulo, String valorInicial, int posX) {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBackground(new Color(20, 20, 30));
-        panel.setBounds(posX, 5, 160, 40);
+        panel.setBounds(posX, 5, 150, 50);
         
-        // Etiqueta de título (pequeña, encima)
+        // Etiqueta de título
         JLabel lblTitulo = new JLabel(titulo);
         lblTitulo.setForeground(new Color(150, 150, 180));
-        lblTitulo.setFont(new Font("ArcadeClassic", Font.PLAIN, 16));
+        lblTitulo.setFont(fuenteCustom.deriveFont(Font.PLAIN, 14f));
         lblTitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        // Etiqueta de valor (grande, debajo)
+        // Etiqueta de valor
         JLabel lblValor = new JLabel(valorInicial);
         lblValor.setForeground(Color.WHITE);
-        lblValor.setFont(new Font("ArcadeClassic", Font.BOLD, 28));
+        lblValor.setFont(fuenteCustom.deriveFont(Font.BOLD, 22f));
         lblValor.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         panel.add(lblTitulo);
+        panel.add(Box.createVerticalStrut(3));
         panel.add(lblValor);
         
         // Guardar referencia según el tipo
@@ -68,34 +97,34 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBackground(new Color(20, 20, 30));
-        panel.setBounds(posX, 5, 120, 40);
+        panel.setBounds(posX, 5, 120, 50);
         
         // Etiqueta de título
         JLabel lblTitulo = new JLabel("VIDAS");
         lblTitulo.setForeground(new Color(150, 150, 180));
-        lblTitulo.setFont(new Font("ArcadeClassic", Font.PLAIN, 16));
+        lblTitulo.setFont(fuenteCustom.deriveFont(Font.PLAIN, 14f));
         lblTitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         // Etiqueta de vidas con icono
         lblVidas = new JLabel("3");
         lblVidas.setForeground(Color.WHITE);
-        lblVidas.setFont(new Font("ArcadeClassic", Font.BOLD, 28));
+        lblVidas.setFont(fuenteCustom.deriveFont(Font.BOLD, 22f));
         lblVidas.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         // Cargar y escalar el icono
         try {
             ImageIcon iconoCorazon = new ImageIcon("src/main/resources/Assets/Sprites/Vida/vida.png");
-            Image imgEscalada = iconoCorazon.getImage().getScaledInstance(22, 22, Image.SCALE_SMOOTH);
+            Image imgEscalada = iconoCorazon.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
             iconoCorazon = new ImageIcon(imgEscalada);
             lblVidas.setIcon(iconoCorazon);
             lblVidas.setHorizontalTextPosition(SwingConstants.RIGHT);
-            lblVidas.setIconTextGap(8);
+            lblVidas.setIconTextGap(6);
         } catch (Exception e) {
-            // Si no se encuentra la imagen, usar emoji
-            lblVidas.setText("❤️ 3");
+            lblVidas.setText("♥ 3");
         }
         
         panel.add(lblTitulo);
+        panel.add(Box.createVerticalStrut(3));
         panel.add(lblVidas);
         
         return panel;
@@ -116,12 +145,12 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
             if (lblVidas.getIcon() != null) {
                 lblVidas.setText(String.valueOf(vidas));
             } else {
-                lblVidas.setText("❤️ " + vidas);
+                lblVidas.setText("♥ " + vidas);
             }
             
             // Efecto visual cuando pierde vidas
             if (vidas <= 1) {
-                lblVidas.setForeground(new Color(255, 50, 50)); // Rojo cuando quedan pocas vidas
+                lblVidas.setForeground(new Color(255, 50, 50));
             } else {
                 lblVidas.setForeground(Color.WHITE);
             }
@@ -138,16 +167,16 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         });
     }
     
-    // Método adicional para actualizar tiempo (para futuro)
+    // Método adicional para actualizar tiempo
     public void actualizarTiempo(int segundos) {
         SwingUtilities.invokeLater(() -> {
             lblTiempo.setText(String.format("%03d", segundos));
             
             // Efecto visual cuando queda poco tiempo
             if (segundos <= 10) {
-                lblTiempo.setForeground(new Color(255, 50, 50)); // Rojo urgente
+                lblTiempo.setForeground(new Color(255, 50, 50));
             } else if (segundos <= 30) {
-                lblTiempo.setForeground(new Color(255, 200, 0)); // Amarillo advertencia
+                lblTiempo.setForeground(new Color(255, 200, 0));
             } else {
                 lblTiempo.setForeground(Color.WHITE);
             }

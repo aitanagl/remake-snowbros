@@ -26,8 +26,8 @@ public class PanelMenu extends PanelVista {
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
-		botonDominioImagenClasico = new ImageIcon("src/main/resources/Assets/Sprites/Botones/");
-		botonDominioImagenAlternativo = new ImageIcon("src/main/resources/Assets/Sprites/Botones/");
+		botonDominioImagenClasico = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_original.png");
+		botonDominioImagenAlternativo = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_alternativo.png");
 		agregarBotonDominioClasico();
 		agregarBotonDominioAlternativo();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
@@ -65,9 +65,12 @@ public class PanelMenu extends PanelVista {
 		botonDominioAlternativo.setIcon(botonDominioImagenAlternativo);
 		botonDominioAlternativo.setBorder(null);
 		botonDominioAlternativo.setBorderPainted(false);
-		int posX = (ConstantesVistas.PANEL_ANCHO - ConstantesVistas.BOTON_ANCHO) / 2;
+		
+		int anchoBotonAlternativo = 288;
+		int altoBotonAlternativo = 39;
+		int posX = (ConstantesVistas.PANEL_ANCHO - anchoBotonAlternativo) / 2;
 		int posY = ConstantesVistas.PANEL_ALTO - ConstantesVistas.MARGEN_INFERIOR + ConstantesVistas.ESPACIADO_VERTICAL;
-		botonDominioAlternativo.setBounds(posX, posY, ConstantesVistas.BOTON_ANCHO, ConstantesVistas.BOTON_ALTO);
+		botonDominioAlternativo.setBounds(posX, posY, anchoBotonAlternativo, altoBotonAlternativo);
 	}
 
 	protected void registrarOyenteBotonDominioClasico(){
@@ -95,15 +98,6 @@ public class PanelMenu extends PanelVista {
 			}
 		});
 	}
-	
-	/*protected void registrarOyenteBotonPuntajes() {
-		botonPuntajes.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				controladorVistas.accionarPantallaPuntajes();
-			}
-		});
-	}*/
 	
 	protected void transparentarBoton(JButton boton) {
 		boton.setOpaque(false);

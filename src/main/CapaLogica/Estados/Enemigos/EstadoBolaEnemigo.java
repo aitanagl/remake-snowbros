@@ -150,7 +150,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         }
         else {
             if(j.isDisparando()) {
-                System.out.println("me disparo el jugador!");
                 DispararStrategy dispararStrategy = new DispararNormalStrategy();
                 dispararStrategy.ejecutar(j); //creo que esta mal
 
