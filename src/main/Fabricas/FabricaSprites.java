@@ -1,11 +1,8 @@
 package Fabricas;
 
-import java.util.HashMap;
-import java.util.Map;
 
 import CapaLogica.Direccion;
 import CapaLogica.ClaveSkinEntidad;
-import Fabricas.ClaveFabricaSprites;
 
 public interface FabricaSprites {
 

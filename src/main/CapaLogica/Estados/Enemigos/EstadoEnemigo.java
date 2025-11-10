@@ -35,21 +35,12 @@ public abstract class EstadoEnemigo {
     public abstract void impactarJugador(Jugador j);
 
     public abstract void aumentarNieve(int fuerza);
-
     
     public abstract void actualizar();
-    
-    /*private void aplicarGravedad() {
-        posY += 2; 
-    }*/
-    
 
     public abstract void colisionarCon(Enemigo otroEnemigo);
 
-
     public abstract void colisionarCon(BolaDeNieve b);
-
-   
 
     public abstract void colisionarCon(Plataforma p);
 
@@ -58,7 +49,6 @@ public abstract class EstadoEnemigo {
    public abstract void colisionarCon(Jugador j);
 
     public abstract void colisionarCon(ParedDestructible p);
-
 
     public abstract void noHayColisiones();
 }

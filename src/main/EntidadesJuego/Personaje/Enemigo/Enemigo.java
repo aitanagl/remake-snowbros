@@ -6,6 +6,10 @@ import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
+import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
+import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoColision;
+import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoMovimiento;
+import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
@@ -33,6 +37,9 @@ public abstract class Enemigo extends EntidadJuego {
     protected boolean empujable;
     protected int resistencia;
     protected PowerUpManager powerUpManager;
+    protected ComportamientoMovimiento comportamientoMovimiento;
+    protected ComportamientoColision comportamientoColision;
+
     //protected List<ObservadorMuerteEnemigo> obsMuerte;
     
     //protected Direccion direccionActual;
@@ -57,6 +64,9 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado=new EstadoPatrullandoEnemigo();
         this.enSuelo=true;
         this.relevanteEnPasajeDeNivel=true;
+        this.velocidadMovimiento=2; //default
+        this.comportamientoMovimiento=new MovimientoNormal();
+        this.comportamientoColision=new ColisionNormal();
     }
     //setters y getters
     public ClaveSkinEntidad getClave() {
@@ -174,6 +184,30 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado = estado;
         this.estado.setEnemigo(this);
         this.estado.entrar();
+    }
+
+    public float getVelocidadMovimiento() {
+        return velocidadMovimiento;
+    }
+
+    public void setVelocidadMovimiento(float velocidadMovimiento) {
+        this.velocidadMovimiento = velocidadMovimiento;
+    }
+
+    public ComportamientoMovimiento getComportamientoMovimiento() {
+        return comportamientoMovimiento;
+    }
+
+    public void setComportamientoMovimiento(ComportamientoMovimiento comportamientoMovimiento) {
+        this.comportamientoMovimiento = comportamientoMovimiento;
+    }
+
+    public ComportamientoColision getComportamientoColision() {
+        return comportamientoColision;
+    }
+
+    public void setComportamientoColision(ComportamientoColision comportamientoColision) {
+        this.comportamientoColision = comportamientoColision;
     }
 }
 
