@@ -7,17 +7,21 @@ import EntidadesJuego.PowerUp.PocionVerde;
 import EntidadesJuego.PowerUp.PowerUp;
 import Fabricas.FabricaEntidades;
 import Juego.Juego;
+import EntidadesJuego.PowerUp.Pocion;
 
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class PowerUpManager {
+    private static PowerUpManager instancia;
     private float probabilidadSpawnPocion;
     private float probabilidadSpawnAleatorio;
     private Random random;
     private PowerUp ultimoSpawneado;
+    private Pocion nuevaPocion;
     private FabricaEntidades fabricaEntidades;
     private Juego juego;
+    //private List<ObserverNuevasEntidades> observadoresNuevasEntidades;
     
     // Límites de pantalla para spawns aleatorios
     private float anchoMapa;
@@ -30,7 +34,7 @@ public class PowerUpManager {
     // Límite máximo de powerups en pantalla
     private int maxPowerUpsEnPantalla;
 
-    public PowerUpManager(float probabilidadSpawnPocion, float probabilidadSpawnAleatorio, float panelAncho, float panelAlto, float intervaloChequeo, Juego j) {
+    private PowerUpManager(float probabilidadSpawnPocion, float probabilidadSpawnAleatorio, float panelAncho, float panelAlto, float intervaloChequeo, Juego j) {
         juego = j;
 
         this.probabilidadSpawnPocion = probabilidadSpawnPocion;
@@ -44,26 +48,35 @@ public class PowerUpManager {
         this.maxPowerUpsEnPantalla = 10; // Límite para no saturar
     }
 
+    public static synchronized PowerUpManager getPWUPManagerInstance() {
+        return instancia;
+    }
+
+    public static synchronized void crearPowerUpManager(float probabilidadSpawnPocion, float probabilidadSpawnAleatorio, float panelAncho, float panelAlto, float intervaloChequeo, Juego j) {
+        if(instancia==null)
+            instancia = new PowerUpManager(probabilidadSpawnPocion, probabilidadSpawnAleatorio, panelAncho, panelAlto, intervaloChequeo, j);
+    }
+
     public boolean spawnEnMuerteEnemigo(Enemigo enemigo) {
         if (random.nextFloat() < probabilidadSpawnPocion) {
-            PowerUp nuevoPocion = crearPocionAleatoria( new float[]{enemigo.getPosX(), enemigo.getPosY()});
+            nuevaPocion = crearPocionAleatoria( new float[]{enemigo.getPosX(), enemigo.getPosY()});
             return true;
         }
         return false;
     }
 
-    private PowerUp crearPocionAleatoria(float[] posicion) {
-        int tipoAleatorio = random.nextInt(3);
+    private Pocion crearPocionAleatoria(float[] posicion) {
+        int tipoAleatorio = random.nextInt(3) + 1;
         
         switch(tipoAleatorio) {
-            case 0:
-                return new PocionVerde(posicion);
             case 1:
-                return new PocionRoja(posicion);
+                return new PocionVerde(posicion);
             case 2:
+                return new PocionRoja(posicion);
+            case 3:
                 return new PocionAzul(posicion);
             default:
-                return new PocionVerde(posicion);
+                return new PocionAzul(posicion);
         }
     }
 
@@ -101,6 +114,11 @@ public class PowerUpManager {
 
         juego.agregarEntidadNueva(nuevo);
         this.ultimoSpawneado = nuevo;
+    }
+
+    public void dropPocion(float posX, float posY) {
+        Pocion nuevaPocion = crearPocionAleatoria(new float[]{posX, posY});
+        juego.agregarEntidadNueva(nuevaPocion);
     }
 
     /**
@@ -150,4 +168,25 @@ public class PowerUpManager {
     public PowerUp getUltimoPowerUpSpawneado() {
         return ultimoSpawneado;
     }
+
+    
+    
+    /*public void agregarObserverNuevasEntidades(ObserverNuevasEntidades o) {
+        observadoresNuevasEntidades.add(o);
+    }
+
+    
+   public void eliminarObserverNuevasEntidades(ObserverNuevasEntidades observador) {
+        if (observadoresNuevasEntidades != null) {
+            synchronized (observadoresNuevasEntidades) {
+                observadoresNuevasEntidades.remove(observador);
+            }
+        }
+    }
+    
+    public void notificarObserverNuevasEntidades(EntidadJuego entidadAgregada) {
+        for (ObserverNuevasEntidades o : observadoresNuevasEntidades) {
+            o.agregarEntidadNueva(entidadAgregada);
+        }
+    }*/
 }

@@ -1,17 +1,26 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import java.util.Random;
+
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
+import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
+import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoColision;
+import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoMovimiento;
+import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.FabricaEntidades;
+import Helpers.PowerUpManager;
 import Juego.EntidadJuego;
  
 
@@ -27,6 +36,10 @@ public abstract class Enemigo extends EntidadJuego {
     protected float velocidadRodando;
     protected boolean empujable;
     protected int resistencia;
+    protected PowerUpManager powerUpManager;
+    protected ComportamientoMovimiento comportamientoMovimiento;
+    protected ComportamientoColision comportamientoColision;
+
     //protected List<ObservadorMuerteEnemigo> obsMuerte;
     
     //protected Direccion direccionActual;
@@ -42,6 +55,7 @@ public abstract class Enemigo extends EntidadJuego {
     }
 
     private void inicializarAtributos() {
+        powerUpManager = PowerUpManager.getPWUPManagerInstance();
         this.umbralEstadoEnemigo = 5;
         this.clave = ClaveSkinEntidad.CAMINANDO;
         this.cantidadNieveActual = 0;
@@ -50,6 +64,9 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado=new EstadoPatrullandoEnemigo();
         this.enSuelo=true;
         this.relevanteEnPasajeDeNivel=true;
+        this.velocidadMovimiento=2; //default
+        this.comportamientoMovimiento=new MovimientoNormal();
+        this.comportamientoColision=new ColisionNormal();
     }
     //setters y getters
     public ClaveSkinEntidad getClave() {
@@ -92,6 +109,9 @@ public abstract class Enemigo extends EntidadJuego {
 
     public void morir() {
         estado.morir();
+    }
+
+    public void dropearPocion() {
     }
     
     public void actualizar() {
@@ -164,6 +184,30 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado = estado;
         this.estado.setEnemigo(this);
         this.estado.entrar();
+    }
+
+    public float getVelocidadMovimiento() {
+        return velocidadMovimiento;
+    }
+
+    public void setVelocidadMovimiento(float velocidadMovimiento) {
+        this.velocidadMovimiento = velocidadMovimiento;
+    }
+
+    public ComportamientoMovimiento getComportamientoMovimiento() {
+        return comportamientoMovimiento;
+    }
+
+    public void setComportamientoMovimiento(ComportamientoMovimiento comportamientoMovimiento) {
+        this.comportamientoMovimiento = comportamientoMovimiento;
+    }
+
+    public ComportamientoColision getComportamientoColision() {
+        return comportamientoColision;
+    }
+
+    public void setComportamientoColision(ComportamientoColision comportamientoColision) {
+        this.comportamientoColision = comportamientoColision;
     }
 }
 
