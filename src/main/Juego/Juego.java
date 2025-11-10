@@ -13,8 +13,9 @@ import CapaLogica.Commands.Command;
 import CapaLogica.Commands.CommandCaminar;
 import CapaLogica.Commands.CommandDisparar;
 import CapaLogica.Commands.CommandDispararRelease;
-import CapaLogica.Commands.CommandRelease;
+import CapaLogica.Commands.CommandCaminarRelease;
 import CapaLogica.Commands.CommandSaltar;
+import CapaLogica.Commands.CommandSaltarRelease;
 import CapaLogica.Commands.CommandWink;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -381,8 +382,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
     private Map<Integer, Command> crearMapeoSoltadas() {
         Map<Integer, Command> mapeo = new HashMap<>();
-        mapeo.put(KeyEvent.VK_A, new CommandRelease());
-        mapeo.put(KeyEvent.VK_D, new CommandRelease());
+        mapeo.put(KeyEvent.VK_A, new CommandCaminarRelease());
+        mapeo.put(KeyEvent.VK_D, new CommandCaminarRelease());
+        mapeo.put(KeyEvent.VK_W, new CommandSaltarRelease());
         mapeo.put(KeyEvent.VK_SPACE, new CommandDispararRelease());
         return mapeo;
     }

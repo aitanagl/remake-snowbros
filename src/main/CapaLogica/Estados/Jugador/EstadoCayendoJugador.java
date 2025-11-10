@@ -5,6 +5,8 @@
 
 package CapaLogica.Estados.Jugador;
 
+import java.security.GuardedObject;
+
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
@@ -77,7 +79,12 @@ public class EstadoCayendoJugador extends EstadoJugador {
    
 
     @Override
-    public void saltar() {}
+    public void saltar() {
+        if(getJugador().isEnEscalera()) {
+            getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
+            getJugador().saltar();
+        }
+    }
 
     @Override
     public void actualizar() {}

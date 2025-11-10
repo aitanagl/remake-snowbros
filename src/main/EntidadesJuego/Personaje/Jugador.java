@@ -40,6 +40,7 @@ public class Jugador extends Personaje {
     protected boolean empujandoBola;
     protected boolean saltando;
     protected boolean trepando;
+    protected boolean enEscalera;
     protected Enemigo enemigoQueEmpujo;
 
 
@@ -57,6 +58,7 @@ public class Jugador extends Personaje {
         invulnerabilidad = false;
         empujandoBola = false;
         saltando = false;
+        enEscalera = false;
         trepando = false;
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
@@ -169,6 +171,14 @@ public class Jugador extends Personaje {
 
     public void setSaltando(boolean valor) {
         saltando = valor;
+    }
+
+    public boolean isEnEscalera() {
+        return enEscalera;
+    }
+
+    public void setEnEscalera(boolean valor) {
+        this.enEscalera = valor;
     }
 
     public boolean isTrepando() {

@@ -120,13 +120,12 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(saltarStrategy == null) {
             saltarStrategy = new SaltarNormalStrategy();
         }
-        getJugador().spriteAutomatico(ClaveSkinEntidad.SALTANDO);
         saltarStrategy.ejecutar(getJugador());
     }
 
     @Override
     public void actualizar() {
-        if(!getJugador().isSaltando() && !getJugador().isEnSuelo()) {
+        if(!(getJugador().isSaltando() || getJugador().isTrepando()) && !getJugador().isEnSuelo()) {
             getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));
         }
     }
@@ -216,6 +215,14 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(Plataforma p){
+        if(!getJugador().isTrepando()) {
+            getJugador().setEnEscalera(false);
+        }
+    }
+    
+    @Override
+    public void colisionarCon(Escalera p) {
+        getJugador().setEnEscalera(true);
     }
     
     @Override
@@ -224,12 +231,9 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void noHayColisiones() {
+        getJugador().setEnEscalera(false);
         getJugador().setEmpujandoBola(false);
         getJugador().setEnemigoQueEmpujo(null);
         getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));
-    }
-    @Override
-    public void colisionarCon(Escalera p) {
-        getJugador().cambiarEstadoJugador(new EstadoTrepandoJugador());
     }
 }

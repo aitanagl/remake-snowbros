@@ -2,12 +2,13 @@ package CapaLogica.Commands;
 
 import EntidadesJuego.Personaje.Jugador;
 
-public class CommandRelease implements Command {   
-    public CommandRelease() {
-    }
+public class CommandSaltarRelease implements Command {
+
+    public CommandSaltarRelease() {}
 
     @Override
     public void execute(Jugador jugador) {
-        jugador.quieto();
+        jugador.setTrepando(false);
     }
+    
 }
