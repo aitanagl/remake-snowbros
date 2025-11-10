@@ -19,42 +19,11 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
     SoundManager.playSound(this.toString(), "winddead.wav");
     getEnemigo().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
     contadorFrames = 0;
-    /*subiendo = true;
-    maxAltura =(int) getEnemigo().getPosY() - 16;
-    minAltura = (int) getEnemigo().getPosY();*/
   }
 
   @Override
   public void actualizar() {
     contadorFrames++;
-
-    /*if(getEnemigo().getPosY() <= maxAltura)
-      subiendo = false;
-
-    if(subiendo) {
-        float nuevoY = getEnemigo().getPosY() - 2;
-        getEnemigo().setPosY(nuevoY);
-        System.out.println("subiendo true");
-    }
-    else {
-        System.out.println("subiendo false");
-      if(getEnemigo().getPosY() > minAltura) {
-        float nuevoY = getEnemigo().getPosY() + 2;
-        getEnemigo().setPosY(nuevoY);
-
-        if(nuevoY == (minAltura-2))
-          getEnemigo().spriteAutomatico(ClaveSkinEntidad.MUERTO);
-      }
-      else
-      System.out.println("posy: "+getEnemigo().getPosY() + "es menor a minaltura " +minAltura);
-    }
-
-    System.out.println("subiendo("+subiendo+"), posy("+getEnemigo().getPosY()+")");
-    
-    if(!subiendo && getEnemigo().getPosY()==minAltura) {
-      getEnemigo().setActivo(false);
-    }
-    */
 
     if(contadorFrames >= DURACION_MUERTE) {
       getEnemigo().spriteAutomatico(ClaveSkinEntidad.MUERTO);
@@ -63,7 +32,6 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
     if (contadorFrames >= (DURACION_MUERTE+80)) {
       getEnemigo().setActivo(false); // ahora sí desaparece
     }
-
 
     getEnemigo().notificarObserverGrafico();
     getEnemigo().notificarObserverMovimiento();

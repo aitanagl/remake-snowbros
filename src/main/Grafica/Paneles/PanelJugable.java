@@ -40,6 +40,7 @@ public class PanelJugable extends PanelVista {
     setComponentZOrder(panelHUD, 0);
     panelHUD.repaint();
   }
+  
   private void inicializarPanelSuperior() {
     panelHUD = new ObserverHUD();
     panelHUD.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, 50);

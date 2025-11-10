@@ -1,11 +1,7 @@
 package Fabricas;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import CapaLogica.Direccion;
 import CapaLogica.ClaveSkinEntidad;
-import Fabricas.ClaveFabricaSprites;
 
 public class FabricaSpritesManager {
     protected static FabricaSprites fabricaElegida;
@@ -14,7 +10,7 @@ public class FabricaSpritesManager {
         fabricaElegida = FabricaSpritesManager.getfabricasprites(ClaveFabricaSprites.ORIGINALES);
     }*/
 
-    public void setDominioSprites(ClaveFabricaSprites dominioElegido) {
+    public static synchronized void setDominioSprites(ClaveFabricaSprites dominioElegido) {
         if(dominioElegido.equals(ClaveFabricaSprites.ORIGINALES)) {
             fabricaElegida = new FabricaSpritesOriginales();
         }

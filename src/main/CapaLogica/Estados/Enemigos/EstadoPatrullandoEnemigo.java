@@ -111,7 +111,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         // Aplicar desplazamiento según dirección
         float desplazamiento = (direccion == Direccion.DERECHA ? 1 : -1) * velocidadCaminando;
         getEnemigo().setPosX(getEnemigo().getPosX() + desplazamiento);
-        // System.out.println("x=" + getEnemigo().getPosX() + " | dir=" + direccion + " | plat=SI");
     }
 
 

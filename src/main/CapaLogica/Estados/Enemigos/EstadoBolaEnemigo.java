@@ -166,7 +166,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     public void noHayColisiones() {
         getEnemigo().setEnSuelo(false);
         getEnemigo().setPosY(getEnemigo().getPosY() + 2);
-       
     }
     
 }
