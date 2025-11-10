@@ -136,8 +136,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                 for (EntidadJuego entidad : entidadesAEliminar) {
                     nivelActual.eliminarEntidad(entidad);
                     controladorGrafica.eliminarEntidad(entidad);
-                    //System.out.println("DEBUG: Eliminada entidad inactiva - " + 
-                    //entidad.getClass().getSimpleName());
                 }
     }
     
@@ -350,7 +348,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     public void agregarEntidadNueva(EntidadJuego e) {
         synchronized (lockActualizacion) {
             if (e != null) {
-                System.out.println("DEBUG: agregarEntidadNueva - " + e.getClass().getSimpleName());
                 e.setMapeoPosiciones(nivelActual.obtenerMapeo());
                 
                 // ✅ Agregar al mapeo del nivel

@@ -46,7 +46,7 @@ public abstract class Enemigo extends EntidadJuego {
         this.clave = ClaveSkinEntidad.CAMINANDO;
         this.cantidadNieveActual = 0;
         this.empujable=false;
-        this.direccionActual=Direccion.DERECHA;
+        this.direccionActual= Direccion.DERECHA;
         this.estado=new EstadoPatrullandoEnemigo();
         this.enSuelo=true;
         this.relevanteEnPasajeDeNivel=true;

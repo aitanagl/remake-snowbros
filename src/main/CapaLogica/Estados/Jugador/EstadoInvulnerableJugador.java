@@ -63,8 +63,6 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
         getJugador().setPosY(480);
         getJugador().notificarObserverGrafico();
         getJugador().notificarObserverMovimiento();
-        System.out.println("DEBUG: Jugador respawneado a (" + 
-                            getJugador().getPosX() + ", " + getJugador().getPosY() + ")");
                     
         parpadeando = false;
                     

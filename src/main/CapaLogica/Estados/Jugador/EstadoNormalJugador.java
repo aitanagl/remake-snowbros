@@ -220,6 +220,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(!getJugador().isTrepando()) {
             getJugador().setEnEscalera(false);
         }
+        p.aplicarEfecto(getJugador());
     }
     
     @Override
@@ -234,7 +235,6 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void noHayColisiones() {
         getJugador().setEnEscalera(false);
-        System.out.println("enescalera("+getJugador().isEnEscalera()+")");
         getJugador().setEmpujandoBola(false);
         getJugador().setEnemigoQueEmpujo(null);
         getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));

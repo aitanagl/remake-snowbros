@@ -52,7 +52,6 @@ public class PowerUpManager {
     public boolean spawnEnMuerteEnemigo(Enemigo enemigo) {
         if (random.nextFloat() < probabilidadSpawnPocion) {
             PowerUp nuevoPocion = crearPocionAleatoria( new float[]{enemigo.getPosX(), enemigo.getPosY()});
-            System.out.println("Power-up spawneado: " + nuevoPocion.getClass().getSimpleName());
             return true;
         }
         return false;
@@ -107,8 +106,6 @@ public class PowerUpManager {
 
         juego.agregarEntidadNueva(nuevo);
         this.ultimoSpawneado = nuevo;
-        
-        System.out.println("Power-up aleatorio spawneado: " + nuevo.getClass().getSimpleName() + " en (" + x + ", " + y + ")");
     }
 
     /**

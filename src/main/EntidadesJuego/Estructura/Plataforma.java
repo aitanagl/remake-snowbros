@@ -22,7 +22,6 @@ public class Plataforma extends Estructura {
     }
 
     public void aplicarEfecto(Jugador j) {
-        // Posicionar jugador exactamente encima de la plataforma
         j.setPosY(posY - j.getAlto());
         j.actualizarHitbox();  //Actualizar hitbox después de cambiar posición
         j.notificarObserverGrafico();

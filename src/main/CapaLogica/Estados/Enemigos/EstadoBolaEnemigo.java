@@ -160,18 +160,12 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(ParedDestructible p) {
-        p.desaparecer();
-        /*contadorRebotes++;
-        if(contadorRebotes>=MAX_REBOTES){
-            destruirBola();
-        }*/
     }
 
     @Override
     public void noHayColisiones() {
         getEnemigo().setEnSuelo(false);
         getEnemigo().setPosY(getEnemigo().getPosY() + 2);
-        System.out.println("DEBUG noHayColisiones llamado en " + this.getClass().getSimpleName());
        
     }
     

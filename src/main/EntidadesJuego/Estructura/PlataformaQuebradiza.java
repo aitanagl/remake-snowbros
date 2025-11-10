@@ -8,8 +8,8 @@ import CapaLogica.Strategies.StrategiesJugador.CaerStrategy;
 import EntidadesJuego.Personaje.Jugador;
 
 public class PlataformaQuebradiza extends Plataforma {
-    protected float tiempoTranscurrido;
-    protected static final int TIEMPO_MAX = 3000;
+    protected int tiempoTranscurrido;
+    protected static final int TIEMPO_MAX = 500;
     protected static final int puntos = 300;
 
     public PlataformaQuebradiza(float[] posiciones) {
@@ -26,10 +26,6 @@ public class PlataformaQuebradiza extends Plataforma {
 
     public void actualizar(){
         tiempoTranscurrido++;
-        Jugador jugador = Jugador.getInstance();
-        if(tiempoTranscurrido >= TIEMPO_MAX){
-            aplicarEfecto(jugador);
-        }
     }
 
     public void desaparecer(){
@@ -38,9 +34,17 @@ public class PlataformaQuebradiza extends Plataforma {
     }
     @Override
     public void aplicarEfecto(Jugador j){
-        j.setPosY(posY-j.getAlto());
-        desaparecer();
-        CaerStrategy caerStrategy = new CaerNormalStrategy();
-        j.cambiarEstadoJugador(new EstadoCayendoJugador(caerStrategy));
+        if(!(tiempoTranscurrido >= TIEMPO_MAX)){
+            j.setPosY(posY-j.getAlto());
+            j.actualizarHitbox();  //Actualizar hitbox después de cambiar posición
+            j.notificarObserverGrafico();
+            soportaEntidades = true;
+        }
+        else{
+            j.aumentarPuntaje(puntos);
+            desaparecer();
+            CaerStrategy caerStrategy = new CaerNormalStrategy();
+            j.cambiarEstadoJugador(new EstadoCayendoJugador(caerStrategy));
+        }
     }
 }

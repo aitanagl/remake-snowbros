@@ -131,7 +131,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     
             getEnemigo().notificarObserverGrafico();
             getEnemigo().notificarObserverMovimiento();
-            //System.out.println("DEBUG EstadoBolaDisparadaEnemigo: posY=" + getEnemigo().getPosY());
         }
     }
 
@@ -179,15 +178,14 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(ParedDestructible p) {
-        p.desaparecer(); //hacer mejor ajio ajio
-        
+        //p.SpriteActual = ClaveSkinEntidad.PAREDDESTRUIDA;
+        p.desaparecer();
     }
 
     @Override
     public void noHayColisiones() {
         if (getEnemigo().isEnSuelo()) {
             getEnemigo().setEnSuelo(false);
-            System.out.println("DEBUG: bola ya no está en el suelo, empieza a caer");
         }
     }
     

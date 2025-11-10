@@ -239,7 +239,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void muereJugador(Jugador jugador) {
-    System.out.println("DEBUG GUI.muereJugador() ejecutándose en hilo: " + Thread.currentThread().getName());
     long puntaje = jugador.getPuntaje();
     String modo = modoActual;
 

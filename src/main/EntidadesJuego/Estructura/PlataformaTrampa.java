@@ -26,8 +26,9 @@ public class PlataformaTrampa extends Plataforma {
 
     @Override
     public void aplicarEfecto(Jugador j) {
-        j.perderUnaVida();
         j.setPosY(posY-j.getAlto());
+        j.perderUnaVida();
+        j.actualizarHitbox();  //por las dudas hago estas dos cosas
+        j.notificarObserverGrafico();
     }
-    
 }
