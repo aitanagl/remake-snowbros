@@ -65,7 +65,7 @@ public class Jugador extends Personaje {
         trepando = false;
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
-        fabricasprites = FabricaSpritesManager.getfabricasprites(ClaveFabricaSprites.ORIGINALES);
+        fabricasprites = FabricaSpritesManager.getfabricasprites();
         this.vidas = 3;
         this.fuerza = 10;
         this.puntaje = 0;

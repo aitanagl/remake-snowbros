@@ -48,7 +48,6 @@ public abstract class EntidadJuego {
         
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
-        fabricasprites = FabricaSpritesManager.getfabricasprites(ClaveFabricaSprites.ORIGINALES);
         activo=true;
         setActivo(true);
         relevanteEnPasajeDeNivel=false; //false por defecto

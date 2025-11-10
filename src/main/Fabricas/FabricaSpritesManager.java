@@ -13,16 +13,17 @@ public class FabricaSpritesManager {
     /*private FabricaSpritesManager() {
         fabricaElegida = FabricaSpritesManager.getfabricasprites(ClaveFabricaSprites.ORIGINALES);
     }*/
-    
-    public static synchronized FabricaSprites getfabricasprites(ClaveFabricaSprites clave) {
-        if (fabricaElegida == null) {
-            if(clave.equals(ClaveFabricaSprites.ORIGINALES)) {
-                fabricaElegida = new FabricaSpritesOriginales();
-            }
-            else 
-            if(clave.equals(ClaveFabricaSprites.ALTERNATIVOS))
-                fabricaElegida = new FabricaSpritesAlternativos();
+
+    public void setDominioSprites(ClaveFabricaSprites dominioElegido) {
+        if(dominioElegido.equals(ClaveFabricaSprites.ORIGINALES)) {
+            fabricaElegida = new FabricaSpritesOriginales();
         }
+        else 
+        if(dominioElegido.equals(ClaveFabricaSprites.ALTERNATIVOS))
+            fabricaElegida = new FabricaSpritesAlternativos();
+    }
+    
+    public static synchronized FabricaSprites getfabricasprites() {
         return fabricaElegida;
     }
 
