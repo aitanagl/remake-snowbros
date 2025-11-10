@@ -6,6 +6,7 @@ import EntidadesJuego.Personaje.*;
 import EntidadesJuego.Personaje.Enemigo.*;
 import EntidadesJuego.PowerUp.*;
 import EntidadesJuego.Proyectil.*;
+import Juego.EntidadJuego;
 
 public class FabricaEntidades {
     private static FabricaEntidades fabricaentidades;
@@ -145,5 +146,10 @@ public class FabricaEntidades {
     public PowerUp crearFruta(float x, float y) {
         Fruta fruta = new Fruta(nuevaPos(x, y));
         return fruta;
+    }
+
+    public EntidadJuego crearParedDestructible(float x, float y) {
+      ParedDestructible paredDestructible = new ParedDestructible(nuevaPos(x, y));
+      return paredDestructible;
     }
 }

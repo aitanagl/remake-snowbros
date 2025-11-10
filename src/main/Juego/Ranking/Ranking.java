@@ -43,7 +43,7 @@ public class Ranking implements Serializable {
         lista.sort((a, b) -> Long.compare(b.getPuntaje(), a.getPuntaje()));
 
         if (lista.size() > MAX_PUNTAJES)
-            lista = lista.subList(0, MAX_PUNTAJES);
+            lista = new ArrayList<>(lista.subList(0, MAX_PUNTAJES));
 
         rankingsPorModo.put(modo, lista);
         guardarEnArchivo();

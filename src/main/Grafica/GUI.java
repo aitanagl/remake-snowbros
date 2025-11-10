@@ -125,6 +125,10 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
 
   public void mostrarPantallaRanking(){
+    // Refrescar el ranking con el modo actual antes de mostrarlo
+    if (modoActual != null) {
+        panelRanking.setModoYActualizar(modoActual);
+    }
     pantalla.setContentPane(panelRanking);
     pantalla.revalidate();
     pantalla.repaint();
@@ -243,17 +247,23 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void muereJugador(Jugador jugador) {
-    long puntaje = jugador.getPuntaje();
-    String modo = modoActual;
+      long puntaje = jugador.getPuntaje();
+      String modo = modoActual;
 
-    PuntajeJugador nuevo = new PuntajeJugador("???", puntaje, modo);
-    Ranking ranking = Ranking.getInstancia();
+      PuntajeJugador nuevo = new PuntajeJugador("???", puntaje, modo);
+      Ranking ranking = Ranking.getInstancia();
 
-    if (ranking.calificaParaTop5(modo, nuevo)) {
-      accionarPanelIngresoNombre(nuevo);
-    } else {
-      accionarPanelGameOver();
-    }
+      if (ranking.calificaParaTop5(modo, nuevo)) {
+          // Crear el callback con el modo correcto
+          Runnable callback = () -> {
+              panelRanking.setModoYActualizar(modo); // ✅ Actualizar el modo antes de mostrar
+              mostrarPantallaRanking();
+          };
+          panelNombreJugador = new PanelNombreJugador(nuevo, callback);
+          mostrarPantallaPanelNombreJugador(nuevo);
+      } else {
+          accionarPanelGameOver();
+      }
   }
 
   private void accionarPanelGameOver() {

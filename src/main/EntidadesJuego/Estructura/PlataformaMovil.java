@@ -10,6 +10,7 @@ public class PlataformaMovil extends Plataforma {
     protected static final int puntos = 200;
     private static final float velocidadMovimiento=0.5f;
     private Direccion direccionMovimiento;
+    private boolean primeraVez;
 
 
     public PlataformaMovil(float[] posiciones) {
@@ -21,6 +22,7 @@ public class PlataformaMovil extends Plataforma {
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         solido = true;
+        primeraVez = true;
     }
 
     public void actualizar(){
@@ -42,6 +44,10 @@ public class PlataformaMovil extends Plataforma {
 
     @Override
     public void aplicarEfecto(Jugador j){
+        if(primeraVez){
+            j.aumentarPuntaje(puntos);
+            primeraVez = false;
+        }
         j.setPosX(posX-j.getAncho());
         j.setPosY(posY-j.getAlto());
         j.actualizarHitbox();  //Actualizar hitbox después de cambiar posición
