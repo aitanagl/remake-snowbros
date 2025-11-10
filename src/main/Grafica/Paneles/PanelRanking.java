@@ -34,6 +34,9 @@ public class PanelRanking extends PanelVista {
 		panelPuntajes.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		add(panelPuntajes);
 
+		// Mostrar ranking inicial
+		mostrarRanking();
+
 		// Botones de modos
 		crearBotonesModo();
 
@@ -44,8 +47,6 @@ public class PanelRanking extends PanelVista {
 		add(botonInicio);
 		
 		this.setComponentZOrder(imagenFondo, getComponentCount() - 1);
-		// Mostrar ranking inicial
-		mostrarRanking();
 	}
 
 	private void cargarFuente() {
@@ -126,7 +127,7 @@ public class PanelRanking extends PanelVista {
 	}
 
 	private void mostrarRanking() {
-		// Limpiar panel de puntajes
+
 		panelPuntajes.removeAll();
 
 		rankingActual = Ranking.getInstancia();
@@ -176,7 +177,6 @@ public class PanelRanking extends PanelVista {
 			panelPuntajes.add(vacio);
 		}
 
-		// Refrescar vista
 		panelPuntajes.revalidate();
 		panelPuntajes.repaint();
 	}
@@ -194,5 +194,11 @@ public class PanelRanking extends PanelVista {
 				controladorVistas.accionarPantallaMenu();
 			}
 		});
+	}
+	
+	public void setModoYActualizar(String modo) {
+			this.modoActual = modo;
+			actualizarBotonSeleccionado();
+			mostrarRanking();
 	}
 }
