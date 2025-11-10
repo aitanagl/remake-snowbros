@@ -26,6 +26,10 @@ public class RanaDeFuego extends Enemigo {
         Sprite nuevosprite = fabricasprites.roperoRanaDeFuego(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
+    
+    public void dropearPocion() {
+        powerUpManager.dropPocion(posX, posY);
+    }
 
 //Metodos
 

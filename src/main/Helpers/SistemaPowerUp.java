@@ -17,8 +17,10 @@ public class SistemaPowerUp {
      */
     public SistemaPowerUp(float probabilidadSpawnPocion, float probabilidadSpawnAleatorio, float intervaloChequeo, Juego juego) {
         this.juego = juego;
-        this.manager = new PowerUpManager(probabilidadSpawnPocion, probabilidadSpawnAleatorio,
-        ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, intervaloChequeo, juego);
+        PowerUpManager.crearPowerUpManager(probabilidadSpawnPocion, probabilidadSpawnAleatorio,
+                                            ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, intervaloChequeo, juego);
+
+        manager = PowerUpManager.getPWUPManagerInstance();
     }
 
     public void actualizar(float deltaTime) {

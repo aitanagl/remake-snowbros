@@ -28,6 +28,10 @@ public class TrollAmarillo extends Enemigo {
         Sprite nuevosprite = fabricasprites.roperoTrollAmarillo(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
+    
+    public void dropearPocion() {
+        powerUpManager.dropPocion(posX, posY);
+    }
 
 //Metodos
 

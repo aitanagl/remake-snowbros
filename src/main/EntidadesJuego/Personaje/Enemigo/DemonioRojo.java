@@ -26,6 +26,10 @@ public class DemonioRojo extends Enemigo {
         Sprite nuevosprite = fabricasprites.roperoDemonioRojo(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
+    
+    public void dropearPocion() {
+        powerUpManager.dropPocion(posX, posY);
+    }
 
     public void colisionarCon(EntidadJuego ent) {
         if(ent!=this)
