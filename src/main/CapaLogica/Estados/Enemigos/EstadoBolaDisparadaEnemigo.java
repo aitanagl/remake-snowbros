@@ -137,8 +137,12 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
         if(getEnemigo() != otroEnemigo)
-            if(otroEnemigo.isActivo()) 
+            if(!otroEnemigo.getEstado().getClass().getSimpleName().equals("EstadoMuriendoEnemigo")) {
                 otroEnemigo.morir();
+                
+                Jugador jugador = Jugador.getInstance();
+                jugador.aumentarPuntaje(300);
+            }
     }
 
     @Override
@@ -180,6 +184,8 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     public void colisionarCon(ParedDestructible p) {
         //p.SpriteActual = ClaveSkinEntidad.PAREDDESTRUIDA;
         p.desaparecer();
+        Jugador jugador = Jugador.getInstance();
+        jugador.aumentarPuntaje(p.getPuntos());
     }
 
     @Override
