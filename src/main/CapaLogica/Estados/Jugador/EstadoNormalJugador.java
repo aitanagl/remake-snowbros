@@ -11,7 +11,6 @@ import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarNormalStrategy;
-import CapaLogica.Strategies.StrategiesJugador.TreparEscaleraStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
@@ -128,6 +127,9 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(!(getJugador().isSaltando() || getJugador().isTrepando()) && !getJugador().isEnSuelo()) {
             getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));
         }
+        else if(getJugador().isTrepando() && !getJugador().isEnEscalera()) {
+            getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));
+        }
     }
 
     @Override
@@ -232,6 +234,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void noHayColisiones() {
         getJugador().setEnEscalera(false);
+        System.out.println("enescalera("+getJugador().isEnEscalera()+")");
         getJugador().setEmpujandoBola(false);
         getJugador().setEnemigoQueEmpujo(null);
         getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));

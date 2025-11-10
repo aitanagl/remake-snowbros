@@ -88,19 +88,20 @@ public class SaltarNormalStrategy implements SaltarStrategy {
             threadTrepar = new Thread(() -> {
                 try {
 
-                    while (activo && jugador.isEnEscalera()) {
-                        Thread.sleep(40);
+                    while (activo && jugador.isEnEscalera() && !jugador.isEnSuelo()) {
+                        Thread.sleep(20);
 
                         javax.swing.SwingUtilities.invokeLater(() -> {
                             jugador.setPosY(jugador.getPosY() - 2); // subir
+                            jugador.notificarObserverGrafico();
                             jugador.actualizarHitbox();
                             jugador.notificarObserverMovimiento();
-                            jugador.notificarObserverGrafico();
-                        
-                            if(!jugador.isEnEscalera()) {
-                                detenerTrepar();
-                            }
                         });
+
+                        if(!jugador.isEnEscalera()) {
+                            detenerTrepar();
+                            break;
+                        }
                     }
 
                 } catch (InterruptedException e) {

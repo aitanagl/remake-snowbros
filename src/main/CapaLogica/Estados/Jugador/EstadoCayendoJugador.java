@@ -22,6 +22,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
+import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 
 
@@ -49,6 +50,31 @@ public class EstadoCayendoJugador extends EstadoJugador {
     public void disparar(DisparoListener disparoListener) {
         if(dispararStrategy == null) {
             dispararStrategy = new DispararNormalStrategy();
+        }
+        if(!getJugador().isDisparando()) {
+            getJugador().setDisparando(true);
+            dispararBolaDeNieve(disparoListener);
+        }
+    }
+
+    private void dispararBolaDeNieve(DisparoListener disparoListener) {
+        // Calcular posición inicial del proyectil frente al jugador usando getters
+        float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32; // 32 es el ancho aproximado del proyectil
+        float offsetY = getJugador().getAlto() / 2; // Centrar verticalmente
+
+        float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
+
+        //BolaDeNieve proyectil = new BolaDeNieve(posProyectil, getJugador().getDireccionActual());
+        EntidadJuego proyectil= dispararStrategy.ejecutar(getJugador());
+        if(disparoListener != null) {
+            disparoListener.onDisparoCreado(proyectil);
+        } else {
+            System.err.println("ERROR: DisparoListener no configurado!");
+        }
+
+        // Asegurar que el jugador vuelve a estado normal después de disparar
+        if (getJugador().getClaveSkinActual() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveSkinActual() != ClaveSkinEntidad.CAYENDO) {
+            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
     }
 
