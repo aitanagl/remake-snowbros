@@ -1,8 +1,9 @@
 package EntidadesJuego.Estructura;
 
+import java.awt.Rectangle;
+
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
-import java.awt.Rectangle;
 
 public class Plataforma extends Estructura {
     public Plataforma(float[] posiciones) {
@@ -24,7 +25,6 @@ public class Plataforma extends Estructura {
         // Posicionar jugador exactamente encima de la plataforma
         j.setPosY(posY - j.getAlto());
         j.actualizarHitbox();  //Actualizar hitbox después de cambiar posición
-        j.notificarObserverMovimiento();
         j.notificarObserverGrafico();
         soportaEntidades = true;
     }

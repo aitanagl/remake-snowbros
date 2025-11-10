@@ -17,7 +17,7 @@ public class PlataformaResbaladiza extends Plataforma {
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         solido = true;
     }
-    
+    @Override
     public void aplicarEfecto(Jugador j){
         float velocidad= j.getVelocidadMovimiento();
         j.setVelocidadMovimiento(velocidad-5);
