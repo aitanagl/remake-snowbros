@@ -19,4 +19,5 @@ public interface ControladorGrafica {
 	public void registrarHUDNivel(Nivel nivel);
 	public void repintar();
 	public void eliminarEntidad(EntidadJuego entidad);
+	public void mostrarTransicion(Runnable cambioDeNivel);
 }

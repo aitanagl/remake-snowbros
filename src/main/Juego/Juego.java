@@ -40,8 +40,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     private EstadoJuego estado;
     private Nivel nivelActual;
     private Jugador jugador;
-    private Thread threadMovimiento;
-    private volatile boolean ejecutando;
     
     private AdaptadorPosicionPixel adaptador;
     
@@ -411,8 +409,34 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
     @Override
     public void actualizarNumeroNivel(int numeroNivel) {
-        //cargarNivel(numeroNivel); 
-        //cosas para que cargue bien graficamente
-        System.out.println("====NIVEL COMPLETADO====");
+        System.out.println("==== NIVEL COMPLETADO ====");
+
+        if (controladorGrafica != null) {
+            controladorGrafica.mostrarTransicion(() -> {
+                //desactivar entidades
+                desactivarEntidadesNivelActual();
+
+                //cargar nivel nuevo
+                cargarNivel(numeroNivel);
+
+                //registrar HUD y entidades del nuevo nivel
+                controladorGrafica.registrarHUDJugador(jugador);
+                controladorGrafica.registrarHUDNivel(nivelActual);
+            });
+        }
     }
+
+    private void desactivarEntidadesNivelActual() {
+        if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
+                List<EntidadJuego> entidades = new ArrayList<>(
+                    nivelActual.obtenerMapeo().obtenerTodasLasEntidades()
+                );
+            for(EntidadJuego entidad : entidades) {
+                if(entidad!=jugador) {
+                    entidad.setActivo(false);
+                }
+            }
+        }
+    }
+
 }

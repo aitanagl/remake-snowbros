@@ -77,6 +77,15 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
         
     }
 
+    public void limpiarEntidades() {
+        if (mapeoEntidades != null) {
+            mapeoEntidades.clear();
+        }
+        
+        entidadesRestantes = 0;
+    }
+
+
     @Override
     public void actualizar() {
     }
