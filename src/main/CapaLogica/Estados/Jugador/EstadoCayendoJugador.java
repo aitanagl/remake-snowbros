@@ -64,7 +64,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
         float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
 
-        //BolaDeNieve proyectil = new BolaDeNieve(posProyectil, getJugador().getDireccionActual());
         EntidadJuego proyectil= dispararStrategy.ejecutar(getJugador());
         if(disparoListener != null) {
             disparoListener.onDisparoCreado(proyectil);
@@ -86,10 +85,6 @@ public class EstadoCayendoJugador extends EstadoJugador {
         }
 
         getJugador().setEnSuelo(false);
-        
-        /*if (caerStrategy == null) {
-            caerStrategy = new CaerNormalStrategy(getJugador());
-        }*/
         
         caerStrategy.ejecutar(getJugador());
     }

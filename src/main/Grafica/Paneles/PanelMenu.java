@@ -4,82 +4,100 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.LineEvent;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import CapaLogica.SoundManager;
+import Fabricas.ClaveFabricaSprites;
+import Fabricas.FabricaSpritesManager;
 import Grafica.ConstantesVistas;
 import Interfaces.ControladorVistas;
 
 public class PanelMenu extends PanelVista {
 	
 	private static final long serialVersionUID = -3884090044789061650L;
-	private JButton botonModoJuego;
-	//private JButton botonPuntajes;
-	private ImageIcon botonModoJUegoImagen;
-	//private ImageIcon botonPuntajesImagen;
+	private JButton botonDominioClasico;
+	private JButton botonDominioAlternativo;
+
+	private ImageIcon botonDominioImagenClasico;
+	private ImageIcon botonDominioImagenAlternativo;
 
 	public PanelMenu(ControladorVistas controladorVistas) {
 		super(controladorVistas);
 		setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
-		botonModoJUegoImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_iniciar.png");
-		agregarBotonModoJuego();
+		botonDominioImagenClasico = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_original.png");
+		botonDominioImagenAlternativo = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_alternativo.png");
+		agregarBotonDominioClasico();
+		agregarBotonDominioAlternativo();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
 
 	}
-	
-	protected void agregarBotonModoJuego() {
-		botonModoJuego = new JButton("");
-		decorarBotonModoJuego();
-		registrarOyenteBotonModoJuego();
-		this.add(botonModoJuego);
-	}
-	
-	
-	protected void decorarBotonModoJuego() {
-    botonModoJuego.setOpaque(true);
-		botonModoJuego.setBackground(Color.black);
-		botonModoJuego.setIcon(botonModoJUegoImagen);
-		botonModoJuego.setBorder(null);
-		botonModoJuego.setBorderPainted(getFocusTraversalKeysEnabled());
-    int posX = (ConstantesVistas.PANEL_ANCHO - ConstantesVistas.BOTON_ANCHO) / 2;
-    int posY = ConstantesVistas.PANEL_ALTO - ConstantesVistas.MARGEN_INFERIOR + ConstantesVistas.ESPACIADO_VERTICAL;
-    botonModoJuego.setBounds(posX, posY, ConstantesVistas.BOTON_ANCHO, ConstantesVistas.BOTON_ALTO);
-	}
-	
-	/*protected void decorarBotonPuntajes() {
-		botonPuntajes.setOpaque(true);
-   	botonPuntajes.setBackground(Color.BLACK);
-		botonPuntajes.setIcon(botonPuntajesImagen);
-		botonPuntajes.setBorderPainted(getFocusTraversalKeysEnabled());
-		botonPuntajes.setBorder(null);
-		botonPuntajes.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 250, 200 , 50);
-	}*/
 
-	protected void registrarOyenteBotonModoJuego() {
-		botonModoJuego.addActionListener(new ActionListener() {
+	protected void agregarBotonDominioClasico(){
+		botonDominioClasico = new JButton();
+		decorarBotonDominioClasico();
+		registrarOyenteBotonDominioClasico();
+		this.add(botonDominioClasico);
+	}
+
+	protected void agregarBotonDominioAlternativo(){
+		botonDominioAlternativo = new JButton();
+		decorarBotonDominioAlternativo();
+		registrarOyenteBotonDominioAlternativo();
+		this.add(botonDominioAlternativo);
+	}
+	
+	protected void decorarBotonDominioClasico() {
+		botonDominioClasico.setOpaque(true);
+		botonDominioClasico.setBackground(Color.BLACK);
+		botonDominioClasico.setIcon(botonDominioImagenClasico);
+		botonDominioClasico.setBorder(null);
+		botonDominioClasico.setBorderPainted(false);
+		int posX = (ConstantesVistas.PANEL_ANCHO - ConstantesVistas.BOTON_ANCHO) / 2;
+		int posY = ConstantesVistas.PANEL_ALTO - ConstantesVistas.MARGEN_INFERIOR;
+		botonDominioClasico.setBounds(posX, posY, ConstantesVistas.BOTON_ANCHO, ConstantesVistas.BOTON_ALTO);
+	}
+
+	protected void decorarBotonDominioAlternativo() {
+		botonDominioAlternativo.setOpaque(true);
+		botonDominioAlternativo.setBackground(Color.BLACK);
+		botonDominioAlternativo.setIcon(botonDominioImagenAlternativo);
+		botonDominioAlternativo.setBorder(null);
+		botonDominioAlternativo.setBorderPainted(false);
+		
+		int anchoBotonAlternativo = 288;
+		int altoBotonAlternativo = 39;
+		int posX = (ConstantesVistas.PANEL_ANCHO - anchoBotonAlternativo) / 2;
+		int posY = ConstantesVistas.PANEL_ALTO - ConstantesVistas.MARGEN_INFERIOR + ConstantesVistas.ESPACIADO_VERTICAL;
+		botonDominioAlternativo.setBounds(posX, posY, anchoBotonAlternativo, altoBotonAlternativo);
+	}
+
+	protected void registrarOyenteBotonDominioClasico(){
+		botonDominioClasico.addActionListener(new ActionListener() {
 			@Override
-			public void actionPerformed(ActionEvent e) {
-				// Reproduce el sonido y espera a que termine
+			public void actionPerformed(ActionEvent e){
 				SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
 					// Este código se ejecuta cuando el sonido termina
+					FabricaSpritesManager.setDominioSprites(ClaveFabricaSprites.ORIGINALES);
 					controladorVistas.accionarPantallaModoJuego();
 				});
 			}
 		});
 	}
-	
-	/*protected void registrarOyenteBotonPuntajes() {
-		botonPuntajes.addActionListener(new ActionListener() {
+
+	protected void registrarOyenteBotonDominioAlternativo(){
+		botonDominioAlternativo.addActionListener(new ActionListener() {
 			@Override
-			public void actionPerformed(ActionEvent e) {
-				controladorVistas.accionarPantallaPuntajes();
+			public void actionPerformed(ActionEvent e){
+				SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
+					// Este código se ejecuta cuando el sonido termina
+					FabricaSpritesManager.setDominioSprites(ClaveFabricaSprites.ALTERNATIVOS);
+					controladorVistas.accionarPantallaModoJuego();
+				});
 			}
 		});
-	}*/
+	}
 	
 	protected void transparentarBoton(JButton boton) {
 		boton.setOpaque(false);

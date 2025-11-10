@@ -1,17 +1,12 @@
 package Helpers;
 
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PocionAzul;
 import EntidadesJuego.PowerUp.PocionRoja;
 import EntidadesJuego.PowerUp.PocionVerde;
 import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.PowerUp.Vida;
 import Fabricas.FabricaEntidades;
-import Grafica.ConstantesVistas;
-import Juego.EntidadJuego;
 import Juego.Juego;
-import EntidadesJuego.PowerUp.Fruta;
 
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;

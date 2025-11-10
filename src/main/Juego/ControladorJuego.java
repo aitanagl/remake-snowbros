@@ -3,7 +3,6 @@ package Juego;
 import java.util.List;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
 
 public interface ControladorJuego {
 

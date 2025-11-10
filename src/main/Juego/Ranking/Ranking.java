@@ -57,7 +57,7 @@ public class Ranking implements Serializable {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ARCHIVO))) {
             return (Ranking) ois.readObject();
         } catch (Exception e) {
-            return new Ranking(); // si no hay archivo, crea uno nuevo
+            return new Ranking();
         }
     }
 

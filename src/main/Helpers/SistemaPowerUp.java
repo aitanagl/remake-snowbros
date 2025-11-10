@@ -1,12 +1,7 @@
 package Helpers;
 
-import Helpers.PowerUpManager;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
 import Grafica.ConstantesVistas;
 import Juego.Juego;
-import Juego.Nivel.Nivel;
-import java.util.List;
 
 public class SistemaPowerUp {
     private PowerUpManager manager;

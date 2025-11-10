@@ -109,9 +109,9 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
                         }
                     }
                     else {
-                            miEnemigo.cambiarEstado(new EstadoPatrullandoEnemigo());
-                        }
-               }
+                        miEnemigo.cambiarEstado(new EstadoPatrullandoEnemigo());
+                    }
+                }
             }
         }
     }
