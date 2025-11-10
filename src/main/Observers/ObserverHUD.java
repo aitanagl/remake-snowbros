@@ -138,16 +138,15 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         });
     }
     
-    public void actualizarTiempo(int segundosTotales) {
+    // Método adicional para actualizar tiempo (para futuro)
+    public void actualizarTiempo(int segundos) {
         SwingUtilities.invokeLater(() -> {
-            int minutos = segundosTotales / 60;
-            int segundos = segundosTotales % 60;
-            lblTiempo.setText(String.format("%02d:%02d", minutos, segundos));
+            lblTiempo.setText(String.format("%03d", segundos));
             
             // Efecto visual cuando queda poco tiempo
-            if (segundosTotales <= 10) {
+            if (segundos <= 10) {
                 lblTiempo.setForeground(new Color(255, 50, 50)); // Rojo urgente
-            } else if (segundosTotales <= 30) {
+            } else if (segundos <= 30) {
                 lblTiempo.setForeground(new Color(255, 200, 0)); // Amarillo advertencia
             } else {
                 lblTiempo.setForeground(Color.WHITE);

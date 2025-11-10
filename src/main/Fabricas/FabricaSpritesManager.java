@@ -20,6 +20,13 @@ public class FabricaSpritesManager {
     }
     
     public static synchronized FabricaSprites getfabricasprites() {
+        //return fabricaElegida;
+        
+        //BORREN lo de abajo una vez que estén los botones que setean un dominio!
+
+        if(fabricaElegida==null)
+            fabricaElegida = new FabricaSpritesOriginales();
+
         return fabricaElegida;
     }
 

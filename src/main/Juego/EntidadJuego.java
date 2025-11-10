@@ -48,6 +48,7 @@ public abstract class EntidadJuego {
         activo=true;
         setActivo(true);
         relevanteEnPasajeDeNivel=false; //false por defecto
+        fabricasprites = FabricaSpritesManager.getfabricasprites();
     }
     
     public float getPosX() {
