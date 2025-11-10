@@ -13,12 +13,14 @@ import Juego.EntidadJuego;
 
 public class MapeoPosiciones {
     protected HashMap<Long,List<EntidadJuego>> entidades;
+    protected List<EntidadJuego> enemigos;
     protected float tamañoCelda;
     protected int anchoGrilla;
     protected int altoGrilla;
 
     public MapeoPosiciones(int anchoMundo, int altoMundo, float sizeCelda){
         entidades= new HashMap<Long,List<EntidadJuego>>();
+        enemigos= new ArrayList<>();
         tamañoCelda=sizeCelda;
         //cuantas celdas se puede dividir la pantalla segun su tamaño y tamaño de celdas asignado
         anchoGrilla=(int) Math.ceil(anchoMundo/tamañoCelda);
@@ -48,6 +50,9 @@ public class MapeoPosiciones {
         List<EntidadJuego> lista = entidades.get(key);
         if (!lista.contains(e)){
             lista.add(e);
+        }
+        if(e.isEntidadEnemigo() && !enemigos.contains(e)) {
+            enemigos.add(e);
         }
     }
 
@@ -87,9 +92,17 @@ public class MapeoPosiciones {
                     if (lista.isEmpty()) {
                         entidades.remove(key);
                     }
+                    
+                    if(e.isEntidadEnemigo() && enemigos.contains(e)) {
+                        enemigos.remove(e);
+                    }
                 }
             }
         }
+    }
+
+    public synchronized void congelarEnemigos() {
+        //TODO alguien necesita avisarme, y no se tampoco donde meter el thread que funcione como timer..
     }
 
     public synchronized void limpiarEntidad(EntidadJuego e) {

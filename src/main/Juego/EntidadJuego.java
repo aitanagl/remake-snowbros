@@ -37,6 +37,7 @@ public abstract class EntidadJuego {
     protected MapeoPosiciones mapeoPosiciones;
     protected boolean enSuelo;
     protected boolean relevanteEnPasajeDeNivel;
+    protected boolean entidadEnemigo;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
@@ -47,6 +48,7 @@ public abstract class EntidadJuego {
         observadoresGrafico = new ArrayList<ObserverGrafico>();
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         activo=true;
+        entidadEnemigo = false;
         setActivo(true);
         relevanteEnPasajeDeNivel=false; //false por defecto
         fabricasprites = FabricaSpritesManager.getfabricasprites();
@@ -111,6 +113,14 @@ public abstract class EntidadJuego {
 
     public void setEnSuelo(boolean valor) {
         enSuelo = valor;
+    }
+
+    public boolean isEntidadEnemigo() {
+        return entidadEnemigo;
+    }
+
+    public void setEntidadEnemigo(boolean valor) {
+        entidadEnemigo = valor;
     }
 
     public abstract void spriteAutomatico(ClaveSkinEntidad estado);

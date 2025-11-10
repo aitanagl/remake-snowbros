@@ -49,6 +49,7 @@ public abstract class Enemigo extends EntidadJuego {
     public Enemigo(float[] posiciones) {
         super(posiciones);
         inicializarAtributos();
+        setEntidadEnemigo(true);
         estado.setEnemigo(this);
         estado.entrar();
         setActivo(true);
