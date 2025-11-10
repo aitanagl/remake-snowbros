@@ -15,7 +15,7 @@ public class PanelRanking extends PanelVista {
 	protected JButton botonContraReloj;
 	protected JButton botonSupervivencia;
 	protected Ranking rankingActual;
-	protected String modoActual = "Clasico"; // Valor por defecto correcto
+	protected String modoActual = "Clasico";
 	protected JPanel panelPuntajes;
 	protected Font fuenteCustom;
 
@@ -34,11 +34,11 @@ public class PanelRanking extends PanelVista {
 		panelPuntajes.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		add(panelPuntajes);
 
-		// Mostrar ranking inicial
-		mostrarRanking();
-
 		// Botones de modos
 		crearBotonesModo();
+
+		// Mostrar ranking inicial
+		mostrarRanking();
 
 		// Botón inicio
 		botonInicio = new JButton(new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_inicio.png"));
@@ -74,7 +74,8 @@ public class PanelRanking extends PanelVista {
 	private void crearBotonesModo() {
 		int btnWidth = 150;
 		int btnHeight = 40;
-		int startX = (ConstantesVistas.PANEL_ANCHO - (btnWidth * 3 + 20)) / 2;
+		int totalWidth = btnWidth * 3 + 20; // 3 botones + 2 espacios de 10px
+		int startX = (ConstantesVistas.PANEL_ANCHO - totalWidth) / 2;
 		int y = 120;
 
 		botonClasico = crearBotonModo("CLASICO", startX, y, btnWidth, btnHeight);
@@ -87,7 +88,6 @@ public class PanelRanking extends PanelVista {
 
 		// Marcar el modo actual
 		actualizarBotonSeleccionado();
-		mostrarRanking();
 	}
 
 	private JButton crearBotonModo(String texto, int x, int y, int width, int height) {
@@ -127,7 +127,6 @@ public class PanelRanking extends PanelVista {
 	}
 
 	private void mostrarRanking() {
-
 		panelPuntajes.removeAll();
 
 		rankingActual = Ranking.getInstancia();
@@ -143,6 +142,20 @@ public class PanelRanking extends PanelVista {
 		// Mostrar puntajes
 		if (!top.isEmpty()) {
 			int y = 180;
+			int anchoPanel = ConstantesVistas.PANEL_ANCHO;
+			
+			// Anchos de columnas
+			int anchoPosicion = 40;
+			int anchoNombre = 200;
+			int anchoPuntaje = 120;
+			int espacioEntreColumnas = 40;
+			
+			// Calcular el ancho total de la tabla
+			int totalAncho = anchoPosicion + espacioEntreColumnas + anchoNombre + espacioEntreColumnas + anchoPuntaje;
+			
+			// Centrar la tabla completa
+			int margenIzq = (anchoPanel - totalAncho) / 2;
+			
 			for (int i = 0; i < top.size(); i++) {
 				PuntajeJugador pj = top.get(i);
 				
@@ -150,21 +163,21 @@ public class PanelRanking extends PanelVista {
 				JLabel posicion = new JLabel((i + 1) + " ", SwingConstants.RIGHT);
 				posicion.setFont(fuenteCustom.deriveFont(Font.BOLD, 24f));
 				posicion.setForeground(new Color(255, 215, 0)); // Dorado
-				posicion.setBounds(100, y, 50, 40);
+				posicion.setBounds(margenIzq, y, anchoPosicion, 40);
 				panelPuntajes.add(posicion);
 
 				// Nombre del jugador
 				JLabel nombre = new JLabel(pj.getNombreJugador(), SwingConstants.LEFT);
 				nombre.setFont(fuenteCustom.deriveFont(Font.PLAIN, 22f));
 				nombre.setForeground(Color.WHITE);
-				nombre.setBounds(170, y, 250, 40);
+				nombre.setBounds(margenIzq + anchoPosicion + espacioEntreColumnas, y, anchoNombre, 40);
 				panelPuntajes.add(nombre);
 
 				// Puntaje
 				JLabel puntaje = new JLabel(String.format("%06d", pj.getPuntaje()), SwingConstants.RIGHT);
 				puntaje.setFont(fuenteCustom.deriveFont(Font.BOLD, 22f));
 				puntaje.setForeground(new Color(100, 255, 100)); // Verde claro
-				puntaje.setBounds(430, y, 150, 40);
+				puntaje.setBounds(margenIzq + anchoPosicion + espacioEntreColumnas + anchoNombre + espacioEntreColumnas, y, anchoPuntaje, 40);
 				panelPuntajes.add(puntaje);
 
 				y += 55;
@@ -197,8 +210,8 @@ public class PanelRanking extends PanelVista {
 	}
 	
 	public void setModoYActualizar(String modo) {
-			this.modoActual = modo;
-			actualizarBotonSeleccionado();
-			mostrarRanking();
+		this.modoActual = modo;
+		actualizarBotonSeleccionado();
+		mostrarRanking();
 	}
 }
