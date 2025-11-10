@@ -38,6 +38,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected PanelModoSupervivencia panelModoSupervivencia;
   protected PanelGameOver panelGameOver;
   protected PanelNombreJugador panelNombreJugador;
+  protected TransicionManager transicionManager;
 
   protected JPanel panelPruebas;
   protected PanelMenu panelMenu;
@@ -69,6 +70,9 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     pantalla.setVisible(true);
     pantalla.setFocusable(true);
     pantalla.addKeyListener(inputHandler);
+    
+    transicionManager = new TransicionManager(pantalla.getLayeredPane());
+
     mostrarPantalla(panelMenu);
   }
 
@@ -289,5 +293,12 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
         // Actualizar pantalla
         pantalla.repaint();
     });
+  }
+
+  @Override
+  public void mostrarTransicion(Runnable cambioDeNivel) {
+      if (transicionManager != null) {
+          transicionManager.reproducirTransicion(cambioDeNivel);
+      }
   }
 }

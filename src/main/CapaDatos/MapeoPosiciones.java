@@ -154,7 +154,7 @@ public class MapeoPosiciones {
         limpiarEntidad(e);
         agregarEntidad(e);
     }
-    public void clear(){
+    public void clear() {
         entidades.clear();
     }
     
