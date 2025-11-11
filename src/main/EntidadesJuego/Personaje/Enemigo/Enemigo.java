@@ -236,13 +236,14 @@ public abstract class Enemigo extends EntidadJuego {
             calcularLimitesPlataforma();
         }
     }
+
     private void calcularLimitesPlataforma(){
         if(plataformaActual!=null){
-            float largoTotal=plataformaActual.getLargoReal();
-            limiteIzquierdoPlataforma=plataformaActual.getPosX();
-            limiteDerechoPlataforma=plataformaActual.getPosX()+largoTotal;
+            limiteDerechoPlataforma = plataformaActual.getLimiteRealDerecha();
+            limiteIzquierdoPlataforma = plataformaActual.getLimiteRealIzquierda();
         }
     }
+
     public boolean estaCercaDelBorde(){
         if(plataformaActual==null){
             return false;
@@ -254,6 +255,7 @@ public abstract class Enemigo extends EntidadJuego {
             return posX<=(limiteIzquierdoPlataforma+margen);
         }
     }
+    
     public void cambiarDireccion(){
         if (direccionActual == Direccion.DERECHA) {
             direccionActual = Direccion.IZQUIERDA;

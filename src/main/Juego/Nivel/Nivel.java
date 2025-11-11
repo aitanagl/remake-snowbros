@@ -93,7 +93,6 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
     @Override
     public void actualizar(EntidadJuego ent) {
         ent.actualizarHitbox();
-        
         collisionManager.checkColision(ent);
     }
 

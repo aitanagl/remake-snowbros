@@ -100,9 +100,9 @@ public class CollisionManager {
         
         // DEBUG
         if (mientidad.isEntidadEnemigo()) {
-            System.out.println("\nResultado hayColision: " + hayColision);
+            /*System.out.println("\nResultado hayColision: " + hayColision);
             System.out.println("Resultado hayColisionPlataforma: " + hayColisionPlataforma);
-            System.out.println("=====================================\n");
+            System.out.println("=====================================\n");*/
         }
         
         // Solo llamar noHayColisiones si NO hay colisión con plataforma

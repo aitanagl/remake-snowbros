@@ -220,9 +220,8 @@ public abstract class EntidadJuego {
     }
 
     public void notificarObserverMovimiento() {
-        actualizarHitbox();
         for (ObserverMovimiento o : observadoresMovimiento) {
-        o.actualizar(this);
+            o.actualizar(this);
         }
     }
 
