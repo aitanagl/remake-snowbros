@@ -60,12 +60,15 @@ public abstract class GeneradorNivel{
             break;
         case 6: // Demonio rojo
             entidad = fabricaentidades.crearDemonioRojo(x,y);
+            marcarComoEnemigoFlotante(entidad);
             break;
         case 7: // Troll amarillo
             entidad = fabricaentidades.crearTrollAmarillo(x,y);
+            marcarComoEnemigoFlotante(entidad);
             break;
         case 8: // Rana de fuego
             entidad = fabricaentidades.crearRanaDeFuego(x,y);
+            marcarComoEnemigoFlotante(entidad);
             break;
         case 9: // Pocion azul
             entidad = fabricaentidades.crearPocionAzul(x,y);
@@ -84,12 +87,18 @@ public abstract class GeneradorNivel{
             break;
         case 14: //calabaza
             entidad = fabricaentidades.crearCalabaza(x, y);
+            marcarComoEnemigoFlotante(entidad);
+
             break;
         case 15: //Moghera
             entidad = fabricaentidades.crearMoghera(x, y);
+            marcarComoEnemigoFlotante(entidad);
+
             break;
         case 16: //Kamakichi
             entidad = fabricaentidades.crearKamakichi(x, y);
+            marcarComoEnemigoFlotante(entidad);
+
             break;
         case 17: //fantasma
             entidad = fabricaentidades.crearFantasma(x, y);
@@ -127,4 +136,9 @@ public abstract class GeneradorNivel{
     }
     return entidad;
  }
+    private void marcarComoEnemigoFlotante(EntidadJuego entidad) {
+        if (entidad != null && entidad.isEntidadEnemigo()) {
+            entidad.setEnSuelo(false); // Marcarlo como NO en suelo para que caiga
+        }
+    }
 }

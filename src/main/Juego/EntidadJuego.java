@@ -38,6 +38,7 @@ public abstract class EntidadJuego {
     protected boolean enSuelo;
     protected boolean relevanteEnPasajeDeNivel;
     protected boolean entidadEnemigo;
+    protected boolean isSolido;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
@@ -52,6 +53,7 @@ public abstract class EntidadJuego {
         setActivo(true);
         relevanteEnPasajeDeNivel=false; //false por defecto
         fabricasprites = FabricaSpritesManager.getfabricasprites();
+        isSolido=false;
     }
     
     public float getPosX() {
@@ -88,8 +90,8 @@ public abstract class EntidadJuego {
          this.spriteActual = sprite;
 
         if (sprite != null && sprite.getIcon() != null) {
-            this.ancho = sprite.getWidth();
-            this.alto = sprite.getHeight();
+            this.ancho = sprite.getWidth()+1;
+            this.alto = sprite.getHeight()+1;
             actualizarHitbox();
         }
 
@@ -245,8 +247,7 @@ public abstract class EntidadJuego {
     public abstract void noHayColisiones();
     
     public void actualizar(){}
-
- 
+    
 
     public void setObservadoresGrafico(List<ObserverGrafico> observadoresGrafico) {
         this.observadoresGrafico = observadoresGrafico;
@@ -258,5 +259,13 @@ public abstract class EntidadJuego {
 
     public void setRelevanteEnPasajeDeNivel(boolean relevanteEnPasajeDeNivel) {
         this.relevanteEnPasajeDeNivel = relevanteEnPasajeDeNivel;
+    }
+
+    public boolean isSolido() {
+        return isSolido;
+    }
+
+    public void setSolido(boolean isSolido) {
+        this.isSolido = isSolido;
     }
 }

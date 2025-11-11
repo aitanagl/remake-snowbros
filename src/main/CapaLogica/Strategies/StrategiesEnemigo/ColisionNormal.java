@@ -10,6 +10,8 @@ public class ColisionNormal implements ComportamientoColision{
        @Override
     public void manejarColisionPlataforma(Enemigo enemigo, Plataforma p) {
         enemigo.setPosY(p.getPosY() - enemigo.getAlto());
+        enemigo.setEnSuelo(true);
+        enemigo.registrarPlataforma(p);
     }
     
     @Override
