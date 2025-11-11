@@ -1,5 +1,6 @@
 package Fabricas;
 
+import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -258,6 +259,15 @@ public class FabricaSpritesOriginales implements FabricaSprites {
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DESTRUCTIBLE), ruta + "pared_destructible.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DESTRUCTIBLE), ruta + "pared_destructible.png");
+        
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.RESBALADIZAEXTREMO), ruta+ "plataforma_resbaladiza_derecha.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.RESBALADIZAEXTREMO),ruta + "plataforma_resbaladiza_izquierda.png");
+
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.RESBALADIZAMEDIO), ruta + "plataforma_resbaladiza_medio.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.RESBALADIZAMEDIO), ruta+"plataforma_resbaladiza_medio.png");
+        System.out.println("Ruta resbaladiza: " + ruta+"plataforma_resbaladiza_derecha.png");
+        System.out.println("Existe archivo: " + new File(ruta).exists());
+
 
     }
 
@@ -490,8 +500,7 @@ public class FabricaSpritesOriginales implements FabricaSprites {
     }
 
     public Sprite crearPlataformaResbaladiza() {
-        String rutaCompleta = rutaACarpeta + "Estructura/";
-        return new Sprite(rutaCompleta);
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.RESBALADIZAEXTREMO);
     }
 
     public Sprite crearEscalera() {
