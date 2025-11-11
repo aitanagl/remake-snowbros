@@ -10,6 +10,7 @@ import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.PlataformaQuebradiza;
@@ -363,7 +364,9 @@ public class Jugador extends Personaje {
     public void colisionarCon(Pared p) {
         estadoActual.colisionarCon(p);
     }
-
+    public void colisionarCon(ParedDestructible p){
+        estadoActual.colisionarCon(p);
+    }
     public void colisionarCon(Plataforma p) {
         estadoActual.colisionarCon(p);
     }
@@ -391,7 +394,7 @@ public class Jugador extends Personaje {
     public void noHayColisiones() {
         estadoActual.noHayColisiones();
     }
-
+ 
     public boolean isEmpujandoBola() {
         return empujandoBola;
     }

@@ -70,9 +70,7 @@ public class CollisionManager {
                 // Verificar si es plataforma (sin instanceof)
                 if (otra.isSolido() && !otra.isEntidadEnemigo()) {
                     hayColisionPlataforma = true;
-                    if (mientidad.isEntidadEnemigo()) {
-                        System.out.println("  >> ES PLATAFORMA/ESTRUCTURA");
-                    }
+                    
                 }
             } else if (mientidad.isEnSuelo()) {
                 Rectangle hitboxExtendida = crearHitboxExtendida(miHitbox);
@@ -98,12 +96,7 @@ public class CollisionManager {
             }
         }
         
-        // DEBUG
-        if (mientidad.isEntidadEnemigo()) {
-            System.out.println("\nResultado hayColision: " + hayColision);
-            System.out.println("Resultado hayColisionPlataforma: " + hayColisionPlataforma);
-            System.out.println("=====================================\n");
-        }
+  
         
         // Solo llamar noHayColisiones si NO hay colisión con plataforma
         if (!hayColisionPlataforma && mientidad.isEnSuelo()) {

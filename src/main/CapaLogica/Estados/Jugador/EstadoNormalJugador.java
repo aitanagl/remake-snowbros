@@ -33,6 +33,13 @@ public class EstadoNormalJugador extends EstadoJugador {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
 
+        if(!getJugador().isTrepando()) {
+            mecanismoCaminarNormal(dire);
+        }
+    }
+
+    private void mecanismoCaminarNormal(Direccion dire) {
+
         float resultado = getJugador().getPosX();
         int multiplicadorDireccion = (dire == Direccion.IZQUIERDA) ? -1 : 1;
 
@@ -209,13 +216,27 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void colisionarCon(PowerUp p){
         getJugador().recogerPowerUp(p);
     }
-    @Override
-    public void colisionarCon(Pared p){
+   @Override
+    public void colisionarCon(Pared p) {
+        float posJugador = getJugador().getPosX();
+        float anchoJugador = getJugador().getAncho();
+        float posPared = p.getPosX();
+        float anchoPared = p.getAncho();
+
+        if (posJugador + anchoJugador <= posPared + anchoPared / 2f) {
+            getJugador().setPosX(posPared - anchoJugador);
+        } 
+        else {
+            getJugador().setPosX(posPared + anchoPared);
+        }
+
     }
     @Override
     public void colisionarCon(Plataforma p){
-        getJugador().setEnEscalera(false);
-        p.aplicarEfecto(getJugador());
+        if(!getJugador().isSaltando() && !getJugador().isTrepando()) {
+            getJugador().setEnEscalera(false);
+            p.aplicarEfecto(getJugador());
+        }
     }
     
     @Override
