@@ -333,7 +333,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             if (entidad != null) {
                 float x = entidad.getPosX();
                 float y = entidad.getPosY();
-                System.out.println("Registrando: " + entidad.getClass().getSimpleName() + " en (" + x + ", " + y + ")");
                 
                 controladorGrafica.registrarEntidad(entidad);
                 controladorGrafica.registrarSilueta(entidad);
@@ -448,7 +447,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     public void seleccionarModo(ModoDeJuego modo) {
         if (modo != null) {
             this.modoJuego = modo;
-            System.out.println("Modo seleccionado: " + modo.getClass().getSimpleName());
         }
     }
 

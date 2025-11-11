@@ -113,7 +113,6 @@ public class CollisionManager {
             return true;
         }
         if (otra.getHitbox() == null) {
-            System.err.println("[CollisionManager] ⚠️ Entidad sin hitbox: " + otra.getClass().getSimpleName());
             return true;
         }
         return false;

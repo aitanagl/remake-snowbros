@@ -169,7 +169,8 @@ public abstract class Enemigo extends EntidadJuego {
     public void morir() {
         estado.morir();
         Jugador jugador = Jugador.getInstance();
-        jugador.aumentarPuntaje(puntosAlEmpujar);//equivalente al puntaje al eliminar :)
+        System.out.println("sume 300 ptos");
+        jugador.aumentarPuntaje(puntosAlEmpujar);
     }
 
     public void dropearPocion() {
@@ -237,13 +238,14 @@ public abstract class Enemigo extends EntidadJuego {
             plataformaActual=p;
         }
     }
+
     private void calcularLimitesPlataforma(){
         if(plataformaActual!=null){
-            float largoTotal=plataformaActual.getLargoReal();
-            limiteIzquierdoPlataforma=plataformaActual.getPosX();
-            limiteDerechoPlataforma=plataformaActual.getPosX()+largoTotal;
+            limiteDerechoPlataforma = plataformaActual.getLimiteRealDerecha();
+            limiteIzquierdoPlataforma = plataformaActual.getLimiteRealIzquierda();
         }
     }
+
     public boolean estaCercaDelBorde(){
         if(plataformaActual==null){
             return false;
@@ -255,6 +257,7 @@ public abstract class Enemigo extends EntidadJuego {
             return posX<=(limiteIzquierdoPlataforma+margen);
         }
     }
+    
     public void cambiarDireccion(){
         if (direccionActual == Direccion.DERECHA) {
             direccionActual = Direccion.IZQUIERDA;

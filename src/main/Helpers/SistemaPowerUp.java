@@ -7,9 +7,6 @@ public class SistemaPowerUp {
     private PowerUpManager manager;
     private Juego juego;
 
-    /**
-     * Constructor completo con todos los parámetros
-     */
     public SistemaPowerUp(float probabilidadSpawnPocion, float probabilidadSpawnAleatorio, float intervaloChequeo, Juego juego) {
         this.juego = juego;
         PowerUpManager.crearPowerUpManager(probabilidadSpawnPocion, probabilidadSpawnAleatorio,
@@ -22,12 +19,6 @@ public class SistemaPowerUp {
         manager.actualizar(deltaTime);
     }
 
-    /*public void verificarColisiones(Jugador jugador) {
-        if (jugador != null && !jugador.isInvulnerable()) {
-            manager.verificarColisionesConJugador(jugador);
-        }
-    }*/
-
     // Métodos para ajustar parámetros en runtime
     public void setProbabilidadSpawnPocion(float prob) {
         manager.setProbabilidadSpawnPocion(prob);
@@ -35,10 +26,6 @@ public class SistemaPowerUp {
 
     public void setProbabilidadSpawnAleatorio(float prob) {
         manager.setProbabilidadSpawnAleatorio(prob);
-    }
-
-    public void setMaxPowerUpsEnPantalla(int max) {
-        manager.setMaxPowerUpsEnPantalla(max);
     }
 
     public void setIntervaloChequeo(float intervalo) {

@@ -37,7 +37,6 @@ public class GeneradorNivelClasico extends GeneradorNivel {
         int anchoPantalla=ConstantesVistas.PANEL_ANCHO;
         int altoPantalla=ConstantesVistas.PANEL_ALTO;
         List<EntidadJuego> plataformaEntera = new ArrayList<>();
-        int contLargoPlataforma = 0;
 
         int cellSize = Math.min(anchoPantalla /ancho,altoPantalla /alto);
 
@@ -56,19 +55,18 @@ public class GeneradorNivelClasico extends GeneradorNivel {
                     if(tipo!=0) {
                         entidad = crearEntidad(tipo, posX, posY);
                         if(tipo==2) {
-                            contLargoPlataforma = 0;
                             plataformaEntera = new ArrayList<>();
                         }
                         if(tipo==2 || tipo==3 || tipo==4) {
-                            contLargoPlataforma++;
                             plataformaEntera.add(entidad);
                             //System.out.println("contador largo plataforma: " + contLargoPlataforma);
                         }
 
                         if(tipo==4) {
+                            plataformaEntera.add(entidad);
                             for(EntidadJuego ent : plataformaEntera) {
                                 Plataforma plataforma = (Plataforma) ent;
-                                plataforma.setLargoReal(contLargoPlataforma);
+                                plataforma.setPlataformaEntera(plataformaEntera);
                             }
                         }
                     }

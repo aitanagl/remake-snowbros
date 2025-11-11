@@ -10,14 +10,18 @@ public class ParedDestructible extends Pared {
     public ParedDestructible(float[] posiciones) {
         super(posiciones);
     }
+
+    public int getPuntos() {
+      return puntos;
+    }
+
     public void desaparecer(){
         //animacion destruccion 
        //spriteAutomatico(claveSkinActual.PAREDDESTRUIDA); 
        setActivo(false);
        notificarObserverGrafico();
-       Jugador jugador = Jugador.getInstance();
-       jugador.aumentarPuntaje(puntos);
     }
+
     public void colisionarCon(Enemigo e){
         e.colisionarCon(this);
     }

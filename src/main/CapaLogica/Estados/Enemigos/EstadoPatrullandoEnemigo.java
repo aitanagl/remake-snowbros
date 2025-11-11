@@ -20,13 +20,10 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     }
 
     @Override
-    public void salir() {
-        
-    }
+    public void salir() {}
 
     @Override
-    public void saltar() {
-    }
+    public void saltar() {}
 
     @Override
     public void morir() {
@@ -52,6 +49,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
             getEnemigo().cambiarEstado(new EstadoCongeladoEnemigo(getEnemigo().getCantidadNieveActual()));
 
             Jugador jugador = Jugador.getInstance();
+            System.out.println("sume 150 ptos");
             jugador.aumentarPuntaje(getEnemigo().getPuntosAlCongelar());
         }
     }
@@ -78,9 +76,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
 
     @Override
-    public void colisionarCon(Enemigo otroEnemigo) {
-        
-    }
+    public void colisionarCon(Enemigo otroEnemigo) {}
 
     @Override
     public void colisionarCon(BolaDeNieve b) {

@@ -111,10 +111,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         getEnemigo().cambiarEstado(new EstadoCongeladoEnemigo(cantidadNieveActual));
     }
 
-    private void lanzarBola(Direccion direccion) {
-        getEnemigo().cambiarEstado(new EstadoBolaDisparadaEnemigo(getEnemigo().getDireccionActual()));
-    }
-
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
     }

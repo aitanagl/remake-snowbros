@@ -206,8 +206,8 @@ public abstract class EntidadJuego {
     }
     
     public void notificarObserverGrafico() {
-        for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
+        for (ObserverGrafico o : new ArrayList<>(observadoresGrafico)) {
+            o.actualizar();
         }
     }
 
@@ -220,9 +220,8 @@ public abstract class EntidadJuego {
     }
 
     public void notificarObserverMovimiento() {
-        actualizarHitbox();
         for (ObserverMovimiento o : observadoresMovimiento) {
-        o.actualizar(this);
+            o.actualizar(this);
         }
     }
 

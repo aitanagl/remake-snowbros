@@ -1,12 +1,14 @@
 package EntidadesJuego.Estructura;
 
+import java.util.List;
 import java.awt.Rectangle;
+import java.util.ArrayList;
 
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 
 public class Plataforma extends Estructura {
-    protected int largoReal;
+    protected List<EntidadJuego> listaPlataformaEntera;
 
     public Plataforma(float[] posiciones) {
         super(posiciones);
@@ -14,6 +16,8 @@ public class Plataforma extends Estructura {
         
         ancho = spriteActual.getWidth();
         alto = spriteActual.getHeight();
+
+        listaPlataformaEntera = new ArrayList<>();
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         solido = true;
@@ -31,14 +35,30 @@ public class Plataforma extends Estructura {
         soportaEntidades = true;
     }
 
-    public void setLargoReal(int largo) {
-        largoReal = largo;
-        //System.out.println("largo real!: " + getLargoReal());
+    public float getLargoReal() {
+        EntidadJuego primero, ultimo;
+        primero = listaPlataformaEntera.getFirst();
+        ultimo = listaPlataformaEntera.getLast();
+
+        float resultado = ((ultimo.getPosX() + ultimo.getSpriteActual().getWidth()) - primero.getPosX());
+        
+        return resultado;
     }
 
-    public float getLargoReal() {
-        float resultado = (largoReal*(getSpriteActual().getWidth()));
-        return resultado;
+    public void setPlataformaEntera(List<EntidadJuego> lista) {
+        listaPlataformaEntera = lista;
+    }
+
+    public List<EntidadJuego> getPlataformaEntera() {
+        return listaPlataformaEntera;
+    }
+    
+    public float getLimiteRealDerecha() {
+        return (listaPlataformaEntera.getFirst().getPosX());
+    }
+
+    public float getLimiteRealIzquierda() {
+        return (listaPlataformaEntera.getLast().getPosX() + listaPlataformaEntera.getLast().getSpriteActual().getWidth());
     }
 
     @Override

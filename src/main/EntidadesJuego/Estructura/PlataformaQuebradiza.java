@@ -39,6 +39,7 @@ public class PlataformaQuebradiza extends Plataforma {
             soportaEntidades = true;
         }
         else{
+            System.out.println("sume 300 ptos");
             j.aumentarPuntaje(puntos);
             soportaEntidades = false;
             desaparecer();

@@ -322,7 +322,7 @@ public class Jugador extends Personaje {
 
     
     // ==================== POWERUPS Y EFECTOS ====================
-    public void aumentarPuntaje(int aumento) { //Fruta
+    public void aumentarPuntaje(int aumento) {
         puntaje += aumento;
         notificarCambioPuntaje();
     }

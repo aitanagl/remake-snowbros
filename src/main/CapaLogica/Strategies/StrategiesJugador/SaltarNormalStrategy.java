@@ -2,10 +2,7 @@ package CapaLogica.Strategies.StrategiesJugador;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.SoundManager;
-import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
 import EntidadesJuego.Personaje.Jugador;
-import Grafica.ConstantesVistas;
-
 public class SaltarNormalStrategy implements SaltarStrategy {
     private Thread threadSalto;
     private Thread threadTrepar;
@@ -80,7 +77,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
     }
 
     private void trepar(Jugador jugador) {
-        if (!activo && !jugador.isTrepando()) {
+        if (!activo && !jugador.isTrepando() && jugador.isEnEscalera()) {
             SoundManager.playSound("trepando", "squeak_escalera.wav");
             jugador.setTrepando(true);
             jugador.setEnSuelo(false);

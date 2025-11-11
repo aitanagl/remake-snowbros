@@ -32,7 +32,7 @@ public class PowerUpManager {
     private float intervaloChequeo; // Cada cuánto verificar si spawnear algo aleatorio (en segundos)
     
     // Límite máximo de powerups en pantalla
-    private int maxPowerUpsEnPantalla;
+    //private int maxPowerUpsEnPantalla;
 
     private PowerUpManager(float probabilidadSpawnPocion, float probabilidadSpawnAleatorio, float panelAncho, float panelAlto, float intervaloChequeo, Juego j) {
         juego = j;
@@ -45,7 +45,7 @@ public class PowerUpManager {
         this.ultimoSpawneado = null;
         this.tiempoTranscurrido = 0;
         this.intervaloChequeo = intervaloChequeo;
-        this.maxPowerUpsEnPantalla = 10; // Límite para no saturar
+        //this.maxPowerUpsEnPantalla = 10; // Límite para no saturar
     }
 
     public static synchronized PowerUpManager getPWUPManagerInstance() {
@@ -94,9 +94,6 @@ public class PowerUpManager {
         }
     }
 
-    /**
-     * Spawnea vida o fruta en posición aleatoria
-     */
     private void spawnPowerUpAleatorio() {
         // Posición aleatoria en el mapa
         float x = ThreadLocalRandom.current().nextFloat(0 + 20, anchoMapa - 20);
@@ -121,31 +118,10 @@ public class PowerUpManager {
         juego.agregarEntidadNueva(nuevaPocion);
     }
 
-    /**
-     * Actualiza todos los power-ups y maneja spawns aleatorios
-     * Elimina los que han desaparecido
-     */
     public void actualizar(float deltaTime) {
         // Actualizar spawn aleatorio
         actualizarSpawnAleatorio(deltaTime);
     }
-
-    /**
-     * Verifica colisiones entre power-ups y jugador
-    public void verificarColisionesConJugador(Jugador jugador) {
-        synchronized(powerups) {
-            Iterator<PowerUp> iterator = powerups.iterator();
-            
-            while (iterator.hasNext()) {
-                PowerUp p = iterator.next();
-                if (p.colisiona(jugador)) {
-                    System.out.println("¡Colisión! Jugador recogió: " + p.getClass().getSimpleName());
-                    p.visitarJugador(jugador);
-                    iterator.remove();
-                }
-            }
-        }
-    }*/
 
     // Setters para ajustar parámetros en tiempo de ejecución
     public void setProbabilidadSpawnPocion(float prob) {
@@ -154,10 +130,6 @@ public class PowerUpManager {
 
     public void setProbabilidadSpawnAleatorio(float prob) {
         this.probabilidadSpawnAleatorio = prob;
-    }
-
-    public void setMaxPowerUpsEnPantalla(int max) {
-        this.maxPowerUpsEnPantalla = max;
     }
 
     public void setIntervaloChequeo(float intervalo) {
@@ -169,24 +141,4 @@ public class PowerUpManager {
         return ultimoSpawneado;
     }
 
-    
-    
-    /*public void agregarObserverNuevasEntidades(ObserverNuevasEntidades o) {
-        observadoresNuevasEntidades.add(o);
-    }
-
-    
-   public void eliminarObserverNuevasEntidades(ObserverNuevasEntidades observador) {
-        if (observadoresNuevasEntidades != null) {
-            synchronized (observadoresNuevasEntidades) {
-                observadoresNuevasEntidades.remove(observador);
-            }
-        }
-    }
-    
-    public void notificarObserverNuevasEntidades(EntidadJuego entidadAgregada) {
-        for (ObserverNuevasEntidades o : observadoresNuevasEntidades) {
-            o.agregarEntidadNueva(entidadAgregada);
-        }
-    }*/
 }
