@@ -1,6 +1,4 @@
 package CapaLogica.Estados.Enemigos;
-
-import java.awt.Rectangle;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;

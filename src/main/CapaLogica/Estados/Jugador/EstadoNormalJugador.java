@@ -216,8 +216,20 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void colisionarCon(PowerUp p){
         getJugador().recogerPowerUp(p);
     }
-    @Override
-    public void colisionarCon(Pared p){
+   @Override
+    public void colisionarCon(Pared p) {
+        float posJugador = getJugador().getPosX();
+        float anchoJugador = getJugador().getAncho();
+        float posPared = p.getPosX();
+        float anchoPared = p.getAncho();
+
+        if (posJugador + anchoJugador <= posPared + anchoPared / 2f) {
+            getJugador().setPosX(posPared - anchoJugador);
+        } 
+        else {
+            getJugador().setPosX(posPared + anchoPared);
+        }
+
     }
     @Override
     public void colisionarCon(Plataforma p){

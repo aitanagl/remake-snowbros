@@ -90,8 +90,8 @@ public abstract class EntidadJuego {
          this.spriteActual = sprite;
 
         if (sprite != null && sprite.getIcon() != null) {
-            this.ancho = sprite.getWidth()+1;
-            this.alto = sprite.getHeight()+1;
+            this.ancho = sprite.getWidth();
+            this.alto = sprite.getHeight();
             actualizarHitbox();
         }
 
