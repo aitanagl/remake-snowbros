@@ -24,6 +24,7 @@ import EntidadesJuego.Personaje.Jugador;
 import Helpers.SistemaFisica;
 import Helpers.SistemaInput;
 import Helpers.SistemaPowerUp;
+import Helpers.TimerManager;
 import Hilos.GameLoopThread;
 import Interfaces.ControladorGrafica;
 import Juego.Nivel.Nivel;
@@ -45,8 +46,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
     private float tiempoAcumulado = 0f;
     private int segundosTranscurridos = 0;
-    private int tiempoLimiteNivel = 300; // 5 minutos por defecto
+    private int tiempoLimiteNivel = 180; // 3 minutos por defecto
     private ObserverHUD observerHUD;
+    private TimerManager timerManager;
     
     private AdaptadorPosicionPixel adaptador;
     
@@ -84,10 +86,26 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         controladorGrafica.mostrarPantallaJugable();
         controladorGrafica.registrarHUDJugador(jugador);
         controladorGrafica.registrarHUDNivel(nivelActual);
+        
         estado = EstadoJuego.EN_CURSO;
         
-        // Reiniciar temporizador
-        reiniciarTiempo();
+        // === Inicializar y registrar timer ===
+        timerManager = TimerManager.getInstance();
+        controladorGrafica.registrarHUDTimer(timerManager);
+
+        if(modoJuego.getClass().getSimpleName().equals("ModoContrarreloj")) {
+            timerManager.iniciarTimerCountdown(tiempoLimiteNivel);
+
+            if (observerHUD != null) {
+            observerHUD.setMostrarEfectosTimer(true);
+        }
+        } else {
+            timerManager.iniciarTimerIncremental();
+            
+            if (observerHUD != null) {
+            observerHUD.setMostrarEfectosTimer(false);
+        }
+        }
         
         if (gameLoop == null || !gameLoop.isEjecutando()) {
             gameLoop = new GameLoopThread(this);
