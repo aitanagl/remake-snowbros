@@ -20,7 +20,6 @@ import Juego.EntidadJuego;
 
 public abstract class Enemigo extends EntidadJuego {
     
-    protected ClaveSkinEntidad clave;
     protected EstadoEnemigo estado;
     protected static final int puntosAlEmpujar = 300;
     protected static final int puntosAlCongelar = 150;
@@ -46,7 +45,7 @@ public abstract class Enemigo extends EntidadJuego {
     private void inicializarAtributos() {
         powerUpManager = PowerUpManager.getPWUPManagerInstance();
         this.umbralEstadoEnemigo = 5;
-        this.clave = ClaveSkinEntidad.CAMINANDO;
+        this.claveSkinActual = ClaveSkinEntidad.CAMINANDO;
         this.cantidadNieveActual = 0;
         this.empujable=false;
         this.direccionActual= Direccion.DERECHA;
@@ -60,12 +59,12 @@ public abstract class Enemigo extends EntidadJuego {
         entidadEnemigo=true;
     }
     //setters y getters
-    public ClaveSkinEntidad getClave() {
-        return clave;
+    public ClaveSkinEntidad getClaveSkinActual() {
+        return claveSkinActual;
     }
 
-    public void setClave(ClaveSkinEntidad estado) {
-        this.clave = estado;
+    public void setClaveSkinActual(ClaveSkinEntidad estado) {
+        this.claveSkinActual = estado;
     }
    
 

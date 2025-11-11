@@ -1,5 +1,7 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import EntidadesJuego.Personaje.Jugador;
+
 public abstract class Jefe extends Enemigo {
     protected static final int resistencia = 40;
     protected static final int resistenciaFase2 = 15;
@@ -13,11 +15,18 @@ public abstract class Jefe extends Enemigo {
         super(posiciones);
         contadorNieve = 0;
         timeOut = 0;
+        this.relevanteEnPasajeDeNivel = true;
     }
 
     public void desaparecer(){
-        if(!isActivo()){
+        if(isActivo()){
             setActivo(false);
+
+            Jugador jugador = Jugador.getInstance();
+            if(jugador != null) {
+                jugador.aumentarPuntaje(puntosAlEmpujar);
+                System.out.println("Jugador recibió " + puntosAlEmpujar + " puntos por derrotar al jefe");
+            }
         }
     }
 }

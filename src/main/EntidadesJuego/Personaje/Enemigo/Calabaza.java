@@ -44,7 +44,7 @@ public class Calabaza extends Enemigo {
     public void colisionarCon(BolaDeNieve b) {
         b.impactarEnemigo(this);
         if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
-            this.clave = ClaveSkinEntidad.CONGELADO;
+            this.claveSkinActual = ClaveSkinEntidad.CONGELADO;
             b.desaparecer();
         }
     }

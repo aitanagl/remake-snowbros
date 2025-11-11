@@ -255,6 +255,12 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.TRAMPA), ruta + "trampa.gif");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.TRAMPA), ruta + "trampa.gif");
+        
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.RESBALADIZAEXTREMO), ruta+ "plataforma_resbaladiza_derecha.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.RESBALADIZAEXTREMO),ruta + "plataforma_resbaladiza_izquierda.png");
+        
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.PLATAFORMAMEDIO), ruta + "plataforma_resbaladiza_medio.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.PLATAFORMAMEDIO), ruta+"plataforma_resbaladiza_medio.png");
     }
 
     public void inicializarRoperoBolaDeNieve() {
