@@ -54,15 +54,16 @@ public class GeneradorNivelClasico extends GeneradorNivel {
                     EntidadJuego entidad = null;
                     if(tipo!=0) {
                         entidad = crearEntidad(tipo, posX, posY);
-                        if(tipo==2) {
+                        if(tipo==2 || tipo==25) {
                             plataformaEntera = new ArrayList<>();
                         }
-                        if(tipo==2 || tipo==3 || tipo==4) {
+                        if(tipo==2 || tipo==3 || tipo==4 ||
+                            tipo==25 || tipo==26 || tipo==27) {
                             plataformaEntera.add(entidad);
                             //System.out.println("contador largo plataforma: " + contLargoPlataforma);
                         }
 
-                        if(tipo==4) {
+                        if(tipo==4 || tipo==27) {
                             plataformaEntera.add(entidad);
                             for(EntidadJuego ent : plataformaEntera) {
                                 Plataforma plataforma = (Plataforma) ent;
