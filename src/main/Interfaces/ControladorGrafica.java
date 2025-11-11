@@ -1,6 +1,7 @@
 package Interfaces;
 
 import EntidadesJuego.Personaje.Jugador;
+import Helpers.TimerManager;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
@@ -20,4 +21,5 @@ public interface ControladorGrafica {
 	public void repintar();
 	public void eliminarEntidad(EntidadJuego entidad);
 	public void mostrarTransicion(Runnable cambioDeNivel);
+	public void registrarHUDTimer(TimerManager timerManager);
 }

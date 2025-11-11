@@ -18,6 +18,7 @@ import Grafica.Paneles.PanelModoSupervivencia;
 import Grafica.Paneles.PanelNombreJugador;
 import Grafica.Paneles.PanelRanking;
 import Helpers.InputHandler;
+import Helpers.TimerManager;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
@@ -206,26 +207,22 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
 
   public void registrarHUDJugador(Jugador jugador) {
-    panelJugable.registrarJugador(jugador); // acá sí se agrega el HUD al jugador
+    panelJugable.registrarJugador(jugador);
   }
 
-@Override
   public void registrarHUDNivel(Nivel nivel) {
     panelJugable.registrarNivel(nivel);
   }
-
 
   @Override
   public void accionarInicioJuego() {
     //SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
     if (controladorJuego != null) {
       mostrarPantallaJugable();
-
       Jugador jugador = Jugador.getInstance();
-
       registrarJugador(jugador);
       registrarHUDJugador(jugador);
-
+      registrarHUDTimer(TimerManager.getInstance());
       controladorJuego.iniciarPartida();
     } 
   }
@@ -301,6 +298,11 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     if (transicionManager != null) {
       transicionManager.reproducirTransicion(cambioDeNivel);
     }
+  }
+
+  @Override
+  public void registrarHUDTimer(TimerManager timerManager) {
+    panelJugable.registrarTimer(timerManager);
   }
   
 }

@@ -5,10 +5,12 @@ import java.util.List;
 
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.ConstantesVistas;
+import Helpers.TimerManager;
 import Hilos.GameLoopThread;
 import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
+import Juego.ModoDeJuego;
 import Juego.Nivel.Nivel;
 import Observers.ObserverGrafico;
 import Observers.ObserverHUD;
@@ -112,22 +114,29 @@ public class PanelJugable extends PanelVista {
   }
   public void eliminarElemento(EntidadJuego entidad) {
     if (entidad == null || entidad.getObservadoresGrafico() == null) {
-        return;
+      return;
     }
     
     // Obtener copia de la lista
     List<ObserverGrafico> observersCopy = 
-        new ArrayList<>(entidad.getObservadoresGrafico());
+      new ArrayList<>(entidad.getObservadoresGrafico());
     
     // Remover componentes del panel
     for (ObserverGrafico observer : observersCopy) {
-        // Usar polimorfismo: el observer sabe cómo removerse
-        observer.removerDelContenedor(this);
+      // Usar polimorfismo: el observer sabe cómo removerse
+      observer.removerDelContenedor(this);
     }
     
     // Actualizar layout solo si había observers
     if (!observersCopy.isEmpty()) {
-        this.revalidate();
+      this.revalidate();
     }
-}
+  }
+
+  public void registrarTimer(TimerManager timerManager) {
+    if (timerManager != null) {
+      timerManager.setObserverHUD(panelHUD);
+    }
+  }
+
 }

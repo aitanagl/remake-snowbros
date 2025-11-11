@@ -11,6 +11,7 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
     private JLabel lblVidas;
     private JLabel lblTiempo;
     private Font fuenteCustom;
+    private boolean mostrarEfectosTimer = false;
     
     public ObserverHUD() {
         super();
@@ -19,14 +20,13 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         setBackground(new Color(20, 20, 30));
         setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createMatteBorder(0, 0, 2, 0, new Color(100, 100, 255)),
-            BorderFactory.createEmptyBorder(8, 15, 8, 15)
+            BorderFactory.createEmptyBorder(8, 15, 10, 15)
         ));
         
-        // Distribuir paneles uniformemente en el ancho disponible (650px)
         JPanel panelNivel = crearPanelInfo("NIVEL", "1", 20);
         JPanel panelPuntaje = crearPanelInfo("PUNTAJE", "000000", 180);
         JPanel panelVidas = crearPanelVidas(380);
-        JPanel panelTiempo = crearPanelInfo("TIEMPO", "000", 520);
+        JPanel panelTiempo = crearPanelTiempo(520);
         
         add(panelNivel);
         add(panelPuntaje);
@@ -36,7 +36,6 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
     
     private void cargarFuente() {
         try {
-            // Intenta cargar la fuente desde resources
             File archivoFuente = new File("src/main/resources/Assets/Fonts/ArcadeClassic.ttf");
             if (!archivoFuente.exists()) {
                 archivoFuente = new File("src/main/resources/Assets/Fonts/PressStart2P.ttf");
@@ -50,7 +49,6 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
                 GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
                 ge.registerFont(fuenteCustom);
             } else {
-                // Fuente fallback
                 fuenteCustom = new Font("Monospaced", Font.BOLD, 12);
             }
         } catch (Exception e) {
@@ -86,9 +84,32 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
             lblNivel = lblValor;
         } else if (titulo.equals("PUNTAJE")) {
             lblPuntaje = lblValor;
-        } else if (titulo.equals("TIEMPO")) {
-            lblTiempo = lblValor;
         }
+        
+        return panel;
+    }
+    
+    private JPanel crearPanelTiempo(int posX) {
+        JPanel panel = new JPanel();
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        panel.setBackground(new Color(20, 20, 30));
+        panel.setBounds(posX, 5, 120, 50);
+        
+        // Etiqueta de título
+        JLabel lblTitulo = new JLabel("TIEMPO");
+        lblTitulo.setForeground(new Color(150, 150, 180));
+        lblTitulo.setFont(fuenteCustom.deriveFont(Font.PLAIN, 14f));
+        lblTitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
+        
+        // Etiqueta de tiempo en formato MM:SS
+        lblTiempo = new JLabel(" ");
+        lblTiempo.setForeground(Color.WHITE);
+        lblTiempo.setFont(fuenteCustom.deriveFont(Font.BOLD, 22f));
+        lblTiempo.setAlignmentX(Component.LEFT_ALIGNMENT);
+        
+        panel.add(lblTitulo);
+        panel.add(Box.createVerticalStrut(3));
+        panel.add(lblTiempo);
         
         return panel;
     }
@@ -148,7 +169,6 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
                 lblVidas.setText("♥ " + vidas);
             }
             
-            // Efecto visual cuando pierde vidas
             if (vidas <= 1) {
                 lblVidas.setForeground(new Color(255, 50, 50));
             } else {
@@ -167,20 +187,44 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         });
     }
     
-    // Método adicional para actualizar tiempo
+
+    public void setMostrarEfectosTimer(boolean mostrar) {
+        this.mostrarEfectosTimer = mostrar;
+    }
+    
     public void actualizarTiempo(int segundos) {
-        SwingUtilities.invokeLater(() -> {
-            lblTiempo.setText(String.format("%03d", segundos));
-            
-            // Efecto visual cuando queda poco tiempo
+    SwingUtilities.invokeLater(() -> {
+        int minutos = segundos / 60;
+        int segs = segundos % 60;
+        
+        // Formatear con HTML para usar diferentes fuentes
+        String tiempoHTML = String.format(
+            "<html><span style='font-family: %s;'>%02d</span>" +
+            "<span style='font-family: Monospaced;'>:</span>" +
+            "<span style='font-family: %s;'>%02d</span></html>",
+            fuenteCustom.getFamily(), minutos,
+            fuenteCustom.getFamily(), segs
+        );
+        
+        lblTiempo.setText(tiempoHTML);
+        
+        if(mostrarEfectosTimer){
             if (segundos <= 10) {
                 lblTiempo.setForeground(new Color(255, 50, 50));
+                lblTiempo.setVisible(true); // Sin parpadeo
             } else if (segundos <= 30) {
                 lblTiempo.setForeground(new Color(255, 200, 0));
+                lblTiempo.setVisible(true);
             } else {
                 lblTiempo.setForeground(Color.WHITE);
+                lblTiempo.setVisible(true);
             }
-            repaint();
-        });
-    }
+        } else {
+            lblTiempo.setForeground(Color.WHITE);
+            lblTiempo.setVisible(true);
+        }
+        
+        repaint();
+    });
+}
 }
