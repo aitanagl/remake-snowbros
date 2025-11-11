@@ -17,7 +17,6 @@ import EntidadesJuego.Estructura.PlataformaResbaladiza;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.FabricaSpritesManager;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
@@ -322,7 +321,7 @@ public class Jugador extends Personaje {
 
     
     // ==================== POWERUPS Y EFECTOS ====================
-    public void aumentarPuntaje(int aumento) { //Fruta
+    public void aumentarPuntaje(int aumento) {
         puntaje += aumento;
         notificarCambioPuntaje();
     }

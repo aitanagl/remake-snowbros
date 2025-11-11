@@ -35,21 +35,7 @@ public class Calabaza extends Enemigo {
         Sprite nuevosprite = fabricasprites.roperoCalabaza(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
-
-    /*@Override
-    public void notificarObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
-    }
-
-    @Override
-    public void agregarObserver(Observer obs) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }
-*/
     
-
     @Override
     public void colisionarCon(Jugador j) {
         j.perderUnaVida();
@@ -69,7 +55,5 @@ public class Calabaza extends Enemigo {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
-
-
     
 }

@@ -45,6 +45,7 @@ public class PlataformaMovil extends Plataforma {
     @Override
     public void aplicarEfecto(Jugador j){
         if(primeraVez){
+            System.out.println("sume 200 ptos plataforma");
             j.aumentarPuntaje(puntos);
             primeraVez = false;
         }

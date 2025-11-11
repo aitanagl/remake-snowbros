@@ -204,8 +204,8 @@ public abstract class EntidadJuego {
     }
     
     public void notificarObserverGrafico() {
-        for (ObserverGrafico o : observadoresGrafico) {
-        o.actualizar();
+        for (ObserverGrafico o : new ArrayList<>(observadoresGrafico)) {
+            o.actualizar();
         }
     }
 

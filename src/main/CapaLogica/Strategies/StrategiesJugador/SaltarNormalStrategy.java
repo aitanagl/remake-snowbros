@@ -2,10 +2,7 @@ package CapaLogica.Strategies.StrategiesJugador;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.SoundManager;
-import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
 import EntidadesJuego.Personaje.Jugador;
-import Grafica.ConstantesVistas;
-
 public class SaltarNormalStrategy implements SaltarStrategy {
     private Thread threadSalto;
     private Thread threadTrepar;

@@ -1,6 +1,5 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;

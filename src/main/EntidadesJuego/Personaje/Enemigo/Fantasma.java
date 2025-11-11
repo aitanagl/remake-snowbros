@@ -24,7 +24,6 @@ public class Fantasma extends Enemigo {
     
     @Override
     public Sprite getSpriteActual() {
-        // TODO Auto-generated method stub
         return spriteActual;
     }
 
@@ -35,17 +34,6 @@ public class Fantasma extends Enemigo {
     }
 
 //Metodos
-    /*@Override
-    public void notificarObservers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
-    }
-
-    @Override
-    public void agregarObserver(Observer obs) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
-    }*/
 
     public void convertirEnBola() {}
 
@@ -56,7 +44,5 @@ public class Fantasma extends Enemigo {
 
     @Override
     public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
 }

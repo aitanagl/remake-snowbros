@@ -3,9 +3,6 @@ package Grafica.Paneles;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.ConstantesVistas;
 import Hilos.GameLoopThread;
@@ -20,11 +17,7 @@ import Observers.Silueta;
 public class PanelJugable extends PanelVista {
   
   private ControladorJuego controladorJuego;
-  private GameLoopThread gameLoopThread; 
-  private JPanel panelSuperior;
-  private JLabel lblNivel;
-  private JLabel lblPuntaje;
-  private JLabel lblVidas;
+  private GameLoopThread gameLoopThread;
   private ObserverHUD panelHUD;
 
 

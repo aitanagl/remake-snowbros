@@ -1,6 +1,5 @@
 package EntidadesJuego.Personaje;
 
-import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
