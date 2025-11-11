@@ -92,13 +92,9 @@ public abstract class GeneradorNivel{
             break;
         case 15: //Moghera
             entidad = fabricaentidades.crearMoghera(x, y);
-            marcarComoEnemigoFlotante(entidad);
-
             break;
         case 16: //Kamakichi
             entidad = fabricaentidades.crearKamakichi(x, y);
-            marcarComoEnemigoFlotante(entidad);
-
             break;
         case 17: //fantasma
             entidad = fabricaentidades.crearFantasma(x, y);
