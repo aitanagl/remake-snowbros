@@ -4,8 +4,6 @@ import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
-import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
-import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoColision;
 import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoMovimiento;
 import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
 import EntidadesJuego.Estructura.Escalera;
@@ -34,12 +32,7 @@ public abstract class Enemigo extends EntidadJuego {
     protected int resistencia;
     protected PowerUpManager powerUpManager;
     protected ComportamientoMovimiento comportamientoMovimiento;
-    protected ComportamientoColision comportamientoColision;
-    //manejo de plataformas 
-    protected Plataforma plataformaActual;
-    protected float limiteIzquierdoPlataforma;
-    protected float limiteDerechoPlataforma;
-    protected boolean bordeDetectado;
+    //protected ComportamientoColision comportamientoColision;
     
     public Enemigo(float[] posiciones) {
         super(posiciones);
@@ -62,12 +55,8 @@ public abstract class Enemigo extends EntidadJuego {
         this.relevanteEnPasajeDeNivel=true;
         this.velocidadMovimiento=2; //default
         this.comportamientoMovimiento=new MovimientoNormal();
-        this.comportamientoColision=new ColisionNormal();
+        //this.comportamientoColision=new ColisionNormal();
 
-        this.plataformaActual = null;
-        this.limiteIzquierdoPlataforma = 0;
-        this.limiteDerechoPlataforma = 0;
-        this.bordeDetectado = false;
         entidadEnemigo=true;
     }
     //setters y getters
@@ -94,18 +83,6 @@ public abstract class Enemigo extends EntidadJuego {
 
     public void setCantidadNieveActual(int cantidadNieveActual) {
         this.cantidadNieveActual = cantidadNieveActual;
-    }
-    public void setPlataformaActual(Plataforma plataforma){
-        this.plataformaActual=plataforma;
-    }
-    public Plataforma getPlataformaActual(){
-        return plataformaActual;
-    }
-    public boolean isBordeDetectado(){
-        return bordeDetectado;
-    }
-    public void setBordeDetectado(boolean bordeDetectado){
-        this.bordeDetectado=bordeDetectado;
     }
      public int getResistencia() {
         return resistencia;
@@ -144,13 +121,14 @@ public abstract class Enemigo extends EntidadJuego {
         this.comportamientoMovimiento = comportamientoMovimiento;
     }
 
-    public ComportamientoColision getComportamientoColision() {
+    /*public ComportamientoColision getComportamientoColision() {
         return comportamientoColision;
     }
 
     public void setComportamientoColision(ComportamientoColision comportamientoColision) {
         this.comportamientoColision = comportamientoColision;
-    }
+    }*/
+    
     //metodos 
    
     public void aceptarImpacto(Proyectil p) {
@@ -229,64 +207,5 @@ public abstract class Enemigo extends EntidadJuego {
         estado.noHayColisiones();
     }
 
-   
-    public void registrarPlataforma(Plataforma p){
-        if(plataformaActual==null){
-            calcularLimitesPlataforma();
-        }
-        if(plataformaActual!=p){
-            plataformaActual=p;
-        }
-    }
-
-    private void calcularLimitesPlataforma(){
-        if(plataformaActual!=null){
-            limiteDerechoPlataforma = plataformaActual.getLimiteRealDerecha();
-            limiteIzquierdoPlataforma = plataformaActual.getLimiteRealIzquierda();
-        }
-    }
-
-    public boolean estaCercaDelBorde(){
-        if(plataformaActual==null){
-            return false;
-        }
-        float margen=ancho/2;
-        if(direccionActual==Direccion.DERECHA){
-            return (posX+ancho)>=(limiteDerechoPlataforma-margen);
-        } else{
-            return posX<=(limiteIzquierdoPlataforma+margen);
-        }
-    }
-    
-    public void cambiarDireccion(){
-        if (direccionActual == Direccion.DERECHA) {
-            direccionActual = Direccion.IZQUIERDA;
-        } else {
-            direccionActual = Direccion.DERECHA;
-        }        
-        bordeDetectado=true;
-    }
-
-    public void limpiarPlataforma(){
-        plataformaActual=null;
-        limiteDerechoPlataforma=0;
-        limiteIzquierdoPlataforma=0;
-    }
-
-    public float getLimiteIzquierdoPlataforma() {
-        return limiteIzquierdoPlataforma;
-    }
-
-    public void setLimiteIzquierdoPlataforma(float limiteIzquierdoPlataforma) {
-        this.limiteIzquierdoPlataforma = limiteIzquierdoPlataforma;
-    }
-
-    public float getLimiteDerechoPlataforma() {
-        return limiteDerechoPlataforma;
-    }
-
-    public void setLimiteDerechoPlataforma(float limiteDerechoPlataforma) {
-        this.limiteDerechoPlataforma = limiteDerechoPlataforma;
-    }
 }
 
