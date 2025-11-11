@@ -8,7 +8,6 @@ public class Pared extends Estructura{
         super(posiciones);
         spriteActual = fabricasprites.crearPared();
         
-        solido=true;
         destructible=false;
     }    
 

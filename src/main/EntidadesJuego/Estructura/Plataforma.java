@@ -21,8 +21,6 @@ public class Plataforma extends Estructura {
         listaPlataformaEntera = new ArrayList<>();
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        solido = true;
-        isSolido=true;
     }
 
     @Override

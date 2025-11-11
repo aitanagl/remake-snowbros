@@ -17,7 +17,6 @@ public class PlataformaTrampa extends Plataforma {
         alto = spriteActual.getHeight();
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        solido = true;
     }
 
     public void colisionarCon(BolaDeNieve b){

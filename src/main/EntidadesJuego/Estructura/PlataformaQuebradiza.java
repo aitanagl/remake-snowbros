@@ -21,7 +21,6 @@ public class PlataformaQuebradiza extends Plataforma {
         alto = spriteActual.getHeight();
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        solido = true;
     }
 
     public void actualizar(){
@@ -29,7 +28,6 @@ public class PlataformaQuebradiza extends Plataforma {
     }
 
     public void desaparecer(){
-        solido=false;
         setActivo(false);
     }
     @Override

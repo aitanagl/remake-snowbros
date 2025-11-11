@@ -15,7 +15,6 @@ public class PlataformaResbaladiza extends Plataforma {
         alto = spriteActual.getHeight();
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        solido = true;
     }
     @Override
     public void aplicarEfecto(Jugador j){

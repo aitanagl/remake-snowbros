@@ -38,7 +38,6 @@ public abstract class EntidadJuego {
     protected boolean enSuelo;
     protected boolean relevanteEnPasajeDeNivel;
     protected boolean entidadEnemigo;
-    protected boolean isSolido;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
@@ -53,7 +52,6 @@ public abstract class EntidadJuego {
         setActivo(true);
         relevanteEnPasajeDeNivel=false; //false por defecto
         fabricasprites = FabricaSpritesManager.getfabricasprites();
-        isSolido=false;
     }
     
     public float getPosX() {
@@ -258,13 +256,5 @@ public abstract class EntidadJuego {
 
     public void setRelevanteEnPasajeDeNivel(boolean relevanteEnPasajeDeNivel) {
         this.relevanteEnPasajeDeNivel = relevanteEnPasajeDeNivel;
-    }
-
-    public boolean isSolido() {
-        return isSolido;
-    }
-
-    public void setSolido(boolean isSolido) {
-        this.isSolido = isSolido;
     }
 }

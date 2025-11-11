@@ -11,7 +11,6 @@ import Juego.EntidadJuego;
 import java.util.ArrayList;
 
 public abstract class Estructura extends EntidadJuego {
-    protected boolean solido;
     protected boolean destructible;
     protected boolean soportaEntidades;
     
@@ -24,7 +23,6 @@ public abstract class Estructura extends EntidadJuego {
 
     private void inicializarAtributos() {
         this.activo = true;
-        this.solido = true;
         this.destructible = false;
         this.observadoresGrafico = new ArrayList<>();
         this.sprites = new ArrayList<>();
@@ -37,15 +35,6 @@ public abstract class Estructura extends EntidadJuego {
         claveSkinActual = estado;
         Sprite nuevosprite = fabricasprites.roperoEstructura(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
-    }
-
-
-    public boolean isSolido() {
-        return solido;
-    }
-    
-    public void setSolido(boolean solido) {
-        this.solido = solido;
     }
     
     public boolean isDestructible() {
