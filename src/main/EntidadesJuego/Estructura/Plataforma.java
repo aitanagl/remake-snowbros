@@ -17,6 +17,7 @@ public class Plataforma extends Estructura {
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         solido = true;
+        isSolido=true;
     }
 
     @Override

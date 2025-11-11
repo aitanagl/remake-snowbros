@@ -33,29 +33,29 @@ public class CollisionManager {
             return;
         }
         
-        boolean hayColision = procesarColisiones(mientidad, entidadesCercanas);
-        
-        if (!hayColision && mientidad.isEnSuelo()) {
-            mientidad.noHayColisiones();
-        }
+        procesarColisiones(mientidad, entidadesCercanas);
     }
     
     private List<EntidadJuego> obtenerEntidadesCercanas(EntidadJuego entidad) {
+        float alturaExtra=10;
         return grid.obtenerEntidadesEnArea(
             entidad.getPosX() - MARGEN_BUSQUEDA, 
-            entidad.getPosY() - MARGEN_BUSQUEDA + 2, 
+            entidad.getPosY() - MARGEN_BUSQUEDA +2, 
             entidad.getAncho() + (MARGEN_BUSQUEDA * 2),
-            entidad.getAlto() + (MARGEN_BUSQUEDA * 4)
+            entidad.getAlto() + (MARGEN_BUSQUEDA * 4)+alturaExtra
         );
     }
     
-    private boolean procesarColisiones(EntidadJuego mientidad, List<EntidadJuego> entidades) {
+ private void procesarColisiones(EntidadJuego mientidad, List<EntidadJuego> entidades) {
         boolean hayColision = false;
+        boolean hayColisionPlataforma = false;
         Rectangle miHitbox = mientidad.getHitbox();
         
         if (miHitbox == null) {
-            return false;
+            return;
         }
+        
+      
         
         for (EntidadJuego otra : entidades) {
             if (debeIgnorarEntidad(mientidad, otra)) {
@@ -63,16 +63,55 @@ public class CollisionManager {
             }
             
             if (verificarColisionDirecta(miHitbox, otra)) {
+                if (mientidad.isEntidadEnemigo()) {                }
                 otra.colisionarCon(mientidad);
                 hayColision = true;
+                
+                // Verificar si es plataforma (sin instanceof)
+                if (otra.isSolido() && !otra.isEntidadEnemigo()) {
+                    hayColisionPlataforma = true;
+                    if (mientidad.isEntidadEnemigo()) {
+                        System.out.println("  >> ES PLATAFORMA/ESTRUCTURA");
+                    }
+                }
             } else if (mientidad.isEnSuelo()) {
-                hayColision |= verificarColisionConSuelo(miHitbox, otra, mientidad);
+                Rectangle hitboxExtendida = crearHitboxExtendida(miHitbox);
+                boolean colisionSuelo = hitboxExtendida.intersects(otra.getHitbox());
+                
+                // DEBUG
+                if (mientidad.isEntidadEnemigo()) {
+                }
+                
+                if (colisionSuelo) {
+                    if (mientidad.isEntidadEnemigo()) {
+                    }
+                    otra.colisionarCon(mientidad);
+                    hayColision = true;
+                    
+                    if (otra.isSolido() && !otra.isEntidadEnemigo()) {
+                        hayColisionPlataforma = true;
+                        if (mientidad.isEntidadEnemigo()) {
+                            System.out.println("  >> ES PLATAFORMA/ESTRUCTURA");
+                        }
+                    }
+                }
             }
         }
         
-        return hayColision;
+        // DEBUG
+        if (mientidad.isEntidadEnemigo()) {
+            System.out.println("\nResultado hayColision: " + hayColision);
+            System.out.println("Resultado hayColisionPlataforma: " + hayColisionPlataforma);
+            System.out.println("=====================================\n");
+        }
+        
+        // Solo llamar noHayColisiones si NO hay colisión con plataforma
+        if (!hayColisionPlataforma && mientidad.isEnSuelo()) {
+           
+            mientidad.noHayColisiones();
+        }
     }
-    
+
     private boolean debeIgnorarEntidad(EntidadJuego mientidad, EntidadJuego otra) {
         if (otra == null || mientidad == null) {
             return true;
