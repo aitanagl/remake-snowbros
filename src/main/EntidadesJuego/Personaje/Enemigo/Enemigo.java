@@ -4,8 +4,6 @@ import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
-import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
-import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoColision;
 import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoMovimiento;
 import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
 import EntidadesJuego.Estructura.Escalera;
