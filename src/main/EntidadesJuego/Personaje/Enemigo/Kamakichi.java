@@ -1,19 +1,17 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Estados.Enemigos.EstadoJefeEnemigo;
-import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
 
 public class Kamakichi extends Jefe {
     protected Sprite spriteActual;
 
     public Kamakichi(float[] posiciones) {
-        System.out.println("new kamakichi");
         super(posiciones);
+        System.out.println("new kamakichi");
         this.estado=new EstadoJefeEnemigo();
         spriteActual = fabricasprites.crearKamakichi();
         ancho=spriteActual.getWidth();
