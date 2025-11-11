@@ -211,6 +211,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(Pared p){
+        getJugador().setPosX(p.getPosX()+getJugador().getAncho());
     }
     @Override
     public void colisionarCon(Plataforma p){

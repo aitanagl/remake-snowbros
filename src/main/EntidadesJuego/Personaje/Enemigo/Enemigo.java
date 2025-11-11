@@ -230,9 +230,11 @@ public abstract class Enemigo extends EntidadJuego {
 
    
     public void registrarPlataforma(Plataforma p){
+        if(plataformaActual==null){
+            calcularLimitesPlataforma();
+        }
         if(plataformaActual!=p){
             plataformaActual=p;
-            calcularLimitesPlataforma();
         }
     }
     private void calcularLimitesPlataforma(){

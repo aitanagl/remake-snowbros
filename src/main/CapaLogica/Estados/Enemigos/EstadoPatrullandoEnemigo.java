@@ -63,6 +63,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         }
         getEnemigo().getComportamientoMovimiento().ejecutar(getEnemigo());
         getEnemigo().notificarObserverGrafico();
+        getEnemigo().notificarObserverMovimiento();
         getEnemigo().setBordeDetectado(false);
         
     }
