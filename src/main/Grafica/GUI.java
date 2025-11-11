@@ -56,7 +56,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     panelModoClasico = new PanelModoClasico(this);
     PanelModoContraReloj = new PanelModoContraReloj(this);
     panelModoSupervivencia = new PanelModoSupervivencia(this);
-    //panelGameOver = new PanelGameOver(this);
+    panelGameOver = new PanelGameOver(this);
     configurarPantalla();
   }
 
@@ -253,7 +253,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     Ranking ranking = Ranking.getInstancia();
 
     if (ranking.calificaParaTop5(modo, nuevo)) {
-      // Crear el callback con el modo correcto
       Runnable callback = () -> {
         panelRanking.setModoYActualizar(modo); // ✅ Actualizar el modo antes de mostrar
         mostrarPantallaRanking();
