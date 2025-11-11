@@ -52,7 +52,7 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado=new EstadoPatrullandoEnemigo();
         this.enSuelo=true;
         this.relevanteEnPasajeDeNivel=true;
-        this.velocidadMovimiento=2; //default
+        this.velocidadMovimiento=1; //default
         this.comportamientoMovimiento=new MovimientoNormal();
         //this.comportamientoColision=new ColisionNormal();
 
