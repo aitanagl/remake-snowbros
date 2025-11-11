@@ -5,6 +5,7 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 
 import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.EntidadJuego;
 
 public class Plataforma extends Estructura {
@@ -54,15 +55,22 @@ public class Plataforma extends Estructura {
     }
     
     public float getLimiteRealDerecha() {
-        return (listaPlataformaEntera.getFirst().getPosX());
+       // System.out.println("me piden el lim real derecha.. " + listaPlataformaEntera.getFirst().getPosX());
+        return (listaPlataformaEntera.getLast().getPosX() + listaPlataformaEntera.getLast().getSpriteActual().getWidth());
     }
 
     public float getLimiteRealIzquierda() {
-        return (listaPlataformaEntera.getLast().getPosX() + listaPlataformaEntera.getLast().getSpriteActual().getWidth());
+        //System.out.println("me piden el lim real derecha.. " + listaPlataformaEntera.getLast().getPosX() + listaPlataformaEntera.getLast().getSpriteActual().getWidth());
+        return (listaPlataformaEntera.getFirst().getPosX());
     }
 
     @Override
     public void colisionarCon(EntidadJuego e) {
+        e.colisionarCon(this);
+    }
+
+    @Override
+    public void colisionarCon(Enemigo e) {
         e.colisionarCon(this);
     }
 }
