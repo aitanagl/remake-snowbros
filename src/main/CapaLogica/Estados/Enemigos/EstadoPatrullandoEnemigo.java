@@ -17,6 +17,8 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     protected float limiteDerechoPlataforma;
     protected float distanciaRecorrida;
     protected boolean bordeDetectado;
+    //cambio a perseguir
+    protected static final float rangoDeteccion=200f;
 
     public EstadoPatrullandoEnemigo() {
         super();
@@ -71,6 +73,21 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
     @Override
     public void actualizar() {
+        patrullar();
+        verificarJugadorCercano();
+        
+    }
+    public void verificarJugadorCercano(){
+        Jugador jugador= Jugador.getInstance();
+        if(jugador!=null){
+            float distanciaX= Math.abs(jugador.getPosX()-getEnemigo().getPosX());
+            float distanciaY=Math.abs(jugador.getPosY()-getEnemigo().getPosY());
+            if(distanciaX<rangoDeteccion && distanciaY<100){
+                getEnemigo().cambiarEstado(new EstadoPersiguiendoEnemigo());
+            }
+        }
+    }
+    public void patrullar(){
         getEnemigo().notificarObserverGrafico();
         getEnemigo().notificarObserverMovimiento();
         
@@ -80,13 +97,8 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         if(estaCercaDelBorde()){
             cambiarDireccion();
         }
-
-        //System.out.println("limite derecho plataforma: " + limiteDerechoPlataforma + ", limite izquierdo: " + limiteIzquierdoPlataforma);
-
         getEnemigo().getComportamientoMovimiento().ejecutar(getEnemigo());
-        
     }
-
     public void setPlataformaActual(Plataforma plataforma){
         this.plataformaActual=plataforma;
     }
@@ -121,7 +133,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());
         getEnemigo().setEnSuelo(true);
         registrarPlataforma(p);
-        //System.out.println("¡COLISIÓN CON PLATAFORMA DETECTADA!"); 
 
     }
 
@@ -136,7 +147,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     @Override
     public void colisionarCon(Jugador j) {
         impactarJugador(j);
-        j.notificarCambioVidas();
     }
 
     @Override
