@@ -5,10 +5,8 @@ import Juego.Juego;
 
 public class SistemaPowerUp {
     private PowerUpManager manager;
-    private Juego juego;
 
     public SistemaPowerUp(float probabilidadSpawnPocion, float probabilidadSpawnAleatorio, float intervaloChequeo, Juego juego) {
-        this.juego = juego;
         PowerUpManager.crearPowerUpManager(probabilidadSpawnPocion, probabilidadSpawnAleatorio,
                                             ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, intervaloChequeo, juego);
 
@@ -17,11 +15,6 @@ public class SistemaPowerUp {
 
     public void actualizar(float deltaTime) {
         manager.actualizar(deltaTime);
-    }
-
-    // Métodos para ajustar parámetros en runtime
-    public void setProbabilidadSpawnPocion(float prob) {
-        manager.setProbabilidadSpawnPocion(prob);
     }
 
     public void setProbabilidadSpawnAleatorio(float prob) {

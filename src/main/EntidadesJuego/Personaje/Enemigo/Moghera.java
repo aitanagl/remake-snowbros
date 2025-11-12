@@ -6,7 +6,6 @@ import Fabricas.Sprite;
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.Direccion;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 
 public class Moghera extends Jefe {

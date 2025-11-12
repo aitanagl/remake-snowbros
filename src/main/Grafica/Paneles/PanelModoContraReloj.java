@@ -13,7 +13,7 @@ import Interfaces.ControladorVistas;
 public class PanelModoContraReloj extends PanelVista {
   protected ImageIcon botonContraRelojImagen;
   protected ImageIcon botonRankingImagen;
-  protected JButton botonInicio;
+  protected JButton botonIniciar;
   protected JButton botonRankings;
 
 
@@ -24,45 +24,61 @@ public class PanelModoContraReloj extends PanelVista {
 		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
     botonContraRelojImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_iniciar.png");
 		botonRankingImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_ranking.png");
-    agregarBotonInicio();
+    agregarBotonIniciar();
 		agregarBotonRanking();
 		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
   }
 
-  private void agregarBotonInicio() {
-    botonInicio = new JButton("INICIO");
-    decorarBotonInicio();
-    //registrarOyenteBotonInicio();
-    this.add(botonInicio);
+  private void agregarBotonIniciar() {
+    botonIniciar = new JButton("");
+    decorarBotonIniciar();
+    registrarOyenteBotonIniciar();
+    this.add(botonIniciar);
   }
 
   private void agregarBotonRanking() {
-    botonRankings = new JButton("RANKING");
+    botonRankings = new JButton("");
 		decorarBotonRanking();
 		registrarOyenteBotonRanking();
 		this.add(botonRankings);
   }
 
-  private void decorarBotonInicio() {
-    botonInicio.setOpaque(true);
-   	botonInicio.setBackground(Color.BLACK); 
-    botonInicio.setIcon(botonContraRelojImagen);
-    botonInicio.setBorderPainted(getFocusTraversalKeysEnabled());
-    botonInicio.setBorder(null);
-    botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 150, 200 , 50);
+  private void decorarBotonIniciar() {
+    botonIniciar.setOpaque(true);
+   	botonIniciar.setBackground(Color.BLACK); 
+    botonIniciar.setIcon(botonContraRelojImagen);
+    botonIniciar.setBorderPainted(false);
+    botonIniciar.setBorder(null);
+    botonIniciar.setBounds(
+      (ConstantesVistas.PANEL_ANCHO - ConstantesVistas.BOTON_ANCHO) / 2,
+      ConstantesVistas.PANEL_ALTO - ConstantesVistas.MARGEN_INFERIOR,
+      ConstantesVistas.BOTON_ANCHO,
+      ConstantesVistas.BOTON_ALTO
+    );
   }
 
   private void decorarBotonRanking() {
     botonRankings.setOpaque(true);
    	botonRankings.setBackground(Color.BLACK); 
     botonRankings.setIcon(botonRankingImagen);
-    botonRankings.setBorderPainted(getFocusTraversalKeysEnabled());
+    botonRankings.setBorderPainted(false);
     botonRankings.setBorder(null);
-    botonRankings.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 200, 200 , 50);
+    botonRankings.setBounds(
+      (ConstantesVistas.PANEL_ANCHO - ConstantesVistas.BOTON_ANCHO) / 2,
+      ConstantesVistas.PANEL_ALTO - ConstantesVistas.MARGEN_INFERIOR + ConstantesVistas.ESPACIADO_VERTICAL,
+      ConstantesVistas.BOTON_ANCHO,
+      ConstantesVistas.BOTON_ALTO
+    );
   }
 
-  //private void registrarOyenteBotonInicio() {
-  //}
+  private void registrarOyenteBotonIniciar() {
+    botonIniciar.addActionListener(new ActionListener() {
+      @Override
+      public void actionPerformed(ActionEvent e) {
+        controladorVistas.accionarInicioJuego();
+      }
+    });
+  }
 
   private void registrarOyenteBotonRanking() {
     botonRankings.addActionListener(new ActionListener() {

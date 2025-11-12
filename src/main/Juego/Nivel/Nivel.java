@@ -87,8 +87,7 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
 
 
     @Override
-    public void actualizar() {
-    }
+    public void actualizar() {}
 
     @Override
     public void actualizar(EntidadJuego ent) {
@@ -125,7 +124,6 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
     
         proyectil.agregarObserverMovimiento(this);
     
-        // Notificar a observers para que se registre gráficamente
         for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
             obs.agregarEntidadNueva(proyectil);
         }

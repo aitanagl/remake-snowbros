@@ -17,8 +17,9 @@ public class GeneradorNivelClasico extends GeneradorNivel {
     protected final int cellSizePorDefecto=32;
 
     public GeneradorNivelClasico(){
-    nivelActual=1;
+        nivelActual=1;
     }
+
     @Override
     public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
         fabricaEntidades=FabricaEntidades.getfabricaentidades();
@@ -60,7 +61,6 @@ public class GeneradorNivelClasico extends GeneradorNivel {
                         if(tipo==2 || tipo==3 || tipo==4 ||
                             tipo==25 || tipo==26 || tipo==27) {
                             plataformaEntera.add(entidad);
-                            //System.out.println("contador largo plataforma: " + contLargoPlataforma);
                         }
 
                         if(tipo==4 || tipo==27) {
@@ -116,62 +116,6 @@ public class GeneradorNivelClasico extends GeneradorNivel {
 
         return lineas;
         }
-
-
-
-
-        /*public List<EntidadLogica> leerArchivo(String rutaArchivo) {
-        FabricaEntidades fabricaEntidades = FabricaEntidades.getfabricaentidades();
-
-            try (BufferedReader br = new BufferedReader(new FileReader(rutaArchivo))) {
-                String linea;
-                while ((linea = br.readLine()) != null) {
-                    String[] partes = linea.split(",");
-                    String tipo = partes[0];
-
-                    switch (tipo) {
-                        case "Plataforma":
-                            // Plataforma,x,y,ancho,alto
-                            float x = Float.parseFloat(partes[1]);
-                            float y = Float.parseFloat(partes[2]);
-                            float ancho = Float.parseFloat(partes[3]);
-                            float alto = Float.parseFloat(partes[4]);
-                            Plataforma plataforma = fabricaEntidades.crearPlataforma(x, y, ancho, alto);
-                            fabricaEntidades.agregar(plataforma);
-                            break;
-
-                        case "DemonioRojo":
-                            x = Float.parseFloat(partes[1]);
-                            y = Float.parseFloat(partes[2]);
-                            DemonioRojo demonio = fabricaEntidades.crearDemonioRojo(x, y);
-                            entidades.add(demonio);
-                            break;
-
-                        case "TrollAmarillo":
-                            x = Float.parseFloat(partes[1]);
-                            y = Float.parseFloat(partes[2]);
-                            TrollAmarillo troll = fabricaEntidades.crearTrollAmarillo(x, y);
-                            entidades.add(troll);
-                            break;
-
-                        case "Jugador":
-                            x = Float.parseFloat(partes[1]);
-                            y = Float.parseFloat(partes[2]);
-                            Jugador jugador = fabricaEntidades.crearJugador(x, y);
-                            entidades.add(jugador);
-                            break;
-
-                        default:
-                            System.out.println("Tipo desconocido: " + tipo);
-                            break;
-                    }
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            return entidades;
-        }
-        */
 
         private int obtenerAnchoMaximo(List<String> lineas){
         int maxAncho = 0;

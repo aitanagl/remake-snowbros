@@ -5,11 +5,8 @@
 
 package CapaLogica.Estados.Jugador;
 
-import java.security.GuardedObject;
-
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaerStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;

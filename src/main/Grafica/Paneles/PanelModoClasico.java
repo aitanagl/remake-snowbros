@@ -32,7 +32,7 @@ public class PanelModoClasico extends PanelVista {
 
 
   private void agregarBotonRanking() {
-    botonRankings = new JButton("RANKING");
+    botonRankings = new JButton("");
 		decorarBotonRanking();
 		registrarOyenteBotonRanking();
 		this.add(botonRankings);
@@ -43,14 +43,19 @@ public class PanelModoClasico extends PanelVista {
     botonRankings.setOpaque(true);
    	botonRankings.setBackground(Color.BLACK); 
     botonRankings.setIcon(botonRankingImagen);
-    botonRankings.setBorderPainted(getFocusTraversalKeysEnabled());
+    botonRankings.setBorderPainted(false);
     botonRankings.setBorder(null);
-    botonRankings.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 250, 200 , 50);
+    botonRankings.setBounds(
+      (ConstantesVistas.PANEL_ANCHO - ConstantesVistas.BOTON_ANCHO) / 2,
+      ConstantesVistas.PANEL_ALTO - ConstantesVistas.MARGEN_INFERIOR + ConstantesVistas.ESPACIADO_VERTICAL,
+      ConstantesVistas.BOTON_ANCHO,
+      ConstantesVistas.BOTON_ALTO
+    );
   }
 
 
   private void agregarBotonInicio() {
-    botonInicio = new JButton("INICIO");
+    botonInicio = new JButton("");
     decorarBotonInicio();
     registrarOyenteBotonInicio();
     this.add(botonInicio);
@@ -62,8 +67,13 @@ public class PanelModoClasico extends PanelVista {
     botonInicio.setBackground(Color.black);
     botonInicio.setIcon(botonClasicoImagen);
     botonInicio.setBorder(null);  
-    botonInicio.setBorderPainted(getFocusTraversalKeysEnabled());
-    botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 300, 200 , 50);
+    botonInicio.setBorderPainted(false);
+    botonInicio.setBounds(
+      (ConstantesVistas.PANEL_ANCHO - ConstantesVistas.BOTON_ANCHO) / 2,
+      ConstantesVistas.PANEL_ALTO - ConstantesVistas.MARGEN_INFERIOR,
+      ConstantesVistas.BOTON_ANCHO,
+      ConstantesVistas.BOTON_ALTO
+    );
   }
 
 
@@ -75,7 +85,6 @@ public class PanelModoClasico extends PanelVista {
       }
     });
   }
-
 
   private void registrarOyenteBotonInicio() {
     botonInicio.addActionListener(new ActionListener() {

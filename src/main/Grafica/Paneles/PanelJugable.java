@@ -10,7 +10,6 @@ import Hilos.GameLoopThread;
 import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
-import Juego.ModoDeJuego;
 import Juego.Nivel.Nivel;
 import Observers.ObserverGrafico;
 import Observers.ObserverHUD;

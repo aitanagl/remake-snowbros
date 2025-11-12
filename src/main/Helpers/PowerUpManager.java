@@ -1,6 +1,5 @@
 package Helpers;
 
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PocionAzul;
 import EntidadesJuego.PowerUp.PocionRoja;
 import EntidadesJuego.PowerUp.PocionVerde;
@@ -14,11 +13,9 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class PowerUpManager {
     private static PowerUpManager instancia;
-    private float probabilidadSpawnPocion;
     private float probabilidadSpawnAleatorio;
     private Random random;
     private PowerUp ultimoSpawneado;
-    private Pocion nuevaPocion;
     private FabricaEntidades fabricaEntidades;
     private Juego juego;
     //private List<ObserverNuevasEntidades> observadoresNuevasEntidades;
@@ -34,10 +31,8 @@ public class PowerUpManager {
     // Límite máximo de powerups en pantalla
     //private int maxPowerUpsEnPantalla;
 
-    private PowerUpManager(float probabilidadSpawnPocion, float probabilidadSpawnAleatorio, float panelAncho, float panelAlto, float intervaloChequeo, Juego j) {
+    private PowerUpManager(float probabilidadSpawnAleatorio, float panelAncho, float panelAlto, float intervaloChequeo, Juego j) {
         juego = j;
-
-        this.probabilidadSpawnPocion = probabilidadSpawnPocion;
         this.probabilidadSpawnAleatorio = probabilidadSpawnAleatorio;
         this.random = new Random();
         anchoMapa = panelAncho;
@@ -54,15 +49,7 @@ public class PowerUpManager {
 
     public static synchronized void crearPowerUpManager(float probabilidadSpawnPocion, float probabilidadSpawnAleatorio, float panelAncho, float panelAlto, float intervaloChequeo, Juego j) {
         if(instancia==null)
-            instancia = new PowerUpManager(probabilidadSpawnPocion, probabilidadSpawnAleatorio, panelAncho, panelAlto, intervaloChequeo, j);
-    }
-
-    public boolean spawnEnMuerteEnemigo(Enemigo enemigo) {
-        if (random.nextFloat() < probabilidadSpawnPocion) {
-            nuevaPocion = crearPocionAleatoria( new float[]{enemigo.getPosX(), enemigo.getPosY()});
-            return true;
-        }
-        return false;
+            instancia = new PowerUpManager(probabilidadSpawnAleatorio, panelAncho, panelAlto, intervaloChequeo, j);
     }
 
     private Pocion crearPocionAleatoria(float[] posicion) {
@@ -121,11 +108,6 @@ public class PowerUpManager {
     public void actualizar(float deltaTime) {
         // Actualizar spawn aleatorio
         actualizarSpawnAleatorio(deltaTime);
-    }
-
-    // Setters para ajustar parámetros en tiempo de ejecución
-    public void setProbabilidadSpawnPocion(float prob) {
-        this.probabilidadSpawnPocion = prob;
     }
 
     public void setProbabilidadSpawnAleatorio(float prob) {
