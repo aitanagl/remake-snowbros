@@ -23,6 +23,7 @@ import Grafica.Paneles.PanelNombreJugador;
 import Grafica.Paneles.PanelRanking;
 import Helpers.InputHandler;
 import Helpers.TimerManager;
+import Helpers.TransicionManager;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
