@@ -82,6 +82,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     @Override
     public void iniciarPartida(String modo) {
         System.out.println("=== INICIANDO PARTIDA ===");
+        if (nivelActual != null) {
+            nivelActual.limpiarEntidades(); 
+        }
         cargarNivel(1);
         controladorGrafica.mostrarPantallaJugable();
         controladorGrafica.registrarHUDJugador(jugador);
@@ -302,8 +305,12 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         if (gameLoop != null && gameLoop.isEjecutando()) {
             gameLoop.detener();
         }
-        
+         if (nivelActual != null) {
+            nivelActual.limpiarEntidades();
+            System.out.println("ENTIDADES ELIMINADAS");
+        }
         reiniciarTiempo();
+        
         estado = EstadoJuego.MENU_INICIAL;
         nivelActual = null;
         jugador = null;

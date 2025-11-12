@@ -94,6 +94,7 @@ public class PanelJugable extends PanelVista {
   }
 
   public void limpiar() {
+    this.removeAll();
     repaint();
   }
 

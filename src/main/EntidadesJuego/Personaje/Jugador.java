@@ -84,7 +84,12 @@ public class Jugador extends Personaje {
     
     // ==================== SINGLETON ====================
     public static void resetInstancia() {
-        Jugador.instancia = null;
+        if (instancia != null) {
+            instancia.observadoresEstado.clear();
+            instancia.observadoresMuerte.clear();
+            instancia.observadoresGrafico.clear();
+            instancia.observadoresMovimiento.clear();
+        }
     }
 
     public static synchronized Jugador getInstance(float[] pos) {
