@@ -24,8 +24,11 @@ public class EstadoNormalJugador extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
     protected SaltarStrategy saltarStrategy;
     protected DispararStrategy dispararStrategy;
+    protected int tiempoVida;
+    protected static final int tiempoInvulnerable=200;
 
     public EstadoNormalJugador(){
+       
     }
     @Override
     public void caminar(Direccion dire) {
@@ -111,7 +114,8 @@ public class EstadoNormalJugador extends EstadoJugador {
         caminarStrategy=new CaminarNormalStrategy(getJugador().getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
-        
+         getJugador().setInvulnerable(true);
+         tiempoVida=0;
         getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
     }
 
@@ -128,6 +132,11 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void actualizar() {
+        if(tiempoVida==tiempoInvulnerable){
+            getJugador().setInvulnerable(false);
+        }else{
+            tiempoVida++;
+        }
         if(!(getJugador().isSaltando() || getJugador().isTrepando()) && !getJugador().isEnSuelo()) {
             getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));
         }
