@@ -265,6 +265,8 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.RESBALADIZAMEDIO), ruta + "plataforma_resbaladiza_medio.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.RESBALADIZAMEDIO), ruta+"plataforma_resbaladiza_medio.png");
+        System.out.println("Ruta resbaladiza: " + ruta+"plataforma_resbaladiza_der.png");
+        System.out.println("Existe archivo: " + new File(ruta).exists());
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.CUSTOM_EXTREMO_ARRIBA), ruta + "plataforma_custom_extremo_arriba_derecha.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.CUSTOM_EXTREMO_ARRIBA), ruta+"plataforma_custom_extremo_arriba_izquierda.png");
@@ -275,6 +277,14 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.CUSTOM_OJO), ruta + "plataforma_custom_ojo_derecha.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.CUSTOM_OJO), ruta+"plataforma_custom_ojo_izquierda.png");
 
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.CUSTOM_SOL), ruta + "plataforma_custom_sol_derecha.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.CUSTOM_SOL), ruta+"plataforma_custom_sol_izquierda.png");
+
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.CUSTOM_GIRO_ARRIBA), ruta + "plataforma_custom_giro_arriba_derecha.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.CUSTOM_GIRO_ARRIBA), ruta+"plataforma_custom_giro_arriba_izquierda.png");
+
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.CUSTOM_GIRO_ABAJO), ruta + "plataforma_custom_giro_abajo_derecha.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.CUSTOM_GIRO_ABAJO), ruta+"plataforma_custom_giro_abajo_izquierda.png");
     }
 
     public void inicializarRoperoBolaDeNieve() {
