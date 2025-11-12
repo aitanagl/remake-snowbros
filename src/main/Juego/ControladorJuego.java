@@ -6,7 +6,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public interface ControladorJuego {
 
-    public void iniciarPartida();
+    public void iniciarPartida(String modo);
     public void pausar();
     public void reanudar();
     public void finalizarPartida();

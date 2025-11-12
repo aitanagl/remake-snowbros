@@ -2,7 +2,7 @@ package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.FabricaEntidades;
-import Juego.Nivel.GeneradorNivelClasico;
+import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
 
 import java.util.HashMap;
@@ -15,7 +15,7 @@ public class ModoContrarreloj extends ModoDeJuego{
   ModoContrarreloj(){
     tiempoLimite = 180;
     fabrica = FabricaEntidades.getfabricaentidades();
-    generadorNivel = new GeneradorNivelClasico();
+    generadorNivel = new GeneradorNivelGeneral();
     nivelActual = 1;
     rutaNiveles = new HashMap<>();
     rutaNiveles.put(1, "resources/Niveles/NivelContrarreloj1.txt");

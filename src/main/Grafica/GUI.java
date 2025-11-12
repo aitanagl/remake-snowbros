@@ -223,7 +223,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
       registrarJugador(jugador);
       registrarHUDJugador(jugador);
       registrarHUDTimer(TimerManager.getInstance());
-      controladorJuego.iniciarPartida();
+      controladorJuego.iniciarPartida(modoActual);
     } 
   }
 

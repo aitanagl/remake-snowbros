@@ -80,7 +80,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     }
 
     @Override
-    public void iniciarPartida() {
+    public void iniciarPartida(String modo) {
         System.out.println("=== INICIANDO PARTIDA ===");
         cargarNivel(1);
         controladorGrafica.mostrarPantallaJugable();
@@ -93,18 +93,24 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         timerManager = TimerManager.getInstance();
         controladorGrafica.registrarHUDTimer(timerManager);
 
-        if(modoJuego.getClass().getSimpleName().equals("ModoContrarreloj")) {
+        if(modo.equals("Contrarreloj")) {
+            modoJuego = new ModoContrarreloj();
             timerManager.iniciarTimerCountdown(tiempoLimiteNivel);
 
             if (observerHUD != null) {
-            observerHUD.setMostrarEfectosTimer(true);
-        }
+                observerHUD.setMostrarEfectosTimer(true);
+            }
         } else {
             timerManager.iniciarTimerIncremental();
             
             if (observerHUD != null) {
-            observerHUD.setMostrarEfectosTimer(false);
-        }
+                observerHUD.setMostrarEfectosTimer(false);
+            }
+            if(modo.equals("Supervivencia")) {
+                modoJuego = new ModoSupervivencia();
+            } else {
+                modoJuego = new ModoClasico();
+            }
         }
         
         if (gameLoop == null || !gameLoop.isEjecutando()) {

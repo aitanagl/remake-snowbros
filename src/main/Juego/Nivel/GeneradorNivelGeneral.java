@@ -13,17 +13,17 @@ import java.util.List;
 
 import EntidadesJuego.Estructura.Plataforma;
 
-public class GeneradorNivelClasico extends GeneradorNivel {
+public class GeneradorNivelGeneral extends GeneradorNivel {
     protected final int cellSizePorDefecto=32;
 
-    public GeneradorNivelClasico(){
+    public GeneradorNivelGeneral(){
         nivelActual=1;
     }
 
     @Override
     public Nivel crearNivel(int nroNivel, ModoDeJuego modo) {
         fabricaEntidades=FabricaEntidades.getfabricaentidades();
-        System.out.println("Creando nivel " + nroNivel + " en GeneradorNivelClasico...");
+        System.out.println("Creando nivel " + nroNivel + " en GeneradorNivel... ");
         String ruta = modo.getRutaNivel(nroNivel);
 
         List<String> lineas = leerArchivo(ruta);
@@ -34,7 +34,7 @@ public class GeneradorNivelClasico extends GeneradorNivel {
 
         int alto = lineas.size();
         int ancho = obtenerAnchoMaximo(lineas);
-        System.out.println("Dimensiones: ancho=" + ancho + ", alto=" + alto);
+        System.out.println("Dimensiones: ancho = " + ancho + ", alto = " + alto);
         int anchoPantalla=ConstantesVistas.PANEL_ANCHO;
         int altoPantalla=ConstantesVistas.PANEL_ALTO;
         List<EntidadJuego> plataformaEntera = new ArrayList<>();
@@ -72,7 +72,6 @@ public class GeneradorNivelClasico extends GeneradorNivel {
                         }
                     }
                     if (entidad != null) {
-                        System.out.println("Entidad creada tipo " + tipo + " en (" + posX + ", " + posY + ")"+"ancho= "+entidad.getAncho() +"alto= "+entidad.getAlto());
                         List<EntidadJuego> existentes = nivel.obtenerMapeo().obtenerTodasLasEntidades();
                         if (!existentes.contains(entidad)) {
                             nivel.agregarEntidad(entidad);
@@ -87,7 +86,6 @@ public class GeneradorNivelClasico extends GeneradorNivel {
             }
         }
 
-        System.out.println("Nivel creado: " + nivel);
         return nivel;
         }
 
@@ -127,7 +125,5 @@ public class GeneradorNivelClasico extends GeneradorNivel {
         }
         return maxAncho;
     }
-  
-
   
 }

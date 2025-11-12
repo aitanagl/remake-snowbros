@@ -1,7 +1,7 @@
 package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Juego.Nivel.GeneradorNivelClasico;
+import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
 import java.util.List;
 
@@ -12,11 +12,10 @@ public class ModoSupervivencia extends ModoDeJuego{
   public ModoSupervivencia(){
     puntajeObjetivo = 99999;
     oleadaActual = 1;
-    generadorNivel=new GeneradorNivelClasico();
+    generadorNivel=new GeneradorNivelGeneral();
     nivelActual=1;
     rutaNiveles=new java.util.HashMap<>();
     rutaNiveles.put(1, "resources/Niveles/NivelSupervivencia1.txt");
-    rutaNiveles.put(2, "resources/Niveles/NivelSupervivencia2.txt");
   }
 
   @Override
