@@ -139,6 +139,69 @@ public abstract class GeneradorNivel{
             entidad.setDireccionActual(Direccion.DERECHA);
             entidad.spriteAutomatico(ClaveSkinEntidad.RESBALADIZAEXTREMO);
             break;
+
+        case 28:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.IZQUIERDA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_EXTREMO_ARRIBA);
+            break;
+        case 29:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_EXTREMO_ARRIBA);
+            break;
+
+        case 30:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.IZQUIERDA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_MEDIO);
+            break;
+        case 31:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_MEDIO);
+            break;
+            
+        case 32:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.IZQUIERDA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_OJO);
+            break;
+        case 33:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_OJO);
+            break;
+        case 34:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.IZQUIERDA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_SOL);
+            break;
+        case 35:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_SOL);
+            break;
+        case 36:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.IZQUIERDA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_GIRO_ABAJO);
+            break;
+        case 37:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_GIRO_ABAJO);
+            break;
+        case 38:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.IZQUIERDA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_GIRO_ARRIBA);
+            break;
+        case 39:
+            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad.setDireccionActual(Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_GIRO_ARRIBA);
+            break;
         default:
             System.err.println("Tipo de entidad desconocido: " + tipo);
             return null;

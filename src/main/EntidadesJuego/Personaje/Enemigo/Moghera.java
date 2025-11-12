@@ -69,7 +69,7 @@ public class Moghera extends Jefe {
             ancho = nuevosprite.getWidth();
             alto = nuevosprite.getHeight();
             hitbox.setSize(ancho, alto);
-            System.out.println("Moghera cambió a estado: " + estado);
+            //System.out.println("Moghera cambió a estado: " + estado);
         } else {
             System.err.println("ERROR: No se pudo cargar sprite para Moghera con estado: " + estado + " y dirección: " + direccionActual);
         }
