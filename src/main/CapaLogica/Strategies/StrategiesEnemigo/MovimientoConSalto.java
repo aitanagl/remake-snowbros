@@ -5,14 +5,14 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public class MovimientoConSalto implements ComportamientoMovimiento {
     int contador=0;
-    
+
     @Override
     public void ejecutar(Enemigo enemigo) {
         float multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
-        float posSaltar=enemigo.getPosY()+5;
+        float posSaltar=enemigo.getPosY()-enemigo.getEntornoMovimiento().getImpulsoSalto();
         contador++;
-        if(contador>=120 && enemigo.getEntornoMovimiento().plataformaEn(enemigo.getPosX(), posSaltar)){
-            enemigo.setPosY(posSaltar); //conceptualmente mal pq se tepea 
+        if(contador>=120 && enemigo.isEnSuelo()){
+            enemigo.getEntornoMovimiento().saltar(enemigo);
             contador=0;
         }
         float velocidad=enemigo.getVelocidadMovimiento();
@@ -20,7 +20,6 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
         float nuevaPosX= enemigo.getPosX();
         nuevaPosX += velocidad;
         enemigo.setPosX(nuevaPosX);
+        enemigo.getEntornoMovimiento().actualizarMovimiento(enemigo);
     }
- 
-    
 }

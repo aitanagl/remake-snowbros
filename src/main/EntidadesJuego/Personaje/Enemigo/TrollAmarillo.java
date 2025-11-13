@@ -1,9 +1,10 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import Fabricas.Sprite;
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Strategies.StrategiesEnemigo.MovimientoConSalto;
+import Fabricas.Sprite;
 
 public class TrollAmarillo extends Enemigo {
     protected static final int puntosAlCongelar = 300;
@@ -18,7 +19,9 @@ public class TrollAmarillo extends Enemigo {
         resistencia = 1;
         posX-=ancho/2;
         posY-=alto/2;
+        enSuelo=true;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
+        comportamientoMovimiento=new MovimientoConSalto();
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
