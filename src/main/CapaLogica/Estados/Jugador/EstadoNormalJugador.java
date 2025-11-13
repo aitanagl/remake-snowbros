@@ -17,6 +17,7 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
@@ -271,10 +272,15 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     
     @Override
+    public void colisionarCon(BolaDeNieve b) {}
+    
+    @Override
     public void colisionarCon(Proyectil p){
-        System.out.println("colision con proyectil desde estadoNormal");
+        System.out.println("colision con proyectil desde estadoNormal: " + p.getClass().getSimpleName());
         getJugador().aceptarImpacto(p);
     }
+
+
     @Override
     public void noHayColisiones() {
         getJugador().setEnSuelo(false);

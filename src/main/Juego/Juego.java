@@ -198,6 +198,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         
         // Eliminar entidades inactivas
         for (EntidadJuego entidad : entidadesAEliminar) {
+            entidad.setOpacidadSilueta(0f);
             nivelActual.eliminarEntidad(entidad);
             controladorGrafica.eliminarEntidad(entidad);
         }

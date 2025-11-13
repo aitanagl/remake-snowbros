@@ -33,11 +33,11 @@ public class SaltarNormalStrategy implements SaltarStrategy {
 
                 threadSalto = new Thread(() -> {
                     try {
-                        final int alturaMax = 21;
+                        final int alturaMax = 25;
                         int paso = 0;
 
                         while (hiloActivo && paso < alturaMax) {
-                            Thread.sleep(15);
+                            Thread.sleep(10);
 
                             javax.swing.SwingUtilities.invokeLater(() -> {
                                 jugador.setPosY(jugador.getPosY() - 5);

@@ -18,6 +18,7 @@ import EntidadesJuego.Estructura.PlataformaQuebradiza;
 import EntidadesJuego.Estructura.PlataformaResbaladiza;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
@@ -407,6 +408,10 @@ public class Jugador extends Personaje {
 
     public void colisionarCon(Proyectil p) {
         estadoActual.colisionarCon(p);
+    }
+
+    public void colisionarCon(BolaDeNieve b) {
+        estadoActual.colisionarCon(b);
     }
 
     public void colisionarCon(Escalera e) {

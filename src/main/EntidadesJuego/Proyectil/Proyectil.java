@@ -54,20 +54,27 @@ public abstract class Proyectil extends EntidadJuego {
         actualizarHitbox();
     }
 
+    @Override
     public void colisionarCon(EntidadJuego e) {}
 
+    @Override
     public void colisionarCon(Enemigo enemigo) {
         enemigo.aceptarImpacto(this);
     }
 
+    @Override
     public void colisionarCon(Proyectil proyectil) {}
 
+    @Override
     public void colisionarCon(PowerUp powerup) {}
 
+    @Override
     public void colisionarCon(Plataforma p) {}
 
+    @Override
     public void colisionarCon(Escalera e) {}
 
+    @Override
     public void colisionarCon(Pared p) {
         desaparecer();
     }
@@ -76,14 +83,16 @@ public abstract class Proyectil extends EntidadJuego {
         desaparecer();
     }
 
+    @Override
     public void colisionarCon(Jugador j) {
-        System.out.println("Colisionó fuego con jugador");
         j.colisionarCon(this);
     }
+    
     public void colisionarCon(ParedDestructible p) {
         desaparecer();
     }
 
+    @Override
     public void noHayColisiones() {}
 
     public void impactarJugador(Jugador j) {

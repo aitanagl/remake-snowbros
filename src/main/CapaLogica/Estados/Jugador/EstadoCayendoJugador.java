@@ -17,6 +17,7 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
@@ -157,6 +158,9 @@ public class EstadoCayendoJugador extends EstadoJugador {
         getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
 
     }
+
+    @Override
+    public void colisionarCon(BolaDeNieve b) {}
     
     @Override
     public void colisionarCon(Proyectil p) {
