@@ -11,7 +11,7 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
     @Override
     public void entrar(){
         //System.out.println("estado persiguiendo disparando");
-        jugador=jugador.getInstance();
+        jugador=Jugador.getInstance();
         enRango=false;
     }
     @Override
