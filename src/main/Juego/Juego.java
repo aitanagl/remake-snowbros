@@ -79,6 +79,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
     @Override
     public void iniciarPartida(String modo) {
+        sistemaInput.setMiJugador();
         System.out.println("=== INICIANDO PARTIDA ===");
         if (nivelActual != null) {
             nivelActual.limpiarEntidades(); 
