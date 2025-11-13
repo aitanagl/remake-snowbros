@@ -4,6 +4,7 @@ import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
+import CapaLogica.Estados.Enemigos.EstadoPersiguiendoEnemigo;
 import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoMovimiento;
 import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
 import EntidadesJuego.Estructura.Escalera;
@@ -129,7 +130,10 @@ public abstract class Enemigo extends EntidadJuego {
     }*/
     
     //metodos 
-   
+    public void disparar(){}
+    public void cambiarAEstadoPerseguir(){
+        cambiarEstado(new EstadoPersiguiendoEnemigo()); //persecucion default
+    }
     public void aceptarImpacto(Proyectil p) {
         estado.aceptarImpacto(p);
     }
@@ -205,6 +209,17 @@ public abstract class Enemigo extends EntidadJuego {
     public void noHayColisiones() {
         estado.noHayColisiones();
     }
-
+    //compete a enemigos que disparan
+    public float getTiempoDesdeQueDisparo(){
+        return 0;
+    }
+    public float getCoolDownDisparo(){
+        return 0;
+    }
+    public boolean disparando(){
+        return false;
+    }
+    public void setTiempoDesdeQueDisparo(float tiempo){}
+    public void setDisparando(boolean b){}
 }
 

@@ -1,8 +1,8 @@
 package Fabricas;
 
 
-import CapaLogica.Direccion;
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Direccion;
 
 public interface FabricaSprites {
 
@@ -91,7 +91,7 @@ public interface FabricaSprites {
 
     public Sprite crearBolaDeNieve(Direccion direccionDuenio);
 
-    public Sprite crearFuego();
+    public Sprite crearFuego(Direccion direccion);
 
     public Sprite crearBomba();
    

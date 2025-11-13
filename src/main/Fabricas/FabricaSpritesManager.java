@@ -1,7 +1,7 @@
 package Fabricas;
 
-import CapaLogica.Direccion;
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Direccion;
 
 public class FabricaSpritesManager {
     protected static FabricaSprites fabricaElegida;
@@ -178,8 +178,8 @@ public class FabricaSpritesManager {
         return fabricaElegida.crearBolaDeNieve(direccionDuenio);
     }
 
-    public Sprite crearFuego() {
-        return fabricaElegida.crearFuego();
+    public Sprite crearFuego(Direccion direccion) {
+        return fabricaElegida.crearFuego(direccion);
     }
 
     public Sprite crearBomba() {
