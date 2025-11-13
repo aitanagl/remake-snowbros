@@ -3,6 +3,7 @@ package EntidadesJuego.Personaje;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Observer;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
@@ -83,12 +84,18 @@ public class Jugador extends Personaje {
 
     
     // ==================== SINGLETON ====================
+
     public static void resetInstancia() {
         if (instancia != null) {
+            // Limpiar todas las referencias
             instancia.observadoresEstado.clear();
             instancia.observadoresMuerte.clear();
             instancia.observadoresGrafico.clear();
             instancia.observadoresMovimiento.clear();
+            instancia.misPocionesActivas.clear();
+            
+            // IMPORTANTE: Resetear la instancia a null
+            instancia = null;
         }
     }
 
@@ -253,8 +260,10 @@ public class Jugador extends Personaje {
     }
 
     public void notificarMuerte() {
-        for (ObserverMuerte obs : observadoresMuerte) {
-            obs.muereJugador(instancia);
+        List<ObserverMuerte> observersCopy = new ArrayList<>(observadoresMuerte);
+        
+        for (ObserverMuerte obs : observersCopy) {
+            obs.muereJugador(this);
         }
     }
 
@@ -301,9 +310,14 @@ public class Jugador extends Personaje {
     // ==================== GESTIÓN DE VIDAS Y MUERTE ====================
     public void morir() {
         System.out.println("MORI!");
-        for (ObserverMuerte obsmuerte : observadoresMuerte) {
+        List<ObserverMuerte> copiaObservers = new ArrayList<>(observadoresMuerte);
+        for (ObserverMuerte obsmuerte : copiaObservers) {
             obsmuerte.muereJugador(this);
         }
+    }
+
+    public boolean isMuerto() {
+        return vidas <= 0;
     }
 
     public void perderUnaVida() {

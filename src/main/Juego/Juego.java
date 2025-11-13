@@ -27,6 +27,7 @@ import Helpers.SistemaPowerUp;
 import Helpers.TimerManager;
 import Hilos.GameLoopThread;
 import Interfaces.ControladorGrafica;
+import Interfaces.GestorCondicionesNivel;
 import Juego.Nivel.Nivel;
 import Observers.ObserverHUD;
 import Observers.ObserverNivel;
@@ -44,9 +45,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     private Nivel nivelActual;
     private Jugador jugador;
 
-    private float tiempoAcumulado = 0f;
-    private int segundosTranscurridos = 0;
-    private int tiempoLimiteNivel = 180; // 3 minutos por defecto
     private ObserverHUD observerHUD;
     private TimerManager timerManager;
     
@@ -85,7 +83,19 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         if (nivelActual != null) {
             nivelActual.limpiarEntidades(); 
         }
+        
+        // PRIMERO crear el modo de juego
+        if(modo.equals("Contrarreloj")) {
+            modoJuego = new ModoContrarreloj();
+        } else if(modo.equals("Supervivencia")) {
+            modoJuego = new ModoSupervivencia();
+        } else {
+            modoJuego = new ModoClasico();
+        }
+        
+        // LUEGO cargar el nivel
         cargarNivel(1);
+        
         controladorGrafica.mostrarPantallaJugable();
         controladorGrafica.registrarHUDJugador(jugador);
         controladorGrafica.registrarHUDNivel(nivelActual);
@@ -97,8 +107,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         controladorGrafica.registrarHUDTimer(timerManager);
 
         if(modo.equals("Contrarreloj")) {
-            modoJuego = new ModoContrarreloj();
-            timerManager.iniciarTimerCountdown(tiempoLimiteNivel);
+            ModoContrarreloj modoContra = (ModoContrarreloj) modoJuego;
+            modoContra.reiniciarFlags();
+            timerManager.iniciarTimerCountdown(modoContra.getTiempoLimite());
 
             if (observerHUD != null) {
                 observerHUD.setMostrarEfectosTimer(true);
@@ -108,11 +119,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             
             if (observerHUD != null) {
                 observerHUD.setMostrarEfectosTimer(false);
-            }
-            if(modo.equals("Supervivencia")) {
-                modoJuego = new ModoSupervivencia();
-            } else {
-                modoJuego = new ModoClasico();
             }
         }
         
@@ -127,9 +133,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
    @Override
     public void actualizar(float deltaTime) {
         if (estado != EstadoJuego.EN_CURSO) return;
-        
-        // Actualizar temporizador
-        actualizarTemporizador(deltaTime);
         
         // Lista de entidades a eliminar
         Set<EntidadJuego> entidadesAEliminar = new HashSet<>();
@@ -167,6 +170,27 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             if (sistemaPowerUp != null) {
                 sistemaPowerUp.actualizar(deltaTime);
             }
+
+            // Verificar condiciones del modo de juego
+            if(modoJuego != null) {
+                GestorCondicionesNivel gestor = (GestorCondicionesNivel) modoJuego;
+                
+                // Actualizar tiempo (solo para informar al modo, TimerManager ya gestiona el countdown)
+                if(timerManager != null && timerManager.isActivo()) {
+                    gestor.onTiempoActualizado(timerManager.getSegundosTranscurridos());
+                }
+                
+                // Actualizar puntaje
+                if(jugador != null) {
+                    gestor.onPuntajeActualizado(jugador.getPuntaje());
+                }
+                
+                // Verificar fin de partida
+                if(gestor.debeTerminarPartida()) {
+                    finalizarPartida();
+                    return;
+                }
+            }
         }
         
         // Eliminar entidades inactivas
@@ -177,86 +201,18 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     }
     
     // ==================== TEMPORIZADOR ====================
-    
-    private void actualizarTemporizador(float deltaTime) {
-        tiempoAcumulado += deltaTime;
-        
-        // Cada vez que pasa un segundo
-        if (tiempoAcumulado >= 1.0f) {
-            tiempoAcumulado -= 1.0f;
-            segundosTranscurridos++;
-            
-            // Calcular tiempo restante
-            int tiempoRestante = tiempoLimiteNivel - segundosTranscurridos;
-            
-            // Notificar al HUD
-            if (observerHUD != null) {
-                observerHUD.actualizarTiempo(tiempoRestante);
-            }
-            
-            // Verificar si se acabó el tiempo
-            if (tiempoRestante <= 0) {
-                manejarTiempoAgotado();
-            }
-        }
-    }
-    
-    private void manejarTiempoAgotado() {
-        System.out.println("¡Tiempo agotado!");
-        // Quitar una vida al jugador
-        if (jugador != null) {
-            jugador.perderUnaVida();
-            
-            // Si todavía tiene vidas, reiniciar el nivel
-            if (jugador.getVidas() > 0) {
-                reiniciarNivelActual();
-            } else {
-                // Game Over
-                finalizarPartida();
-            }
-        }
-    }
-    
-    public void setTiempoLimite(int segundos) {
-        this.tiempoLimiteNivel = segundos;
-    }
-    
-    public void reiniciarTiempo() {
-        this.segundosTranscurridos = 0;
-        this.tiempoAcumulado = 0f;
-        
-        // Actualizar el HUD con el tiempo inicial
-        if (observerHUD != null) {
-            observerHUD.actualizarTiempo(tiempoLimiteNivel);
-        }
-    }
-    
-    public void agregarTiempo(int segundos) {
-        // Para power-ups que dan tiempo extra
-        segundosTranscurridos -= segundos;
-        if (segundosTranscurridos < 0) {
-            segundosTranscurridos = 0;
-        }
-        
-        int tiempoRestante = tiempoLimiteNivel - segundosTranscurridos;
-        if (observerHUD != null) {
-            observerHUD.actualizarTiempo(tiempoRestante);
-        }
-    }
-    
     public void setObserverHUD(ObserverHUD hud) {
         this.observerHUD = hud;
-        // Inicializar con el tiempo límite
-        if (hud != null) {
-            hud.actualizarTiempo(tiempoLimiteNivel);
-        }
+        // ELIMINAR la inicialización de tiempo, lo maneja TimerManager
     }
     
     private void reiniciarNivelActual() {
         System.out.println("=== REINICIANDO NIVEL ACTUAL ===");
         
-        // Reiniciar tiempo
-        reiniciarTiempo();
+        // CAMBIAR: Usar TimerManager para reiniciar tiempo
+        if (timerManager != null) {
+            timerManager.reiniciar();
+        }
         
         // Reiniciar posición del jugador
         if (jugador != null) {
@@ -302,20 +258,27 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     public void finalizarPartida() {
         System.out.println("=== FINALIZANDO PARTIDA ===");
         
+        // IMPORTANTE: Detener el timer PRIMERO
+        if (timerManager != null) {
+            timerManager.detenerTimer();
+            timerManager = null;
+        }
+        
         if (gameLoop != null && gameLoop.isEjecutando()) {
             gameLoop.detener();
         }
-         if (nivelActual != null) {
+        
+        if (nivelActual != null) {
             nivelActual.limpiarEntidades();
             System.out.println("ENTIDADES ELIMINADAS");
         }
-        reiniciarTiempo();
         
         estado = EstadoJuego.MENU_INICIAL;
         nivelActual = null;
         jugador = null;
         sistemaFisica = null;
     }
+
 
     @Override
     public void cargarNivel(int numero) {
@@ -333,6 +296,11 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             System.out.println("Nivel cargado exitosamente");
             nivelActual.agregarObserverNuevasEntidades(this);
             nivelActual.agregarObserverNivel(this);
+            
+            // AGREGAR: Registrar el nivel en el modo
+            if(modoJuego != null) {
+                modoJuego.setNivelActual(nivelActual);
+            }
             
             if (jugador == null) {
                 jugador = Jugador.getInstance();
@@ -552,8 +520,10 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                 //cargar nivel nuevo
                 cargarNivel(numeroNivel);
                 
-                // Reiniciar tiempo para el nuevo nivel
-                reiniciarTiempo();
+                // CAMBIAR: Usar TimerManager para reiniciar tiempo
+                if (timerManager != null) {
+                    timerManager.reiniciar();
+                }
 
                 //registrar HUD y entidades del nuevo nivel
                 controladorGrafica.registrarHUDJugador(jugador);
@@ -561,8 +531,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             });
         }
     }
-
-    private void desactivarEntidadesNivelActual() {
+ 
+    public void desactivarEntidadesNivelActual() {
         if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
             List<EntidadJuego> entidades = new ArrayList<>(
                 nivelActual.obtenerMapeo().obtenerTodasLasEntidades()

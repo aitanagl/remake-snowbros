@@ -1,5 +1,6 @@
 package Juego;
 
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.FabricaEntidades;
 import Juego.Nivel.GeneradorNivelGeneral;
@@ -7,39 +8,32 @@ import Juego.Nivel.Nivel;
 import java.util.HashMap;
 import java.util.List;
 
-public class ModoClasico extends ModoDeJuego{
+public class ModoClasico extends ModoDeJuego {
   protected int enemigosRestantes;
   protected FabricaEntidades fabrica;
 
   public ModoClasico(){
+    tiempoLimite = 0; // Sin limite de tiempo
     fabrica= FabricaEntidades.getfabricaentidades();
     generadorNivel=new GeneradorNivelGeneral();
     nivelActual=1;
     rutaNiveles=new HashMap<>();
     rutaNiveles.put(1, "resources/Niveles/NivelClasico1.txt");
-    rutaNiveles.put(2, "resources/Niveles/NivelClasico2.txt");
-    rutaNiveles.put(3, "resources/Niveles/NivelClasicoKamakichi.txt");
+    rutaNiveles.put(2, "resources/Niveles/NivelClasicoMoghera.txt");
+    rutaNiveles.put(3, "resources/Niveles/NivelClasico2.txt");
+    rutaNiveles.put(4, "resources/Niveles/NivelClasicoKamakichi.txt");
 
   }
   
   @Override
   public boolean verificarFin() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'verificarFin'");
+    return debeTerminarPartida();
   }
 
   @Override
   public void iniciar(Nivel nivel) {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'iniciar'");
-  }
-
-  @Override
-  public Nivel cargarNivel(int i) {
-    if(i!=0){
-      Nivel nivel=generadorNivel.crearNivel(i, this);
-      return nivel;
-    } else throw new IllegalArgumentException("El numero de nivel no puede ser 0");
   }
 
   @Override
@@ -56,8 +50,55 @@ public class ModoClasico extends ModoDeJuego{
 
   @Override
   public int getNumeroNivelActual() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'getNumeroNivelActual'");
+    return nivelActual;
+  }
+
+  @Override
+  public boolean debeAvanzarNivel() {
+    Nivel nivel = obtenerNivelActualInterno();
+    return nivel != null && nivel.getEntidadesRestantes() == 0;
   }
   
+  @Override
+  public boolean debeTerminarPartida() {
+    Jugador jugador = Jugador.getInstance();
+    return jugador.getVidas() <= 0;
+  }
+  
+  @Override
+  public void onEntidadEliminada(EntidadJuego entidad, int entidadesRestantes) {
+    if(entidadesRestantes == 0) {
+      nivelActual++; // Incrementar el número
+      notificarAvanceNivel(); // Esto llama a nivelActualRef.setNumeroNivel(nivelActual)
+    }
+  }
+  
+  @Override
+  public void onTiempoActualizado(int segundosRestantes) {
+    // Modo clásico no usa tiempo
+  }
+  
+  @Override
+  public void onPuntajeActualizado(int puntaje) {
+    // Modo clásico no termina por puntaje
+  }
+  
+  @Override
+  public Nivel cargarNivel(int i) {
+    if(i != 0){
+      Nivel nivel = generadorNivel.crearNivel(i, this);
+      nivel.setGestorCondiciones(this); // IMPORTANTE
+      return nivel;
+    } else {
+      throw new IllegalArgumentException("El numero de nivel no puede ser 0");
+    }
+  }
+  
+  private void notificarCambioNivel() {
+    
+  }
+  
+  private Nivel obtenerNivelActualInterno() {
+    return null;
+  }
 }

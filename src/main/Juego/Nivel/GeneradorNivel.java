@@ -109,13 +109,15 @@ public abstract class GeneradorNivel{
             entidad = fabricaentidades.crearEscalera(x,y);
             entidad.spriteAutomatico(ClaveSkinEntidad.ESCALERA);
             break;
-        case 21: //pared medio
+        case 21: //pared izquierda
             entidad = fabricaentidades.crearPared(x,y);
-            entidad.spriteAutomatico(ClaveSkinEntidad.PAREDMEDIO);
+            entidad.setDireccionActual(Direccion.IZQUIERDA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PARED);
             break;
-        case 22: //pared tope
+        case 22: //pared derecha
             entidad = fabricaentidades.crearPared(x,y);
-            entidad.spriteAutomatico(ClaveSkinEntidad.PAREDTOPE);
+            entidad.setDireccionActual(Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PARED);
             break;
         case 23: //trampa
             entidad = fabricaentidades.crearPlataformaTrampa(x, y);

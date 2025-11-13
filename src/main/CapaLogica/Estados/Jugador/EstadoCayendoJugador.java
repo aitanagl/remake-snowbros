@@ -111,7 +111,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
     public void jugadorQuieto() {}
     
     public void recibirDaño() {
-        System.out.println("recibirDaño() invulnerable=" + getJugador().isInvulnerable() + 
+        System.out.println("recibirDaño()... invulnerable=" + getJugador().isInvulnerable() + 
                    " estado=" + getJugador().getEstadoActual().getClass().getSimpleName());
         if(!getJugador().isInvulnerable()) {
             int vidas = getJugador().getVidas();
@@ -123,7 +123,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
                     getJugador().notificarCambioVidas();
                 }
 
-                System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
+                System.out.println("Jugador recibió daño estado cayendo. Vidas restantes: " + (vidas - 1));
                 getJugador().cambiarEstadoJugador(new EstadoInvulnerableJugador());
             }
         }

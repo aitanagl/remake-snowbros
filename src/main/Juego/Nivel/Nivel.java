@@ -5,6 +5,7 @@ import java.util.List;
 
 import CapaDatos.MapeoPosiciones;
 import Helpers.EntornoMovimiento;
+import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
@@ -20,6 +21,7 @@ public class Nivel extends ObserverMovimiento implements DisparoListener,Entorno
     protected List<ObserverNivel> observadoresNivel; 
     protected List<ObserverNuevasEntidades> observerNuevasEntidades;
     protected int entidadesRestantes; //restantes para que se complete el nivel  
+    protected GestorCondicionesNivel gestorCondiciones;
     
     public Nivel(int ancho, int alto, int cellSize, int numero){
         mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
@@ -32,8 +34,8 @@ public class Nivel extends ObserverMovimiento implements DisparoListener,Entorno
     public int getNumeroNivel(){
         return numeroNivel;
     }
-    
-    public void setNumeroNivel(int numero) {
+
+    public void setNumeroNivel(int numero){
         this.numeroNivel = numero;
         notificarCambioNivel();
     }
@@ -58,6 +60,10 @@ public class Nivel extends ObserverMovimiento implements DisparoListener,Entorno
             observer.actualizarNumeroNivel(numeroNivel);
         }
     }
+
+    public void setGestorCondiciones(GestorCondicionesNivel gestor) {
+        this.gestorCondiciones = gestor;
+    }
     
     public void agregarEntidad(EntidadJuego e){
         mapeoEntidades.agregarEntidad(e);
@@ -70,12 +76,16 @@ public class Nivel extends ObserverMovimiento implements DisparoListener,Entorno
         mapeoEntidades.limpiarEntidad(e);
         if(e.isRelevanteEnPasajeDeNivel()){
             entidadesRestantes--;
-            if(entidadesRestantes==0){
-                numeroNivel++;
-                notificarCambioNivel();
+
+            // DELEGAMOS la decisión al gestor
+            if(gestorCondiciones != null) {
+                gestorCondiciones.onEntidadEliminada(e, entidadesRestantes);
             }
         }
-        
+    }
+
+    public int getEntidadesRestantes() {
+        return entidadesRestantes;
     }
 
     public void limpiarEntidades() {
