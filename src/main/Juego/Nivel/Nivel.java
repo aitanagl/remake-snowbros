@@ -81,8 +81,12 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
         if (mapeoEntidades != null) {
             mapeoEntidades.clear();
         }
-        
+        if (collisionManager != null) {
+            collisionManager.limpiar(); // si no existe, agregalo (ver abajo)
+        }
         entidadesRestantes = 0;
+        observadoresNivel.clear();
+        observerNuevasEntidades.clear();
     }
 
 

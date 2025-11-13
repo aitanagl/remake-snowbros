@@ -59,7 +59,7 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
 
     private void respawnear() {
         threadMuriendo.interrupt();
-        getJugador().setPosX(70);
+        getJugador().setPosX(200);
         getJugador().setPosY(480);
         getJugador().notificarObserverGrafico();
         getJugador().notificarObserverMovimiento();

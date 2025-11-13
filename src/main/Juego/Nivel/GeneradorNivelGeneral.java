@@ -5,7 +5,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import EntidadesJuego.Estructura.Plataforma;
 import Fabricas.FabricaEntidades;
@@ -15,8 +17,12 @@ import Juego.ModoDeJuego;
 
 public class GeneradorNivelGeneral extends GeneradorNivel {
     protected final int cellSizePorDefecto=32;
+    protected List<Integer> mapeoSwitchExtremosDerecho;
+    protected List<Integer> mapeoSwitchPlataforma;
+    protected List<Integer> mapeoSwitchExtremosIzquierda;
 
     public GeneradorNivelGeneral(){
+        inicializarMapeosSwitchParaAgruparPlataformas();
         nivelActual=1;
     }
 
@@ -55,15 +61,14 @@ public class GeneradorNivelGeneral extends GeneradorNivel {
                     EntidadJuego entidad = null;
                     if(tipo!=0) {
                         entidad = crearEntidad(tipo, posX, posY);
-                        if(tipo==2 || tipo==25) {
+                        if(mapeoSwitchExtremosIzquierda.contains(tipo)) {
                             plataformaEntera = new ArrayList<>();
                         }
-                        if(tipo==2 || tipo==3 || tipo==4 ||
-                            tipo==25 || tipo==26 || tipo==27) {
+                        if(mapeoSwitchPlataforma.contains(tipo)) {
                             plataformaEntera.add(entidad);
                         }
 
-                        if(tipo==4 || tipo==27) {
+                        if(mapeoSwitchExtremosDerecho.contains(tipo)) {
                             plataformaEntera.add(entidad);
                             for(EntidadJuego ent : plataformaEntera) {
                                 Plataforma plataforma = (Plataforma) ent;
@@ -127,4 +132,37 @@ public class GeneradorNivelGeneral extends GeneradorNivel {
         return maxAncho;
     }
   
+
+    private void inicializarMapeosSwitchParaAgruparPlataformas() {
+        mapeoSwitchExtremosIzquierda = new ArrayList<>();
+        mapeoSwitchPlataforma = new ArrayList<>();
+        mapeoSwitchExtremosDerecho = new ArrayList<>();
+
+        mapeoSwitchExtremosIzquierda.add(2);
+        mapeoSwitchExtremosIzquierda.add(25);
+        mapeoSwitchExtremosIzquierda.add(38);
+
+        mapeoSwitchExtremosDerecho.add(4);
+        mapeoSwitchExtremosDerecho.add(39);
+        mapeoSwitchExtremosDerecho.add(27);
+        
+        mapeoSwitchPlataforma.add(2);
+        mapeoSwitchPlataforma.add(3);
+        mapeoSwitchPlataforma.add(4);
+        mapeoSwitchPlataforma.add(25);
+        mapeoSwitchPlataforma.add(26);
+        mapeoSwitchPlataforma.add(27);
+        mapeoSwitchPlataforma.add(28);
+        mapeoSwitchPlataforma.add(29);
+        mapeoSwitchPlataforma.add(30);
+        mapeoSwitchPlataforma.add(31);
+        mapeoSwitchPlataforma.add(32);
+        mapeoSwitchPlataforma.add(33);
+        mapeoSwitchPlataforma.add(34);
+        mapeoSwitchPlataforma.add(35);
+        mapeoSwitchPlataforma.add(36);
+        mapeoSwitchPlataforma.add(37);
+        mapeoSwitchPlataforma.add(38);
+        mapeoSwitchPlataforma.add(39);
+    }
 }

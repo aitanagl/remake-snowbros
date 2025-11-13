@@ -1,5 +1,7 @@
 package Interfaces;
 
+import EntidadesJuego.Personaje.Jugador;
+
 public interface ControladorVistas {
 	public void accionarInicioJuego();
 	public void accionarPantallaPuntajes();
@@ -9,4 +11,5 @@ public interface ControladorVistas {
 	public void accionarPanelClasico();
 	public void accionarPanelSupervivencia();
 	public void accionarPanelContraReloj();
+    public void limpiarPanelJugable();
 }

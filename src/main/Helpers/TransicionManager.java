@@ -1,4 +1,4 @@
-package Grafica;
+package Helpers;
 
 import javax.swing.*;
 import java.awt.*;

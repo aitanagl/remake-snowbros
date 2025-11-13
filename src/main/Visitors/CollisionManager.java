@@ -25,6 +25,11 @@ public class CollisionManager {
         grid.agregarEntidad(e);
     }
     
+    public void limpiar() {
+        if (grid != null) {
+            grid.clear();
+        }
+    }
     public void checkColision(EntidadJuego mientidad) {
         List<EntidadJuego> entidadesCercanas = obtenerEntidadesCercanas(mientidad);
         

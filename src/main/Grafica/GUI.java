@@ -3,9 +3,13 @@ package Grafica;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import java.awt.Color;
 
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.Paneles.PanelGameOver;
@@ -19,6 +23,7 @@ import Grafica.Paneles.PanelNombreJugador;
 import Grafica.Paneles.PanelRanking;
 import Helpers.InputHandler;
 import Helpers.TimerManager;
+import Helpers.TransicionManager;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
@@ -226,6 +231,14 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
       controladorJuego.iniciarPartida(modoActual);
     } 
   }
+  public void limpiarPanelJugable() {
+    if (panelJugable != null) {
+      panelJugable.removeAll(); // Quita todos los componentes gráficos viejos
+    }
+    // Creamos un panel nuevo para evitar problemas
+    panelJugable = new PanelJugable(this); 
+    panelJugable.registrarControladorJuego(controladorJuego);
+  }
 
   @Override
   public void accionarPantallaPuntajes() {
@@ -248,18 +261,59 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
     PuntajeJugador nuevo = new PuntajeJugador("???", puntaje, modo);
     Ranking ranking = Ranking.getInstancia();
+    
+    // Primero mostrar la transición
+    this.mostrarTransicion(() -> {
+        // Después de la transición, mostrar el GIF de Game Over por 5 segundos
+        mostrarGifGameOver(() -> {
+            // Después del GIF, continuar con la lógica normal
+            if (ranking.calificaParaTop5(modo, nuevo)) {
+                Runnable callback = () -> {
+                    panelRanking.setModoYActualizar(modo);
+                    mostrarPantallaRanking();
+                };
+                panelNombreJugador = new PanelNombreJugador(nuevo, callback);
+                mostrarPantallaPanelNombreJugador(nuevo);
+            } else {
+                accionarPanelGameOver();
+            }
+        });
+    });
+    controladorJuego.finalizarPartida();
+     limpiarPanelJugable();
+    Jugador.resetInstancia();
+}  
 
-    if (ranking.calificaParaTop5(modo, nuevo)) {
-      Runnable callback = () -> {
-        panelRanking.setModoYActualizar(modo); // ✅ Actualizar el modo antes de mostrar
-        mostrarPantallaRanking();
-      };
-      panelNombreJugador = new PanelNombreJugador(nuevo, callback);
-      mostrarPantallaPanelNombreJugador(nuevo);
-    } else {
-      accionarPanelGameOver();
-    }
-  }
+  private void mostrarGifGameOver(Runnable callback) {
+    // Crear panel temporal con el GIF
+    JPanel panelGif = new JPanel();
+    panelGif.setLayout(null);
+    panelGif.setBackground(Color.BLACK);
+    panelGif.setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
+    ImageIcon gifIcon = new ImageIcon("src/main/resources/Assets/Sprites/fondo_game_over.gif");
+    JLabel labelGif = new JLabel(gifIcon);
+    int x = (ConstantesVistas.PANEL_ANCHO - gifIcon.getIconWidth()) / 2;
+    int y = (ConstantesVistas.PANEL_ALTO - gifIcon.getIconHeight()) / 2;
+    labelGif.setBounds(x, y, gifIcon.getIconWidth(), gifIcon.getIconHeight());
+    panelGif.add(labelGif);
+    pantalla.setContentPane(panelGif);
+    pantalla.revalidate();
+    pantalla.repaint();
+    
+    // Timer para esperar 5 segundos antes de ejecutar el callback
+    Thread threadEspera = new Thread(() -> {
+        try {
+            Thread.sleep(5000); // Esperar 5 segundos
+            
+            // Ejecutar el callback en el Event Dispatch Thread
+            SwingUtilities.invokeLater(callback);
+            
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    });
+    threadEspera.start();
+}
 
   private void accionarPanelGameOver() {
     mostrarPantallaFinJuego();
