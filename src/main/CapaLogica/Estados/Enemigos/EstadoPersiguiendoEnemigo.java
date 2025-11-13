@@ -138,6 +138,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     @Override
     public void noHayColisiones() {
         getEnemigo().setPosY(getEnemigo().getPosY()+2);
+        getEnemigo().setEnSuelo(false);
         getEnemigo().notificarObserverMovimiento();
         getEnemigo().notificarObserverGrafico();
     }
