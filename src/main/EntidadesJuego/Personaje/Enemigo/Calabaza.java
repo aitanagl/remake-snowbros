@@ -20,15 +20,6 @@ public class Calabaza extends Enemigo {
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia = 999; //no se va a congelar nunca en teoria
     }
-    
-    
-    public void colisionarConEnemigo(Enemigo otroEnemigo) {
-
-    }
-
-    public void colisionarConProyectil(Proyectil proyectil) {
-
-    }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveSkinActual = estado;
@@ -42,13 +33,8 @@ public class Calabaza extends Enemigo {
     }
 
     public void colisionarCon(BolaDeNieve b) {
-        b.impactarEnemigo(this);
-        if (this.cantidadNieveActual >= this.umbralEstadoEnemigo) {
-            this.claveSkinActual = ClaveSkinEntidad.CONGELADO;
-            b.desaparecer();
-        }
+        //detenerMovimiento();
     }
-
 
     @Override
     public void colisionarCon(Proyectil proyectil) {

@@ -2,7 +2,6 @@ package Juego;
 
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.Personaje.Enemigo.Moghera;
 import Fabricas.FabricaEntidades;
 import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
@@ -96,9 +95,7 @@ public class ModoClasico extends ModoDeJuego {
     }
   }
   
-  private void notificarCambioNivel() {
-    
-  }
+  private void notificarCambioNivel() {}
   
   private Nivel obtenerNivelActualInterno() {
     return null;
