@@ -23,6 +23,7 @@ public abstract class ModoDeJuego {
   public abstract float[] obtenerPosicionInicial();
   public abstract List<Enemigo> obtenerEnemigosNivelActual();
   public abstract int getNumeroNivelActual();
+  //public abstract void verificarSpawnJefe(Nivel nivel);
 
   public void setNivelActual(int nivelActual) {
     this.nivelActual = nivelActual;

@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import CapaDatos.MapeoPosiciones;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Enemigo.Jefe;
+import EntidadesJuego.Personaje.Enemigo.Kamakichi;
+import EntidadesJuego.Personaje.Enemigo.Moghera;
 import Juego.EntidadJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
@@ -19,6 +23,7 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
     protected List<ObserverNivel> observadoresNivel; 
     protected List<ObserverNuevasEntidades> observerNuevasEntidades;
     protected int entidadesRestantes; //restantes para que se complete el nivel  
+    private boolean jefeSpawned = false;
     
     public Nivel(int ancho, int alto, int cellSize, int numero){
         mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
@@ -57,7 +62,7 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
             observer.actualizarNumeroNivel(numeroNivel);
         }
     }
-    
+
     public void agregarEntidad(EntidadJuego e){
         mapeoEntidades.agregarEntidad(e);
         if(e.isRelevanteEnPasajeDeNivel()){
@@ -89,10 +94,42 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
         observerNuevasEntidades.clear();
     }
 
+    public boolean isJefeSpawned() {
+        return jefeSpawned;
+    }
+
+    public void setJefeSpawned(boolean jefeSpawned) {
+        this.jefeSpawned = jefeSpawned;
+    }
+
 
     @Override
-    public void actualizar() {}
+    public void actualizar() {
+        //for (EntidadJuego e : mapeoEntidades.obtenerTodasLasEntidades()) {
+            //e.actualizar();
+        //}
 
+        // 2. Verifica si hay que spawnear al jefe
+        //verificarSpawnJefe();
+    }
+
+    /*private void verificarSpawnJefe() {
+        if (jefeSpawned)
+            return; // si ya se generó, no lo repitas
+
+        if (!mapeoEntidades.hayEnemigosActivos()) {
+            if(numeroNivel == 1 || numeroNivel == 2) {
+                spawnearMoghera();
+                jefeSpawned = true;
+            }
+            if(numeroNivel == 3) {
+                spawnearKamakichi();
+                jefeSpawned = true;
+            }
+        }
+    }*/
+
+    
     @Override
     public void actualizar(EntidadJuego ent) {
         ent.actualizarHitbox();

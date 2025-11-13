@@ -1,6 +1,7 @@
 package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Enemigo.Moghera;
 import Fabricas.FabricaEntidades;
 import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
@@ -10,6 +11,7 @@ import java.util.List;
 public class ModoClasico extends ModoDeJuego{
   protected int enemigosRestantes;
   protected FabricaEntidades fabrica;
+  protected boolean quedanEnemigos = false;
 
   public ModoClasico(){
     fabrica= FabricaEntidades.getfabricaentidades();
@@ -59,5 +61,24 @@ public class ModoClasico extends ModoDeJuego{
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'getNumeroNivelActual'");
   }
-  
+ /*public void verificarSpawnJefe(Nivel nivel) {
+    if (nivel.isJefeSpawned()) 
+      return; // evita spawnear dos veces
+
+    if (!nivel.obtenerMapeo().hayEnemigosActivos()) {
+        spawnearJefe(nivel);
+    }
+  }
+
+  protected void spawnearJefe(Nivel nivel) {
+      if (nivelActual == 1) {
+        Moghera moghera = fabrica.crearMoghera(250, 180);
+        moghera.setMapeoPosiciones(nivel.obtenerMapeo());
+        nivel.obtenerMapeo().agregarEntidad(moghera);
+        nivel.setJefeSpawned(true);
+      }
+
+      if (nivel.getObserverNuevasEntidades() != null)
+          nivel.getObserverNuevasEntidades().nuevaEntidad(moghera);
+  }*/
 }

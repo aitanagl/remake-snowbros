@@ -204,6 +204,15 @@ public class MapeoPosiciones {
         return false;
     }
 
+    public boolean hayEnemigosActivos() {
+        for (EntidadJuego e : enemigos) {
+            if (e.isActivo()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 }
 
 
