@@ -245,11 +245,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PLATAFORMAMEDIO), ruta + "plataforma_medio.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PLATAFORMAMEDIO), ruta + "plataforma_medio.png");
         
-        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PAREDMEDIO), ruta + "pared_medio.png");
-        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PAREDMEDIO), ruta + "pared_medio.png");
-        
-        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PAREDTOPE), ruta + "pared_tope.png");
-        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PAREDTOPE), ruta + "pared_tope.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PARED), ruta + "pared_derecha.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PARED), ruta + "pared_izquierda.png");
         
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.ESCALERA), ruta + "escalera.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.ESCALERA), ruta + "escalera.png");
