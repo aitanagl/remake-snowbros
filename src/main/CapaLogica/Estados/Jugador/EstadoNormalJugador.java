@@ -277,7 +277,8 @@ public class EstadoNormalJugador extends EstadoJugador {
     @Override
     public void colisionarCon(Proyectil p){
         System.out.println("colision con proyectil desde estadoNormal: " + p.getClass().getSimpleName());
-        getJugador().aceptarImpacto(p);
+        if(p.getDuenio() != getJugador());
+            getJugador().aceptarImpacto(p);
     }
 
 

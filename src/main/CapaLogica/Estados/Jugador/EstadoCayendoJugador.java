@@ -164,7 +164,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
     
     @Override
     public void colisionarCon(Proyectil p) {
-        if(p.getClass().getSimpleName() != "BolaDeNieve");
+        if(p.getDuenio() != getJugador());
             getJugador().aceptarImpacto(p);
     }
     

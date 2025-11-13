@@ -46,11 +46,7 @@ public class Fuego extends Proyectil {
     if(posX<-100 || posX>900){
       desaparecer();
     }
-    
-    
-
   }
- 
   
   @Override
   public void impactarEnemigo(Enemigo enemigo) {
@@ -68,6 +64,5 @@ public class Fuego extends Proyectil {
                    " anchoJugador=" + j.getAncho());
 
     j.colisionarCon(this);
-    
   }
 }
