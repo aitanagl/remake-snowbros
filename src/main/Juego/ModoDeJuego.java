@@ -20,7 +20,6 @@ public abstract class ModoDeJuego implements GestorCondicionesNivel {
   public abstract boolean verificarFin();
   public abstract void iniciar(Nivel nivel);
   public abstract Nivel cargarNivel(int i);
-  public abstract float[] obtenerPosicionInicial();
   public abstract List<Enemigo> obtenerEnemigosNivelActual();
   
   public int getNumeroNivelActual(){

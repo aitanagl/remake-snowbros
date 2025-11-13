@@ -18,7 +18,8 @@ public class Calabaza extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        resistencia = 999; //no se va a congelar nunca en teoria
+        resistencia = 999; //esta mal creo yo, simplemente tengo que hacer que se deje de mover y se ponga celeste
+        //como si estuviera congelado cunado le pega una bola de nieve idk
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {

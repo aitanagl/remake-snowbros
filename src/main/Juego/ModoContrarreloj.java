@@ -85,14 +85,7 @@ public class ModoContrarreloj extends ModoDeJuego {
     }
 
     @Override
-    public void iniciar(Nivel nivel) {
-        // Implementar si es necesario
-    }
-
-    @Override
-    public float[] obtenerPosicionInicial() {
-        throw new UnsupportedOperationException("Unimplemented method 'obtenerPosicionInicial'");
-    }
+    public void iniciar(Nivel nivel) {}
 
     @Override
     public List<Enemigo> obtenerEnemigosNivelActual() {

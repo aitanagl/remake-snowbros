@@ -4,11 +4,8 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
-import Juego.EntidadJuego;
 
 import java.util.List;
-
-import CapaDatos.MapeoPosiciones;
 
 import java.util.HashMap;
 
@@ -127,12 +124,6 @@ public class ModoSupervivencia extends ModoDeJuego {
   @Override
   public boolean verificarFin() {
     return debeTerminarPartida();
-  }
-
-  @Override
-  public float[] obtenerPosicionInicial() {
-    // La posición inicial se puede definir según el diseño del nivel
-    return new float[]{100, 250};
   }
 
   @Override

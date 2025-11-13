@@ -11,6 +11,7 @@ public class ConfiguracionNivel {
     protected float probabilidadPowerUp;
     protected float velocidadEnemigos;
     protected int vidaEnemigos;
+
     public ConfiguracionNivel(){
         dificultad=1;
         numeroEnemigos=5;
@@ -19,6 +20,7 @@ public class ConfiguracionNivel {
         velocidadEnemigos=2;
         vidaEnemigos=100;
     }
+
     public void aplicarDificultad(int masDificultad){
         dificultad+=masDificultad;
         numeroEnemigos*=dificultad;
@@ -26,8 +28,5 @@ public class ConfiguracionNivel {
         probabilidadPowerUp/=dificultad;
         velocidadEnemigos*=dificultad;
         vidaEnemigos*=dificultad;
-    }
-    public void visitarEnemigos(){
-        //TODO: implementar
     }
 }

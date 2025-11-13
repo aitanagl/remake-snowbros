@@ -32,17 +32,8 @@ public class ModoClasico extends ModoDeJuego {
   }
 
   @Override
-  public void iniciar(Nivel nivel) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'iniciar'");
-  }
-
-  @Override
-  public float[] obtenerPosicionInicial() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'obtenerPosicionInicial'");
-  }
-
+  public void iniciar(Nivel nivel) {}
+  
   @Override
   public List<Enemigo> obtenerEnemigosNivelActual() {
     // TODO Auto-generated method stub
@@ -94,8 +85,6 @@ public class ModoClasico extends ModoDeJuego {
       throw new IllegalArgumentException("El numero de nivel no puede ser 0");
     }
   }
-  
-  private void notificarCambioNivel() {}
   
   private Nivel obtenerNivelActualInterno() {
     return null;
