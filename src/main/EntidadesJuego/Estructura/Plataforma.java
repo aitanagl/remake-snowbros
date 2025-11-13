@@ -30,8 +30,15 @@ public class Plataforma extends Estructura {
     public void actualizar() {
     }
 
+    public boolean esResbaladiza() {
+        return false;
+    }
+
     public void aplicarEfecto(Jugador j) {
         j.setEnSuelo(true);
+        j.setEnPlataformaResbaladiza(false);
+        j.setVelocidadMovimiento(j.getVelocidadMovimientoBase());
+        
         if(j.getClaveSkinActual().equals(ClaveSkinEntidad.CAYENDO))
         j.spriteAutomatico(ClaveSkinEntidad.QUIETO);
         soportaEntidades = true;

@@ -3,10 +3,10 @@ package EntidadesJuego.Personaje;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Observer;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.SoundManager;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import EntidadesJuego.Estructura.Escalera;
@@ -47,6 +47,9 @@ public class Jugador extends Personaje {
     protected boolean chocandoConPlataforma;
     protected Enemigo enemigoQueEmpujo;
 
+    private static final float velocidadMovimientoBase = 3.0f;
+    private boolean enPlataformaResbaladiza = false;
+
 
     // ==================== CONSTRUCTOR ====================
     private Jugador(float[] posiciones) {
@@ -69,6 +72,7 @@ public class Jugador extends Personaje {
         estadoActual = new EstadoNormalJugador();
         this.vidas = 3;
         this.fuerza = 10;
+        this.velocidadMovimiento = velocidadMovimientoBase;
         this.puntaje = 0;
         this.direccionActual = Direccion.DERECHA;
         
@@ -222,11 +226,30 @@ public class Jugador extends Personaje {
     }
 
     public void setDisparando(boolean valor) {
-        //SoundManager.playSound("disparo bros", "snowshot.wav");
+        SoundManager.playSound("disparo bros", "snowshot.wav");
         //lo comento porque se traba mucho el juego
         disparando = valor;
     }
     
+    public boolean isEnPlataformaResbaladiza() {
+        return enPlataformaResbaladiza;
+    }
+
+    public void setEnPlataformaResbaladiza(boolean valor) {
+        this.enPlataformaResbaladiza = valor;
+    }
+
+    public float getVelocidadMovimientoBase() {
+        return velocidadMovimientoBase;
+    }
+
+    public void restaurarVelocidadNormal() {
+        if (enPlataformaResbaladiza) {
+            this.velocidadMovimiento = velocidadMovimientoBase;
+            this.enPlataformaResbaladiza = false;
+        }
+    }
+
     // ==================== GESTIÓN DE ESTADOS ====================
     public EstadoJugador getEstadoJugador() {
         return estadoActual;
