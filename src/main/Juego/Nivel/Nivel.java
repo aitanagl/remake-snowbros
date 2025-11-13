@@ -109,6 +109,20 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
         collisionManager.checkColision(ent);
     }
 
+    // Permite registrar una entidad nueva en el CollisionManager sin exponerlo
+    public void registrarEnColisiones(EntidadJuego e) {
+        if (collisionManager != null) {
+            collisionManager.registrarEntidad(e);
+        }
+    }
+
+    // Permite notificar a todos los observers que se agregó una entidad nueva
+    public void notificarNuevaEntidad(EntidadJuego e) {
+        for (ObserverNuevasEntidades obs : observerNuevasEntidades) {
+            obs.agregarEntidadNueva(e);
+        }
+    }
+
     public List<EntidadJuego> obtenerEntidadesEn(float x, float y) {
         return mapeoEntidades.obtenerEntidadesEn(x, y);
     }

@@ -38,6 +38,9 @@ public abstract class ModoDeJuego implements GestorCondicionesNivel {
   public void setNivelActual(Nivel nivel) {
     this.nivelActualRef = nivel;
   }
+
+  public void actualizar(float deltaTime) {
+  }
   
   @Override
   public void notificarAvanceNivel() {
