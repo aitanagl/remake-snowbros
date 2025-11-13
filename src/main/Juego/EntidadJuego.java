@@ -26,6 +26,7 @@ public abstract class EntidadJuego {
     protected float posY;
     protected List<Sprite> sprites;
     protected Sprite spriteActual;
+    protected float opacidadSilueta;
     protected Rectangle hitbox; 
     protected int alto;
     protected int ancho;
@@ -50,6 +51,7 @@ public abstract class EntidadJuego {
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         activo=true;
         entidadEnemigo = false;
+        opacidadSilueta = 1f;
         setActivo(true);
         relevanteEnPasajeDeNivel=false; //false por defecto
         fabricasprites = FabricaSpritesManager.getfabricasprites();
@@ -99,6 +101,14 @@ public abstract class EntidadJuego {
 
     public ClaveSkinEntidad getEstadoEntidadActual() {
         return claveSkinActual;
+    }
+
+    public float getOpacidadSilueta(){
+        return opacidadSilueta;
+    }
+    public void setOpacidadSilueta(float opacidad){
+        opacidadSilueta = opacidad;
+        notificarObserverGrafico();
     }
 
     public Direccion getDireccionActual(){
