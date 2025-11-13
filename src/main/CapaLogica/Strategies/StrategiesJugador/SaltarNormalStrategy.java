@@ -25,7 +25,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
     }
 
     private void saltar(Jugador jugador) {
-        if (jugador.isEnSuelo() && !hiloActivo && !jugador.isSaltando() && !jugador.isTrepando() && !jugador.isEnEscalera()) {
+        if (!hiloActivo && jugador.isEnSuelo() && !jugador.isTrepando() && !jugador.isEnEscalera()) {
                 hiloActivo = true;
                 jugador.setEnSuelo(false);
                 jugador.setSaltando(true);

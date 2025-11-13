@@ -1,6 +1,9 @@
 package EntidadesJuego.Estructura;
 
 import java.util.List;
+
+import CapaLogica.ClaveSkinEntidad;
+
 import java.awt.Rectangle;
 import java.util.ArrayList;
 
@@ -28,9 +31,9 @@ public class Plataforma extends Estructura {
     }
 
     public void aplicarEfecto(Jugador j) {
-        j.setPosY(posY - j.getAlto());
-        j.actualizarHitbox();  //Actualizar hitbox después de cambiar posición
-        j.notificarObserverGrafico();
+        j.setEnSuelo(true);
+        if(j.getClaveSkinActual().equals(ClaveSkinEntidad.CAYENDO))
+        j.spriteAutomatico(ClaveSkinEntidad.QUIETO);
         soportaEntidades = true;
     }
 

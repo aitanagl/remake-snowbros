@@ -43,6 +43,7 @@ public class Jugador extends Personaje {
     protected boolean saltando;
     protected boolean trepando;
     protected boolean enEscalera;
+    protected boolean chocandoConPlataforma;
     protected Enemigo enemigoQueEmpujo;
 
 
@@ -55,12 +56,13 @@ public class Jugador extends Personaje {
     
     // ==================== INICIALIZACIÓN ====================
     private void inicializarAtributos() {
-        enSuelo = true;
+        enSuelo = false;
         disparando = false;
         invulnerabilidad = false;
         empujandoBola = false;
         saltando = false;
         enEscalera = false;
+        chocandoConPlataforma = false;
         trepando = false;
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
@@ -188,6 +190,14 @@ public class Jugador extends Personaje {
 
     public void setSaltando(boolean valor) {
         saltando = valor;
+    }
+
+    public boolean isChocandoConPlataforma() {
+        return chocandoConPlataforma;
+    }
+
+    public void setChocandoConPlataforma(boolean valor) {
+        chocandoConPlataforma = valor;
     }
 
     public boolean isEnEscalera() {
@@ -427,4 +437,49 @@ public class Jugador extends Personaje {
         this.empujandoBola = empujandoBola;
     }
        
+    // Chequea si el jugador está sobre la plataforma
+    // Dentro del jugador
+    public void chequearEnSuelo(Plataforma p) {
+        float jugadorX = getPosX();
+        float jugadorY = getPosY();
+        float jugadorAncho = getAncho();
+        float jugadorAlto = getAlto();
+
+        float plataformaX = p.getPosX();
+        float plataformaY = p.getPosY();
+        float plataformaAncho = p.getAncho();
+
+        float tolerancia = 5f; // margen para aterrizar
+
+        boolean sobreHorizontal = (jugadorX + jugadorAncho > plataformaX) && (jugadorX < plataformaX + plataformaAncho);
+        boolean sobreVertical = (jugadorY + jugadorAlto >= plataformaY - tolerancia) && (jugadorY + jugadorAlto <= plataformaY + tolerancia);
+
+        setEnSuelo(sobreHorizontal && sobreVertical);
+
+        // Solo ajustar la posición si NO está saltando ni trepando
+        if(isEnSuelo() && !isSaltando() && !isTrepando()) {
+            setPosY(plataformaY - jugadorAlto);
+        }
+    }
+
+    public void chequearChocandoConPlataforma(Plataforma p) {
+        float jugadorX = getPosX();
+        float jugadorY = getPosY();
+        float jugadorAncho = getAncho();
+        float jugadorAlto = getAlto();
+
+        float plataformaX = p.getPosX();
+        float plataformaY = p.getPosY();
+        float plataformaAncho = p.getAncho();
+        float plataformaAlto = p.getAlto();
+
+        boolean solapamientoVertical = (jugadorY + jugadorAlto > plataformaY) && (jugadorY < plataformaY + plataformaAlto);
+        boolean chocando = solapamientoVertical &&
+                        ((jugadorX + jugadorAncho <= plataformaX && jugadorX + jugadorAncho + 5 >= plataformaX) ||  // derecha
+                            (jugadorX >= plataformaX + plataformaAncho - 5 && jugadorX - 5 <= plataformaX + plataformaAncho)); // izquierda
+
+        setChocandoConPlataforma(chocando);
+    }
+
+
 }

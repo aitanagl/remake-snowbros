@@ -25,15 +25,12 @@ public class CaminarNormalStrategy implements CaminarStrategy {
 
             if (nuevaX >= 0 && nuevaX + jugador.getAncho() <= ConstantesVistas.PANEL_ANCHO) {
                 jugador.setPosX(nuevaX);
-                jugador.notificarObserverGrafico();
-                jugador.actualizarHitbox();
-                jugador.notificarObserverMovimiento();
             }
         }
-        else {
+        /*else {
             int multiplicadorDireccion = (direccion==Direccion.DERECHA) ? -1 : 1;
             jugador.setPosX(jugador.getPosX() + multiplicadorDireccion);
-        }
+        }*/
         
     }
 
