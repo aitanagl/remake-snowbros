@@ -19,7 +19,7 @@ public class RanaDeFuego extends Enemigo {
     protected DisparoListener disparoListener;
     protected FabricaEntidades fabricaEntidades;
     protected static final float coolDownDisparo=5;
-    protected float tiempoDesdeQueDisparo=0;
+    protected float tiempoDesdeQueDisparo;
 
     public RanaDeFuego(float[] posiciones) {
         super(posiciones);
@@ -32,6 +32,7 @@ public class RanaDeFuego extends Enemigo {
         resistencia=1;
         fabricaEntidades=FabricaEntidades.getfabricaentidades();
         disparando=false;
+        tiempoDesdeQueDisparo=0;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
@@ -58,6 +59,7 @@ public class RanaDeFuego extends Enemigo {
             spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
     }
+    @Override
     public void colisionarCon(EntidadJuego ent) {
         if(ent!=this)
             ent.colisionarCon(this);
@@ -83,6 +85,7 @@ public class RanaDeFuego extends Enemigo {
     private Fuego dispararFuego(){
         disparando=true;
         Fuego fuego=fabricaEntidades.crearFuego(posX,posY, direccionActual);
+        fuego.setDuenio(this);
         return fuego;
     }
     public DisparoListener getDisparoListener() {
