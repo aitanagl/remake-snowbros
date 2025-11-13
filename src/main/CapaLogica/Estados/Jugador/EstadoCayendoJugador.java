@@ -111,7 +111,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
     public void jugadorQuieto() {}
     
     public void recibirDaño() {
-        System.out.println("recibirDaño() invulnerable=" + getJugador().isInvulnerable() + 
+        System.out.println("recibirDaño()... invulnerable=" + getJugador().isInvulnerable() + 
                    " estado=" + getJugador().getEstadoActual().getClass().getSimpleName());
         if(!getJugador().isInvulnerable()) {
             int vidas = getJugador().getVidas();

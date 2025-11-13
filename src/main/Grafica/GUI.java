@@ -232,9 +232,11 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     } 
   }
   public void limpiarPanelJugable() {
+
     if (panelJugable != null) {
       panelJugable.removeAll(); // Quita todos los componentes gráficos viejos
     }
+    
     // Creamos un panel nuevo para evitar problemas
     panelJugable = new PanelJugable(this); 
     panelJugable.registrarControladorJuego(controladorJuego);
@@ -266,6 +268,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     this.mostrarTransicion(() -> {
         // Después de la transición, mostrar el GIF de Game Over por 5 segundos
         mostrarGifGameOver(() -> {
+            accionarPanelGameOver();
             // Después del GIF, continuar con la lógica normal
             if (ranking.calificaParaTop5(modo, nuevo)) {
                 Runnable callback = () -> {
@@ -274,14 +277,11 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
                 };
                 panelNombreJugador = new PanelNombreJugador(nuevo, callback);
                 mostrarPantallaPanelNombreJugador(nuevo);
-            } else {
-                accionarPanelGameOver();
             }
         });
     });
     controladorJuego.finalizarPartida();
-     limpiarPanelJugable();
-    Jugador.resetInstancia();
+    limpiarPanelJugable();
 }  
 
   private void mostrarGifGameOver(Runnable callback) {

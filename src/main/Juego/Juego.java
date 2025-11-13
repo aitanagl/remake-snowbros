@@ -561,8 +561,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             });
         }
     }
-
-    private void desactivarEntidadesNivelActual() {
+ 
+    public void desactivarEntidadesNivelActual() {
         if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
             List<EntidadJuego> entidades = new ArrayList<>(
                 nivelActual.obtenerMapeo().obtenerTodasLasEntidades()

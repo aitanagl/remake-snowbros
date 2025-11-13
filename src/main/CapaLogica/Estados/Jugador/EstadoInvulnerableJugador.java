@@ -1,5 +1,7 @@
 package CapaLogica.Estados.Jugador;
 
+import java.time.temporal.JulianFields;
+
 import javax.swing.SwingUtilities;
 
 import CapaLogica.ClaveSkinEntidad;
@@ -7,6 +9,7 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -103,6 +106,7 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
         SwingUtilities.invokeLater(() -> {
             getJugador().notificarMuerte();
             getJugador().morir();
+            Jugador.resetInstancia();
         });
     }
 
