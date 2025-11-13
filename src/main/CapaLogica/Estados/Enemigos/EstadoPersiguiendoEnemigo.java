@@ -11,8 +11,8 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     private static final float RANGO_ATAQUE = 50f;
-    private static final float RANGO_ABANDONO = 300f;
-    private static final float VELOCIDAD_PERSECUCION = 0.5f;
+    protected  static final float RANGO_ABANDONO = 300f;
+    protected float VELOCIDAD_PERSECUCION = 0.5f;
     @Override
     public void entrar() {
         System.out.println("enemigo persiguiendo ");

@@ -1,9 +1,5 @@
 package Juego.Nivel;
 
-import Fabricas.FabricaEntidades;
-import Grafica.ConstantesVistas;
-import Juego.EntidadJuego;
-import Juego.ModoDeJuego;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -12,6 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import EntidadesJuego.Estructura.Plataforma;
+import Fabricas.FabricaEntidades;
+import Grafica.ConstantesVistas;
+import Juego.EntidadJuego;
+import Juego.ModoDeJuego;
 
 public class GeneradorNivelGeneral extends GeneradorNivel {
     protected final int cellSizePorDefecto=32;
@@ -75,6 +75,7 @@ public class GeneradorNivelGeneral extends GeneradorNivel {
                         List<EntidadJuego> existentes = nivel.obtenerMapeo().obtenerTodasLasEntidades();
                         if (!existentes.contains(entidad)) {
                             nivel.agregarEntidad(entidad);
+                            entidad.setDisparoListener(nivel); //solo afecta a enemigos que disparan
                             entidad.agregarObserverMovimiento(nivel);
                         }
                         

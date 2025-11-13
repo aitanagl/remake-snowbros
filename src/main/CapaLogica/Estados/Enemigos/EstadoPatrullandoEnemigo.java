@@ -83,7 +83,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
             float distanciaX= Math.abs(jugador.getPosX()-getEnemigo().getPosX());
             float distanciaY=Math.abs(jugador.getPosY()-getEnemigo().getPosY());
             if(distanciaX<rangoDeteccion && distanciaY<100){
-                getEnemigo().cambiarEstado(new EstadoPersiguiendoEnemigo());
+                getEnemigo().cambiarAEstadoPerseguir();
             }
         }
     }
@@ -167,7 +167,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         if(plataformaActual!=null){
             limiteDerechoPlataforma = plataformaActual.getLimiteRealDerecha();
             limiteIzquierdoPlataforma = plataformaActual.getLimiteRealIzquierda();
-            //System.out.println("limites plataforma calculados. derecha: " + limiteDerechoPlataforma+", izquierda: "+limiteIzquierdoPlataforma);
         }
     }
 
@@ -175,14 +174,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         if(plataformaActual==null){
             return false;
         }
-        //System.out.println("verificando si estoy cerca del borde");
-        /*
-        float margen = (getEnemigo().getAncho())/2;
-        if(getEnemigo().getDireccionActual()==Direccion.DERECHA){
-            return (getEnemigo().getPosX()+getEnemigo().getAncho()) >= (limiteDerechoPlataforma-margen);
-        } else{
-            return getEnemigo().getPosX() <= (limiteIzquierdoPlataforma+margen);
-        }*/
 
         return (plataformaActual!=null && ((getEnemigo().getPosX() + getEnemigo().getSpriteActual().getWidth()) >= limiteDerechoPlataforma || getEnemigo().getPosX() <= limiteIzquierdoPlataforma));
     }
