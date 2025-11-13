@@ -12,7 +12,7 @@ import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
 
-public class Nivel extends ObserverMovimiento implements DisparoListener,EntornoMovimiento {
+public class Nivel extends EntornoMovimiento implements DisparoListener,ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
@@ -100,42 +100,10 @@ public class Nivel extends ObserverMovimiento implements DisparoListener,Entorno
         observerNuevasEntidades.clear();
     }
 
-    /*public boolean isJefeSpawned() {
-        return jefeSpawned;
-    }
-
-    public void setJefeSpawned(boolean jefeSpawned) {
-        this.jefeSpawned = jefeSpawned;
-    }*/
-
 
     @Override
-    public void actualizar() {
-        //for (EntidadJuego e : mapeoEntidades.obtenerTodasLasEntidades()) {
-            //e.actualizar();
-        //}
+    public void actualizar() {}
 
-        // 2. Verifica si hay que spawnear al jefe
-        //verificarSpawnJefe();
-    }
-
-    /*private void verificarSpawnJefe() {
-        if (jefeSpawned)
-            return; // si ya se generó, no lo repitas
-
-        if (!mapeoEntidades.hayEnemigosActivos()) {
-            if(numeroNivel == 1 || numeroNivel == 2) {
-                spawnearMoghera();
-                jefeSpawned = true;
-            }
-            if(numeroNivel == 3) {
-                spawnearKamakichi();
-                jefeSpawned = true;
-            }
-        }
-    }*/
-
-    
     @Override
     public void actualizar(EntidadJuego ent) {
         ent.actualizarHitbox();
