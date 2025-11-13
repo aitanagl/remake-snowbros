@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import CapaDatos.MapeoPosiciones;
+import Helpers.EntornoMovimiento;
 import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
 import Observers.ObserverMovimiento;
@@ -11,7 +12,7 @@ import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
 
-public class Nivel extends ObserverMovimiento implements DisparoListener {
+public class Nivel extends ObserverMovimiento implements DisparoListener,EntornoMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
@@ -141,5 +142,16 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
         for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
             obs.agregarEntidadNueva(proyectil);
         }
+    }
+
+    @Override
+    public boolean plataformaEn(float x, float y) {
+        boolean res;
+        for(EntidadJuego e: mapeoEntidades.obtenerEntidadesEnArea(x, y, 5, 5)){ 
+            if(e.isSolido()){
+                return true;
+            }
+        }
+        return false;
     }
 }
