@@ -3,6 +3,7 @@ package EntidadesJuego.Personaje;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Observer;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
@@ -309,7 +310,8 @@ public class Jugador extends Personaje {
     // ==================== GESTIÓN DE VIDAS Y MUERTE ====================
     public void morir() {
         System.out.println("MORI!");
-        for (ObserverMuerte obsmuerte : observadoresMuerte) {
+        List<ObserverMuerte> copiaObservers = new ArrayList<>(observadoresMuerte);
+        for (ObserverMuerte obsmuerte : copiaObservers) {
             obsmuerte.muereJugador(this);
         }
     }

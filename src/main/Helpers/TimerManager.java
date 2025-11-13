@@ -1,6 +1,9 @@
 package Helpers;
 
 import Observers.ObserverHUD;
+
+import javax.swing.SwingUtilities;
+
 import EntidadesJuego.Personaje.Jugador;
 
 public class TimerManager {
@@ -105,15 +108,17 @@ public class TimerManager {
 
   private void onTiempoAgotado() {
     System.out.println("¡Tiempo agotado!");
-    Jugador jugador = Jugador.getInstance();
-    if (jugador != null) {
-      while(jugador.getVidas() > 0) {
-        jugador.perderUnaVida(); //esto esta m
-      }
-    }
-
     detenerTimer();
+    
+    // Notificar al sistema principal en el hilo de Swing
+    SwingUtilities.invokeLater(() -> {
+      Jugador jugador = Jugador.getInstance();
+      if (jugador != null) {
+        jugador.morir();  // delega la muerte al propio jugador
+      }
+    });
   }
+
 
   public synchronized void pausar() {
     enPausa = true;
