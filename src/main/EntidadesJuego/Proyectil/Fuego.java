@@ -40,6 +40,7 @@ public class Fuego extends Proyectil {
     }
     float dx= (direccionActual==Direccion.DERECHA) ? velocidad : -velocidad;
     setPosX(posX+dx);
+    //actualizarHitbox();
     notificarObserverGrafico();
     notificarObserverMovimiento();
 
