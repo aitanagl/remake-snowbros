@@ -3,6 +3,7 @@ package EntidadesJuego.Personaje;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Observer;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
@@ -17,6 +18,7 @@ import EntidadesJuego.Estructura.PlataformaQuebradiza;
 import EntidadesJuego.Estructura.PlataformaResbaladiza;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
@@ -42,6 +44,7 @@ public class Jugador extends Personaje {
     protected boolean saltando;
     protected boolean trepando;
     protected boolean enEscalera;
+    protected boolean chocandoConPlataforma;
     protected Enemigo enemigoQueEmpujo;
 
 
@@ -54,12 +57,13 @@ public class Jugador extends Personaje {
     
     // ==================== INICIALIZACIÓN ====================
     private void inicializarAtributos() {
-        enSuelo = true;
+        enSuelo = false;
         disparando = false;
         invulnerabilidad = false;
         empujandoBola = false;
         saltando = false;
         enEscalera = false;
+        chocandoConPlataforma = false;
         trepando = false;
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
@@ -83,12 +87,18 @@ public class Jugador extends Personaje {
 
     
     // ==================== SINGLETON ====================
+
     public static void resetInstancia() {
         if (instancia != null) {
+            // Limpiar todas las referencias
             instancia.observadoresEstado.clear();
             instancia.observadoresMuerte.clear();
             instancia.observadoresGrafico.clear();
             instancia.observadoresMovimiento.clear();
+            instancia.misPocionesActivas.clear();
+            
+            // IMPORTANTE: Resetear la instancia a null
+            instancia = null;
         }
     }
 
@@ -127,6 +137,11 @@ public class Jugador extends Personaje {
         this.estadoActual = nuevoestado;
         estadoActual.entrar();
     }
+
+    public void setOpacidadSprite(boolean opacidad) {
+        
+    }
+
     public void cambiarClaveJugador(ClaveSkinEntidad estado){
          claveActual=estado;
     }
@@ -176,6 +191,14 @@ public class Jugador extends Personaje {
 
     public void setSaltando(boolean valor) {
         saltando = valor;
+    }
+
+    public boolean isChocandoConPlataforma() {
+        return chocandoConPlataforma;
+    }
+
+    public void setChocandoConPlataforma(boolean valor) {
+        chocandoConPlataforma = valor;
     }
 
     public boolean isEnEscalera() {
@@ -253,8 +276,10 @@ public class Jugador extends Personaje {
     }
 
     public void notificarMuerte() {
-        for (ObserverMuerte obs : observadoresMuerte) {
-            obs.muereJugador(instancia);
+        List<ObserverMuerte> observersCopy = new ArrayList<>(observadoresMuerte);
+        
+        for (ObserverMuerte obs : observersCopy) {
+            obs.muereJugador(this);
         }
     }
 
@@ -301,9 +326,14 @@ public class Jugador extends Personaje {
     // ==================== GESTIÓN DE VIDAS Y MUERTE ====================
     public void morir() {
         System.out.println("MORI!");
-        for (ObserverMuerte obsmuerte : observadoresMuerte) {
+        List<ObserverMuerte> copiaObservers = new ArrayList<>(observadoresMuerte);
+        for (ObserverMuerte obsmuerte : copiaObservers) {
             obsmuerte.muereJugador(this);
         }
+    }
+
+    public boolean isMuerto() {
+        return vidas <= 0;
     }
 
     public void perderUnaVida() {
@@ -380,6 +410,10 @@ public class Jugador extends Personaje {
         estadoActual.colisionarCon(p);
     }
 
+    public void colisionarCon(BolaDeNieve b) {
+        estadoActual.colisionarCon(b);
+    }
+
     public void colisionarCon(Escalera e) {
         estadoActual.colisionarCon(e);
     }
@@ -408,4 +442,49 @@ public class Jugador extends Personaje {
         this.empujandoBola = empujandoBola;
     }
        
+    // Chequea si el jugador está sobre la plataforma
+    // Dentro del jugador
+    public void chequearEnSuelo(Plataforma p) {
+        float jugadorX = getPosX();
+        float jugadorY = getPosY();
+        float jugadorAncho = getAncho();
+        float jugadorAlto = getAlto();
+
+        float plataformaX = p.getPosX();
+        float plataformaY = p.getPosY();
+        float plataformaAncho = p.getAncho();
+
+        float tolerancia = 5f; // margen para aterrizar
+
+        boolean sobreHorizontal = (jugadorX + jugadorAncho > plataformaX) && (jugadorX < plataformaX + plataformaAncho);
+        boolean sobreVertical = (jugadorY + jugadorAlto >= plataformaY - tolerancia) && (jugadorY + jugadorAlto <= plataformaY + tolerancia);
+
+        setEnSuelo(sobreHorizontal && sobreVertical);
+
+        // Solo ajustar la posición si NO está saltando ni trepando
+        if(isEnSuelo() && !isSaltando() && !isTrepando()) {
+            setPosY(plataformaY - jugadorAlto);
+        }
+    }
+
+    public void chequearChocandoConPlataforma(Plataforma p) {
+        float jugadorX = getPosX();
+        float jugadorY = getPosY();
+        float jugadorAncho = getAncho();
+        float jugadorAlto = getAlto();
+
+        float plataformaX = p.getPosX();
+        float plataformaY = p.getPosY();
+        float plataformaAncho = p.getAncho();
+        float plataformaAlto = p.getAlto();
+
+        boolean solapamientoVertical = (jugadorY + jugadorAlto > plataformaY) && (jugadorY < plataformaY + plataformaAlto);
+        boolean chocando = solapamientoVertical &&
+                        ((jugadorX + jugadorAncho <= plataformaX && jugadorX + jugadorAncho + 5 >= plataformaX) ||  // derecha
+                            (jugadorX >= plataformaX + plataformaAncho - 5 && jugadorX - 5 <= plataformaX + plataformaAncho)); // izquierda
+
+        setChocandoConPlataforma(chocando);
+    }
+
+
 }

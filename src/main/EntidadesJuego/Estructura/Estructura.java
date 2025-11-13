@@ -1,5 +1,7 @@
 package EntidadesJuego.Estructura;
 
+import java.util.ArrayList;
+
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -8,7 +10,6 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import java.util.ArrayList;
 
 public abstract class Estructura extends EntidadJuego {
     protected boolean destructible;
@@ -68,4 +69,8 @@ public abstract class Estructura extends EntidadJuego {
     public void colisionarCon(Jugador jugador) {}
 
     public void noHayColisiones() {}
+    @Override   
+    public boolean isSolido(){
+        return true;
+    }
 }

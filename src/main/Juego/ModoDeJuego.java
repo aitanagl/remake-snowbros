@@ -2,34 +2,50 @@ package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.FabricaEntidades;
+import Interfaces.GestorCondicionesNivel;
 import Juego.Nivel.GeneradorNivel;
 import Juego.Nivel.Nivel;
-import Juego.Ranking.Ranking;
 
 import java.util.List;
 import java.util.Map;
 
-public abstract class ModoDeJuego {
-
+public abstract class ModoDeJuego implements GestorCondicionesNivel {
+  protected FabricaEntidades fabrica;
   protected GeneradorNivel generadorNivel;
   protected int nivelActual;
-  protected Map<Integer,String> rutaNiveles;
-  protected Ranking ranking;
-  protected FabricaEntidades fabrica;
-
+  protected Map<Integer, String> rutaNiveles;
+  protected Nivel nivelActualRef; // AGREGAR - referencia al nivel actual
+  protected int tiempoLimite;
+  
   public abstract boolean verificarFin();
-  public abstract void iniciar(Nivel Nivel);
+  public abstract void iniciar(Nivel nivel);
   public abstract Nivel cargarNivel(int i);
   public abstract float[] obtenerPosicionInicial();
   public abstract List<Enemigo> obtenerEnemigosNivelActual();
-  public abstract int getNumeroNivelActual();
-  //public abstract void verificarSpawnJefe(Nivel nivel);
-
-  public void setNivelActual(int nivelActual) {
-    this.nivelActual = nivelActual;
+  
+  public int getNumeroNivelActual(){
+    return nivelActual;
   }
   
-  public String getRutaNivel(int nivel){
-    return rutaNiveles.get(nivel);
+  public int getTiempoLimite(){
+    return tiempoLimite;
+  }
+
+  public String getRutaNivel(int numero){
+    return rutaNiveles.get(numero);
+  }
+  
+  public void setNivelActual(Nivel nivel) {
+    this.nivelActualRef = nivel;
+  }
+
+  public void actualizar(float deltaTime) {
+  }
+  
+  @Override
+  public void notificarAvanceNivel() {
+    if (nivelActualRef != null) {
+      nivelActualRef.setNumeroNivel(nivelActual);
+    }
   }
 }

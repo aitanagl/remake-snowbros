@@ -1,5 +1,7 @@
 package CapaLogica.Estados.Jugador;
 
+import java.security.GuardedObject;
+
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
@@ -15,6 +17,7 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
@@ -56,14 +59,15 @@ public class EstadoNormalJugador extends EstadoJugador {
             if(resultado < ConstantesVistas.PANEL_ANCHO && resultado > 0) {
                 getJugador().setDireccionActual(dire);
                 caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
-                getJugador().notificarObserverMovimiento();
             }
         }
         else {
             getJugador().setDireccionActual(dire);
             caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
-            getJugador().notificarObserverMovimiento();
         }
+
+        getJugador().notificarObserverGrafico();
+        getJugador().notificarObserverMovimiento();
     }
 
     @Override
@@ -114,9 +118,10 @@ public class EstadoNormalJugador extends EstadoJugador {
         caminarStrategy=new CaminarNormalStrategy(getJugador().getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
-         getJugador().setInvulnerable(true);
-         tiempoVida=0;
+        tiempoVida=0;
         getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+
+
     }
 
     @Override
@@ -127,29 +132,37 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(saltarStrategy == null) {
             saltarStrategy = new SaltarNormalStrategy();
         }
+        
         saltarStrategy.ejecutar(getJugador());
     }
 
     @Override
     public void actualizar() {
-        if(tiempoVida==tiempoInvulnerable){
+
+        if(tiempoVida>=tiempoInvulnerable){
             getJugador().setInvulnerable(false);
+
         }else{
             tiempoVida++;
         }
         if(!(getJugador().isSaltando() || getJugador().isTrepando()) && !getJugador().isEnSuelo()) {
-            getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));
-        }
-        else if(getJugador().isTrepando() && !getJugador().isEnEscalera()) {
-            getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));
+            getJugador().setPosY(getJugador().getPosY()+2);
+            getJugador().spriteAutomatico(ClaveSkinEntidad.CAYENDO);
+            getJugador().notificarObserverGrafico();
+            getJugador().notificarObserverMovimiento();
         }
     }
 
     @Override
     public void recibirDaño() {
+        //System.out.println("recibirDaño() invulnerable=" + getJugador().isInvulnerable() + 
+        //           " estado=" + getJugador().getEstadoActual().getClass().getSimpleName());
         if(!getJugador().isInvulnerable()) {
             getJugador().setInvulnerable(true);
-            int vidas = getJugador().getVidas();
+            getJugador().notificarObserverGrafico();
+            getJugador().notificarObserverMovimiento();
+
+             int vidas = getJugador().getVidas();
             
             if(vidas > 0) {
                 getJugador().setVidas(vidas - 1);
@@ -158,7 +171,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                     getJugador().notificarCambioVidas();
                 }
 
-                System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
+                System.out.println("Jugador recibió daño estado normal. Vidas restantes: " + (vidas - 1));
                 getJugador().cambiarEstadoJugador(new EstadoInvulnerableJugador());
             }
         }
@@ -242,9 +255,14 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(Plataforma p){
-        if(!getJugador().isSaltando() && !getJugador().isTrepando()) {
-            getJugador().setEnEscalera(false);
-            p.aplicarEfecto(getJugador());
+        if(!getJugador().isSaltando()) {
+            getJugador().chequearEnSuelo(p);
+            getJugador().chequearChocandoConPlataforma(p);
+
+            if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
+                getJugador().setEnEscalera(false);
+                p.aplicarEfecto(getJugador());
+            }
         }
     }
     
@@ -254,14 +272,20 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     
     @Override
+    public void colisionarCon(BolaDeNieve b) {}
+    
+    @Override
     public void colisionarCon(Proyectil p){
+        System.out.println("colision con proyectil desde estadoNormal: " + p.getClass().getSimpleName());
         getJugador().aceptarImpacto(p);
     }
+
+
     @Override
     public void noHayColisiones() {
+        getJugador().setEnSuelo(false);
         getJugador().setEnEscalera(false);
         getJugador().setEmpujandoBola(false);
         getJugador().setEnemigoQueEmpujo(null);
-        getJugador().cambiarEstadoJugador(new EstadoCayendoJugador(new CaerNormalStrategy()));
     }
 }

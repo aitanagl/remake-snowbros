@@ -46,19 +46,21 @@ public class BolaDeNieve extends Proyectil {
       desaparecer();
     }
   }
+
   @Override
-  public void impactarJugador(Jugador j){
-    
-  }
+  public void impactarJugador(Jugador j) {}
+
   public void colisionarCon(BolaDeNieve b) {}
 
   @Override
   public void colisionarCon(Jugador j) {
+    j.colisionarCon(this);
   }
-    @Override
-    public void colisionarCon(Enemigo enemigo){
-      enemigo.colisionarCon(this);
-    }
+
+  @Override
+  public void colisionarCon(Enemigo enemigo) {
+    enemigo.colisionarCon(this);
+  }
     
 
   @Override
@@ -77,6 +79,7 @@ public class BolaDeNieve extends Proyectil {
     setPosX(posX + dx);
     velocidadVertical += gravedad;
     setPosY(posY + velocidadVertical);
+    
     actualizarHitbox();
     notificarObserverMovimiento();
     notificarObserverGrafico();
@@ -94,8 +97,8 @@ public class BolaDeNieve extends Proyectil {
   }
 
   @Override
-  public void colisionarCon(EntidadJuego j) {
-    j.colisionarCon(this);
+  public void colisionarCon(EntidadJuego e) {
+    e.colisionarCon(this);
   }
 
   @Override

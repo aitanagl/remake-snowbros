@@ -17,6 +17,7 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
@@ -110,9 +111,14 @@ public class EstadoCayendoJugador extends EstadoJugador {
     @Override
     public void jugadorQuieto() {}
     
+    @Override
     public void recibirDaño() {
+        //System.out.println("recibirDaño() invulnerable=" + getJugador().isInvulnerable() + 
+        //           " estado=" + getJugador().getEstadoActual().getClass().getSimpleName());
         if(!getJugador().isInvulnerable()) {
-            int vidas = getJugador().getVidas();
+            getJugador().setInvulnerable(true);
+            
+             int vidas = getJugador().getVidas();
             
             if(vidas > 0) {
                 getJugador().setVidas(vidas - 1);
@@ -121,7 +127,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
                     getJugador().notificarCambioVidas();
                 }
 
-                System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
+                System.out.println("Jugador recibió daño estado normal. Vidas restantes: " + (vidas - 1));
                 getJugador().cambiarEstadoJugador(new EstadoInvulnerableJugador());
             }
         }
@@ -152,6 +158,9 @@ public class EstadoCayendoJugador extends EstadoJugador {
         getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
 
     }
+
+    @Override
+    public void colisionarCon(BolaDeNieve b) {}
     
     @Override
     public void colisionarCon(Proyectil p) {

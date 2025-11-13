@@ -1,14 +1,25 @@
 package EntidadesJuego.Personaje.Enemigo;
 
-import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.Sprite;
-import Juego.EntidadJuego;
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Direccion;
+import CapaLogica.Estados.Enemigos.EstadoPerseguirDisparando;
+import EntidadesJuego.Proyectil.Fuego;
+import Fabricas.FabricaEntidades;
+import Fabricas.Sprite;
+import Juego.EntidadJuego;
+import Juego.Nivel.DisparoListener;
 
 
 public class RanaDeFuego extends Enemigo {
+
+    
+    protected boolean disparando;
+    protected DisparoListener disparoListener;
+    protected FabricaEntidades fabricaEntidades;
+    protected static final float coolDownDisparo=5;
+    protected float tiempoDesdeQueDisparo=0;
 
     public RanaDeFuego(float[] posiciones) {
         super(posiciones);
@@ -19,6 +30,8 @@ public class RanaDeFuego extends Enemigo {
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia=1;
+        fabricaEntidades=FabricaEntidades.getfabricaentidades();
+        disparando=false;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
@@ -32,20 +45,72 @@ public class RanaDeFuego extends Enemigo {
     }
 
 //Metodos
-
+    @Override
+    public void actualizar(){
+        estado.actualizar();
+      
+        if(disparando){
+            tiempoDesdeQueDisparo+=0.016f;
+        }
+        if(tiempoDesdeQueDisparo>=coolDownDisparo){
+            tiempoDesdeQueDisparo=0;
+            disparando=false;
+            spriteAutomatico(ClaveSkinEntidad.QUIETO);
+        }
+    }
     public void colisionarCon(EntidadJuego ent) {
         if(ent!=this)
             ent.colisionarCon(this);
     }
-
-    public void colisionarConEnemigo(Enemigo otroEnemigo) {
-
+    @Override
+    public void cambiarAEstadoPerseguir(){
+        cambiarEstado(new EstadoPerseguirDisparando());
     }
-
-    public void colisionarConProyectil(Proyectil proyectil) {
-
+    @Override
+    public void disparar(){
+        if(!disparando){
+        
+            spriteAutomatico(ClaveSkinEntidad.DISPARANDO);
+            Fuego proyectil=dispararFuego();
+            float ajuste = getDireccionActual() == Direccion.DERECHA ? getAncho() : -proyectil.getAncho();
+            proyectil.setPosX(getPosX() + ajuste);
+            proyectil.setPosY(getPosY() + getAlto()/2);
+            if(disparoListener!=null){
+                disparoListener.onDisparoCreado(proyectil);
+            }
+        }
     }
-
-    public void convertirEnBola() {}
+    private Fuego dispararFuego(){
+        disparando=true;
+        Fuego fuego=fabricaEntidades.crearFuego(posX,posY, direccionActual);
+        return fuego;
+    }
+    public DisparoListener getDisparoListener() {
+        return disparoListener;
+    }
+    @Override
+    public void setDisparoListener(DisparoListener d){
+        disparoListener=d;
+    }
+    @Override
+    public boolean disparando() {
+        return disparando;
+    }
+    @Override
+    public void setDisparando(boolean disparando) {
+        this.disparando = disparando;
+    }
+    @Override
+    public float getCoolDownDisparo() {
+        return coolDownDisparo;
+    }
+    @Override
+    public float getTiempoDesdeQueDisparo() {
+        return tiempoDesdeQueDisparo;
+    }
+    @Override
+    public void setTiempoDesdeQueDisparo(float tiempoDesdeQueDisparo) {
+        this.tiempoDesdeQueDisparo = tiempoDesdeQueDisparo;
+    }
 
 }

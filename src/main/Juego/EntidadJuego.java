@@ -17,6 +17,8 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
 import Fabricas.Sprite;
+import Helpers.EntornoMovimiento;
+import Juego.Nivel.DisparoListener;
 import Observers.ObserverGrafico;
 import Observers.ObserverMovimiento;
 
@@ -25,6 +27,7 @@ public abstract class EntidadJuego {
     protected float posY;
     protected List<Sprite> sprites;
     protected Sprite spriteActual;
+    protected float opacidadSilueta;
     protected Rectangle hitbox; 
     protected int alto;
     protected int ancho;
@@ -49,6 +52,7 @@ public abstract class EntidadJuego {
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         activo=true;
         entidadEnemigo = false;
+        opacidadSilueta = 1f;
         setActivo(true);
         relevanteEnPasajeDeNivel=false; //false por defecto
         fabricasprites = FabricaSpritesManager.getfabricasprites();
@@ -98,6 +102,14 @@ public abstract class EntidadJuego {
 
     public ClaveSkinEntidad getEstadoEntidadActual() {
         return claveSkinActual;
+    }
+
+    public float getOpacidadSilueta(){
+        return opacidadSilueta;
+    }
+    public void setOpacidadSilueta(float opacidad){
+        opacidadSilueta = opacidad;
+        notificarObserverGrafico();
     }
 
     public Direccion getDireccionActual(){
@@ -257,4 +269,10 @@ public abstract class EntidadJuego {
     public void setRelevanteEnPasajeDeNivel(boolean relevanteEnPasajeDeNivel) {
         this.relevanteEnPasajeDeNivel = relevanteEnPasajeDeNivel;
     }
+    public void setDisparoListener(DisparoListener d){} //lo definen los enemigos que disparan
+    public boolean isSolido(){
+        return false;
+    }
+    
+    public void setEntornoMovimiento(EntornoMovimiento e){}
 }

@@ -4,17 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 import CapaDatos.MapeoPosiciones;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.Personaje.Enemigo.Jefe;
-import EntidadesJuego.Personaje.Enemigo.Kamakichi;
-import EntidadesJuego.Personaje.Enemigo.Moghera;
+import Helpers.EntornoMovimiento;
+import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
 
-public class Nivel extends ObserverMovimiento implements DisparoListener {
+public class Nivel extends ObserverMovimiento implements DisparoListener,EntornoMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
@@ -23,7 +21,7 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
     protected List<ObserverNivel> observadoresNivel; 
     protected List<ObserverNuevasEntidades> observerNuevasEntidades;
     protected int entidadesRestantes; //restantes para que se complete el nivel  
-    private boolean jefeSpawned = false;
+    protected GestorCondicionesNivel gestorCondiciones;
     
     public Nivel(int ancho, int alto, int cellSize, int numero){
         mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
@@ -36,8 +34,8 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
     public int getNumeroNivel(){
         return numeroNivel;
     }
-    
-    public void setNumeroNivel(int numero) {
+
+    public void setNumeroNivel(int numero){
         this.numeroNivel = numero;
         notificarCambioNivel();
     }
@@ -63,6 +61,10 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
         }
     }
 
+    public void setGestorCondiciones(GestorCondicionesNivel gestor) {
+        this.gestorCondiciones = gestor;
+    }
+    
     public void agregarEntidad(EntidadJuego e){
         mapeoEntidades.agregarEntidad(e);
         if(e.isRelevanteEnPasajeDeNivel()){
@@ -74,12 +76,16 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
         mapeoEntidades.limpiarEntidad(e);
         if(e.isRelevanteEnPasajeDeNivel()){
             entidadesRestantes--;
-            if(entidadesRestantes==0){
-                numeroNivel++;
-                notificarCambioNivel();
+
+            // DELEGAMOS la decisión al gestor
+            if(gestorCondiciones != null) {
+                gestorCondiciones.onEntidadEliminada(e, entidadesRestantes);
             }
         }
-        
+    }
+
+    public int getEntidadesRestantes() {
+        return entidadesRestantes;
     }
 
     public void limpiarEntidades() {
@@ -94,13 +100,13 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
         observerNuevasEntidades.clear();
     }
 
-    public boolean isJefeSpawned() {
+    /*public boolean isJefeSpawned() {
         return jefeSpawned;
     }
 
     public void setJefeSpawned(boolean jefeSpawned) {
         this.jefeSpawned = jefeSpawned;
-    }
+    }*/
 
 
     @Override
@@ -136,6 +142,20 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
         collisionManager.checkColision(ent);
     }
 
+    // Permite registrar una entidad nueva en el CollisionManager sin exponerlo
+    public void registrarEnColisiones(EntidadJuego e) {
+        if (collisionManager != null) {
+            collisionManager.registrarEntidad(e);
+        }
+    }
+
+    // Permite notificar a todos los observers que se agregó una entidad nueva
+    public void notificarNuevaEntidad(EntidadJuego e) {
+        for (ObserverNuevasEntidades obs : observerNuevasEntidades) {
+            obs.agregarEntidadNueva(e);
+        }
+    }
+
     public List<EntidadJuego> obtenerEntidadesEn(float x, float y) {
         return mapeoEntidades.obtenerEntidadesEn(x, y);
     }
@@ -168,5 +188,16 @@ public class Nivel extends ObserverMovimiento implements DisparoListener {
         for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
             obs.agregarEntidadNueva(proyectil);
         }
+    }
+
+    @Override
+    public boolean plataformaEn(float x, float y) {
+        boolean res;
+        for(EntidadJuego e: mapeoEntidades.obtenerEntidadesEnArea(x, y, 5, 5)){ 
+            if(e.isSolido()){
+                return true;
+            }
+        }
+        return false;
     }
 }
