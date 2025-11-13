@@ -83,18 +83,19 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         if (nivelActual != null) {
             nivelActual.limpiarEntidades(); 
         }
+
+        // LUEGO cargar el nivel
+        cargarNivel(1);
         
         // PRIMERO crear el modo de juego
         if(modo.equals("Contrarreloj")) {
             modoJuego = new ModoContrarreloj();
         } else if(modo.equals("Supervivencia")) {
             modoJuego = new ModoSupervivencia();
+            modoJuego.iniciar(nivelActual);
         } else {
             modoJuego = new ModoClasico();
         }
-        
-        // LUEGO cargar el nivel
-        cargarNivel(1);
         
         controladorGrafica.mostrarPantallaJugable();
         controladorGrafica.registrarHUDJugador(jugador);
@@ -173,6 +174,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
             // Verificar condiciones del modo de juego
             if(modoJuego != null) {
+                modoJuego.actualizar(deltaTime);
                 GestorCondicionesNivel gestor = (GestorCondicionesNivel) modoJuego;
                 
                 // Actualizar tiempo (solo para informar al modo, TimerManager ya gestiona el countdown)
