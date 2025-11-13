@@ -10,6 +10,7 @@ public class Bomba extends Proyectil {
 
   public Bomba(float[] posiciones) {
     super(posiciones);
+    duenio = null;
   }
   
   
