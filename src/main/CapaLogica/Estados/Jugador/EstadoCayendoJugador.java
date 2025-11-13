@@ -123,7 +123,7 @@ public class EstadoCayendoJugador extends EstadoJugador {
                     getJugador().notificarCambioVidas();
                 }
 
-                System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
+                System.out.println("Jugador recibió daño estado cayendo. Vidas restantes: " + (vidas - 1));
                 getJugador().cambiarEstadoJugador(new EstadoInvulnerableJugador());
             }
         }
