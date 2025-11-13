@@ -1,69 +1,75 @@
 package Helpers;
 
 import Observers.ObserverHUD;
-import javax.swing.Timer;
-
 import EntidadesJuego.Personaje.Jugador;
-
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class TimerManager {
   private static TimerManager instance;
-  private Timer timer;
+  private Thread timerThread;
   private int segundosTranscurridos;
   private int limiteSegundos; // Para modo countdown
   private boolean modoCountdown; // true = decrecer, false = incrementar
   private ObserverHUD observerHUD;
   private boolean enPausa;
-  
+  private boolean activo;
+
   private TimerManager() {
     segundosTranscurridos = 0;
     limiteSegundos = 300; // 5 minutos por defecto
     modoCountdown = false;
     enPausa = false;
+    activo = false;
   }
-  
+
   public static TimerManager getInstance() {
     if (instance == null) {
       instance = new TimerManager();
     }
     return instance;
   }
-  
+
   public void setObserverHUD(ObserverHUD hud) {
     this.observerHUD = hud;
   }
-  
 
   public void iniciarTimer(boolean modoCountdown, int segundosIniciales) {
+    detenerTimer(); // Por si había uno anterior
+
     this.modoCountdown = modoCountdown;
-    
+    this.enPausa = false;
+    this.activo = true;
+
     if (modoCountdown) {
       this.segundosTranscurridos = segundosIniciales;
       this.limiteSegundos = segundosIniciales;
     } else {
       this.segundosTranscurridos = 0;
-      this.limiteSegundos = segundosIniciales > 0 ? segundosIniciales : Integer.MAX_VALUE;
+      this.limiteSegundos = (segundosIniciales > 0) ? segundosIniciales : Integer.MAX_VALUE;
     }
-    
-    enPausa = false;
-    
-    // Crear el timer que se ejecuta cada segundo (1000 ms)
-    timer = new Timer(1000, new ActionListener() {
-      @Override
-      public void actionPerformed(ActionEvent e) {
-        if (!enPausa) {
-          actualizarTiempo();
+
+    timerThread = new Thread(() -> {
+      while (activo) {
+        try {
+          Thread.sleep(1000);
+
+          if (!enPausa) {
+            actualizarTiempo();
+          }
+
+        } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+          break;
         }
       }
     });
-      
-    timer.start();
+
+    timerThread.setDaemon(true); // Se cierra automáticamente al cerrar el juego
+    timerThread.start();
+
     actualizarDisplay();
     System.out.println("Timer iniciado: " + (modoCountdown ? "COUNTDOWN" : "COUNTUP") + " desde " + segundosIniciales + " segundos");
   }
-  
+
   public void iniciarTimerIncremental() {
     iniciarTimer(false, 0);
   }
@@ -71,60 +77,63 @@ public class TimerManager {
   public void iniciarTimerCountdown(int segundosIniciales) {
     iniciarTimer(true, segundosIniciales);
   }
-  
-  private void actualizarTiempo() {
+
+  private synchronized void actualizarTiempo() {
     if (modoCountdown) {
       segundosTranscurridos--;
-      
-      // Verificar si llegó a 0
+
       if (segundosTranscurridos <= 0) {
         segundosTranscurridos = 0;
-        detenerTimer();
         onTiempoAgotado();
       }
-    }else {
+    } else {
       segundosTranscurridos++;
-      
-      // Verificar si llegó al límite (si hay uno)
+
       if (segundosTranscurridos >= limiteSegundos && limiteSegundos != Integer.MAX_VALUE) {
-        detenerTimer();
         onTiempoAgotado();
       }
     }
-      
+
     actualizarDisplay();
   }
-  
+
   private void actualizarDisplay() {
     if (observerHUD != null) {
       observerHUD.actualizarTiempo(segundosTranscurridos);
     }
   }
-  
+
   private void onTiempoAgotado() {
     System.out.println("¡Tiempo agotado!");
     Jugador jugador = Jugador.getInstance();
-    jugador.morir();
+    if (jugador != null) {
+      while(jugador.getVidas() > 0) {
+        jugador.perderUnaVida(); //esto esta m
+      }
+    }
+
+    detenerTimer();
   }
-  
-  public void pausar() {
+
+  public synchronized void pausar() {
     enPausa = true;
     System.out.println("Timer pausado en: " + formatearTiempo(segundosTranscurridos));
   }
-  
-  public void reanudar() {
+
+  public synchronized void reanudar() {
     enPausa = false;
     System.out.println("Timer reanudado desde: " + formatearTiempo(segundosTranscurridos));
   }
 
-  public void detenerTimer() {
-    if (timer != null) {
-      timer.stop();
-      timer = null;
+  public synchronized void detenerTimer() {
+    activo = false;
+    if (timerThread != null && timerThread.isAlive()) {
+      timerThread.interrupt();
+      timerThread = null;
     }
     System.out.println("Timer detenido en: " + formatearTiempo(segundosTranscurridos));
   }
-  
+
   public void reiniciar() {
     detenerTimer();
     if (modoCountdown) {
@@ -133,19 +142,15 @@ public class TimerManager {
       iniciarTimerIncremental();
     }
   }
-  
+
   public void agregarTiempo(int segundos) {
-    if (modoCountdown) {
-      segundosTranscurridos += segundos;
-      if (segundosTranscurridos > limiteSegundos) {
-        segundosTranscurridos = limiteSegundos;
-      }
-    } else {
-      segundosTranscurridos += segundos;
+    segundosTranscurridos += segundos;
+    if (modoCountdown && segundosTranscurridos > limiteSegundos) {
+      segundosTranscurridos = limiteSegundos;
     }
     actualizarDisplay();
   }
-  
+
   public void restarTiempo(int segundos) {
     segundosTranscurridos -= segundos;
     if (segundosTranscurridos < 0) {
@@ -157,38 +162,38 @@ public class TimerManager {
     }
     actualizarDisplay();
   }
-  
+
   // Getters
   public int getSegundosTranscurridos() {
     return segundosTranscurridos;
   }
-  
+
   public int getMinutos() {
     return segundosTranscurridos / 60;
   }
-  
+
   public int getSegundos() {
     return segundosTranscurridos % 60;
   }
-  
+
   public boolean isEnPausa() {
     return enPausa;
   }
-  
+
   public boolean isModoCountdown() {
     return modoCountdown;
   }
-  
+
   public boolean isActivo() {
-    return timer != null && timer.isRunning();
+    return activo;
   }
-  
+
   public String formatearTiempo(int segundosTotales) {
     int minutos = segundosTotales / 60;
     int segundos = segundosTotales % 60;
     return String.format("%02d:%02d", minutos, segundos);
   }
-  
+
   public String getTiempoFormateado() {
     return formatearTiempo(segundosTranscurridos);
   }

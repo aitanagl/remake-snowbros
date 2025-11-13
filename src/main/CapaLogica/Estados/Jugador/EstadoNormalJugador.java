@@ -158,7 +158,7 @@ public class EstadoNormalJugador extends EstadoJugador {
                     getJugador().notificarCambioVidas();
                 }
 
-                System.out.println("Jugador recibió daño. Vidas restantes: " + (vidas - 1));
+                System.out.println("Jugador recibió daño estado normal. Vidas restantes: " + (vidas - 1));
                 getJugador().cambiarEstadoJugador(new EstadoInvulnerableJugador());
             }
         }
