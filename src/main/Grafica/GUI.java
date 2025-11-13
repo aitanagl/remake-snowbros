@@ -231,6 +231,14 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
       controladorJuego.iniciarPartida(modoActual);
     } 
   }
+  public void limpiarPanelJugable() {
+    if (panelJugable != null) {
+      panelJugable.removeAll(); // Quita todos los componentes gráficos viejos
+    }
+    // Creamos un panel nuevo para evitar problemas
+    panelJugable = new PanelJugable(this); 
+    panelJugable.registrarControladorJuego(controladorJuego);
+  }
 
   @Override
   public void accionarPantallaPuntajes() {
@@ -271,6 +279,9 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
             }
         });
     });
+    controladorJuego.finalizarPartida();
+     limpiarPanelJugable();
+    Jugador.resetInstancia();
 }  
 
   private void mostrarGifGameOver(Runnable callback) {

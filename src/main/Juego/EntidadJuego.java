@@ -17,6 +17,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
 import Fabricas.Sprite;
+import Juego.Nivel.DisparoListener;
 import Observers.ObserverGrafico;
 import Observers.ObserverMovimiento;
 
@@ -257,4 +258,5 @@ public abstract class EntidadJuego {
     public void setRelevanteEnPasajeDeNivel(boolean relevanteEnPasajeDeNivel) {
         this.relevanteEnPasajeDeNivel = relevanteEnPasajeDeNivel;
     }
+    public void setDisparoListener(DisparoListener d){} //lo definen los enemigos que disparan
 }

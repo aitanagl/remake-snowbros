@@ -77,6 +77,7 @@ public abstract class Proyectil extends EntidadJuego {
     }
 
     public void colisionarCon(Jugador j) {
+        System.out.println("Colisionó fuego con jugador");
         j.colisionarCon(this);
     }
     public void colisionarCon(ParedDestructible p) {
@@ -86,6 +87,8 @@ public abstract class Proyectil extends EntidadJuego {
     public void noHayColisiones() {}
 
     public void impactarJugador(Jugador j) {
+        System.out.println("ImpactarJugador() ejecutado, activo antes desaparecer=" + activo);
+
         j.perderUnaVida();
         desaparecer();
     }

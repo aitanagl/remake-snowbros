@@ -114,9 +114,10 @@ public class EstadoNormalJugador extends EstadoJugador {
         caminarStrategy=new CaminarNormalStrategy(getJugador().getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
-         getJugador().setInvulnerable(true);
-         tiempoVida=0;
+        tiempoVida=0;
         getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+
+
     }
 
     @Override
@@ -132,8 +133,10 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void actualizar() {
-        if(tiempoVida==tiempoInvulnerable){
+
+        if(tiempoVida>=tiempoInvulnerable){
             getJugador().setInvulnerable(false);
+
         }else{
             tiempoVida++;
         }
@@ -147,8 +150,9 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
+        System.out.println("recibirDaño() invulnerable=" + getJugador().isInvulnerable() + 
+                   " estado=" + getJugador().getEstadoActual().getClass().getSimpleName());
         if(!getJugador().isInvulnerable()) {
-            getJugador().setInvulnerable(true);
             int vidas = getJugador().getVidas();
             
             if(vidas > 0) {
@@ -255,6 +259,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     
     @Override
     public void colisionarCon(Proyectil p){
+        System.out.println("colision con proyectil desde estadoNormal");
         getJugador().aceptarImpacto(p);
     }
     @Override

@@ -322,8 +322,8 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOMBA), ruta + "bomba_derecha.png");
         roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOMBA), ruta + "bomba_izquierda.png");
 
-        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EXPLOSION), ruta + "fuego_derecha.png");
-        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXPLOSION), ruta + "fuego_izquierda.png");
+        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.FUEGO), ruta + "fuego_derecha.png");
+        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.FUEGO), ruta + "fuego_izquierda.png");
     }
 
     public void inicializarRoperoKamakichi() {
@@ -489,9 +489,8 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         return roperoBolaDeNieve(direccionDuenio, ClaveSkinEntidad.QUIETO);
     }
 
-    public Sprite crearFuego() {
-        String rutaCompleta = rutaACarpeta + "Fuego/";
-        return new Sprite(rutaCompleta);
+    public Sprite crearFuego(Direccion direccion) {
+        return roperoProyectil(direccion, ClaveSkinEntidad.FUEGO);
     }
 
     public Sprite crearBomba() {

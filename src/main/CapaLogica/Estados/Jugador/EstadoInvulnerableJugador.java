@@ -114,7 +114,6 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
     @Override
     public void salir() {
         parpadeando=false;
-        getJugador().setInvulnerable(false);
         getJugador().setActivo(true);
 
         if(threadParpadeo!=null && threadParpadeo.isAlive()){

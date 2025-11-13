@@ -11,14 +11,14 @@ import java.util.Set;
 import CapaLogica.AdaptadorPosicionPixel;
 import CapaLogica.Commands.Command;
 import CapaLogica.Commands.CommandCaminar;
+import CapaLogica.Commands.CommandCaminarRelease;
 import CapaLogica.Commands.CommandDisparar;
 import CapaLogica.Commands.CommandDispararRelease;
-import CapaLogica.Commands.CommandCaminarRelease;
 import CapaLogica.Commands.CommandSaltar;
 import CapaLogica.Commands.CommandSaltarRelease;
 import CapaLogica.Commands.CommandWink;
-import CapaLogica.Estados.Jugador.EstadoInvulnerableJugador;
 import CapaLogica.Direccion;
+import CapaLogica.Estados.Jugador.EstadoInvulnerableJugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Helpers.SistemaFisica;
@@ -82,6 +82,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     @Override
     public void iniciarPartida(String modo) {
         System.out.println("=== INICIANDO PARTIDA ===");
+        if (nivelActual != null) {
+            nivelActual.limpiarEntidades(); 
+        }
         cargarNivel(1);
         controladorGrafica.mostrarPantallaJugable();
         controladorGrafica.registrarHUDJugador(jugador);
@@ -302,8 +305,12 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         if (gameLoop != null && gameLoop.isEjecutando()) {
             gameLoop.detener();
         }
-        
+         if (nivelActual != null) {
+            nivelActual.limpiarEntidades();
+            System.out.println("ENTIDADES ELIMINADAS");
+        }
         reiniciarTiempo();
+        
         estado = EstadoJuego.MENU_INICIAL;
         nivelActual = null;
         jugador = null;
