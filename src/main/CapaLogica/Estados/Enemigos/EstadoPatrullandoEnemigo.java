@@ -31,7 +31,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
     @Override
     public void entrar() {
-        System.out.println("estado patrullando");
+        //System.out.println("estado patrullando");
         getEnemigo().setPosY(getEnemigo().getPosY() + 5);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
     }
@@ -55,7 +55,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     @Override
     public void impactarJugador(Jugador j) {
         j.perderUnaVida();
-        j.notificarCambioVidas();
     }
 
     @Override

@@ -11,11 +11,12 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     private static final float RANGO_ATAQUE = 50f;
-    protected  static final float RANGO_ABANDONO = 300f;
+    protected  static final float RANGO_ABANDONO_X = 300f;
+    protected static final float RANGO_ABANDONO_Y = 50f;
     protected float VELOCIDAD_PERSECUCION = 0.5f;
     @Override
     public void entrar() {
-        System.out.println("enemigo persiguiendo ");
+        //System.out.println("enemigo persiguiendo ");
     }
 
     @Override
@@ -41,7 +42,6 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     @Override
     public void impactarJugador(Jugador j) {
         j.perderUnaVida();
-        j.notificarCambioVidas();
     }
 
     @Override
@@ -62,36 +62,46 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     public void actualizar() {
         perseguir();
     }
-    public void perseguir(){
-        Jugador jugador= Jugador.getInstance();
-       if(jugador== null){
-            getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());
-            return;
-       }
-       float jugadorX= jugador.getPosX();
-       float enemigoX= getEnemigo().getPosX();
-       float distancia= Math.abs(jugadorX-enemigoX);
 
-       if(distancia>RANGO_ABANDONO){
+    public void perseguir() {
+        Jugador jugador = Jugador.getInstance();
+        if (jugador == null) {
             getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());
             return;
-       }
-       if(distancia<RANGO_ATAQUE){
+        }
+
+        float jugadorX = jugador.getPosX();
+        float jugadorY = jugador.getPosY();
+        float enemigoX = getEnemigo().getPosX();
+        float enemigoY = getEnemigo().getPosY();
+
+        float distanciaX = Math.abs(jugadorX - enemigoX);
+        float distanciaY = Math.abs(jugadorY - enemigoY);
+
+        // Si se aleja demasiado en X o Y, abandona la persecución
+        if (distanciaX > RANGO_ABANDONO_X || distanciaY > RANGO_ABANDONO_Y) {
+            getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());
+            return;
+        }
+
+        // Si está muy cerca, impacta al jugador
+        if (distanciaX < RANGO_ATAQUE) {
             impactarJugador(jugador);
             return;
-       }
-       float velocidad= getEnemigo().getVelocidadMovimiento()*VELOCIDAD_PERSECUCION;
-       if(getEnemigo().isEnSuelo()){
-            if(jugadorX>enemigoX){
-                getEnemigo().setPosX(enemigoX+velocidad);
-                    getEnemigo().setDireccionActual(Direccion.DERECHA);
-            } else{
-                getEnemigo().setPosX(enemigoX-velocidad);
+        }
+
+        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION;
+        if (getEnemigo().isEnSuelo()) {
+            if (jugadorX > enemigoX) {
+                getEnemigo().setPosX(enemigoX + velocidad);
+                getEnemigo().setDireccionActual(Direccion.DERECHA);
+            } else {
+                getEnemigo().setPosX(enemigoX - velocidad);
                 getEnemigo().setDireccionActual(Direccion.IZQUIERDA);
             }
             getEnemigo().notificarObserverMovimiento();
             getEnemigo().notificarObserverGrafico();
-       }
+        }
     }
 
     @Override

@@ -134,6 +134,11 @@ public class Jugador extends Personaje {
         this.estadoActual = nuevoestado;
         estadoActual.entrar();
     }
+
+    public void setOpacidadSprite(boolean opacidad) {
+        
+    }
+
     public void cambiarClaveJugador(ClaveSkinEntidad estado){
          claveActual=estado;
     }

@@ -150,10 +150,14 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
-        System.out.println("recibirDaño() invulnerable=" + getJugador().isInvulnerable() + 
-                   " estado=" + getJugador().getEstadoActual().getClass().getSimpleName());
+        //System.out.println("recibirDaño() invulnerable=" + getJugador().isInvulnerable() + 
+        //           " estado=" + getJugador().getEstadoActual().getClass().getSimpleName());
         if(!getJugador().isInvulnerable()) {
-            int vidas = getJugador().getVidas();
+            getJugador().setInvulnerable(true);
+            getJugador().notificarObserverGrafico();
+            getJugador().notificarObserverMovimiento();
+
+             int vidas = getJugador().getVidas();
             
             if(vidas > 0) {
                 getJugador().setVidas(vidas - 1);
