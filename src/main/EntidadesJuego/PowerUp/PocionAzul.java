@@ -6,25 +6,24 @@ import Fabricas.Sprite;
 
 public class PocionAzul extends Pocion {
     protected Sprite spriteActual;
-    protected static final float incrementoVelocidad = 2.0f;
+    protected static final float incrementoVelocidad = 2f; // Incremento más notable
 
     public PocionAzul(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearPocionAzul();
-        ancho=spriteActual.getWidth();  
-        alto=spriteActual.getHeight();
-        posX-=ancho/2;          
-        posY-=alto/2;
+        ancho = spriteActual.getWidth();  
+        alto = spriteActual.getHeight();
+        posX -= ancho/2;          
+        posY -= alto/2;
         hitbox = new java.awt.Rectangle((int)posX, (int)posY, ancho, alto);
-        //this.incrementoVelocidad = incrementoVelocidad;
-        //como lo saque del parametro, no se donde pasar ese atributo incrementovelocidad..
     }
 
     @Override
-
     public void visitarJugador(Jugador jugador) {
+        System.out.println("PocionAzul recogida por jugador");
         SoundManager.playSound("pocion", "pocion.wav");
         jugador.aplicarPocionAzul(incrementoVelocidad);
+        jugador.aumentarPuntaje(puntos); // Dar puntos por recoger la poción
         setActivo(false); 
     }
 

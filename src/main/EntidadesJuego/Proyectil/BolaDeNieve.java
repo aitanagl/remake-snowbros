@@ -42,6 +42,7 @@ public class BolaDeNieve extends Proyectil {
   @Override
   public void impactarEnemigo(Enemigo enemigo) {
     if (activo) {
+      danio = Jugador.getInstance().getFuerza();
       enemigo.aumentarNieve(danio);
       desaparecer();
     }

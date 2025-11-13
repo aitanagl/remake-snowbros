@@ -17,6 +17,7 @@ import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.PlataformaQuebradiza;
 import EntidadesJuego.Estructura.PlataformaResbaladiza;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -71,7 +72,7 @@ public class Jugador extends Personaje {
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
         this.vidas = 3;
-        this.fuerza = 10;
+        this.fuerza = 1;
         this.velocidadMovimiento = velocidadMovimientoBase;
         this.puntaje = 0;
         this.direccionActual = Direccion.DERECHA;
@@ -94,6 +95,13 @@ public class Jugador extends Personaje {
 
     public static void resetInstancia() {
         if (instancia != null) {
+            // Detener todos los efectos de pociones activas
+            for (PowerUp pocion : instancia.misPocionesActivas) {
+                if (pocion.getClass().getSimpleName().equals("Pocion")) {
+                    ((Pocion)pocion).detenerEfecto();
+                }
+            }
+            
             // Limpiar todas las referencias
             instancia.observadoresEstado.clear();
             instancia.observadoresMuerte.clear();
@@ -101,10 +109,17 @@ public class Jugador extends Personaje {
             instancia.observadoresMovimiento.clear();
             instancia.misPocionesActivas.clear();
             
-            // IMPORTANTE: Resetear la instancia a null
+            // Resetear la instancia a null
             instancia = null;
         }
     }
+
+    public void limpiarPocionesInactivas() {
+        misPocionesActivas.removeIf(pocion -> 
+            !((Pocion)pocion).isEfectoActivo()
+        );
+    }
+
 
     public static synchronized Jugador getInstance(float[] pos) {
         if (instancia == null) {
@@ -227,7 +242,6 @@ public class Jugador extends Personaje {
 
     public void setDisparando(boolean valor) {
         SoundManager.playSound("disparo bros", "snowshot.wav");
-        //lo comento porque se traba mucho el juego
         disparando = valor;
     }
     
@@ -386,16 +400,41 @@ public class Jugador extends Personaje {
     }
     
     public void aplicarPocionVerde() {
-        // TODO: Detener enemigos en pantalla
+        System.out.println("PocionVerde aplicada - Efecto de congelación activo");
+        
+        // Aquí puedes implementar la lógica de congelar enemigos
+        // Opción 1: A través del nivel (si tienes acceso)
+        /*
+        if (nivelActual != null) {
+            nivelActual.congelarEnemigos();
+        }
+        */
+        
+        // Opción 2: A través de observers
+        /*
+        for (ObserverEstadoJugador obs : observadoresEstado) {
+            if (obs instanceof GestorNivel) {
+                ((GestorNivel)obs).congelarEnemigos();
+            }
+        }
+        */
+        
+        // Por ahora, solo un efecto visual en el jugador
+        spriteAutomatico(ClaveSkinEntidad.QUIETO);
     }
     
     public void aplicarPocionRoja(int incrementoFuerza) {
         fuerza += incrementoFuerza;
+        notificarObserverGrafico();
     }
     
     public void aplicarPocionAzul(float incrementoVelocidad) {
-        velocidadMovimiento += incrementoVelocidad;
-        spriteAutomatico(ClaveSkinEntidad.CORRIENDO);    
+        spriteAutomatico(ClaveSkinEntidad.CORRIENDO);
+        System.out.println("incremento velocidad pocion azul: " + incrementoVelocidad);
+        this.setVelocidadMovimiento(this.getVelocidadMovimiento()+incrementoVelocidad);
+        notificarObserverGrafico();
+        notificarObserverMovimiento();
+        System.out.println("nueva velocidad jugador: " + this.getVelocidadMovimiento());
     }
 
     
@@ -412,12 +451,29 @@ public class Jugador extends Personaje {
         e.colisionarCon(this);
     }
 
-    public void colisionarCon(PowerUp p) {
-        estadoActual.colisionarCon(p);
-        if(p.getClass().getSimpleName() == "Pocion"){
-            misPocionesActivas.add(p);
+   @Override
+public void colisionarCon(PowerUp p) {
+    estadoActual.colisionarCon(p);
+    
+    // Si es una poción, agregarla a la lista de pociones activas
+    if (p.getClass().getSimpleName().equals("Pocion")) {
+        // Primero, remover pociones del mismo tipo que ya no están activas
+        misPocionesActivas.removeIf(pocion -> 
+            pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
+        );
+        
+        // Detener efecto de pociones del mismo tipo
+        for (PowerUp pocion : misPocionesActivas) {
+            if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
+                ((Pocion)pocion).detenerEfecto();
+            }
         }
+        // Agregar la nueva poción
+        misPocionesActivas.add(p);
+        System.out.println("Pociones activas: " + misPocionesActivas.size());
     }
+}
+
 
     public void colisionarCon(Pared p) {
         estadoActual.colisionarCon(p);
