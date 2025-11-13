@@ -61,7 +61,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     public void aumentarNieve(int fuerza) {
         getEnemigo().setCantidadNieveActual(getEnemigo().getCantidadNieveActual() + fuerza/getEnemigo().getResistencia());
         if(getEnemigo().getCantidadNieveActual()>=1){
-            getEnemigo().setCantidadNieveActual(1);
+            getEnemigo().setCantidadNieveActual(fuerza);
             getEnemigo().cambiarEstado(new EstadoCongeladoEnemigo(getEnemigo().getCantidadNieveActual()));
 
             Jugador jugador = Jugador.getInstance();

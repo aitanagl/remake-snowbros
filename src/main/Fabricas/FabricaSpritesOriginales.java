@@ -90,7 +90,7 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.TREPANDO), ruta + "nick_cayendo_izquierda.png");
 
         roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CORRIENDO), ruta + "nick_corriendo_derecha.gif");
-        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CORRIENDO), ruta + "nick_corriendo_derecha.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CORRIENDO), ruta + "nick_corriendo_izquierda.gif");
 
         roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EMPUJANDO), ruta + "nick_empujando_derecha.gif");
         roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EMPUJANDO), ruta + "nick_empujando_derecha.gif");

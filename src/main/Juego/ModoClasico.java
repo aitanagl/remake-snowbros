@@ -2,7 +2,6 @@ package Juego;
 
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.Personaje.Enemigo.Moghera;
 import Fabricas.FabricaEntidades;
 import Helpers.TransicionManager;
 import Juego.Nivel.GeneradorNivelGeneral;
@@ -39,17 +38,8 @@ public class ModoClasico extends ModoDeJuego {
   }
 
   @Override
-  public void iniciar(Nivel nivel) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'iniciar'");
-  }
-
-  @Override
-  public float[] obtenerPosicionInicial() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'obtenerPosicionInicial'");
-  }
-
+  public void iniciar(Nivel nivel) {}
+  
   @Override
   public List<Enemigo> obtenerEnemigosNivelActual() {
     // TODO Auto-generated method stub
@@ -130,10 +120,6 @@ public class ModoClasico extends ModoDeJuego {
     } else {
         throw new IllegalArgumentException("El numero de nivel no puede ser 0");
     }
-  }
-  
-  private void notificarCambioNivel() {
-    
   }
   
   private Nivel obtenerNivelActualInterno() {

@@ -87,7 +87,7 @@ public abstract class GeneradorNivel{
             break;
         case 14: //calabaza
             entidad = fabricaentidades.crearCalabaza(x, y);
-            marcarComoEnemigoFlotante(entidad);
+            entidad.spriteAutomatico(ClaveSkinEntidad.QUIETO);
             break;
         case 15: //Moghera
             entidad = fabricaentidades.crearMoghera(x, y);  
@@ -203,6 +203,20 @@ public abstract class GeneradorNivel{
             entidad= fabricaentidades.crearPlataforma(x, y);
             entidad.setDireccionActual(Direccion.DERECHA);
             entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_GIRO_ARRIBA);
+            break;
+        case 40:
+            entidad= fabricaentidades.crearPlataformaMovil(x, y);
+            entidad.setDireccionActual(Direccion.IZQUIERDA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
+            break;
+        case 41:
+            entidad= fabricaentidades.crearPlataformaMovil(x, y);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAMEDIO);
+            break;
+        case 42:
+            entidad= fabricaentidades.crearPlataformaMovil(x, y);
+            entidad.setDireccionActual(Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
             break;
         default:
             System.err.println("Tipo de entidad desconocido: " + tipo);

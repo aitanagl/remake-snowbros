@@ -103,6 +103,7 @@ public class MapeoPosiciones {
 
     public synchronized void congelarEnemigos() {
         //TODO alguien necesita avisarme, y no se tampoco donde meter el thread que funcione como timer..
+        //el thread en teoria esta dentro de pocion pero no se como actualizar lo senemigso desde ahi es raro
     }
 
     public synchronized void limpiarEntidad(EntidadJuego e) {

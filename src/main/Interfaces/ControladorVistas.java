@@ -1,7 +1,5 @@
 package Interfaces;
 
-import EntidadesJuego.Personaje.Jugador;
-
 public interface ControladorVistas {
 	public void accionarInicioJuego();
 	public void accionarPantallaPuntajes();

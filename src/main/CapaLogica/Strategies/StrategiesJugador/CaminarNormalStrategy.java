@@ -19,7 +19,7 @@ public class CaminarNormalStrategy implements CaminarStrategy {
                 jugador.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
             int multiplicadorDireccion = (dir == Direccion.IZQUIERDA) ? -1 : 1;
-            float desplazamiento = multiplicadorDireccion * 3;
+            float desplazamiento = multiplicadorDireccion * jugador.getVelocidadMovimiento();
 
             float nuevaX = jugador.getPosX() + desplazamiento;
 
@@ -27,10 +27,6 @@ public class CaminarNormalStrategy implements CaminarStrategy {
                 jugador.setPosX(nuevaX);
             }
         }
-        /*else {
-            int multiplicadorDireccion = (direccion==Direccion.DERECHA) ? -1 : 1;
-            jugador.setPosX(jugador.getPosX() + multiplicadorDireccion);
-        }*/
         
     }
 
