@@ -111,4 +111,9 @@ public class BolaDeNieve extends Proyectil {
   public int getFuerza() {
     return danio;
   }
+
+  @Override
+  public Jugador getDuenio(){
+    return duenio;
+  }
 }

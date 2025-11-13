@@ -47,8 +47,8 @@ public class ModoSupervivencia extends ModoDeJuego {
 
     nivel.setGestorCondiciones(this);
 
-    System.out.println("🌊 Iniciando modo supervivencia (Oleada 1)");
-    avanzarOleada(); // ⚡ carga enemigos de la oleada inicial
+    System.out.println("Iniciando modo supervivencia (Oleada 1)");
+    avanzarOleada();
   }
 
 
@@ -58,14 +58,14 @@ public class ModoSupervivencia extends ModoDeJuego {
     // Si ya ganó o perdió, no seguimos
     if (debeTerminarPartida()) {
       partidaTerminada = true;
-      System.out.println("🎯 Fin del modo supervivencia (jugador sin vidas o puntaje alcanzado)");
+      System.out.println("Fin del modo supervivencia (jugador sin vidas o puntaje alcanzado)");
       return;
     }
     // Si estamos esperando para la siguiente oleada
     if (esperandoSiguienteOleada) {
       tiempoEsperaActual += deltaTime;
       if (tiempoEsperaActual >= tiempoEntreOleadas) {
-        System.out.println("⏱ Revisando si se inicia oleada: esperando=" + esperandoSiguienteOleada + ", tiempo=" + tiempoEsperaActual);
+        System.out.println("Revisando si se inicia oleada: esperando=" + esperandoSiguienteOleada + ", tiempo=" + tiempoEsperaActual);
         avanzarOleada();
       }
     }
@@ -80,7 +80,7 @@ public class ModoSupervivencia extends ModoDeJuego {
     System.out.println("⚔️ Iniciando oleada " + oleadaActual);
 
     if (nivelActualRef == null) {
-      System.err.println("❌ No hay nivel actual activo para agregar enemigos.");
+      System.err.println("No hay nivel actual activo para agregar enemigos.");
       return;
     }
 
@@ -120,7 +120,7 @@ public class ModoSupervivencia extends ModoDeJuego {
     if (entidadesRestantes <= 0 && !esperandoSiguienteOleada) {
       esperandoSiguienteOleada = true;
       tiempoEsperaActual = 0;
-      System.out.println("🏁 Oleada " + oleadaActual + " completada. Próxima en " + tiempoEntreOleadas + " segundos...");
+      System.out.println("Oleada " + oleadaActual + " completada. Próxima en " + tiempoEntreOleadas + " segundos...");
     }
   }
 
@@ -149,11 +149,8 @@ public class ModoSupervivencia extends ModoDeJuego {
       if (e.isEntidadEnemigo())
         enemigos.add((Enemigo) e);
     }
-
     return enemigos;
   }
-
-
 
   @Override
   public int getNumeroNivelActual() {
@@ -173,15 +170,12 @@ public class ModoSupervivencia extends ModoDeJuego {
   }
 
   @Override
-  public void onTiempoActualizado(int segundosRestantes) {
-    // No se usa tiempo en supervivencia
-  }
+  public void onTiempoActualizado(int segundosRestantes) {}
 
   @Override
   public void onPuntajeActualizado(int puntaje) {
     if (debeTerminarPartida()) {
       partidaTerminada = true;
-      System.out.println("🎮 Modo supervivencia finalizado por puntaje");
     }
   }
 
