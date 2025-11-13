@@ -98,4 +98,10 @@ public class ModoContrarreloj extends ModoDeJuego {
     public List<Enemigo> obtenerEnemigosNivelActual() {
         throw new UnsupportedOperationException("Unimplemented method 'obtenerEnemigosNivelActual'");
     }
+
+    @Override
+    public int getNivelInterno() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getNivelInterno'");
+    }
 }

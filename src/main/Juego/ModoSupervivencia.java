@@ -189,4 +189,10 @@ public class ModoSupervivencia extends ModoDeJuego {
       throw new IllegalArgumentException("El numero de nivel no puede ser 0");
     }
   }
+
+  @Override
+  public int getNivelInterno() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'getNivelInterno'");
+  }
 }
