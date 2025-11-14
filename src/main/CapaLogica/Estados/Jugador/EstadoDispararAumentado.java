@@ -175,7 +175,6 @@ public class EstadoDispararAumentado extends EstadoJugador {
 
     @Override
     public void actualizar() {
-
         if(tiempoVida>=tiempoInvulnerable){
             getJugador().setInvulnerable(false);
 

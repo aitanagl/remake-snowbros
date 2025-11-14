@@ -1,5 +1,6 @@
 package EntidadesJuego.Estructura;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.ConstantesVistas;
@@ -61,20 +62,28 @@ public class PlataformaMovil extends Plataforma {
         this.posX += desplazamiento;
         actualizarHitbox();
         notificarObserverGrafico();
+        notificarObserverMovimiento();
     }
 
     @Override
     public void aplicarEfecto(Jugador j) {
+        // Posicionar al jugador encima de la plataforma
         j.setPosY(posY - j.getAlto());
         j.setEnSuelo(true);
+        j.setEnPlataformaResbaladiza(false);
 
+        // Mover al jugador junto con la plataforma
         float deltaTime = 0.016f;
-        float desplazamiento = (direccionActual == Direccion.DERECHA)
-                ? velocidadMovimiento * deltaTime
-                : -velocidadMovimiento * deltaTime;
+        float desplazamiento = (direccionActual == Direccion.DERECHA)? velocidadMovimiento * deltaTime : -velocidadMovimiento * deltaTime;
 
         j.setPosX(j.getPosX() + desplazamiento);
         j.actualizarHitbox();
+        
+        // Cambiar sprite a QUIETO si está cayendo
+        if (j.getClaveSkinActual().equals(ClaveSkinEntidad.CAYENDO)) {
+            j.spriteAutomatico(ClaveSkinEntidad.QUIETO);
+        }
+        
         j.notificarObserverGrafico();
 
         if (primeraVez) {
