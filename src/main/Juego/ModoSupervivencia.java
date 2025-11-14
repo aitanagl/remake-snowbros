@@ -4,11 +4,8 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
-import Juego.EntidadJuego;
 
 import java.util.List;
-
-import CapaDatos.MapeoPosiciones;
 
 import java.util.HashMap;
 
@@ -130,12 +127,6 @@ public class ModoSupervivencia extends ModoDeJuego {
   }
 
   @Override
-  public float[] obtenerPosicionInicial() {
-    // La posición inicial se puede definir según el diseño del nivel
-    return new float[]{100, 250};
-  }
-
-  @Override
   public List<Enemigo> obtenerEnemigosNivelActual() {
     if (nivelActualRef == null || nivelActualRef.obtenerMapeo() == null)
       return java.util.Collections.emptyList();
@@ -188,5 +179,11 @@ public class ModoSupervivencia extends ModoDeJuego {
     } else {
       throw new IllegalArgumentException("El numero de nivel no puede ser 0");
     }
+  }
+
+  @Override
+  public int getNivelInterno() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'getNivelInterno'");
   }
 }

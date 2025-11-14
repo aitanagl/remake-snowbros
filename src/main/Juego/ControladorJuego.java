@@ -31,5 +31,6 @@ public interface ControladorJuego {
     public void teclaSoltada(int keycode);
     public void seleccionarModo(ModoDeJuego modoDeJuego);
     public void repintar();
-    
+    public ModoDeJuego getModoDeJuego();
+    public void cargarNivelSolicitadoPorModo();
 }

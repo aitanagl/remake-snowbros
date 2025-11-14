@@ -122,5 +122,4 @@ public class PowerUpManager {
     public PowerUp getUltimoPowerUpSpawneado() {
         return ultimoSpawneado;
     }
-
 }

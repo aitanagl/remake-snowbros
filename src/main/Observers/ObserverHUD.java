@@ -4,6 +4,8 @@ import java.awt.*;
 import java.io.File;
 import javax.swing.*;
 
+import Juego.ControladorJuego;
+
 public class ObserverHUD extends JPanel implements ObserverEstadoJugador, ObserverNivel {
     
     private JLabel lblNivel;
@@ -12,6 +14,7 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
     private JLabel lblTiempo;
     private Font fuenteCustom;
     private boolean mostrarEfectosTimer = false;
+    private ControladorJuego controlador;
     
     public ObserverHUD() {
         super();
@@ -179,14 +182,22 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
     }
     
     // Implementación de ObserverNivel
+
     @Override
-    public void actualizarNumeroNivel(int numeroNivel) {
+    public void actualizarNumeroNivel(int ignorar) {
         SwingUtilities.invokeLater(() -> {
-            lblNivel.setText(String.valueOf(numeroNivel));
+            // Mostrar solo el nivel real
+            int nivelRealVisible = controlador.getModoDeJuego().getNumeroNivelActual();
+            lblNivel.setText(String.valueOf(nivelRealVisible));
             repaint();
         });
     }
+
+
     
+    public void setControlador(ControladorJuego controlador) {
+        this.controlador = controlador;
+    }
 
     public void setMostrarEfectosTimer(boolean mostrar) {
         this.mostrarEfectosTimer = mostrar;

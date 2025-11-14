@@ -55,12 +55,13 @@ public class PanelJugable extends PanelVista {
     nivel.agregarObserverNivel(panelHUD);
     
     // Actualizar valor inicial
-    panelHUD.actualizarNumeroNivel(nivel.getNumeroNivel());
+     int nivelReal = controladorJuego.getModoDeJuego().getNumeroNivelActual();
+     panelHUD.actualizarNumeroNivel(nivelReal);
   }
  
   public void registrarControladorJuego(ControladorJuego controlador) {
     this.controladorJuego = controlador;
-    
+    panelHUD.setControlador(controlador);
     if(gameLoopThread==null|| !gameLoopThread.isEjecutando()){
       gameLoopThread= new GameLoopThread(controlador);
       gameLoopThread.start();

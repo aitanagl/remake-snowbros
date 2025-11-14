@@ -321,6 +321,11 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         }
     }
 
+    public void cargarNivelSolicitadoPorModo() {
+        int interno = modoJuego.getNivelInterno();
+        cargarNivel(interno);   
+    }
+
     private void cargarEntidadesDelModo() {
         System.out.println("==== CARGANDO ENTIDADES DEL MODO ====");
         
@@ -510,6 +515,10 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
     public SistemaPowerUp getSistemaPowerUp() {
         return sistemaPowerUp;
+    }
+
+    public ModoDeJuego getModoDeJuego() {
+        return modoJuego;
     }
 
     @Override
