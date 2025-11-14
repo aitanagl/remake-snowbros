@@ -71,10 +71,14 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
     @Override
     public void actualizar() {
+        if(!getEnemigo().isEnSuelo()) {
+            getEnemigo().setPosY(getEnemigo().getPosY() + 2);
+        }
+        
         patrullar();
         verificarJugadorCercano();
+        
     }
-    
     public void verificarJugadorCercano(){
         Jugador jugador= Jugador.getInstance();
         if(jugador!=null){
@@ -92,13 +96,10 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         if(estaCercaDelBorde()){
             cambiarDireccion();
         }
-        
+        getEnemigo().getComportamientoMovimiento().ejecutar(getEnemigo());
         getEnemigo().notificarObserverGrafico();
         getEnemigo().notificarObserverMovimiento();
-
-        getEnemigo().getComportamientoMovimiento().ejecutar(getEnemigo());
     }
-
     public void setPlataformaActual(Plataforma plataforma){
         this.plataformaActual=plataforma;
     }
@@ -112,6 +113,13 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         this.bordeDetectado=bordeDetectado;
     }
 
+    @Override
+    public void noHayColisiones() {
+       getEnemigo().setEnSuelo(false);
+       getEnemigo().notificarObserverGrafico();
+       getEnemigo().notificarObserverMovimiento();
+    }
+
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {}
@@ -121,17 +129,15 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         aceptarImpacto(b);
     }
 
-    @Override
+   @Override
     public void colisionarCon(Plataforma p) {
-        getEnemigo().setEnSuelo(true);
-        getEnemigo().setCayendo(false);
-        getEnemigo().setSaltando(false);
-        
-        getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());
-        getEnemigo().actualizarHitbox();
+        getEnemigo().chequearChocandoConPlataforma(p);
+        getEnemigo().chequearEnSuelo(p);
 
+        getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());
         registrarPlataforma(p);
     }
+
 
     @Override
     public void colisionarCon(Pared p) {
@@ -150,13 +156,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         float ajuste = (getEnemigo().getDireccionActual() == Direccion.DERECHA) ? -5 : 5;
         getEnemigo().setPosX(getEnemigo().getPosX() + ajuste);
     }
-
-    @Override
-    public void noHayColisiones() {
-        getEnemigo().setEnSuelo(false);
-        limpiarPlataforma();
-    }
-
 
     public void registrarPlataforma(Plataforma p){
         if(plataformaActual!=p){

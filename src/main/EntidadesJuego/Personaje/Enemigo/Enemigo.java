@@ -24,19 +24,14 @@ public abstract class Enemigo extends EntidadJuego {
     protected EstadoEnemigo estado;
     protected static final int puntosAlEmpujar = 300;
     protected static final int puntosAlCongelar = 150;
-    protected float velY = 0;
-    protected static final float GRAVEDAD = 2.5f;
-    protected static final float VELOCIDAD_CAIDA_MAX = 5f;
     protected int cantidadNieveActual;
     protected int umbralEstadoEnemigo;
     protected float velocidadMovimiento;
     protected float velocidadRodando;
-    protected boolean cayendo;
     protected boolean empujable;
     protected int resistencia;
     protected PowerUpManager powerUpManager;
     protected ComportamientoMovimiento comportamientoMovimiento;
-
     public Enemigo(float[] posiciones) {
         super(posiciones);
         inicializarAtributos();
@@ -52,7 +47,6 @@ public abstract class Enemigo extends EntidadJuego {
         this.claveSkinActual = ClaveSkinEntidad.CAMINANDO;
         this.cantidadNieveActual = 0;
         this.empujable=false;
-        this.cayendo = false;
         this.direccionActual= Direccion.DERECHA;
         this.estado=new EstadoPatrullandoEnemigo();
         this.enSuelo=true;
@@ -131,45 +125,12 @@ public abstract class Enemigo extends EntidadJuego {
     public void setComportamientoColision(ComportamientoColision comportamientoColision) {
         this.comportamientoColision = comportamientoColision;
     }*/
-
-    public void setCayendo(boolean valor) {
-        cayendo = valor;
-    }
-
-    public boolean isCayendo() {
-        return cayendo;
-    }
     
-
     //metodos 
-    public void bajar() {
-        if (isEnSuelo()) {
-            setCayendo(false);
-            velY = 0;
-            return;
-        }
-
-        setCayendo(true);
-
-        // aplicar gravedad
-        velY += GRAVEDAD;
-        if (velY > VELOCIDAD_CAIDA_MAX)
-            velY = VELOCIDAD_CAIDA_MAX;
-
-        // mover verticalmente
-        setPosY(posY += velY);
-
-        actualizarHitbox();
-        notificarObserverMovimiento();
-        notificarObserverGrafico();
-    }
-
     public void disparar(){}
-    
     public void cambiarAEstadoPerseguir(){
         cambiarEstado(new EstadoPersiguiendoEnemigo()); //persecucion default
     }
-    
     public void aceptarImpacto(Proyectil p) {
         estado.aceptarImpacto(p);
     }
@@ -192,24 +153,13 @@ public abstract class Enemigo extends EntidadJuego {
 
     public void dropearPocion() {
     }
-    
     @Override
     public void actualizar() {
-        if (!isActivo()) return;
-
-        // aplicar física vertical
-        if (!isEnSuelo()) {
-            velY += GRAVEDAD;
-            if (velY > VELOCIDAD_CAIDA_MAX)
-                velY = VELOCIDAD_CAIDA_MAX;
-
-            posY += velY;
-            actualizarHitbox();
+        if(!isActivo()){
+            return;
         }
-
         estado.actualizar();
     }
-
     
     /*private void aplicarGravedad() {
         posY += 2; 
@@ -271,4 +221,3 @@ public abstract class Enemigo extends EntidadJuego {
 
 
 }
-
