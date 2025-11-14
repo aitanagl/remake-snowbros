@@ -9,6 +9,7 @@ import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
+import CapaLogica.Estados.Jugador.EstadoVelocidadAumentadaJugador;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
@@ -417,14 +418,14 @@ public class Jugador extends Personaje {
         notificarObserverGrafico();
     }
     
-    public void aplicarPocionAzul(float incrementoVelocidad) {
-        //spriteAutomatico(ClaveSkinEntidad.CORRIENDO);
+    public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {
         System.out.println("incremento velocidad pocion azul: " + incrementoVelocidad);
-        float velocidadActual = getVelocidadMovimiento();
-        System.out.println("velocidad antes de pocion: " + velocidadActual);
-        this.setVelocidadMovimiento(velocidadActual + incrementoVelocidad);
-        notificarObserverGrafico();
-        notificarObserverMovimiento();
+        float velocidadAumentada = getVelocidadMovimiento() + incrementoVelocidad;
+
+        System.out.println("velocidad antes de pocion: " + (velocidadAumentada-incrementoVelocidad));
+
+        cambiarEstadoJugador(new EstadoVelocidadAumentadaJugador(incrementoVelocidad, tiempoEfecto));
+
         System.out.println("nueva velocidad jugador: " + this.getVelocidadMovimiento());
     }
 

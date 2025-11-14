@@ -10,6 +10,7 @@ public class PocionAzul extends Pocion {
 
     public PocionAzul(float[] posiciones) {
         super(posiciones);
+        tiempoEfecto = 5;
         spriteActual = fabricasprites.crearPocionAzul();
         ancho = spriteActual.getWidth();  
         alto = spriteActual.getHeight();
@@ -27,7 +28,7 @@ public class PocionAzul extends Pocion {
     public void aplicarEfecto(Jugador jugador) {
         System.out.println("PocionAzul recogida por jugador");
         SoundManager.playSound("pocion", "pocion.wav");
-        jugador.aplicarPocionAzul(incrementoVelocidad);
+        jugador.aplicarPocionAzul(incrementoVelocidad, tiempoEfecto);
         jugador.aumentarPuntaje(puntos); // Dar puntos por recoger la poción
         setActivo(false);
     }
