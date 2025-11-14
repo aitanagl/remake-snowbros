@@ -10,6 +10,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Bomba;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
@@ -87,6 +88,11 @@ public class Kamakichi extends Jefe {
     public void colisionarCon(PowerUp powerup) {}
 
     @Override
+    public void colisionarCon(BolaDeNieve bolaDeNieve) {
+        estado.colisionarCon(bolaDeNieve);
+    }
+
+    @Override
     public void colisionarCon(Escalera escalera) {}
 
     @Override
@@ -96,7 +102,9 @@ public class Kamakichi extends Jefe {
     public void colisionarCon(Pared pared) {}
 
     @Override
-    public void colisionarCon(Jugador jugador) {}
+    public void colisionarCon(Jugador jugador) {
+        estado.colisionarCon(jugador);
+    }
 
     @Override
     public void noHayColisiones() {}

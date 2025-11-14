@@ -74,6 +74,9 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
     @Override
     public void actualizar() {
+        getJefe().notificarObserverGrafico();
+        getJefe().notificarObserverMovimiento();
+        
         contadorEntreAtaques += 0.016f;
         contadorEntreMovimientos += 0.016f;
 
@@ -174,7 +177,9 @@ public class EstadoAtaqueJefe extends EstadoJefe {
     public void colisionarCon(Pared p) {}
 
     @Override
-    public void colisionarCon(Jugador j) {}
+    public void colisionarCon(Jugador j) {
+        j.perderUnaVida();
+    }
 
     @Override
     public void colisionarCon(ParedDestructible p) {}

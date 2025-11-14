@@ -163,7 +163,10 @@ public abstract class Jefe extends EntidadJuego {
     public void colisionarCon(Pared pared) {}
 
     @Override
-    public void colisionarCon(Jugador jugador) {}
+    public void colisionarCon(Jugador jugador) {
+        estado.colisionarCon(jugador);
+    }
+    
     public void colisionarCon(BolaDeNieve b){
         estado.colisionarCon(b);
     }
