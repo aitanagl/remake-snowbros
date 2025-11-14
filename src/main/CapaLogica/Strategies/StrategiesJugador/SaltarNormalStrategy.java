@@ -1,50 +1,116 @@
 package CapaLogica.Strategies.StrategiesJugador;
 
-import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
+import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
-
 public class SaltarNormalStrategy implements SaltarStrategy {
-
-    protected Thread threadSalto;
+    private Thread threadSalto;
+    private Thread threadTrepar;
+    private volatile boolean hiloActivo = false;
+    private volatile boolean activo = false;
 
     public SaltarNormalStrategy() {}
 
     @Override
     public void ejecutar(Jugador jugador) {
+        if(jugador.isEnEscalera()) {
+            jugador.spriteAutomatico(ClaveSkinEntidad.TREPANDO);
+            trepar(jugador);
+        }
+        else {
+            jugador.spriteAutomatico(ClaveSkinEntidad.SALTANDO);
+            saltar(jugador);
+        }
 
-        if (jugador.isEnSuelo()) {
+    }
+
+    private void saltar(Jugador jugador) {
+        if (!hiloActivo && jugador.isEnSuelo() && !jugador.isTrepando() && !jugador.isEnEscalera()) {
+                hiloActivo = true;
+                jugador.setEnSuelo(false);
+                jugador.setSaltando(true);
+                SoundManager.playSound("jump", "jump.wav");
+
+                threadSalto = new Thread(() -> {
+                    try {
+                        final int alturaMax = 30;
+                        int paso = 0;
+
+                        while (hiloActivo && paso < alturaMax) {
+                            Thread.sleep(10);
+
+                            javax.swing.SwingUtilities.invokeLater(() -> {
+                                jugador.setPosY(jugador.getPosY() - 5);
+                                jugador.actualizarHitbox();
+                                jugador.notificarObserverMovimiento();
+                                jugador.notificarObserverGrafico();
+                            });
+
+                            paso++;
+                        }
+
+                    } catch (InterruptedException e) {
+                        System.out.println("Thread de salto interrumpido");
+                    } finally {
+                        javax.swing.SwingUtilities.invokeLater(() -> {
+                            jugador.setSaltando(false);
+                            hiloActivo = false;
+                        });
+                    }
+                });
+
+                threadSalto.setName("Thread-SaltoJugador");
+                threadSalto.start();
+            }
+    }
+
+    public void detenerSalto() {
+        hiloActivo = false;
+        if (threadSalto != null && threadSalto.isAlive()) {
+            threadSalto.interrupt();
+        }
+    }
+
+    private void trepar(Jugador jugador) {
+        if (!activo && !jugador.isTrepando() && jugador.isEnEscalera()) {
+            SoundManager.playSound("trepando", "squeak_escalera.wav");
+            jugador.setTrepando(true);
             jugador.setEnSuelo(false);
-            threadSalto = new Thread(() -> {
+            activo = true;
+            threadTrepar = new Thread(() -> {
                 try {
-                    final int alturaMax = 21;
-                    int paso = 0;
 
-                    while (paso < alturaMax) {
-                        Thread.sleep(15);
-                        final int pasoFinal = paso;
+                    while (activo && jugador.isEnEscalera() && !jugador.isEnSuelo()) {
+                        Thread.sleep(20);
 
                         javax.swing.SwingUtilities.invokeLater(() -> {
-                            jugador.setPosY(jugador.getPosY() - 5);
-                            jugador.notificarObserverMovimiento();
-                            jugador.actualizarHitbox();
+                            jugador.setPosY(jugador.getPosY() - 2); // subir
                             jugador.notificarObserverGrafico();
+                            jugador.actualizarHitbox();
+                            jugador.notificarObserverMovimiento();
                         });
 
-                        paso++;
+                        if(!jugador.isEnEscalera()) {
+                            detenerTrepar();
+                            break;
+                        }
                     }
 
-                    // cuando llega a la altura máxima, cambia a cayendo
-                    javax.swing.SwingUtilities.invokeLater(() -> {
-                        jugador.cambiarEstadoJugador(new EstadoCayendoJugador());
-                    });
-
                 } catch (InterruptedException e) {
-                    System.out.println("Thread de salto interrumpido");
+                    System.out.println("Trepar interrumpido");
+                } finally {
+                    activo = false;
                 }
             });
 
-            threadSalto.setName("Thread-SaltoJugador");
-            threadSalto.start();
+            threadTrepar.setName("Thread-TreparJugador");
+            threadTrepar.start();
         }
+    }
+
+    public void detenerTrepar() {
+        activo = false;
+        if (threadTrepar != null && threadTrepar.isAlive())
+            threadTrepar.interrupt();
     }
 }

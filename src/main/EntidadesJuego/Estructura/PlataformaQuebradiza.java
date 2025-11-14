@@ -1,23 +1,48 @@
 package EntidadesJuego.Estructura;
 
+import java.awt.Rectangle;
+
+import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaerStrategy;
 import EntidadesJuego.Personaje.Jugador;
 
 public class PlataformaQuebradiza extends Plataforma {
-    protected float tiempoHastaDesaparecer;
+    protected int tiempoTranscurrido;
+    protected static final float TIEMPO_MAX = 300;
+    protected static final int puntos = 300;
+
     public PlataformaQuebradiza(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearPlataformaQuebradiza();
-         
+        tiempoTranscurrido = 0;
+
+        ancho = spriteActual.getWidth();
+        alto = spriteActual.getHeight();
+        
+        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
-    
+
+    public void actualizar(){
+        tiempoTranscurrido++;
+    }
 
     public void desaparecer(){
-        //si paso cierto tiempo, despues de ser pisado, desaparece
-        solido=false;
+        setActivo(false);
     }
+    @Override
     public void aplicarEfecto(Jugador j){
-        j.setPosY(posY-j.getAlto());
-        desaparecer();
-        //cambiar estado jugador
+        if(!(tiempoTranscurrido >= TIEMPO_MAX)){
+            j.setPosY(posY-j.getAlto());
+            soportaEntidades = true;
+        }
+        else{
+            System.out.println("sume 300 ptos");
+            j.aumentarPuntaje(puntos);
+            soportaEntidades = false;
+            desaparecer();
+            j.setEnSuelo(false);
+        }
+        j.actualizarHitbox();  //por las dudas hago estas dos cosas
+        j.notificarObserverGrafico();
     }
 }

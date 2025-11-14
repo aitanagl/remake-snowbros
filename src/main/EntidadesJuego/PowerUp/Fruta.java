@@ -1,21 +1,32 @@
 package EntidadesJuego.PowerUp;
 
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.Sprite;
 
 public class Fruta extends PowerUp {
-    protected int puntos;
+    protected static final int puntos = 500;
 
     public Fruta(float[] posiciones) {
         super(posiciones);
-        //this.puntos = puntos;
-        //como lo saque del parametro, no se donde pasar ese atributo
+        spriteActual = fabricasprites.crearFruta();
+        ancho=spriteActual.getWidth();  
+        alto=spriteActual.getHeight();
+        posX-=ancho/2;          
+        posY-=alto/2;
+        hitbox = new java.awt.Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
     @Override
     public void visitarJugador(Jugador jugador) {
-        jugador.aumentarPuntaje(puntos);    
+        SoundManager.playSound("pocion", "pocion.wav");
+        if(!isActivo()) return;
+        
+        jugador.aumentarPuntaje(puntos);
+        setActivo(false);   
     }
 
-
-    
+    public Sprite getSpriteActual() {
+        return spriteActual;
+    }
 }

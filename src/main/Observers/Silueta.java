@@ -1,113 +1,61 @@
 package Observers;
 
-import CapaLogica.AdaptadorPosicionPixel;
-import CapaLogica.ClaveSkinEntidad;
-import Fabricas.FabricaSprites;
-import Fabricas.Sprite;
+import java.awt.AlphaComposite;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Image;
+
 import Juego.EntidadJuego;
-import javax.swing.ImageIcon;
+import Fabricas.Sprite;
 
-public class Silueta extends ObserverGrafico{
-	
-	private static final long serialVersionUID = 1L;
-	protected AdaptadorPosicionPixel adaptador;
-	protected FabricaSprites fabricasprites;
-	
-	public Silueta(EntidadJuego entidadObservada) {
-		super(entidadObservada);
-		actualizar();
-	}
+public class Silueta extends ObserverGrafico {
+    
+    private static final long serialVersionUID = 1L;
+    private float alpha = 1f; // opacidad 1 = visible, 0 = invisible
 
-    public void actualizar() {
-		/* if(entidadObservada!=null) {
-			actualizarImagen();
-			actualizarPosicionTamano();
-		} */
-		if (entidadObservada != null) {
-			// Actualizar posición del JLabel
-			setBounds(
-				(int) entidadObservada.getPosX(),
-				(int) entidadObservada.getPosY(),
-				(int) entidadObservada.getAncho(),
-				(int) entidadObservada.getAlto()
-			);
-			
-			// Actualizar sprite si cambió
-			Sprite spriteActual = entidadObservada.getSpriteActual();
-			if (spriteActual != null && spriteActual.getIcon() != null) {
-				setIcon(spriteActual.getIcon());
-			}
-			
-			// Forzar repaint
-			revalidate();
-			repaint();
-		}
-	}
-	
-	/*protected void actualizarImagen() {
-		String ruta = "ruta nula";
-		if(entidadObservada!=null) {
-			
-			ruta = fabricasprites.crearPathIcon(entidadObservada.getClass().getSimpleName());
-			java.net.URL url = getClass().getClassLoader().getResource(ruta);
-			if (url != null) {
-				setIcon(new ImageIcon(url));
-			}
-
-			System.out.println(entidadObservada.getClass().getSimpleName());
-			String rutaCompleta = "C:/Users/glait/p-comision-01" + ruta;
-
-			//setIcon(new ImageIcon("C:/Users/glait/p-comision-01Assets/Sprites/TrollAmarillo/troll_amarillo_quieto.png"));
-			//setIcon(new ImageIcon(fabricasprites.crearPathIcon(rutaCompleta)));
-			
-			System.out.println("La ruta icono ahora es: " + ruta);
-
-			System.out.println("Entre al if!! lalala");
-	}else {
-        System.err.println("No se encontró la imagen: " + ruta);
-			}
-			
-	}*/
-
-	protected void actualizarImagen() {
-		if(entidadObservada != null) {
-			// ruta relativa al classpath
-			//String ruta = FabricaSprites.getfabricasprites().crearPathIcon(entidadObservada.getClass().getSimpleName());
-			String ruta = entidadObservada.getSpriteActual().getRuta();
-			if(entidadObservada.getEstadoEntidadActual() == ClaveSkinEntidad.INVISIBLE) setVisible(false);
-			else setVisible(true);
-
-			// carga desde classpath
-			java.net.URL url = getClass().getClassLoader().getResource(ruta);
-
-			if(url != null) {
-				setIcon(new ImageIcon(url));
-				// Opcional: ajustar tamaño del JLabel al icono
-				ImageIcon icon = (ImageIcon) getIcon();
-				setBounds((int)(entidadObservada.getPosX()),
-						(int)(entidadObservada.getPosY()),
-						icon.getIconWidth(), icon.getIconHeight());
-			} else {
-				System.err.println("No se encontró la imagen: " + ruta);
-			}
-		}
-	}
-
-	
-	protected void actualizarPosicionTamano() {
-    float x = entidadObservada.getPosX();
-    float y = entidadObservada.getPosY();
-
-    ImageIcon icon = (ImageIcon) getIcon();
-    if (icon == null) {
-        System.err.println("Icono no cargado para " + entidadObservada.getClass().getSimpleName());
-        return;
+    public Silueta(EntidadJuego entidadObservada) {
+        super(entidadObservada);
+        actualizar();
     }
 
-    int ancho = icon.getIconWidth();
-    int alto = icon.getIconHeight();
+    @Override
+    public void actualizar() {
+        if (entidadObservada != null) {
+			setAlpha(entidadObservada.getOpacidadSilueta());
+            setBounds(
+                (int) entidadObservada.getPosX(),
+                (int) entidadObservada.getPosY(),
+                (int) entidadObservada.getAncho(),
+                (int) entidadObservada.getAlto()
+            );
+            repaint();
+        }
+    }
 
-    setBounds((int)x, (int)y, ancho, alto);
-}
+    public void setAlpha(float valor) {
+        if (valor < 0f) valor = 0f;
+        if (valor > 1f) valor = 1f;
+        alpha = valor;
+        repaint();
+    }
 
+    public float getAlpha() {
+        return alpha;
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        if (entidadObservada != null && entidadObservada.getSpriteActual() != null) {
+            Graphics2D g2d = (Graphics2D) g.create();
+            g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
+
+            Sprite sprite = entidadObservada.getSpriteActual();
+            Image img = sprite.getIcon().getImage();
+            
+            // Dibuja la imagen escalada al tamaño del JLabel
+            g2d.drawImage(img, 0, 0, getWidth(), getHeight(), null);
+
+            g2d.dispose();
+        }
+    }
 }

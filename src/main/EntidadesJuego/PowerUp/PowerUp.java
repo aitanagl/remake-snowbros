@@ -1,9 +1,11 @@
 package EntidadesJuego.PowerUp;
 
 import CapaLogica.ClaveSkinEntidad;
+import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -13,7 +15,9 @@ import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
 public abstract class PowerUp extends EntidadJuego {
-    protected float tiempoDesaparicion;
+    protected static final int tiempoEnPantalla = 1500; //1.5 segundos mas o menos
+    protected int tiempoTranscurrido;
+    protected boolean recogido;
 
     public PowerUp(float[] posiciones) {
         super(posiciones);
@@ -21,7 +25,8 @@ public abstract class PowerUp extends EntidadJuego {
     }
 
     private void inicializarAtributos() {
-        tiempoDesaparicion = 15.0f; // Por defecto
+        tiempoTranscurrido = 0;
+        recogido = false;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
@@ -43,77 +48,73 @@ public abstract class PowerUp extends EntidadJuego {
     }
 
     public void actualizar() {
-        // Lógica de actualización del power-up
+        tiempoTranscurrido++;
+        if(tiempoTranscurrido >= tiempoEnPantalla){
+            setActivo(false);
+        }
     }
 
-    /**
-     * Verifica si el power-up sigue activo
-     * Los threads se encargan de cambiar tiempoDesaparicion
-     */
-    public boolean estaActiva() {
-        return tiempoDesaparicion > 0;
+    public boolean isActivo() {
+        activo = activo && tiempoTranscurrido < tiempoEnPantalla;
+        return activo;
     }
 
-    /**
-     * Verifica colisión con otra entidad
-     */
-    public boolean colisiona(EntidadJuego e) {
-        return hitbox != null && e.getHitbox() != null && 
-               hitbox.intersects(e.getHitbox());
+    public void setRecogido(boolean valor) {
+        recogido = valor;
     }
 
-    // Métodos de colisión con Double Dispatch (Visitor)
-    // Solo implementamos los necesarios
+    public boolean isRecogido() {
+        return recogido;
+    }
 
+    @Override
     public void colisionarCon(EntidadJuego e) {
-        // Método por defecto - no hace nada
+        e.colisionarCon(this);
     }
 
-    public void colisionarCon(Enemigo otroEnemigo) {
-        // Los power-ups no colisionan significativamente con enemigos
-    }
+    @Override
+    public void colisionarCon(Enemigo otroEnemigo) {}
 
-    public void colisionarCon(Proyectil proyectil) {
-        // Los power-ups no son afectados por proyectiles
-    }
+    @Override
+    public void colisionarCon(Proyectil proyectil) {}
 
-    public void colisionarCon(PowerUp powerup) {
-        // Los power-ups no colisionan entre ellos
-    }
+    @Override
+    public void colisionarCon(PowerUp powerup) {}
 
-    public void colisionarCon(BolaDeNieve boladenieve) {
-        // Los power-ups no son afectados por bolas de nieve
-    }
+    @Override
+    public void colisionarCon(Jefe j) {}
 
+    public void colisionarCon(BolaDeNieve boladenieve) {}
+
+    @Override
     public void colisionarCon(Plataforma p) {
-        // Podría usarse para física de plataformas
+        this.setActivo(false);
     }
 
+    @Override
+    public void colisionarCon(Escalera e) {
+        this.setActivo(false);
+    }
+
+    @Override
     public void colisionarCon(Pared p) {
-        // Podría usarse para física de paredes
+        this.setActivo(false);
     }
 
-    /**
-     * Este es el método más importante - Visitor Pattern
-     * Cada poción implementa esto de forma diferente
-     */
+    @Override
     public void colisionarCon(Jugador j) {
-        this.visitarJugador(j);
+        if (!activo) return;
+        j.colisionarCon(this);
     }
 
     public void colisionarCon(ParedDestructible p) {
-        // Los power-ups no destruyen paredes
+        this.setActivo(false);
     }
 
-    public void noHayColisiones() {
-        // Opcional: lógica cuando no hay colisiones
-    }
+    @Override
+    public void noHayColisiones() {}
 
     public float getTiempoDesaparicion() {
-        return tiempoDesaparicion;
-    }
-
-    public void setTiempoDesaparicion(float tiempo) {
-        this.tiempoDesaparicion = tiempo;
+        return tiempoEnPantalla;
     }
 }

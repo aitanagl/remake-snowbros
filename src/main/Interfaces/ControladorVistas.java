@@ -9,4 +9,5 @@ public interface ControladorVistas {
 	public void accionarPanelClasico();
 	public void accionarPanelSupervivencia();
 	public void accionarPanelContraReloj();
+  public void limpiarPanelJugable();
 }

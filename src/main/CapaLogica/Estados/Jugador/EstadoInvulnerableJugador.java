@@ -4,24 +4,27 @@ import javax.swing.SwingUtilities;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.Trampa;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
+import EntidadesJuego.Estructura.PlataformaMovil;
 
 public class EstadoInvulnerableJugador extends EstadoJugador {
     
     private int contadorFrames;
     private Thread threadMuriendo;
-    private Thread threadParpadeo;
-    private volatile boolean parpadeando;
+    private Thread threadTiempoInvulnerable;
 
     public EstadoInvulnerableJugador() {
         getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
         contadorFrames=0;
-        parpadeando = true;
     }
 
     @Override
@@ -58,65 +61,58 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
 
     private void respawnear() {
         threadMuriendo.interrupt();
-        getJugador().setPosX(70);
+        getJugador().setPosX(200);
         getJugador().setPosY(480);
         getJugador().notificarObserverGrafico();
         getJugador().notificarObserverMovimiento();
-        System.out.println("DEBUG: Jugador respawneado a (" + 
-                            getJugador().getPosX() + ", " + getJugador().getPosY() + ")");
                     
-        parpadeando = false;
-                    
+        getJugador().setOpacidadSilueta(0.5f);
         getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
-                    
-                    /*
-                    // Desactivar invulnerabilidad después de 2 segundos
-                    Thread threadDesactivarInv = new Thread(() -> {
-                        try {
-                            Thread.sleep(2000);
-                            getJugador().setInvulnerable(false);
-                            System.out.println("DEBUG: Invulnerabilidad desactivada después del respawn");
-                        } catch (InterruptedException e) {
-                            System.out.println("Thread desactivar invulnerabilidad interrumpido");
-                        }
-                    });
-                    threadDesactivarInv.start();
-                    */
 
-        // Thread parpadeo (sin cambios)
-        threadParpadeo = new Thread(() -> {
-            while (parpadeando) {
-                try {
-                    Thread.sleep(100);
-                    
-                    SwingUtilities.invokeLater(() -> {
-                        if (parpadeando) {
-                            contadorFrames++;
-                            if (contadorFrames % 2 == 0) {
-                                getJugador().setVisible(!getJugador().isVisible());
-                            }
-                        }
-                    });
-                } catch (InterruptedException e) {
-                    System.out.println("Thread parpadeo interrumpido");
-                    break;
+        // Thread parpadeo
+        Thread threadTiempoInvulnerable = new Thread(() -> {
+            try {
+                int repeticiones = 4; // 4 veces
+                for (int i = 0; i < repeticiones; i++) {
+                    // Set opacidad a 1
+                    SwingUtilities.invokeLater(() -> getJugador().setOpacidadSilueta(1f));
+                    Thread.sleep(150); // espera 0.5 segundos
+
+                    // Set opacidad a 0.5
+                    SwingUtilities.invokeLater(() -> getJugador().setOpacidadSilueta(0.5f));
+                    Thread.sleep(150); // espera 0.5 segundos
                 }
+
+                // Al final, jugador deja de ser invulnerable y opacidad normal
+                SwingUtilities.invokeLater(() -> {
+                    getJugador().setOpacidadSilueta(1f);
+                    getJugador().setInvulnerable(false);
+                });
+
+            } catch (InterruptedException e) {
+                System.out.println("Thread de invulnerabilidad interrumpido");
             }
         });
-        
-        threadParpadeo.setName("Thread-Parpadeo");
-        threadParpadeo.start();
+
+        threadTiempoInvulnerable.setName("Thread-FinInvulnerable");
+        threadTiempoInvulnerable.start();
     }
+
 
     private void morir() {
         threadMuriendo.interrupt();
         getJugador().setPosX(70);
         getJugador().setPosY(480);
-        getJugador().notificarObserverGrafico();
+        getJugador().spriteAutomatico(ClaveSkinEntidad.INVISIBLE);
         getJugador().notificarObserverMovimiento();
-        System.out.println("Jugador MURIÓ. Por ahora lo hacemos respawnear porque falta que el juego refleje la muerte de Nick.");
-        getJugador().notificarMuerte();
+
+        SwingUtilities.invokeLater(() -> {
+            getJugador().notificarMuerte();
+            getJugador().morir();
+            Jugador.resetInstancia();
+        });
     }
+
 
     @Override
     public void recibirDaño() {
@@ -124,12 +120,10 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
 
     @Override
     public void salir() {
-        parpadeando=false;
-        getJugador().setInvulnerable(false);
-        getJugador().setVisible(true);
+        getJugador().setActivo(true);
 
-        if(threadParpadeo!=null && threadParpadeo.isAlive()){
-            threadParpadeo.interrupt();
+        if(threadTiempoInvulnerable!=null && threadTiempoInvulnerable.isAlive()){
+            threadTiempoInvulnerable.interrupt();
         }
     }
 
@@ -137,8 +131,10 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
     public void saltar() {}
 
     @Override
-    public void actualizar() { 
-    }
+    public void actualizar() {}
+
+    @Override
+    public void jugadorQuieto() {}
 
     @Override
     public void bailar(String codigo) {}
@@ -150,13 +146,25 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
     public void colisionarCon(Proyectil p) {}
 
     @Override
+    public void colisionarCon(BolaDeNieve b) {}
+
+    @Override
     public void colisionarCon(Plataforma p) {}
+
+    @Override
+    public void colisionarCon(Trampa t) {}
+
+    @Override
+    public void colisionarCon(Escalera e) {}
 
     @Override
     public void colisionarCon(PowerUp p) {}
 
     @Override
     public void colisionarCon(Pared p) {}
+
+    @Override
+    public void colisionarCon(PlataformaMovil p) {}
 
     @Override
     public void noHayColisiones() {}

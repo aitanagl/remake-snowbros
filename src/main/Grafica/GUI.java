@@ -1,12 +1,15 @@
 package Grafica;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
+import java.util.ArrayList;
+import java.util.List;
 
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import java.awt.Color;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.Paneles.PanelGameOver;
 import Grafica.Paneles.PanelJugable;
@@ -15,18 +18,23 @@ import Grafica.Paneles.PanelModoClasico;
 import Grafica.Paneles.PanelModoContraReloj;
 import Grafica.Paneles.PanelModoJuego;
 import Grafica.Paneles.PanelModoSupervivencia;
+import Grafica.Paneles.PanelNombreJugador;
 import Grafica.Paneles.PanelRanking;
+import Helpers.InputHandler;
+import Helpers.TimerManager;
+import Helpers.TransicionManager;
 import Interfaces.ControladorGrafica;
 import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
-import Juego.Juego;
 import Juego.Nivel.Nivel;
+import Juego.Ranking.PuntajeJugador;
 import Juego.Ranking.Ranking;
 import Observers.ObserverGrafico;
 import Observers.ObserverMuerte;
+import CapaLogica.SoundManager;
 
-public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte, KeyListener {
+public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte {
   protected PanelRanking panelRanking;
   protected PanelJugable panelJugable;
   protected PanelModoJuego panelModoJuego;
@@ -34,15 +42,17 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected PanelModoContraReloj PanelModoContraReloj;
   protected PanelModoSupervivencia panelModoSupervivencia;
   protected PanelGameOver panelGameOver;
-  protected JPanel panelPruebas;
+  protected PanelNombreJugador panelNombreJugador;
+  protected TransicionManager transicionManager;
   protected PanelMenu panelMenu;
   protected JFrame pantalla;
   protected ControladorJuego controladorJuego;
   protected Ranking ranking;
+  protected InputHandler inputHandler;
+
+  private String modoActual;
   
   public GUI(){
-    controladorJuego = new Juego(this);
-   
     panelMenu = new PanelMenu(this);
     panelJugable = new PanelJugable(this);
     panelRanking = new PanelRanking(this);
@@ -50,6 +60,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     panelModoClasico = new PanelModoClasico(this);
     PanelModoContraReloj = new PanelModoContraReloj(this);
     panelModoSupervivencia = new PanelModoSupervivencia(this);
+    panelGameOver = new PanelGameOver(this);
     configurarPantalla();
   }
 
@@ -61,7 +72,10 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     pantalla.setLocationRelativeTo(null);
     pantalla.setVisible(true);
     pantalla.setFocusable(true);
-    pantalla.addKeyListener(this);
+    pantalla.addKeyListener(inputHandler);
+    
+    transicionManager = new TransicionManager(pantalla.getLayeredPane());
+
     mostrarPantalla(panelMenu);
   }
 
@@ -85,7 +99,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
     panelJugable.setFocusable(true);
     panelJugable.requestFocusInWindow();
-    panelJugable.addKeyListener(this);
+    panelJugable.addKeyListener(inputHandler);
   }
 
   public void mostrarPantallaModoJuego(){
@@ -114,6 +128,10 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
 
   public void mostrarPantallaRanking(){
+    // Refrescar el ranking con el modo actual antes de mostrarlo
+    if (modoActual != null) {
+        panelRanking.setModoYActualizar(modoActual);
+    }
     pantalla.setContentPane(panelRanking);
     pantalla.revalidate();
     pantalla.repaint();
@@ -125,15 +143,29 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     pantalla.repaint();
   }
 
+  public void mostrarPantallaPanelNombreJugador(PuntajeJugador nuevo) {
+    panelNombreJugador = new PanelNombreJugador(nuevo, () -> {
+      mostrarPantallaRanking();
+    });
+
+    pantalla.setContentPane(panelNombreJugador);
+    pantalla.revalidate();
+    pantalla.repaint();
+}
+
+
   @Override
   public void registrarControladorJuego(ControladorJuego controladorJuego) {
     this.controladorJuego = controladorJuego;
+    this.inputHandler = new InputHandler(controladorJuego);
+    pantalla.addKeyListener(inputHandler);
     panelJugable.registrarControladorJuego(controladorJuego);
   }
+
  
   public ObserverGrafico registrarEntidad(EntidadJuego entidadJuego){
     ObserverGrafico obs = panelJugable.agregarElemento(entidadJuego);
-    entidadJuego.agregarObserverGrafico(obs);
+   
     obs.actualizar();
     pantalla.revalidate();
     pantalla.repaint();
@@ -150,14 +182,13 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
   @Override
   public ObserverGrafico registrarSilueta(EntidadJuego entidadLogica) {
-    ObserverGrafico obs = panelJugable.agregarSilueta(entidadLogica);
-    obs.actualizar();
-    pantalla.revalidate();
-    pantalla.repaint();
-    return obs;
+    return registrarEntidad(entidadLogica);
   }
   protected void registrarOyentesVentana(){}
 
+  private void setModoActual(String modo){
+    modoActual = modo;
+  }
 
   public void accionarPantallaMenu() {
     mostrarPantallaMenu();
@@ -165,35 +196,46 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void accionarPanelClasico() {
+    setModoActual("Clasico");
     mostrarPantallaClasico();
   }
 
   public void accionarPanelContraReloj() {
+    setModoActual("Contrarreloj");
     mostrarPantallaContraReloj();
   }
   public void accionarPanelSupervivencia() {
+    setModoActual("Supervivencia");
     mostrarPantallaSupervivencia();
   }
-
 
   public void registrarHUDJugador(Jugador jugador) {
     panelJugable.registrarJugador(jugador);
   }
 
-@Override
   public void registrarHUDNivel(Nivel nivel) {
     panelJugable.registrarNivel(nivel);
   }
 
-
- @Override
+  @Override
   public void accionarInicioJuego() {
-      SoundManager.playSound("juego", "02 Yukidama-Ondo (Stage 1, 3).wav");
-      if(controladorJuego != null) {
-          mostrarPantallaJugable();
-          registrarHUDJugador(Jugador.getInstance());  // ✅ ESTO LLAMA A registrarJugador()
-          controladorJuego.iniciarPartida();
-      }
+    SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
+    if (controladorJuego != null) {
+      mostrarPantallaJugable();
+      Jugador jugador = Jugador.getInstance();
+      registrarJugador(jugador);
+      registrarHUDJugador(jugador);
+      registrarHUDTimer(TimerManager.getInstance());
+      controladorJuego.iniciarPartida(modoActual);
+    } 
+  }
+  public void limpiarPanelJugable() {
+
+    if (panelJugable != null) {
+      panelJugable.removeAll();
+    }
+    panelJugable = new PanelJugable(this); 
+    panelJugable.registrarControladorJuego(controladorJuego);
   }
 
   @Override
@@ -210,40 +252,108 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     System.out.println("Cambiar modo de juego: " + modo); 
   }
 
-
-//Implementacion de KeyListener
   @Override
-  public void keyPressed(KeyEvent keyevent) {
-    controladorJuego.teclaPresionada(keyevent.getKeyCode());
+  public void muereJugador(Jugador jugador) {
+    controladorJuego.finalizarPartida();
+    
+    long puntaje = jugador.getPuntaje();
+    String modo = modoActual;
+    
+    System.out.println("=== PROCESANDO MUERTE DEL JUGADOR ===");
+
+    PuntajeJugador nuevo = new PuntajeJugador("???", puntaje, modo);
+    Ranking ranking = Ranking.getInstancia();
+    
+    this.mostrarTransicion(() -> {
+      mostrarGifGameOver(() -> {
+        accionarPanelGameOver();
+
+        if (ranking.calificaParaTop5(modo, nuevo)) {
+          Runnable callback = () -> {
+            panelRanking.setModoYActualizar(modo);
+            mostrarPantallaRanking();
+          };
+          panelNombreJugador = new PanelNombreJugador(nuevo, callback);
+          mostrarPantallaPanelNombreJugador(nuevo);
+        }
+      });
+    });
+    
+    limpiarPanelJugable();
+    Jugador.resetInstancia();
+  } 
+
+  private void mostrarGifGameOver(Runnable callback) {
+    JPanel panelGif = new JPanel();
+    panelGif.setLayout(null);
+    panelGif.setBackground(Color.BLACK);
+    panelGif.setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
+    ImageIcon gifIcon = new ImageIcon("src/main/resources/Assets/Sprites/fondo_game_over.gif");
+    JLabel labelGif = new JLabel(gifIcon);
+    int x = (ConstantesVistas.PANEL_ANCHO - gifIcon.getIconWidth()) / 2;
+    int y = (ConstantesVistas.PANEL_ALTO - gifIcon.getIconHeight()) / 2;
+    labelGif.setBounds(x, y, gifIcon.getIconWidth(), gifIcon.getIconHeight());
+    panelGif.add(labelGif);
+    pantalla.setContentPane(panelGif);
+    pantalla.revalidate();
+    pantalla.repaint();
+    
+    // Timer para esperar 5 segundos antes de ejecutar el callback
+    Thread threadEspera = new Thread(() -> {
+      try {
+        Thread.sleep(5000); // Esperar 5 segundos
+        // Ejecutar el callback en el Event Dispatch Thread
+        SwingUtilities.invokeLater(callback);
+          
+      } catch (InterruptedException e) {
+        e.printStackTrace();
+      }
+    });
+    threadEspera.start();
+  }
+
+  private void accionarPanelGameOver() {
+    mostrarPantallaFinJuego();
   }
 
   @Override
-  public void keyTyped(KeyEvent keyevent) {
-    controladorJuego.teclaTypeada(keyevent.getKeyCode());
+  public void repintar() {
+    if (pantalla.getContentPane() == panelJugable) {
+      panelJugable.repaint();
+    }
   }
   
   @Override
-  public void keyReleased(KeyEvent keyevent) {
-    controladorJuego.teclaSoltada(keyevent.getKeyCode());
+  public void eliminarEntidad(EntidadJuego entidad) {
+    if (entidad == null) return;
+    //  Ejecutar en el Event Dispatch Thread
+    SwingUtilities.invokeLater(() -> {
+      // Remover visualmente
+      panelJugable.eliminarElemento(entidad);
+      
+      // Limpiar observers
+      if (entidad.getObservadoresGrafico() != null) {
+        List<ObserverGrafico> observersCopy = new ArrayList<>(entidad.getObservadoresGrafico());
+        
+        for (ObserverGrafico obs : observersCopy) {
+          entidad.eliminarObserverGrafico(obs);
+        }
+      }
+      // Actualizar pantalla
+      pantalla.repaint();
+    });
   }
 
-
   @Override
-  public void muereJugador(Jugador jugador) {
-    // TODO
-    //AQUI HAY QUE DETENER LA PARTIDA
-  }
-
-  @Override
-  public void actualizar() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
-  }
-  @Override
-  public void repintar() {
-    // Solo repinta si estamos en la pantalla jugable
-    if (pantalla.getContentPane() == panelJugable) {
-        panelJugable.repaint();
+  public void mostrarTransicion(Runnable cambioDeNivel) {
+    if (transicionManager != null) {
+      transicionManager.reproducirTransicion(cambioDeNivel);
     }
   }
+
+  @Override
+  public void registrarHUDTimer(TimerManager timerManager) {
+    panelJugable.registrarTimer(timerManager);
+  }
+  
 }

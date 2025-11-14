@@ -3,30 +3,37 @@ package Juego;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import CapaLogica.AdaptadorPosicionPixel;
 import CapaLogica.Commands.Command;
 import CapaLogica.Commands.CommandCaminar;
+import CapaLogica.Commands.CommandCaminarRelease;
 import CapaLogica.Commands.CommandDisparar;
 import CapaLogica.Commands.CommandDispararRelease;
-import CapaLogica.Commands.CommandRelease;
 import CapaLogica.Commands.CommandSaltar;
+import CapaLogica.Commands.CommandSaltarRelease;
 import CapaLogica.Commands.CommandWink;
 import CapaLogica.Direccion;
+import CapaLogica.Estados.Jugador.EstadoInvulnerableJugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
 import Helpers.SistemaFisica;
 import Helpers.SistemaInput;
 import Helpers.SistemaPowerUp;
+import Helpers.TimerManager;
 import Hilos.GameLoopThread;
 import Interfaces.ControladorGrafica;
+import Interfaces.GestorCondicionesNivel;
 import Juego.Nivel.Nivel;
+import Observers.ObserverHUD;
+import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 
-public class Juego implements ControladorJuego, ObserverNuevasEntidades {
+public class Juego implements ControladorJuego, ObserverNuevasEntidades, ObserverNivel {
 
     private SistemaFisica sistemaFisica;
     private SistemaInput sistemaInput;
@@ -37,18 +44,18 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     private EstadoJuego estado;
     private Nivel nivelActual;
     private Jugador jugador;
-    private Thread threadMovimiento;
-    private volatile boolean ejecutando;
+
+    private ObserverHUD observerHUD;
+    private TimerManager timerManager;
     
     private AdaptadorPosicionPixel adaptador;
     
-    // ✅ ÚNICO HILO DEL JUEGO
     private GameLoopThread gameLoop;
     
-    // ✅ SINCRONIZACIÓN: Lock para evitar ConcurrentModificationException
     private final Object lockActualizacion = new Object();
     
     public Juego(ControladorGrafica contgrafica) {
+        System.out.println("Juego creado: " + this);
         this.controladorGrafica = contgrafica;
         this.estado = EstadoJuego.MENU_INICIAL;
         this.modoJuego = new ModoClasico();
@@ -61,7 +68,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             crearMapeoTypeadas(),
             crearMapeoSoltadas()
         );
-        this.sistemaPowerUp = new SistemaPowerUp(0.4f);
+        this.sistemaPowerUp = new SistemaPowerUp(0.4f, 0.9f, 45f, this);
     }
 
     public void configurar() {
@@ -71,15 +78,53 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     }
 
     @Override
-    public void iniciarPartida() {
+    public void iniciarPartida(String modo) {
+        sistemaInput.setMiJugador();
         System.out.println("=== INICIANDO PARTIDA ===");
+
+        desactivarEntidadesNivelActual();
+        
+        // PRIMERO crear el modo de juego
+        if(modo.equals("Contrarreloj")) {
+            modoJuego = new ModoContrarreloj();
+        } else if(modo.equals("Supervivencia")) {
+            modoJuego = new ModoSupervivencia();
+        } else {
+            modoJuego = new ModoClasico();
+        }
+
+        // LUEGO cargar el nivel
         cargarNivel(1);
+
+        if(modo.equals("Supervivencia"))
+            modoJuego.iniciar(nivelActual);
+        
         controladorGrafica.mostrarPantallaJugable();
         controladorGrafica.registrarHUDJugador(jugador);
         controladorGrafica.registrarHUDNivel(nivelActual);
+        
         estado = EstadoJuego.EN_CURSO;
         
-        // ✅ INICIAR EL GAME LOOP
+        // === Inicializar y registrar timer ===
+        timerManager = TimerManager.getInstance();
+        controladorGrafica.registrarHUDTimer(timerManager);
+
+        if(modo.equals("Contrarreloj")) {
+            ModoContrarreloj modoContra = (ModoContrarreloj) modoJuego;
+            modoContra.reiniciarFlags();
+            timerManager.iniciarTimerCountdown(modoContra.getTiempoLimite());
+
+            if (observerHUD != null) {
+                observerHUD.setMostrarEfectosTimer(true);
+            }
+        } else {
+            timerManager.iniciarTimerIncremental();
+            
+            if (observerHUD != null) {
+                observerHUD.setMostrarEfectosTimer(false);
+            }
+        }
+        
         if (gameLoop == null || !gameLoop.isEjecutando()) {
             gameLoop = new GameLoopThread(this);
             gameLoop.start();
@@ -88,29 +133,70 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
         System.out.println("Estado: EN_CURSO");
     }
 
-    @Override
+   @Override
     public void actualizar(float deltaTime) {
         if (estado != EstadoJuego.EN_CURSO) return;
         
-        // ✅ SINCRONIZACIÓN: Todo el ciclo de actualización en un bloque sincronizado
+        // Lista de entidades a eliminar
+        Set<EntidadJuego> entidadesAEliminar = new HashSet<>();
+        
         synchronized (lockActualizacion) {
-            
-            // ✅ ACTUALIZAR JUGADOR
             if (jugador != null && jugador.getEstadoJugador() != null) {
                 jugador.getEstadoJugador().actualizar();
             }
             
-            // ✅ ACTUALIZAR TODAS LAS ENTIDADES DEL MAPEO
-            // Crear una COPIA de la lista para iterar de forma segura
             if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
                 List<EntidadJuego> entidades = new ArrayList<>(
                     nivelActual.obtenerMapeo().obtenerTodasLasEntidades()
                 );
                 
+                if(sistemaInput != null) {
+                    sistemaInput.actualizar();
+                }
+                
                 for (EntidadJuego entidad : entidades) {
-                    if (entidad != null && entidad.isActivo()) {
-                        entidad.actualizar();
+                    if (entidad != null) {
+                        if (!entidad.isActivo()) {
+                            // Marcar para eliminación
+                            entidadesAEliminar.add(entidad);
+                        } else {
+                            entidad.actualizar();
+                        }
                     }
+                }
+            }
+            
+            if (sistemaFisica != null) {
+                sistemaFisica.actualizar();
+            }
+
+            if (nivelActual != null) {
+                nivelActual.actualizar(deltaTime);
+            }
+            
+            if (sistemaPowerUp != null) {
+                sistemaPowerUp.actualizar(deltaTime);
+            }
+
+            // Verificar condiciones del modo de juego
+            if(modoJuego != null) {
+                modoJuego.actualizar(deltaTime);
+                GestorCondicionesNivel gestor = (GestorCondicionesNivel) modoJuego;
+                
+                // Actualizar tiempo (solo para informar al modo, TimerManager ya gestiona el countdown)
+                if(timerManager != null && timerManager.isActivo()) {
+                    gestor.onTiempoActualizado(timerManager.getSegundosTranscurridos());
+                }
+                
+                // Actualizar puntaje
+                if(jugador != null) {
+                    gestor.onPuntajeActualizado(jugador.getPuntaje());
+                }
+
+                // Verificar fin de partida
+                if(gestor.debeTerminarPartida()) {
+                    finalizarPartida();
+                    return;
                 }
             }
             
@@ -125,9 +211,46 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
                 sistemaPowerUp.verificarColisiones(jugador);
             }
         }
+        
+        // Eliminar entidades inactivas
+        for (EntidadJuego entidad : entidadesAEliminar) {
+            entidad.setOpacidadSilueta(0f);
+            nivelActual.eliminarEntidad(entidad);
+            controladorGrafica.eliminarEntidad(entidad);
+        }
     }
     
-    // ✅ NUEVO MÉTODO: Repintar GUI
+    // ==================== TEMPORIZADOR ====================
+    public void setObserverHUD(ObserverHUD hud) {
+        this.observerHUD = hud;
+        // ELIMINAR la inicialización de tiempo, lo maneja TimerManager
+    }
+    
+    private void reiniciarNivelActual() {
+        System.out.println("=== REINICIANDO NIVEL ACTUAL ===");
+        
+        // CAMBIAR: Usar TimerManager para reiniciar tiempo
+        if (timerManager != null) {
+            timerManager.reiniciar();
+        }
+        
+        // Reiniciar posición del jugador
+        if (jugador != null) {
+            jugador.cambiarEstadoJugador(new EstadoInvulnerableJugador());
+        }
+        
+        // Recargar el nivel actual
+        int numeroNivelActual = nivelActual.getNumeroNivel();
+        desactivarEntidadesNivelActual();
+        cargarNivel(numeroNivelActual);
+        
+        // Actualizar HUD
+        controladorGrafica.registrarHUDJugador(jugador);
+        controladorGrafica.registrarHUDNivel(nivelActual);
+    }
+    
+    // ==================== GAME LOOP ====================
+    
     @Override
     public void repintar() {
         if (controladorGrafica != null) {
@@ -155,12 +278,21 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     public void finalizarPartida() {
         System.out.println("=== FINALIZANDO PARTIDA ===");
         
-        // ✅ DETENER GAME LOOP
+        // IMPORTANTE: Detener el timer PRIMERO
+        if (timerManager != null) {
+            timerManager.detenerTimer();
+            timerManager = null;
+        }
+        
         if (gameLoop != null && gameLoop.isEjecutando()) {
             gameLoop.detener();
         }
         
-
+        if (nivelActual != null) {
+            nivelActual.limpiarEntidades();
+            System.out.println("ENTIDADES ELIMINADAS");
+        }
+        
         estado = EstadoJuego.MENU_INICIAL;
         nivelActual = null;
         jugador = null;
@@ -182,6 +314,12 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             
             System.out.println("Nivel cargado exitosamente");
             nivelActual.agregarObserverNuevasEntidades(this);
+            nivelActual.agregarObserverNivel(this);
+            
+            // AGREGAR: Registrar el nivel en el modo
+            if(modoJuego != null) {
+                modoJuego.setNivelActual(nivelActual);
+            }
             
             if (jugador == null) {
                 jugador = Jugador.getInstance();
@@ -196,6 +334,11 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             System.err.println("ERROR al cargar nivel: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    public void cargarNivelSolicitadoPorModo() {
+        int interno = modoJuego.getNivelInterno();
+        cargarNivel(interno);   
     }
 
     private void cargarEntidadesDelModo() {
@@ -213,7 +356,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             if (entidad != null) {
                 float x = entidad.getPosX();
                 float y = entidad.getPosY();
-                System.out.println("Registrando: " + entidad.getClass().getSimpleName() + " en (" + x + ", " + y + ")");
                 
                 controladorGrafica.registrarEntidad(entidad);
                 controladorGrafica.registrarSilueta(entidad);
@@ -249,6 +391,10 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
             jugador = Jugador.getInstance();
         }
         sistemaInput.teclaSoltada(keycode);
+    }
+
+    public SistemaInput getSistemaInput() {
+        return sistemaInput;
     }
 
     // ==================== CONVERSIÓN ====================
@@ -297,14 +443,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     }
 
     @Override
-    public List<PowerUp> obtenerPowerUps() {
-        if (sistemaPowerUp == null) {
-            return new ArrayList<>();
-        }
-        return sistemaPowerUp.obtenerPowerUps();
-    }
-
-    @Override
     public int obtenerVidasJugador() {
         if (jugador == null) {
             return 0;
@@ -332,19 +470,19 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
     public void seleccionarModo(ModoDeJuego modo) {
         if (modo != null) {
             this.modoJuego = modo;
-            System.out.println("Modo seleccionado: " + modo.getClass().getSimpleName());
         }
     }
 
     @Override
     public void agregarEntidadNueva(EntidadJuego e) {
-        // ✅ SINCRONIZAR: Agregar entidades de forma segura
         synchronized (lockActualizacion) {
             if (e != null) {
-                System.out.println("DEBUG: agregarEntidadNueva - " + e.getClass().getSimpleName());
+                e.setMapeoPosiciones(nivelActual.obtenerMapeo());
+                
+                nivelActual.obtenerMapeo().agregarEntidad(e);
+
                 controladorGrafica.registrarEntidad(e);
                 controladorGrafica.registrarSilueta(e);
-                e.setMapeoPosiciones(nivelActual.obtenerMapeo());
             }
         }
     }
@@ -367,8 +505,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     private Map<Integer, Command> crearMapeoSoltadas() {
         Map<Integer, Command> mapeo = new HashMap<>();
-        mapeo.put(KeyEvent.VK_A, new CommandRelease());
-        mapeo.put(KeyEvent.VK_D, new CommandRelease());
+        mapeo.put(KeyEvent.VK_A, new CommandCaminarRelease());
+        mapeo.put(KeyEvent.VK_D, new CommandCaminarRelease());
+        mapeo.put(KeyEvent.VK_W, new CommandSaltarRelease());
         mapeo.put(KeyEvent.VK_SPACE, new CommandDispararRelease());
         return mapeo;
     }
@@ -391,5 +530,46 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades {
 
     public SistemaPowerUp getSistemaPowerUp() {
         return sistemaPowerUp;
+    }
+
+    public ModoDeJuego getModoDeJuego() {
+        return modoJuego;
+    }
+
+    @Override
+    public void actualizarNumeroNivel(int numeroNivel) {
+        System.out.println("==== NIVEL COMPLETADO ====");
+
+        if (controladorGrafica != null) {
+            controladorGrafica.mostrarTransicion(() -> {
+                //desactivar entidades
+                desactivarEntidadesNivelActual();
+
+                //cargar nivel nuevo
+                cargarNivel(numeroNivel);
+                
+                // CAMBIAR: Usar TimerManager para reiniciar tiempo
+                if (timerManager != null) {
+                    timerManager.reiniciar();
+                }
+
+                //registrar HUD y entidades del nuevo nivel
+                controladorGrafica.registrarHUDJugador(jugador);
+                controladorGrafica.registrarHUDNivel(nivelActual);
+            });
+        }
+    }
+ 
+    public void desactivarEntidadesNivelActual() {
+        if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
+            List<EntidadJuego> entidades = new ArrayList<>(
+                nivelActual.obtenerMapeo().obtenerTodasLasEntidades()
+            );
+            for(EntidadJuego entidad : entidades) {
+                if(entidad != jugador) {
+                    entidad.setActivo(false);
+                }
+            }
+        }
     }
 }

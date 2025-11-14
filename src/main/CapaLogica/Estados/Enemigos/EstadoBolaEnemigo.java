@@ -2,6 +2,8 @@ package CapaLogica.Estados.Enemigos;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -9,43 +11,46 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Juego.EntidadJuego;
+import Grafica.ConstantesVistas;
 
 public class EstadoBolaEnemigo extends EstadoEnemigo {
-    private float velocidadRodando;
-    private Direccion direccionRodando;
-    private boolean enMovimiento;
-    private int contadorEnemigosDestruidos;
-    public EstadoBolaEnemigo(){
-        super();
-    }
+    private static final float velocidadEmpuje=2f;
+    private boolean jugadorEmpujando;
 
+    //atributos para que se descongelxe
+    private int cantidadNieveActual;
+    private int tiempoCongelado;
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 50;
+    private boolean descongelando;
+    
+
+    public EstadoBolaEnemigo() {
+        super();
+        cantidadNieveActual = 3;
+        jugadorEmpujando=false;
+        tiempoCongelado=0;
+        descongelando = false;
+    }
+    
     @Override
     public void entrar() {
-        miEnemigo.setClave(ClaveSkinEntidad.CONGELADO);
-        //revisar
-        miEnemigo.setSpriteActual(miEnemigo.getFabricaSprites().roperoBolaDeNieve(miEnemigo.getDireccionActual(), miEnemigo.getClaveSkinActual()));
-        velocidadRodando = 0;
-        enMovimiento = false;
-        contadorEnemigosDestruidos = 0;
-        enPiso = false;
+        getEnemigo().spriteAutomatico(ClaveSkinEntidad.CONGELADO);
+        tiempoCongelado = 0;
+        jugadorEmpujando = false;
     }
+    
 
     @Override
     public void salir() {
-        miEnemigo.morir();
+        jugadorEmpujando=false;
     }
+
     @Override
-    public void actualizar() {
-        if (enMovimiento) {
-            mover();
-            aplicarFriccion();
-            
-            // Si se detuvo completamente después de tocar el piso, morir
-            if (enPiso && velocidadRodando < 0.5f) {
-                miEnemigo.morir();
-            }
-        }      
+    public void saltar() {}
+
+    @Override
+    public void morir() {
+        getEnemigo().cambiarEstado(new EstadoMuriendoEnemigo());
     }
 
     @Override
@@ -57,99 +62,100 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     @Override
     public void aumentarNieve(int fuerza) {}
 
-  
 
     @Override
-    public void colisionarCon(EntidadJuego e) {
-        e.colisionarCon(miEnemigo);
+    public void actualizar() {
+        tiempoCongelado++;
+        getEnemigo().notificarObserverMovimiento();
+        
+        if (jugadorEmpujando) {
+            descongelando = false;
+            tiempoCongelado = 0;
+            // Empuje lento: determinar dirección según posición del jugador
+            Direccion direccionEmpuje = (Jugador.getInstance().getPosX() < getEnemigo().getPosX()) ? Direccion.DERECHA : Direccion.IZQUIERDA;
+            float desplazamiento = (direccionEmpuje == Direccion.DERECHA) ? velocidadEmpuje : -velocidadEmpuje;
+            float nuevaPosX = getEnemigo().getPosX() + desplazamiento;
+
+            int multiplicadorDireccion = (direccionEmpuje == Direccion.IZQUIERDA) ? -1 : 1;
+
+            float resultado = nuevaPosX + ((getEnemigo().getSpriteActual().getWidth())*multiplicadorDireccion);
+            
+            if(resultado > 0 && resultado < ConstantesVistas.PANEL_ANCHO)
+                getEnemigo().setPosX(nuevaPosX); 
+           
+        }
+        else {
+            Jugador.getInstance().setEmpujandoBola(false);
+            Jugador.getInstance().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+            Jugador.getInstance().setEnemigoQueEmpujo(null);
+            
+            if (!descongelando) {
+                descongelando = true;
+                tiempoCongelado = 0;
+                // CORRECCIÓN: Asegurar que el sprite vuelva a CONGELADO
+                getEnemigo().spriteAutomatico(ClaveSkinEntidad.CONGELADO);
+            }
+            // CORRECCIÓN: Verificar descongelamiento
+            if (tiempoCongelado >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
+                iniciarDescongelamiento();
+            }
+        }
+        getEnemigo().notificarObserverMovimiento();
+        jugadorEmpujando=false;
     }
 
-    @Override
-    public void noHayColisiones() {
-        miEnemigo.setPosY(miEnemigo.getPosY() + 5); // Cae más rápido
-        enPiso = false; // Está en el aire
+    private void iniciarDescongelamiento(){
+        tiempoCongelado = 0;
+        getEnemigo().cambiarEstado(new EstadoCongeladoEnemigo(cantidadNieveActual));
     }
-
-    @Override
-    public void patrullar() {}
-
-    @Override
-    public void perseguir() {}
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {
-        otroEnemigo.colisionarCon(miEnemigo); //enemigo verifica si estoy en estado bola para morir
     }
 
     @Override
-    public void colisionarCon(BolaDeNieve b) {
-        b.desaparecer();
-    }
+    public void colisionarCon(BolaDeNieve b) {}
 
-   
+
     @Override
     public void colisionarCon(Plataforma p) {
-       // Aterrizó en una plataforma
-        miEnemigo.setPosY(p.getPosY() - miEnemigo.getAlto());
-        enPiso = true;
-        
-        // Si no está en movimiento y ya tocó el piso, morir
-        if (!enMovimiento) {
-            System.out.println("Bola aterrizó sin movimiento - destruyendo");
-            miEnemigo.morir();
-        }
+      getEnemigo().setEnSuelo(true);
+      getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());
     }
 
     @Override
     public void colisionarCon(Pared p) {
-        if (enMovimiento) {
-            // Rebotar en la pared (cambiar dirección)
-            direccionRodando = (direccionRodando == Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
-            velocidadRodando *= 0.7f;
-        }
+        miEnemigo.setPosX(p.getPosX()-miEnemigo.getAncho());
+      
     }
 
     @Override
     public void colisionarCon(Jugador j) {
-         if (!enMovimiento) {
-            // Determinar dirección del empuje según posición del jugador
-            Direccion direccionEmpuje;
-            if (j.getPosX() < miEnemigo.getPosX()) {
-                direccionEmpuje = Direccion.DERECHA;
-            } else {
-                direccionEmpuje = Direccion.IZQUIERDA;
+        tiempoCongelado = 0;
+        if(!jugadorEmpujando) {
+            getEnemigo().setDireccionActual(j.getDireccionActual());
+            getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
+            jugadorEmpujando=true;
+            j.setEmpujandoBola(true);
+            j.spriteAutomatico(ClaveSkinEntidad.EMPUJANDO);
+            j.setEnemigoQueEmpujo(getEnemigo());
+        }
+        else {
+            if(j.isDisparando()) {
+                DispararStrategy dispararStrategy = new DispararNormalStrategy();
+                dispararStrategy.ejecutar(j); //creo que esta mal
+
             }
-            
-            // Empujar con velocidad inicial alta
-            recibirEmpuje(8.0f, direccionEmpuje);
         }
     }
 
     @Override
     public void colisionarCon(ParedDestructible p) {
-        p.desaparecer();
     }
-    private void mover(){
-        float dx = (direccionRodando == Direccion.DERECHA) ? velocidadRodando : -velocidadRodando;
-        miEnemigo.setPosX(miEnemigo.getPosX() + dx);
-        miEnemigo.notificarObserverMovimiento();
-    }
-    private void aplicarFriccion(){
-        // Reducir velocidad gradualmente
-        velocidadRodando *= 0.98f;
-        
-        if (velocidadRodando < 0.1f) {
-            velocidadRodando = 0;
-            enMovimiento = false;
-        }
-    }
-    //lo llama jugador cuando dispara
-    public void recibirEmpuje(float velocidad, Direccion direccion) {
-        this.velocidadRodando = velocidad;
-        this.direccionRodando = direccion;
-        this.enMovimiento = true;
-        
-        miEnemigo.setClave(ClaveSkinEntidad.RODANDO);
+
+    @Override
+    public void noHayColisiones() {
+        getEnemigo().setEnSuelo(false);
     }
     
 }

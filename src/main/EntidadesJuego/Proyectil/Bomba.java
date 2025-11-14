@@ -1,48 +1,87 @@
 package EntidadesJuego.Proyectil;
 
-import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Direccion;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
-import Fabricas.Sprite;
 
 
 public class Bomba extends Proyectil {
-    protected int radio;
-    protected float tiempoExplosion;
+  protected int radio;
+  protected float tiempoExplosion;
+  private float velocidadVertical;
+  private float gravedad;
+  private float posYInicial;
+  private float tiempoTranscurrido;
+  private static final float tiempoVida = 7; //egundos antes de explotar
+  private int fuerza;
 
-    public Bomba(float[] posiciones) {
-        super(posiciones);
+  public Bomba(float[] posiciones, Direccion direccionDuenio) {
+    super(posiciones);
+    spriteActual = fabricasprites.crearBomba(direccionDuenio);
+    if (spriteActual != null) {
+      this.ancho = spriteActual.getWidth();
+      this.alto = spriteActual.getHeight();
+      actualizarHitbox();
     }
     
-   
-    public void impactarJugador(Jugador jugador) {
-        jugador.perderUnaVida();    
-    }
-
-
- 
-
-      public void spriteAutomatico(ClaveSkinEntidad estado) {
-        claveSkinActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, claveSkinActual);
-        setSpriteActual(nuevosprite);
-    }
-
-    @Override
-    public void impactarEnemigo(Enemigo enemigo) {
-    }
-
-    /*@Override
-  public void notificarObservers() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'notificarObservers'");
+    danio=1;
+    velocidad=4;
+    duenio=null;
+    this.fuerza = fuerza;
+    activo = true;
+    this.direccionActual = direccionDuenio;
+    this.posYInicial = posiciones[1];
+    this.velocidadVertical = -4f;
+    this.gravedad = 0.2f;
+    tiempoTranscurrido = 0.0f;
+    tiempoTranscurrido = 0;
+    
+    notificarObserverGrafico();
+  }
+  
+  public void impactarJugador(Jugador jugador) {
+    spriteAutomatico(ClaveSkinEntidad.EXPLOSION);
+    jugador.perderUnaVida();    
+    desaparecer();
   }
 
   @Override
-  public void agregarObserver(Observer obs) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'agregarObserver'");
+  public void actualizar(){
+    if (!activo) return;
+    
+    tiempoTranscurrido += 0.016f;
+    
+    if (tiempoTranscurrido >= tiempoVida) {
+      desaparecer();
+      return;
+    }
+    
+    // Movimiento normal
+    float dx = (direccionActual == Direccion.DERECHA) ? -velocidad : velocidad;            
+    setPosX(posX + dx);
+    velocidadVertical += gravedad;
+    setPosY(posY + velocidadVertical);
+    
+    actualizarHitbox();
+    notificarObserverMovimiento();
+    notificarObserverGrafico();
+    
+    // Desaparecer si sale de pantalla o cae muy abajo
+    if (posX < -100 || posX > 900 || posY > posYInicial + 100) {
+      desaparecer();
+    }
   }
-    */
+  
+  @Override
+  public void colisionarCon(Plataforma p){}
+
+  @Override
+  public void impactarEnemigo(Enemigo enemigo) {}
+
+  @Override
+  public void impactarJefe(Jefe jefe) {}
     
 }

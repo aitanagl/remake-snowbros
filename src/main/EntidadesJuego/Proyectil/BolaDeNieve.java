@@ -3,119 +3,124 @@ package EntidadesJuego.Proyectil;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Personaje;
 import Fabricas.Sprite;
 
 public class BolaDeNieve extends Proyectil {
-    
-    // ✅ YA NO TIENE HILO PROPIO
-    // private HiloProyectil hiloProyectil; // ❌ ELIMINADO
-    
-    private int actualizacionesVivo; // Contador para tiempo de vida
-    private static final int MAX_ACTUALIZACIONES = 200; // ~3.3 segundos a 60 FPS
-
-    public BolaDeNieve(float[] posiciones, Direccion direccionDuenio) {
-        super(posiciones);
-        spriteActual = fabricasprites.crearBolaDeNieve(direccionDuenio);
-        if (spriteActual != null) {
-            this.ancho = spriteActual.getWidth();
-            this.alto = spriteActual.getHeight();
-            actualizarHitbox();
-        }
-        
-        danio = 1;
-        velocidad = 5;
-        duenio = Jugador.getInstance();
-        activo = true;
-        this.direccionActual = duenio.getDireccionActual();
-        this.actualizacionesVivo = 0;
-        
-        System.out.println("DEBUG: BolaDeNieve creada en (" + posX + ", " + posY + ") con dirección " + direccionActual);
-        notificarObserverGrafico();
-    }
-
-    public void impactarEnemigo(Enemigo enemigo) {
-        enemigo.aumentarNieve(danio);
-        desaparecer();
-    }
-
-    // ✅ ACTUALIZACIÓN SINCRÓNICA (llamada desde GameLoop)
-    @Override
-    public void actualizar() {
-        if (!activo) return;
-        
-        actualizacionesVivo++;
-        
-        // Verificar tiempo de vida
-        if (actualizacionesVivo > MAX_ACTUALIZACIONES) {
-            desaparecer();
-            return;
-        }
-        
-        // Movimiento
-        float dx = (direccionActual == Direccion.DERECHA) ? velocidad : -velocidad;
-        setPosX(posX + dx);
-        actualizarHitbox();
-        
-        // Notificar cambios
-        notificarObserverMovimiento();
-        notificarObserverGrafico();
-    }
-
-    @Override
-    public void desaparecer() {
-        if (!activo) return; // Evitar múltiples llamadas
-        
-        activo = false;
-        
-        if (mapeoPosiciones != null) {
-            mapeoPosiciones.eliminarEntidad(this);
-        }
-        
-        notificarObserverGrafico();
-        System.out.println("DEBUG: BolaDeNieve desaparecida");
-    }
-
-    public void spriteAutomatico(ClaveSkinEntidad estado) {
-        claveSkinActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, claveSkinActual);
-        setSpriteActual(nuevosprite);
-    }
-
-    // ==================== COLISIONES ====================
-    
-    @Override
-    public void colisionarCon(Enemigo e) {
-        e.colisionarCon(this);
-    }
-
-    public void colisionarCon(Pared p) {
-        desaparecer();
-    }
-
-    @Override
-    public void colisionarCon(Jugador j) {
-        // Si el jugador es el dueño, ignorar colisión
-        if (duenio == j) {
-            System.out.println("DEBUG: BolaDeNieve ignorando colisión con su propietario");
-            return;
-        }
-        System.out.println("DEBUG: BolaDeNieve impactando jugador enemigo");
-    }
-
-    // ==================== GETTERS ====================
-    
-    public int getFuerza() {
-        return danio;
+  private float velocidadVertical;
+  private float gravedad;
+  private float posYInicial;
+  private float tiempoTranscurrido;
+  private float tiempoVida;
+  private int fuerza;
+  
+  public BolaDeNieve(float[] posiciones, Direccion direccionDuenio, int fuerza) {
+    super(posiciones);
+    spriteActual = fabricasprites.crearBolaDeNieve(direccionDuenio);
+    if (spriteActual != null) {
+      this.ancho = spriteActual.getWidth();
+      this.alto = spriteActual.getHeight();
+      actualizarHitbox();
     }
     
-    public Personaje getDuenio() {
-        return duenio;
+    danio=1;
+    velocidad=4;
+    this.fuerza = fuerza;
+    duenio=Jugador.getInstance();
+    activo=true;
+    this.direccionActual = duenio.getDireccionActual();
+    this.posYInicial=posiciones[1];
+    this.velocidadVertical=-3f;
+    this.gravedad=0.2f;
+    tiempoTranscurrido = 0.0f;
+    tiempoVida = 3.0f;
+    
+    notificarObserverGrafico();
+  }
+
+  @Override
+  public void impactarEnemigo(Enemigo enemigo) {
+    if (activo) {
+      enemigo.aumentarNieve(fuerza);
+      desaparecer();
+    }
+  }
+  
+  @Override
+  public void impactarJefe(Jefe jefe) {
+    if (activo) {
+      jefe.aumentarNieve(fuerza);
+      desaparecer();
+    }
+  }
+
+  @Override
+  public void impactarJugador(Jugador j) {}
+
+  public void colisionarCon(BolaDeNieve b) {}
+
+  @Override
+  public void colisionarCon(Jugador j) {
+    j.colisionarCon(this);
+  }
+
+  @Override
+  public void colisionarCon(Enemigo enemigo) {
+    enemigo.colisionarCon(this);
+  }
+    
+
+  @Override
+  public void actualizar() {
+    if (!activo) return;
+    
+    tiempoTranscurrido += 0.016f;
+    
+    if (tiempoTranscurrido >= tiempoVida) {
+      desaparecer();
+      return;
     }
     
-    public int getActualizacionesVivo() {
-        return actualizacionesVivo;
+    // Movimiento normal
+    float dx = (direccionActual == Direccion.DERECHA) ? velocidad : -velocidad;            
+    setPosX(posX + dx);
+    velocidadVertical += gravedad;
+    setPosY(posY + velocidadVertical);
+    
+    actualizarHitbox();
+    notificarObserverMovimiento();
+    notificarObserverGrafico();
+    
+    // Desaparecer si sale de pantalla o cae muy abajo
+    if (posX < -100 || posX > 900 || posY > posYInicial + 100) {
+      desaparecer();
     }
+  }
+
+  public void spriteAutomatico(ClaveSkinEntidad estado) {
+    claveSkinActual = estado;
+    Sprite nuevosprite = fabricasprites.roperoBolaDeNieve(direccionActual, claveSkinActual);
+    setSpriteActual(nuevosprite);
+  }
+
+  @Override
+  public void colisionarCon(EntidadJuego e) {
+    e.colisionarCon(this);
+  }
+
+  @Override
+  public void colisionarCon(Pared p) {
+    if (activo) {
+      desaparecer();
+    }
+  }
+  public void colisionarCon(Jefe j){
+    j.colisionarCon(this);
+  }
+  public int getFuerza() {
+    return danio;
+  }
 }

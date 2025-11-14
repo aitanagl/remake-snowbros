@@ -1,39 +1,44 @@
 package Grafica.Paneles;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.FabricaSprites;
+import Fabricas.FabricaSpritesManager;
 import Grafica.ConstantesVistas;
+import Helpers.TimerManager;
 import Hilos.GameLoopThread;
 import Interfaces.ControladorVistas;
 import Juego.ControladorJuego;
 import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
-import Observers.*;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
+import Observers.ObserverGrafico;
+import Observers.ObserverHUD;
+import Observers.Silueta;
 
 public class PanelJugable extends PanelVista {
   
   private ControladorJuego controladorJuego;
-  private GameLoopThread gameLoopThread; 
-  private JPanel panelSuperior;
-  private JLabel lblNivel;
-  private JLabel lblPuntaje;
-  private JLabel lblVidas;
+  private GameLoopThread gameLoopThread;
   private ObserverHUD panelHUD;
+  private FabricaSprites fabricasprites;
 
 
   public PanelJugable(ControladorVistas controladorVistas) {
     super(controladorVistas);
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null);
+    fabricasprites = FabricaSpritesManager.getfabricasprites();
 
-    agregarImagenFondo("src/main/resources/Assets/Sprites/fondo_niveles.png");
+    agregarImagenFondo(fabricasprites.getFondo());
     inicializarPanelSuperior();
     
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     setComponentZOrder(panelHUD, 0);
     panelHUD.repaint();
   }
+  
   private void inicializarPanelSuperior() {
     panelHUD = new ObserverHUD();
     panelHUD.setBounds(0, 0, ConstantesVistas.PANEL_ANCHO, 50);
@@ -54,12 +59,13 @@ public class PanelJugable extends PanelVista {
     nivel.agregarObserverNivel(panelHUD);
     
     // Actualizar valor inicial
-    panelHUD.actualizarNumeroNivel(nivel.getNumeroNivel());
+     int nivelReal = controladorJuego.getModoDeJuego().getNumeroNivelActual();
+     panelHUD.actualizarNumeroNivel(nivelReal);
   }
  
   public void registrarControladorJuego(ControladorJuego controlador) {
     this.controladorJuego = controlador;
-    
+    panelHUD.setControlador(controlador);
     if(gameLoopThread==null|| !gameLoopThread.isEjecutando()){
       gameLoopThread= new GameLoopThread(controlador);
       gameLoopThread.start();
@@ -70,11 +76,12 @@ public class PanelJugable extends PanelVista {
   public ObserverGrafico agregarElemento(EntidadJuego entidadLogica) {
     ObserverGrafico observer = new Silueta(entidadLogica);
     this.add(observer); // Agregar al panel para que sea visible
-    observer.repaint();
-    repaint();
-    //entidadLogica.agregarObserver(observer);
     entidadLogica.agregarObserverGrafico(observer);
+    observer.actualizar();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
+    this.revalidate();
+    this.repaint();
+    
     return observer;
   }
 
@@ -88,16 +95,11 @@ public class PanelJugable extends PanelVista {
   }
 
   public ObserverGrafico agregarSilueta(EntidadJuego silueta) {
-    ObserverGrafico observer = new Silueta(silueta);
-    this.add(observer);
-    observer.repaint();
-    repaint();
-    silueta.agregarObserverGrafico(observer);
-    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
-    return observer;
+    return agregarElemento(silueta);
   }
 
   public void limpiar() {
+    this.removeAll();
     repaint();
   }
 
@@ -115,4 +117,31 @@ public class PanelJugable extends PanelVista {
       System.out.println("GameLoop thread reanudado");
     }
   }
+  public void eliminarElemento(EntidadJuego entidad) {
+    if (entidad == null || entidad.getObservadoresGrafico() == null) {
+      return;
+    }
+    
+    // Obtener copia de la lista
+    List<ObserverGrafico> observersCopy = 
+      new ArrayList<>(entidad.getObservadoresGrafico());
+    
+    // Remover componentes del panel
+    for (ObserverGrafico observer : observersCopy) {
+      // Usar polimorfismo: el observer sabe cómo removerse
+      observer.removerDelContenedor(this);
+    }
+    
+    // Actualizar layout solo si había observers
+    if (!observersCopy.isEmpty()) {
+      this.revalidate();
+    }
+  }
+
+  public void registrarTimer(TimerManager timerManager) {
+    if (timerManager != null) {
+      timerManager.setObserverHUD(panelHUD);
+    }
+  }
+
 }

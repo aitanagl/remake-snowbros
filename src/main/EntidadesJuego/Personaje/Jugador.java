@@ -8,101 +8,240 @@ import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
+import CapaLogica.Estados.Jugador.EstadoVelocidadAumentada;
+import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.PlataformaMovil;
+import EntidadesJuego.Estructura.PlataformaQuebradiza;
+import EntidadesJuego.Estructura.PlataformaResbaladiza;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Estructura.Trampa;
+import EntidadesJuego.Jefe.Jefe;
+import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-import Observers.Observer;
 import Observers.ObserverEstadoJugador;
 import Observers.ObserverMuerte;
 
-//CLASE INCOMPLETA! TO DO
 public class Jugador extends Personaje {
-//ATRIBUTOS
-    protected int fuerza;
+    
+    // ==================== ATRIBUTOS ====================
+    protected int fuerza; //para bola de nieve, me la pide SOLO BOLA DE NIEVE
     protected int puntaje;
-    protected ClaveSkinEntidad claveSkinActual;
-    protected EstadoJugador estadoJugador;
-    protected boolean invulnerable;
-    
-    protected static Jugador instancia;
-    
-    protected List<ObserverMuerte> observadoresMuerte;
-    protected List<ObserverEstadoJugador> observadoresEstado;
+    protected ClaveSkinEntidad claveActual;
+    protected EstadoJugador estadoActual;
     protected DisparoListener disparoListener;
+    protected List<PowerUp> misPocionesActivas;
+    protected List<ObserverEstadoJugador> observadoresEstado;
+    protected List<ObserverMuerte> observadoresMuerte;
+    protected static Jugador instancia;
     protected boolean disparando;
+    protected boolean invulnerabilidad;
+    protected boolean empujandoBola;
+    protected boolean saltando;
+    protected boolean trepando;
+    protected boolean enEscalera;
+    protected Enemigo enemigoQueEmpujo;
+
+    private static final float velocidadMovimientoBase = 140.0f;
+    private static final int fuerzaBase = 1;
+    private boolean enPlataformaResbaladiza = false;
 
 
-    private Jugador(float[] posiciones) { //privado porque jugador es un singleton
+    // ==================== CONSTRUCTOR ====================
+    private Jugador(float[] posiciones) {
         super(posiciones);
         inicializarAtributos();
         estadoJugador.setJugador(this);
     }
+
     
-
-//METODOS
-
+    // ==================== INICIALIZACIÓN ====================
     private void inicializarAtributos() {
-        estadoJugador=new EstadoNormalJugador();
-        fabricasprites = FabricaSprites.getfabricasprites();
+        enSuelo = false;
+        disparando = false;
+        invulnerabilidad = false;
+        empujandoBola = false;
+        saltando = false;
+        enEscalera = false;
+        trepando = false;
+        enemigoQueEmpujo = null;
+        estadoActual = new EstadoNormalJugador();
         this.vidas = 3;
-        this.fuerza = 10;
+        this.fuerza = fuerzaBase;
+        this.velocidadMovimiento = velocidadMovimientoBase;
         this.puntaje = 0;
-        this.direccionActual=Direccion.DERECHA;
-        this.invulnerable = false;
+        this.direccionActual = Direccion.DERECHA;
         
         spriteActual = fabricasprites.crearJugador();
-        ancho=spriteActual.getWidth();
-        alto=spriteActual.getHeight();
-        posX-=ancho/2;
-        posY-=alto/2;
+        ancho = spriteActual.getWidth();
+        alto = spriteActual.getHeight();
+        posX -= ancho / 2;
+        posY -= alto / 2;
+        posXInicial = posX;
+        posXInicial = posY;
+        
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        observadoresGrafico=new ArrayList<>();
+        observadoresGrafico = new ArrayList<>();
         observadoresEstado = new ArrayList<>();
         observadoresMuerte = new ArrayList<>();
+        misPocionesActivas = new ArrayList<>();
     }
 
-    public List<ObserverEstadoJugador> getObserverEstadoJugador(){
-        return observadoresEstado;
+    
+    // ==================== SINGLETON ====================
+
+    public static void resetInstancia() {
+        if (instancia != null) {
+            // Detener todos los efectos de pociones activas
+            for (PowerUp pocion : instancia.misPocionesActivas) {
+                if (pocion.getClass().getSimpleName().equals("Pocion")) {
+                    ((Pocion)pocion).detenerEfecto();
+                }
+            }
+            
+            // Limpiar todas las referencias
+            instancia.observadoresEstado.clear();
+            instancia.observadoresMuerte.clear();
+            instancia.observadoresGrafico.clear();
+            instancia.observadoresMovimiento.clear();
+            instancia.misPocionesActivas.clear();
+            
+            // Resetear la instancia a null
+            instancia = null;
+        }
     }
-    public void setDisparoListener(DisparoListener lis){
-        disparoListener=lis;
+
+    public void limpiarPocionesInactivas() {
+        misPocionesActivas.removeIf(pocion -> 
+            !((Pocion)pocion).isEfectoActivo()
+        );
     }
-    public ClaveSkinEntidad getClaveSkinActual() {
-        return claveSkinActual;
+
+
+    public static synchronized Jugador getInstance(float[] pos) {
+        if (instancia == null) {
+            instancia = new Jugador(pos);
+        }
+        return instancia;
+    }
+
+    public static synchronized Jugador getInstance() {
+        if (instancia == null) {
+            instancia = new Jugador(new float[]{0, 0});
+        }
+        return instancia;
+    }
+
+    
+    // ==================== GETTERS Y SETTERS BÁSICOS ====================
+    public float getPosXInicial() {
+        return posXInicial;
+    }
+    
+    public float getPosYInicial() {
+        return posYInicial;
+    }
+
+    public EstadoJugador getEstadoActual() {
+        return estadoActual;
     }
 
     public void setEstadoActual(ClaveSkinEntidad nuevoestado) {
-        this.claveSkinActual = nuevoestado;
+        this.claveActual = nuevoestado;
     }
-    public void cambiarEstadoJugador(EstadoJugador estado){
-         if (estadoJugador != null)
-            estadoJugador.salir();   // Limpia efectos del estado anterior
-        estadoJugador = estado;
-        estado.setJugador(this);
-        estadoJugador.entrar();      // Activa el nuevo estado
+
+    public ClaveSkinEntidad getClaveSkinActual() {
+        return claveActual;
     }
-    public EstadoJugador getEstadoJugador(){
-        return estadoJugador;
+
+    public void setEstadoActual(EstadoJugador nuevoestado) {
+        if(estadoActual!=null){
+            estadoActual.salir();
+        }
+        this.estadoActual = nuevoestado;
+        estadoActual.entrar();
+    }
+
+    public void setOpacidadSprite(boolean opacidad) {
+        
+    }
+
+    public void cambiarClaveJugador(ClaveSkinEntidad estado){
+         claveActual=estado;
+    }
+    public ClaveSkinEntidad getClaveJugador(){
+        return claveActual;
     }
 
     public int getFuerza() {
         return fuerza;
     }
 
+    public float getFuerzaBase() {
+        return fuerzaBase;
+    }
+
     public void setFuerza(int fuerza) {
         this.fuerza = fuerza;
     }
 
+    public Enemigo getEnemigoQueEmpujo() {
+        return enemigoQueEmpujo;
+    }
+
+    public void setEnemigoQueEmpujo(Enemigo e) {
+        enemigoQueEmpujo = e;
+    }
+
+    public int getPuntaje() {
+        return puntaje;
+    }
 
     public void setPuntaje(int puntaje) {
         this.puntaje = puntaje;
+    }
+
+    public void setDisparoListener(DisparoListener lis) {
+        disparoListener = lis;
+    }
+
+    public boolean isInvulnerable() {
+        return invulnerabilidad;
+    }
+
+    public void setInvulnerable(boolean valor) {
+        invulnerabilidad = valor;
+    }
+
+    public boolean isSaltando() {
+        return saltando;
+    }
+
+    public void setSaltando(boolean valor) {
+        saltando = valor;
+    }
+
+    public boolean isEnEscalera() {
+        return enEscalera;
+    }
+
+    public void setEnEscalera(boolean valor) {
+        this.enEscalera = valor;
+    }
+
+    public boolean isTrepando() {
+        return trepando;
+    }
+
+    public void setTrepando(boolean valor) {
+        this.trepando = valor;
     }
 
     public boolean isDisparando() {
@@ -113,34 +252,42 @@ public class Jugador extends Personaje {
         disparando = valor;
     }
     
-
-    public static void resetInstancia() {
-        Jugador.instancia =null;
+    public boolean isEnPlataformaResbaladiza() {
+        return enPlataformaResbaladiza;
     }
-    // Método para obtener la instancia (Thread-safe)
-    public static synchronized Jugador getInstance(float[] pos) {
-        if(instancia == null) {
-            instancia = new Jugador(pos);
+
+    public void setEnPlataformaResbaladiza(boolean valor) {
+        this.enPlataformaResbaladiza = valor;
+    }
+
+    public float getVelocidadMovimientoBase() {
+        return velocidadMovimientoBase;
+    }
+
+    public void restaurarVelocidadNormal() {
+        if (enPlataformaResbaladiza) {
+            this.velocidadMovimiento = velocidadMovimientoBase;
+            this.enPlataformaResbaladiza = false;
         }
-        return instancia;
     }
 
-    public boolean isInvulnerable(){
-        return invulnerable;
+    // ==================== GESTIÓN DE ESTADOS ====================
+    public EstadoJugador getEstadoJugador() {
+        return estadoActual;
     }
 
-    public void setInvulnerable(boolean inv){
-        this.invulnerable = inv;
+    public void cambiarEstadoJugador(EstadoJugador estado) {
+        if (estadoActual != null)
+            estadoActual.salir();   // Limpia efectos del estado anterior
+        estadoActual = estado;
+        estadoActual.entrar();      // Activa el nuevo estado
     }
+
     
-    // Sobrecarga sin parámetros (usa posición por defecto)
-    public static synchronized Jugador getInstance() {
-        if(instancia == null) {
-            instancia = new Jugador(new float[]{0, 0});
-        }
-        return instancia;
+    // ==================== GESTIÓN DE OBSERVERS ====================
+    public List<ObserverEstadoJugador> getObserverEstadoJugador() {
+        return observadoresEstado;
     }
-
 
     public void agregarObserverMuerte(ObserverMuerte obsmuerte) {
         observadoresMuerte.add(obsmuerte);
@@ -152,11 +299,8 @@ public class Jugador extends Personaje {
 
     public void agregarObserverEstado(ObserverEstadoJugador obs) {
         if (obs != null && !observadoresEstado.contains(obs)) {
-        observadoresEstado.add(obs);
-        System.out.println("DEBUG: Observer agregado -> " + obs.getClass().getSimpleName());
-    } else {
-        System.out.println("DEBUG: NO se agregó observer (ya estaba o era null)");
-    }
+            observadoresEstado.add(obs);
+        }
     }
 
     public void eliminarObserverEstado(ObserverEstadoJugador obs) {
@@ -164,59 +308,87 @@ public class Jugador extends Personaje {
     }
 
     private void notificarCambioPuntaje() {
-        for(ObserverEstadoJugador obs : observadoresEstado) {
+        for (ObserverEstadoJugador obs : observadoresEstado) {
             obs.actualizarPuntaje(puntaje);
         }
     }
 
     public void notificarCambioVidas() {
-        for(ObserverEstadoJugador obs : observadoresEstado) {
+        for (ObserverEstadoJugador obs : observadoresEstado) {
             obs.actualizarVidas(vidas);
         }
     }
-    public void notificarMuerte(){
-        for(Observer obs: observadoresMuerte){
-            obs.actualizar();
-        }
-    }
 
-//Metodos
-    public void caminar(Direccion direccion) {
-        estadoJugador.caminar(direccion);
-    }
-
-    public void saltar() {
-        estadoJugador.saltar();
-    }
-
-    public void disparar() {
-        if(!disparando) { //esto es para que no pueda spamear bolas de nieve solo teniendo presionada la tecla
-            setDisparando(true);
-            estadoJugador.disparar(disparoListener);
-        }
-    }
-
-    public void bailar(String codigo) {
-        estadoJugador.bailar(codigo);
-    }
-
-    public void perderUnaVida() {
-        estadoJugador.recibirDaño();
-    }
-    public void ganarUnaVida() {
-        notificarCambioVidas();  //hasta ahora solo Fruta invoca esto
-        vidas++;
-    }
-
-    private void morir() {
-        System.out.println("MORI!");
-        for(ObserverMuerte obsmuerte : observadoresMuerte) {
-            obsmuerte.muereJugador(this);
+    public void notificarMuerte() {
+        List<ObserverMuerte> observersCopy = new ArrayList<>(observadoresMuerte);
+        
+        for (ObserverMuerte obs : observersCopy) {
+            obs.muereJugador(this);
         }
     }
 
     
-    //visitors
+    // ==================== ACCIONES DEL JUGADOR ====================
+    public void caminar(Direccion direccion) {
+        estadoActual.caminar(direccion);
+    }
+
+    public void saltar() {
+        estadoActual.saltar();
+    }
+
+    public void disparar() {
+        estadoActual.disparar(disparoListener);
+    }
+
+    public void bailar(String codigo) {
+        estadoActual.bailar(codigo);
+    }
+
+    
+    // ==================== ACTUALIZACIÓN Y SPRITE ====================
+    public void actualizar(float deltaTime) {
+        estadoActual.actualizar();
+    }
+
+    public void quieto () {
+        estadoActual.jugadorQuieto();
+    }
+
+    public void spriteAutomatico(ClaveSkinEntidad estado) {
+        claveActual = estado;
+        Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, claveActual);
+        setSpriteActual(nuevosprite);
+    }
+
+    public void actualizarHitbox() {
+        hitbox.setLocation((int)posX, (int)posY);
+        hitbox.setSize(ancho, alto);
+    }
+
+    
+    // ==================== GESTIÓN DE VIDAS Y MUERTE ====================
+    public void morir() {
+        List<ObserverMuerte> copiaObservers = new ArrayList<>(observadoresMuerte);
+        for (ObserverMuerte obsmuerte : copiaObservers) {
+            obsmuerte.muereJugador(this);
+        }
+    }
+
+    public boolean isMuerto() {
+        return vidas <= 0;
+    }
+
+    public void perderUnaVida() {
+        estadoActual.recibirDaño();
+    }
+
+    public void ganarUnaVida() {
+        vidas++;
+        notificarCambioVidas();
+    }
+    
+    // ==================== VISITOR PATTERN - IMPACTOS ====================
     @Override
     public void aceptarImpacto(Proyectil proyectil) {
         proyectil.impactarJugador(this);
@@ -226,28 +398,29 @@ public class Jugador extends Personaje {
         powerup.visitarJugador(this);
     }
 
+    
+    // ==================== POWERUPS Y EFECTOS ====================
     public void aumentarPuntaje(int aumento) {
         puntaje += aumento;
+        notificarCambioPuntaje();
     }
     
-    public void aplicarPocionVerde() {
-        //detener enemigos en pantalla ?
-    }
+   
     
     public void aplicarPocionRoja(int incrementoFuerza) {
         fuerza += incrementoFuerza;
+        notificarObserverGrafico();
     }
     
-    public void aplicarPocionAzul(float incrementoVelocidad) {
-        velocidadMovimiento += incrementoVelocidad;
+    public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {
+        float velocidadAumentada = getVelocidadMovimiento() + incrementoVelocidad;
+
+        cambiarEstadoJugador(new EstadoVelocidadAumentada(incrementoVelocidad, tiempoEfecto));
+
     }
 
-    public void recogerPowerUp(int puntosDelPowerUp) {
-        this.puntaje += puntosDelPowerUp;
-        System.out.println("POWER-UP RECOGIDO! +" + puntosDelPowerUp + " puntos. Total: " + this.puntaje);
-        notificarCambioPuntaje(); // ✅ NOTIFICA AL HUD
-    }
-
+    
+    // ==================== COLISIONES ====================
     public void colisionarCon(EntidadJuego e) {
         e.colisionarCon(this);
     }
@@ -255,38 +428,94 @@ public class Jugador extends Personaje {
     public void colisionarCon(Jugador j) {}
     
     public void colisionarCon(Enemigo e) {
-        estadoJugador.colisionarCon(e);
+        e.colisionarCon(this);
     }
-    public void colisionarCon(PowerUp p) {
-        estadoJugador.colisionarCon(p);
-    }
-    public void colisionarCon(Pared p){
-        estadoJugador.colisionarCon(p);
-    }
-    public void colisionarCon(Plataforma p) {
-        estadoJugador.colisionarCon(p);
-        
-    }
-    public void colisionarCon(Proyectil p) {
-        estadoJugador.colisionarCon(p);
+    
+    public void colisionarCon(Jefe j) {
+        j.colisionarCon(this);
     }
 
-    public void colisionarCon(BolaDeNieve boladenieve) {}
+   @Override
+public void colisionarCon(PowerUp p) {
+    if(!p.isRecogido()) {
+        p.setRecogido(true);
+        estadoActual.colisionarCon(p);
+        
+        // Si es una poción, agregarla a la lista de pociones activas
+        if (p.getClass().getSimpleName().equals("Pocion")) {
+            // Primero, remover pociones del mismo tipo que ya no están activas
+            misPocionesActivas.removeIf(pocion -> 
+                pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
+            );
+            
+            // Detener efecto de pociones del mismo tipo
+            for (PowerUp pocion : misPocionesActivas) {
+                if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
+                    ((Pocion)pocion).detenerEfecto();
+                }
+            }
+            // Agregar la nueva poción
+            misPocionesActivas.add(p);
+        }
+    }
+}
+
+    @Override
+    public void colisionarCon(Pared p) {
+        estadoActual.colisionarCon(p);
+    }
+    
+    public void colisionarCon(Trampa t) {
+        estadoActual.colisionarCon(t);
+    }
+    
+    @Override
+    public void colisionarCon(ParedDestructible p){
+        estadoActual.colisionarCon(p);
+    }
+    
+    @Override
+    public void colisionarCon(Plataforma p) {
+        estadoActual.colisionarCon(p);
+    }
+
+    @Override
+    public void colisionarCon(Proyectil p) {
+        estadoActual.colisionarCon(p);
+    }
+
+    public void colisionarCon(BolaDeNieve b) {
+        estadoActual.colisionarCon(b);
+    }
+
+    @Override
+    public void colisionarCon(Escalera e) {
+        estadoActual.colisionarCon(e);
+    }
+
+    public void colisionarCon(PlataformaMovil p){
+        estadoActual.colisionarCon(p);
+    }
+
+    public void colisionarCon(PlataformaQuebradiza p){
+        estadoActual.colisionarCon(p);
+    }
+
+    public void colisionarCon(PlataformaResbaladiza p){
+        estadoActual.colisionarCon(p);
+    }
 
     public void noHayColisiones() {
-        estadoJugador.noHayColisiones();
+        estadoActual.noHayColisiones();
+    }
+ 
+    public boolean isEmpujandoBola() {
+        return empujandoBola;
     }
 
-    
-    public int getPuntaje() {
-       return puntaje;
+    public void setEmpujandoBola(boolean empujandoBola) {
+        this.empujandoBola = empujandoBola;
     }
 
-    public void spriteAutomatico(ClaveSkinEntidad estado) {
-        claveSkinActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveSkinActual);
-        
-        setSpriteActual(nuevosprite);
-    }
-    
+
 }

@@ -1,11 +1,12 @@
 package EntidadesJuego.PowerUp;
 
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
-import CapaLogica.ClaveSkinEntidad;
 import Fabricas.Sprite;
 
 public class PocionRoja extends Pocion {
     protected int incrementoFuerza;
+    private static final int INCREMENTO_FUERZA_DEFAULT = 5; // Valor por defecto
 
     /**
      * @param posiciones Posicion [x, y]
@@ -13,38 +14,40 @@ public class PocionRoja extends Pocion {
      */
     public PocionRoja(float[] posiciones) {
         super(posiciones);
-        this.incrementoFuerza = 2;
-    }
-
-    @Override
-    protected void inicializarSprite() {
+        
         spriteActual = fabricasprites.crearPocionRoja();
-        ancho = spriteActual.getWidth();
+        
+        ancho = spriteActual.getWidth();  
         alto = spriteActual.getHeight();
-        posX -= ancho / 2;
-        posY -= alto / 2;
-        hitbox = new java.awt.Rectangle((int) posX, (int) posY, ancho, alto);
+        posX -= ancho/2;          
+        posY -= alto/2;
+        hitbox = new java.awt.Rectangle((int)posX, (int)posY, ancho, alto);
+        
+        // SOLUCIÓN: Inicializar el incremento de fuerza
+        this.incrementoFuerza = INCREMENTO_FUERZA_DEFAULT;
+    }
+    
+    // Constructor alternativo si quieres especificar el incremento
+    public PocionRoja(float[] posiciones, int incrementoFuerza) {
+        this(posiciones);
+        this.incrementoFuerza = incrementoFuerza;
     }
 
     @Override
     public void visitarJugador(Jugador jugador) {
-        jugador.aplicarPocionRoja(incrementoFuerza);
-        jugador.recogerPowerUp(150);
+        aplicarEfecto(jugador);
     }
-    
 
     @Override
-    public void spriteAutomatico(ClaveSkinEntidad estado) {
-        claveSkinActual = estado;
-        Sprite nuevosprite = fabricasprites.crearPocionRoja();
-        setSpriteActual(nuevosprite);
+    public void aplicarEfecto(Jugador jugador) {
+        System.out.println("PocionRoja aplicada - Incremento de fuerza: " + incrementoFuerza);
+        SoundManager.playSound("pocion", "pocion.wav");
+        jugador.aplicarPocionRoja(incrementoFuerza); 
+        jugador.aumentarPuntaje(puntos); // Dar puntos por recoger la poción
+        setActivo(false);    
     }
 
-    public int getIncrementoFuerza() {
-        return incrementoFuerza;
-    }
-
-    public void setIncrementoFuerza(int incrementoFuerza) {
-        this.incrementoFuerza = incrementoFuerza;
+    public Sprite getSpriteActual() {
+        return spriteActual;
     }
 }

@@ -1,30 +1,71 @@
 package Juego.Ranking;
 
-import java.util.List;
+import java.io.*;
+import java.util.*;
 
-import Juego.ModoDeJuego;
+public class Ranking implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private static Ranking instancia;
 
-public class Ranking {
-  protected List<PuntajeJugador>top5;
+    private Map<String, List<PuntajeJugador>> rankingsPorModo;
+    private static final int MAX_PUNTAJES = 5;
+    private static final String ARCHIVO = "ranking.dat";
 
-  public Ranking(Long puntaje, ModoDeJuego modoDeJuego){
-    if(top5.size()<5 || puntaje>top5.getLast().getPuntaje()){
-      agregarNuevoPuntaje(new PuntajeJugador(modoDeJuego, puntaje));
+    private Ranking() {
+        rankingsPorModo = new HashMap<>();
+        rankingsPorModo.put("Clasico", new ArrayList<>());
+        rankingsPorModo.put("Contrarreloj", new ArrayList<>());
+        rankingsPorModo.put("Supervivencia", new ArrayList<>());
     }
-  }
 
-  private void agregarNuevoPuntaje(PuntajeJugador nuevoPuntaje){
-    top5.add(nuevoPuntaje);
-    top5.sort((p1, p2) -> Long.compare(p2.getPuntaje(), p1.getPuntaje()));
-    if(top5.size()>5){
-      top5.remove(top5.getLast());
+    public static Ranking getInstancia() {
+        if (instancia == null) {
+            instancia = cargarDesdeArchivo();
+        }
+        return instancia;
     }
-    actualizarPosiciones();
-  }
 
-  private void actualizarPosiciones() {
-    for(int i=0; i<top5.size(); i++){
-      top5.get(i).setPosicion(i+1);
+    // ✅ Solo verifica si califica
+    public boolean calificaParaTop5(String modo, PuntajeJugador nuevo) {
+        List<PuntajeJugador> lista = rankingsPorModo.getOrDefault(modo, new ArrayList<>());
+
+        if (lista.size() < MAX_PUNTAJES) return true;
+
+        long menor = lista.get(lista.size() - 1).getPuntaje();
+        return nuevo.getPuntaje() > menor;
     }
-  }
+
+    // ✅ Agrega y guarda de verdad
+    public void agregarPuntaje(String modo, PuntajeJugador nuevo) {
+        List<PuntajeJugador> lista = rankingsPorModo.getOrDefault(modo, new ArrayList<>());
+
+        lista.add(nuevo);
+        lista.sort((a, b) -> Long.compare(b.getPuntaje(), a.getPuntaje()));
+
+        if (lista.size() > MAX_PUNTAJES)
+            lista = new ArrayList<>(lista.subList(0, MAX_PUNTAJES));
+
+        rankingsPorModo.put(modo, lista);
+        guardarEnArchivo();
+    }
+
+    public List<PuntajeJugador> obtenerRanking(String modo) {
+        return rankingsPorModo.getOrDefault(modo, new ArrayList<>());
+    }
+
+    private static Ranking cargarDesdeArchivo() {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ARCHIVO))) {
+            return (Ranking) ois.readObject();
+        } catch (Exception e) {
+            return new Ranking();
+        }
+    }
+
+    private void guardarEnArchivo() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(ARCHIVO))) {
+            oos.writeObject(this);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

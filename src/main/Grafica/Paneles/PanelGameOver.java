@@ -12,41 +12,73 @@ import java.awt.event.ActionListener;
 
 import Interfaces.ControladorVistas;
 
-public class PanelGameOver extends PanelVista{
+public class PanelGameOver extends PanelVista {
   protected JPanel panelGameOver;
   protected JButton botonInicio;
+	protected JButton botonPuntaje;
 	protected ImageIcon botonInicioImagen;
-  protected PanelGameOver(ControladorVistas controladorVistas) {
+	protected ImageIcon botonPuntajeImagen;
+
+  public PanelGameOver(ControladorVistas controladorVistas) {
     super(controladorVistas);
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
 		setLayout(null);
 		agregarImagenFondo("src/main/resources/Assets/Sprites/pantalla_inicio.png");
-		botonInicioImagen = new ImageIcon("");
+		botonInicioImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_inicio.png");
+		botonPuntajeImagen = new ImageIcon("src/main/resources/Assets/Sprites/Botones/boton_ranking.png");
 		agregarBotonInicio();
-		this.setComponentZOrder(imagenFondo, getComponentCount()-1);
+		agregarBotonPuntaje();
+		this.setComponentZOrder(imagenFondo, getComponentCount() - 1);
   }
 
 	protected void agregarBotonInicio(){
-		botonInicio =  new JButton("Inicio");
+		botonInicio =  new JButton("");
 		decorarBotonInicio();
-		registrarOyenteBotonIniciiar();
+		registrarOyenteBotonIniciar();
 		this.add(botonInicio);
+	}
+
+	protected void agregarBotonPuntaje(){
+		botonPuntaje =  new JButton("");
+		decorarBotonPuntaje();
+		registrarOyenteBotonPuntaje();
+		this.add(botonPuntaje);
 	}
 
 
 	protected void decorarBotonInicio() {
-	//transparentarBoton(botonInicio);
 		botonInicio.setOpaque(isOpaque());
-		botonInicio.setBackground(Color.black);
+		botonInicio.setBackground(Color.BLACK);
+		botonInicio.setIcon(botonInicioImagen);
+		botonInicio.setBorder(null);
+		botonInicio.setBorderPainted(false);
 		botonInicio.setBorderPainted(getFocusTraversalKeysEnabled());
 		botonInicio.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 300, 200 , 50);
 	}
 
-	protected void registrarOyenteBotonIniciiar() {
+	protected void decorarBotonPuntaje() {
+		botonPuntaje.setOpaque(isOpaque());
+		botonPuntaje.setBackground(Color.BLACK);
+		botonPuntaje.setIcon(botonPuntajeImagen);
+		botonPuntaje.setBorder(null);
+		botonPuntaje.setBorderPainted(false);
+		botonPuntaje.setBorderPainted(getFocusTraversalKeysEnabled());
+		botonPuntaje.setBounds((ConstantesVistas.PANEL_ANCHO / 2) - 100 ,ConstantesVistas.PANEL_ALTO - 200, 200 , 50);
+	}
+
+	protected void registrarOyenteBotonIniciar() {
 		botonInicio.addActionListener(new ActionListener() {
-		public void actionPerformed(ActionEvent e) {
-		controladorVistas.accionarPantallaMenu();
-		}
+			public void actionPerformed(ActionEvent e) {
+				controladorVistas.accionarPantallaMenu();
+			}
+		});
+	}
+
+	protected void registrarOyenteBotonPuntaje() {
+		botonPuntaje.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				controladorVistas.accionarPantallaPuntajes();
+			}
 		});
 	}
 

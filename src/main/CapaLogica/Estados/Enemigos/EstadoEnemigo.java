@@ -7,14 +7,23 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Juego.EntidadJuego;
 
 public abstract class EstadoEnemigo {
     protected Enemigo miEnemigo;
     protected boolean enPiso;
 
     protected EstadoEnemigo() {
-        enPiso=true;
+        
+    }
+    public void setEnemigo(Enemigo e){
+        if (miEnemigo != null) {
+            throw new IllegalStateException("Enemigo ya asignado!");
+        }
+        miEnemigo=e;
+    }
+
+    public Enemigo getEnemigo() {
+        return miEnemigo;
     }
     public void setEnemigo(Enemigo e){
         if (miEnemigo != null) {
@@ -29,6 +38,8 @@ public abstract class EstadoEnemigo {
 
     public abstract void entrar();
     public abstract void salir();
+    public abstract void saltar();
+    public abstract void morir();
 
     //impacto
     public abstract void aceptarImpacto(Proyectil p);
@@ -36,9 +47,9 @@ public abstract class EstadoEnemigo {
     public abstract void aumentarNieve(int fuerza);
     
     public abstract void actualizar();
-    
-    public abstract void colisionarCon(EntidadJuego e);
+
     public abstract void colisionarCon(Enemigo otroEnemigo);
+
     public abstract void colisionarCon(BolaDeNieve b);
 
     public abstract void colisionarCon(Plataforma p);

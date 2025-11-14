@@ -1,33 +1,31 @@
 package Helpers;
 
-import Helpers.PowerUpManager;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.PowerUp;
-import Juego.Nivel.Nivel;
-import java.util.List;
+import Grafica.ConstantesVistas;
+import Juego.Juego;
 
 public class SistemaPowerUp {
     private PowerUpManager manager;
 
-    public SistemaPowerUp(float probabilidadSpawn) {
-        this.manager = new PowerUpManager(probabilidadSpawn);
+    public SistemaPowerUp(float probabilidadSpawnPocion, float probabilidadSpawnAleatorio, float intervaloChequeo, Juego juego) {
+        PowerUpManager.crearPowerUpManager(probabilidadSpawnPocion, probabilidadSpawnAleatorio,
+                                            ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO, intervaloChequeo, juego);
+
+        manager = PowerUpManager.getPWUPManagerInstance();
     }
 
-    public void actualizar() {
-        manager.actualizar();
+    public void actualizar(float deltaTime) {
+        manager.actualizar(deltaTime);
     }
 
-    public void verificarColisiones(Jugador jugador) {
-        if (jugador != null && !jugador.isInvulnerable()) {
-            manager.verificarColisionesConJugador(jugador);
-        }
+    public void setProbabilidadSpawnAleatorio(float prob) {
+        manager.setProbabilidadSpawnAleatorio(prob);
+    }
+
+    public void setIntervaloChequeo(float intervalo) {
+        manager.setIntervaloChequeo(intervalo);
     }
 
     public PowerUpManager getManager() {
         return manager;
-    }
-
-    public List<PowerUp> obtenerPowerUps() {
-        return manager.getPowerUps();
     }
 }

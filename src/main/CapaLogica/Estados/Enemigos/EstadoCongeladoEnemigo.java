@@ -11,44 +11,47 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Juego.EntidadJuego;
+
 
 public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     private Map<Integer,ClaveSkinEntidad> mapeoSkins;
-    private int skinActual;
-    private int umbralEntreskins;
+    private int cantidadNieveActual;
     private int tiempoCongelado;
-    private static final int TIEMPO_MAX_CONGELADO = 180;
-    public EstadoCongeladoEnemigo() {
-        super();
-        mapeoSkins=new HashMap<>();
-        mapeoSkins.put(1,ClaveSkinEntidad.BOLA1);
-        mapeoSkins.put(2,ClaveSkinEntidad.BOLA2);
-        mapeoSkins.put(3,ClaveSkinEntidad.BOLA3);
-        mapeoSkins.put(4,ClaveSkinEntidad.BOLA4);
-        skinActual=0;
-        umbralEntreskins=1;
-        
+    private static final int TIEMPO_MAX_CONGELADO = 200;
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 50;
+
+    private int contadorDescongelamiento;
+    private boolean descongelando;
+
+    public EstadoCongeladoEnemigo(int cantidadNieve) {
+        mapeoSkins = new HashMap<>();
+        cantidadNieveActual = cantidadNieve;
+        descongelando = false;
+        contadorDescongelamiento = 0;   
     }
 
     @Override
     public void entrar() {
-        tiempoCongelado=0;
-        
+        mapeoSkins.put(1*miEnemigo.getResistencia(),ClaveSkinEntidad.BOLA1);
+        mapeoSkins.put(2*miEnemigo.getResistencia(),ClaveSkinEntidad.BOLA2);
+        mapeoSkins.put(3*miEnemigo.getResistencia(),ClaveSkinEntidad.CONGELADO);
+        ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
+        miEnemigo.spriteAutomatico(claveNieve);
+        tiempoCongelado = 0;
+        descongelando = false;
+        contadorDescongelamiento = 0;
     }
 
     @Override
-    public void salir() {
-        
-    }
-    @Override
-        public void actualizar() {
-            tiempoCongelado++;
-            if(tiempoCongelado>TIEMPO_MAX_CONGELADO){
-                miEnemigo.cambiarEstado(new EstadoEnemigoPatrullando());
-            }
-        }
+    public void salir() {}
 
+    @Override
+    public void saltar() {}
+
+    @Override
+    public void morir() {
+        getEnemigo().cambiarEstado(new EstadoMuriendoEnemigo());
+    }
 
     @Override
     public void aceptarImpacto(Proyectil p) {
@@ -56,64 +59,92 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     }
 
     @Override
-    public void impactarJugador(Jugador j) {}
+    public void impactarJugador(Jugador j){}
 
     @Override
     public void aumentarNieve(int fuerza) {
-        skinActual=(skinActual+fuerza)/miEnemigo.getResistencia();
-        miEnemigo.setClave(mapeoSkins.get(skinActual));
-        miEnemigo.setCantidadNieveActual(fuerza/miEnemigo.getResistencia());
-        if(miEnemigo.getCantidadNieveActual()>=miEnemigo.getUmbralEstadoEnemigo()){
+        descongelando = false;
+        cantidadNieveActual=(cantidadNieveActual+fuerza);
+        if(mapeoSkins.get(cantidadNieveActual)!=null) {
+            ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
+            miEnemigo.spriteAutomatico(claveNieve);
+
+            Jugador jugador = Jugador.getInstance();
+            System.out.println("sume 150 ptos");
+            jugador.aumentarPuntaje(miEnemigo.getPuntosAlCongelar());
+        }
+        
+        miEnemigo.setCantidadNieveActual(miEnemigo.getCantidadNieveActual()+fuerza);
+        if(miEnemigo.getCantidadNieveActual()>=3){
             miEnemigo.cambiarEstado(new EstadoBolaEnemigo());
         }
+        tiempoCongelado = 0; //deberia resetear el contador
+        contadorDescongelamiento = 0;
     }
 
-    
 
     @Override
-    public void colisionarCon(EntidadJuego e) {
-        e.colisionarCon(miEnemigo);
-    }
+    public void actualizar() {
+        tiempoCongelado++;
 
-    @Override
-    public void colisionarCon(Enemigo otroEnemigo) {
-        if(otroEnemigo.getClave()==ClaveSkinEntidad.RODANDO){
-            miEnemigo.morir();
+        if(tiempoCongelado>=TIEMPO_MAX_CONGELADO){
+            if(!descongelando){
+                descongelando = true;
+                contadorDescongelamiento=0;
+            }else {
+                contadorDescongelamiento++;
+                if (contadorDescongelamiento >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
+
+                    contadorDescongelamiento = 0;
+
+                    if (cantidadNieveActual > 0) {
+                        cantidadNieveActual--;    
+                        if(cantidadNieveActual==0) {
+                            miEnemigo.cambiarEstadoPatrullando();
+                        }
+                        else {
+                            ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
+                            miEnemigo.spriteAutomatico(claveNieve);
+                        }
+                    }
+                    else {
+                        miEnemigo.cambiarEstadoPatrullando();
+                    }
+                }
+            }
         }
     }
+
+
+    @Override
+    public void colisionarCon(Enemigo otroEnemigo) {}
 
     @Override
     public void colisionarCon(BolaDeNieve b) {
         aceptarImpacto(b);
     }
 
-   
-
     @Override
     public void colisionarCon(Plataforma p) {
-        miEnemigo.setPosY(p.getPosY() - miEnemigo.getAlto());
     }
 
     @Override
-    public void colisionarCon(Pared p) {}
+    public void colisionarCon(Pared p) {
+    }
 
     @Override
-    public void colisionarCon(Jugador j) {}
+    public void colisionarCon(Jugador j) {
+        if(mapeoSkins.get(cantidadNieveActual) == ClaveSkinEntidad.CONGELADO) {
+            miEnemigo.cambiarEstado(new EstadoBolaEnemigo());
+        }
+    }
 
     @Override
-    public void colisionarCon(ParedDestructible p) {}
+    public void colisionarCon(ParedDestructible p) {
+    }
 
     @Override
     public void noHayColisiones() {
-        // Aplicar gravedad (sigue afectado por gravedad)
-        miEnemigo.setPosY(miEnemigo.getPosY() + 2);
-     
     }
-
-    @Override
-    public void patrullar() {}
-
-    @Override
-    public void perseguir() {}
 
 }
