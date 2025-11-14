@@ -92,16 +92,15 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     public void patrullar(){
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
-        getEnemigo().notificarObserverGrafico();
-        getEnemigo().notificarObserverMovimiento();
+      
         
-        if(!getEnemigo().isEnSuelo() && plataformaActual==null) //para que pise bien la plataforma
-            getEnemigo().setPosY(getEnemigo().getPosY() + 3);
-
+        
         if(estaCercaDelBorde()){
             cambiarDireccion();
         }
         getEnemigo().getComportamientoMovimiento().ejecutar(getEnemigo());
+        getEnemigo().notificarObserverGrafico();
+        getEnemigo().notificarObserverMovimiento();
     }
     public void setPlataformaActual(Plataforma plataforma){
         this.plataformaActual=plataforma;
