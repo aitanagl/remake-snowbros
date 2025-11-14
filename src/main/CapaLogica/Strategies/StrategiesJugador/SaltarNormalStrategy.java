@@ -33,7 +33,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
 
                 threadSalto = new Thread(() -> {
                     try {
-                        final int alturaMax = 23;
+                        final int alturaMax = 24;
                         int paso = 0;
 
                         while (hiloActivo && paso < alturaMax) {

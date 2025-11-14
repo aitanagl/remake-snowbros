@@ -32,7 +32,7 @@ public class Fantasma extends Enemigo {
 
         xCentroRadio = getPosX();
         yCentroRadio = getPosY();
-        velocidadMovimiento=10f;
+        velocidadMovimiento=0.08f;
 
         comportamientoMovimiento=new MovimientoDeambular();
 
