@@ -1,11 +1,12 @@
 package EntidadesJuego.PowerUp;
 
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import CapaLogica.ClaveSkinEntidad;
 import Fabricas.Sprite;
 
 public class PocionAzul extends Pocion {
-    protected float incrementoVelocidad;
+    protected static final float incrementoVelocidad = 5f; // Incremento más notable
 
     /**
      * @param posiciones Posicion [x, y]
@@ -13,37 +14,30 @@ public class PocionAzul extends Pocion {
      */
     public PocionAzul(float[] posiciones) {
         super(posiciones);
-        this.incrementoVelocidad = 2.0f;
-    }
-
-    @Override
-    protected void inicializarSprite() {
+        tiempoEfecto = 5;
         spriteActual = fabricasprites.crearPocionAzul();
-        ancho = spriteActual.getWidth();
+        ancho = spriteActual.getWidth();  
         alto = spriteActual.getHeight();
-        posX -= ancho / 2;
-        posY -= alto / 2;
-        hitbox = new java.awt.Rectangle((int) posX, (int) posY, ancho, alto);
+        posX -= ancho/2;          
+        posY -= alto/2;
+        hitbox = new java.awt.Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
     @Override
     public void visitarJugador(Jugador jugador) {
-        jugador.aplicarPocionAzul(incrementoVelocidad);
-        jugador.recogerPowerUp(150); // ✅ SUMA 150 PUNTOS
+        aplicarEfecto(jugador);
     }
 
     @Override
-    public void spriteAutomatico(ClaveSkinEntidad estado) {
-        claveSkinActual = estado;
-        Sprite nuevosprite = fabricasprites.crearPocionAzul();
-        setSpriteActual(nuevosprite);
+    public void aplicarEfecto(Jugador jugador) {
+        System.out.println("PocionAzul recogida por jugador");
+        SoundManager.playSound("pocion", "pocion.wav");
+        jugador.aplicarPocionAzul(incrementoVelocidad, tiempoEfecto);
+        jugador.aumentarPuntaje(puntos); // Dar puntos por recoger la poción
+        setActivo(false);
     }
 
-    public float getIncrementoVelocidad() {
-        return incrementoVelocidad;
-    }
-
-    public void setIncrementoVelocidad(float incrementoVelocidad) {
-        this.incrementoVelocidad = incrementoVelocidad;
+    public Sprite getSpriteActual() {
+        return spriteActual;
     }
 }

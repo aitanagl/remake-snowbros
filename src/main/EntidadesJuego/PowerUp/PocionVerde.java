@@ -1,35 +1,39 @@
 package EntidadesJuego.PowerUp;
 
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
-import CapaLogica.ClaveSkinEntidad;
 import Fabricas.Sprite;
+import Helpers.PowerUpManager;
 
-public class PocionVerde extends Pocion { // 15 segundos
-
+public class PocionVerde extends Pocion {
+    protected PowerUpManager manager;
     public PocionVerde(float[] posiciones) {
         super(posiciones);
-    }
-
-    @Override
-    protected void inicializarSprite() {
+        
         spriteActual = fabricasprites.crearPocionVerde();
-        ancho = spriteActual.getWidth();
+        ancho = spriteActual.getWidth();  
         alto = spriteActual.getHeight();
-        posX -= ancho / 2;
-        posY -= alto / 2;
-        hitbox = new java.awt.Rectangle((int) posX, (int) posY, ancho, alto);
+        posX -= ancho/2;          
+        posY -= alto/2;
+        hitbox = new java.awt.Rectangle((int)posX, (int)posY, ancho, alto);
+        manager=PowerUpManager.getPWUPManagerInstance();
     }
 
     @Override
     public void visitarJugador(Jugador jugador) {
-        jugador.aplicarPocionVerde();
-        jugador.recogerPowerUp(150);
+        aplicarEfecto(jugador);
     }
 
     @Override
-    public void spriteAutomatico(ClaveSkinEntidad estado) {
-        claveSkinActual = estado;
-        Sprite nuevosprite = fabricasprites.crearPocionVerde();
-        setSpriteActual(nuevosprite);
+    public void aplicarEfecto(Jugador jugador) {
+        System.out.println("PocionVerde recogida por jugador");
+        SoundManager.playSound("pocion", "pocion.wav");
+        manager.aplicarPocionVerde();
+        jugador.aumentarPuntaje(puntos);
+        setActivo(false); 
+    }
+
+    public Sprite getSpriteActual() {
+        return spriteActual;
     }
 }

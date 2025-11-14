@@ -4,8 +4,6 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.LineEvent;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
@@ -94,56 +92,33 @@ public class PanelModoJuego extends PanelVista{
 
   private void registrarOyenteBotonSupervivencia() {
     botonSupervivencia.addActionListener(new ActionListener() {
-      @Override
-      public void actionPerformed(ActionEvent e) {
-      	//Reproduce el sonido de inicio
-        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
-       	if (startClip != null) {
-        	startClip.addLineListener(event -> {
-						if (event.getType() == LineEvent.Type.STOP) {
-              controladorVistas.cambiarModoJuego(3);
-							controladorVistas.accionarPanelSupervivencia();
-						}
-        	});
-      	}
-      }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
+                controladorVistas.accionarPanelSupervivencia();
+            });
+        }
     });
   }
-
   private void registrarOyenteBotonContraReloj() {
     botonContraReloj.addActionListener(new ActionListener() {
-      @Override
-      public void actionPerformed(ActionEvent e) {
-      	//Reproduce el sonido de inicio
-        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
-       	if (startClip != null) {
-        	startClip.addLineListener(event -> {
-						if (event.getType() == LineEvent.Type.STOP) {
-              controladorVistas.cambiarModoJuego(2);
-							controladorVistas.accionarPanelContraReloj();
-						}
-        	});
-      	}
-      }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
+                controladorVistas.accionarPanelContraReloj();
+            });
+        }
     });
   }
   private void registrarOyenteBotonClasico() {
-   botonClasico.addActionListener(new ActionListener() {
-    	@Override
-      public void actionPerformed(ActionEvent e) {
-      	//Reproduce el sonido de inicio
-        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
-       	if (startClip != null) {
-        	startClip.addLineListener(event -> {
-						if (event.getType() == LineEvent.Type.STOP) {
-              controladorVistas.cambiarModoJuego(1);
-							controladorVistas.accionarPanelClasico();
-
-						}
-        	});
-      	}
-      }
+    botonClasico.addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
+                controladorVistas.accionarPanelClasico();
+            });
+        }
     });
-  }
+}
   
 }

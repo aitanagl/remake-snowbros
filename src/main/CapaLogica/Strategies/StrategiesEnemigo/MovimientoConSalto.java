@@ -2,26 +2,46 @@ package CapaLogica.Strategies.StrategiesEnemigo;
 
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
 
-public class MovimientoConSalto implements ComportamientoMovimiento{
-    private int contadorFrames=0;
-    private int framesEntreSaltos;
-    private float fuerzaSalto;
-    public MovimientoConSalto(int framesEntreSaltos, float fuerzaSalto){
-        this.framesEntreSaltos=framesEntreSaltos;
-        this.fuerzaSalto=fuerzaSalto;
+public class MovimientoConSalto implements ComportamientoMovimiento {
+    protected float contadorMientrasSaltaOBaja;
+    protected float contadorMientrasCamina;
+    protected final float maximoEntreMovimientos = 10;
+    protected boolean tocaSaltar;
+
+    public MovimientoConSalto() {
+        contadorMientrasCamina = 0;
+        contadorMientrasSaltaOBaja = 0;
+
+        tocaSaltar = true;
     }
+
     @Override
-    public void ejecutar(Enemigo enemigo) {
-        float velocidad=enemigo.getVelocidadMovimiento();
-        float dx=(enemigo.getDireccionActual()==Direccion.DERECHA)?velocidad:-velocidad;
-        enemigo.setPosX(enemigo.getPosX()+dx);
+    public void ejecutar(Enemigo e) {
+        TrollAmarillo enemigo = (TrollAmarillo) e;
+        float deltaTime = 0.016f;
 
-        contadorFrames++;
-        if(contadorFrames>=framesEntreSaltos){
-            enemigo.setPosY(enemigo.getPosY()-fuerzaSalto);
-            contadorFrames=0;
+        int multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
+        enemigo.moverHorizontal(multiplicadorDireccion);
+        
+        if (enemigo.isEnSuelo() && !enemigo.isSaltando()) {
+            contadorMientrasCamina += deltaTime;
+            
+            // Cuando se cumple el tiempo, ejecutar acción
+            if (contadorMientrasCamina >= maximoEntreMovimientos) {
+                if (tocaSaltar) {
+                    enemigo.saltar();
+                    tocaSaltar = false;
+                } else {
+                    enemigo.bajar();
+                    tocaSaltar = true;
+                }
+                
+                contadorMientrasCamina = 0; // Resetear contador
+            }
         }
+
+     
     }
-    
 }

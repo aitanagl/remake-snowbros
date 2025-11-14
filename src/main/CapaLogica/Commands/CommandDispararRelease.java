@@ -8,6 +8,6 @@ public class CommandDispararRelease implements Command {
 
     @Override
     public void execute(Jugador jugador) {
-        jugador.setDisparando(false);        
+        jugador.setDisparando(false);
     }
 }

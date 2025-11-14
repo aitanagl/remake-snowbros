@@ -1,5 +1,11 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Estados.Enemigos.EstadoInmovilizadoEnemigo;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Proyectil.BolaDeNieve;
+import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
@@ -22,13 +28,9 @@ public class Calabaza extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        resistencia=999;
-        velocidadMovimiento=0.5f;
-        comportamientoColision=new ColisionNormal();
-        comportamientoMovimiento= new MovimientoNormal();
-         
+        resistencia = 999; //esta mal creo yo, simplemente tengo que hacer que se deje de mover y se ponga celeste
+        //como si estuviera congelado cunado le pega una bola de nieve idk
     }
-
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveSkinActual = estado;
@@ -37,23 +39,21 @@ public class Calabaza extends Enemigo {
     }
 
     @Override
-    public void aumentarNieve(int fuerza){
-        // Se aturde temporalmente pero no muere
-        if (tiempoInvulnerable <= 0) {
-            tiempoInvulnerable = DURACION_INVULNERABLE;
-            cambiarEstado(new EstadoCongeladoEnemigo());
-        }
-    }
+    public void colisionarCon(Enemigo otro){}
+    
     @Override
-    public void actualizar() {
-        super.actualizar();
-        
-        if (tiempoInvulnerable > 0) {
-            tiempoInvulnerable--;
-            if (tiempoInvulnerable == 0 && estado instanceof EstadoCongeladoEnemigo) {
-                cambiarEstado(new EstadoEnemigoPatrullando());
-            }
-        }
+    public void colisionarCon(Jugador j) {
+        j.perderUnaVida();
     }
-    //falta generar fantasmas despues de un tiempo 
+
+    @Override
+    public void colisionarCon(BolaDeNieve b) {
+        this.cambiarEstado(new EstadoInmovilizadoEnemigo());
+    }
+
+    @Override
+    public void colisionarCon(Proyectil proyectil) {
+        this.cambiarEstado(new EstadoInmovilizadoEnemigo());
+    }
+    
 }

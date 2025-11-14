@@ -1,36 +1,42 @@
 package Juego.Ranking;
 
-import Juego.ModoDeJuego;
+import java.io.Serializable;
 
-public class PuntajeJugador {
-  protected int posicion; //1-5
-  protected String nombreJugador;
-  protected long puntaje;
-  protected ModoDeJuego modoDeJuego;
+public class PuntajeJugador implements Serializable, Comparable<PuntajeJugador> {
+  private static final long serialVersionUID = 1L;
+  private String nombreJugador;
+  private long puntaje;
+  private String modoDeJuego;
 
-  public PuntajeJugador(ModoDeJuego modoDeJuego, long puntaje){
+  public PuntajeJugador(String nombreJugador, long puntaje, String modoDeJuego) {
+    this.nombreJugador = nombreJugador;
     this.puntaje = puntaje;
     this.modoDeJuego = modoDeJuego;
   }
-  
-  public String setNombre(String nombreJugador) {
-    this.nombreJugador = nombreJugador;
-    return nombreJugador;
-  } 
 
-  public String getNombre() {
-    return nombreJugador;
+  public String getNombreJugador() { 
+    return nombreJugador; 
   }
 
-  public long getPuntaje() {
-    return puntaje;
-  }
-  public long getPosicion() {
-    return posicion;
+  public long getPuntaje() { 
+    return puntaje; 
   }
 
-  public void setPosicion(int posicion) {
-    this.posicion = posicion;
+  public String getModoDeJuego() { 
+    return modoDeJuego; 
   }
 
+  public void setNombreJugador(String nombreJugador) { 
+    this.nombreJugador = nombreJugador; 
+  }
+
+  @Override
+public int compareTo(PuntajeJugador otro) {
+    return Long.compare(otro.puntaje, this.puntaje);
+  }
+
+  @Override
+  public String toString() {
+    return nombreJugador + " - " + puntaje + " (" + modoDeJuego + ")";
+  }
 }

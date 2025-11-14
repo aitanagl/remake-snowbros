@@ -1,18 +1,19 @@
 package EntidadesJuego.Estructura;
 
-import CapaLogica.Direccion;
+import java.util.ArrayList;
+
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import java.util.ArrayList;
 
 public abstract class Estructura extends EntidadJuego {
-    protected boolean solido;
     protected boolean destructible;
     protected boolean soportaEntidades;
     
@@ -25,7 +26,6 @@ public abstract class Estructura extends EntidadJuego {
 
     private void inicializarAtributos() {
         this.activo = true;
-        this.solido = true;
         this.destructible = false;
         this.observadoresGrafico = new ArrayList<>();
         this.sprites = new ArrayList<>();
@@ -38,15 +38,6 @@ public abstract class Estructura extends EntidadJuego {
         claveSkinActual = estado;
         Sprite nuevosprite = fabricasprites.roperoEstructura(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
-    }
-
-
-    public boolean isSolido() {
-        return solido;
-    }
-    
-    public void setSolido(boolean solido) {
-        this.solido = solido;
     }
     
     public boolean isDestructible() {
@@ -65,19 +56,38 @@ public abstract class Estructura extends EntidadJuego {
         this.soportaEntidades = soportaEntidades;
     }
 
+    @Override
+    public void colisionarCon(EntidadJuego e) {}
+
+    @Override
     public void colisionarCon(Enemigo enemigo) {}
 
+    @Override
+    public void colisionarCon(Jefe j) {}
+
+    @Override
     public void colisionarCon(Proyectil proyectil) {}
 
-    public void colisionarCon(BolaDeNieve boladenieve) {}
-
+    @Override
     public void colisionarCon(PowerUp powerup) {}
 
+    @Override
     public void colisionarCon(Plataforma plataforma) {}
 
+    @Override
+    public void colisionarCon(Escalera e) {}
+
+    @Override
     public void colisionarCon(Pared pared) {}
 
+    @Override
     public void colisionarCon(Jugador jugador) {}
 
+    @Override
     public void noHayColisiones() {}
+    
+    @Override   
+    public boolean isSolido(){
+        return true;
+    }
 }

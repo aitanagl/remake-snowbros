@@ -1,7 +1,5 @@
 package CapaLogica.Estados.Enemigos;
 
-
-import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
@@ -10,32 +8,34 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Juego.EntidadJuego;
 
-
-public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
-    private static final float RANGO_ATAQUE = 50f;
-    private static final float RANGO_ABANDONO = 300f;
-    private static final float VELOCIDAD_PERSECUCION = 1.5f;
-    public EstadoPersiguiendoEnemigo() {
-        super();
-    }
-
+public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
+    private static final float RANGO_ATAQUE = 20f;
+    protected  static final float RANGO_ABANDONO_X = 300f;
+    protected static final float RANGO_ABANDONO_Y = 100f;
+    protected float VELOCIDAD_PERSECUCION = 1f;
     @Override
     public void entrar() {
-        miEnemigo.setClave(ClaveSkinEntidad.CAMINANDO);    
     }
 
     @Override
     public void salir() {
-        
     }
 
-   
+    @Override
+    public void saltar() {
+    }
+
+    @Override
+    public void morir() {
+        getEnemigo().cambiarEstado(new EstadoMuriendoEnemigo());
+
+    }
 
     @Override
     public void aceptarImpacto(Proyectil p) {
-        p.impactarEnemigo(miEnemigo);
+        p.impactarEnemigo(getEnemigo());
+
     }
 
     @Override
@@ -45,101 +45,107 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo {
 
     @Override
     public void aumentarNieve(int fuerza) {
-        miEnemigo.setCantidadNieveActual(fuerza/miEnemigo.getResistencia());
-        if(miEnemigo.getCantidadNieveActual()==1){
-            miEnemigo.cambiarEstado(new EstadoCongeladoEnemigo());
+        getEnemigo().setCantidadNieveActual(getEnemigo().getCantidadNieveActual() + fuerza/getEnemigo().getResistencia());
+        if(getEnemigo().getCantidadNieveActual()>=1){
+            getEnemigo().setCantidadNieveActual(1);
+            getEnemigo().cambiarEstado(new EstadoCongeladoEnemigo(getEnemigo().getCantidadNieveActual()));
+
+            Jugador jugador = Jugador.getInstance();
+            System.out.println("sume 150 ptos");
+            jugador.aumentarPuntaje(getEnemigo().getPuntosAlCongelar());
         }
+
     }
 
     @Override
     public void actualizar() {
+        if(!getEnemigo().isEnSuelo()) {
+            getEnemigo().setPosY(getEnemigo().getPosY() + 5 );
+        }
+        
         perseguir();
     }
-    @Override
-    public void colisionarCon(EntidadJuego e) {
-       e.colisionarCon(miEnemigo);
+
+    public void perseguir() {
+        Jugador jugador = Jugador.getInstance();
+        if (jugador == null) {
+            getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());
+            return;
+        }
+
+        float jugadorX = jugador.getPosX();
+        float jugadorY = jugador.getPosY();
+        float enemigoX = getEnemigo().getPosX();
+        float enemigoY = getEnemigo().getPosY();
+
+        float distanciaX = Math.abs(jugadorX - enemigoX);
+        float distanciaY = Math.abs(jugadorY - enemigoY);
+
+        // Si se aleja demasiado en X o Y, abandona la persecución
+        if (distanciaX > RANGO_ABANDONO_X || distanciaY > RANGO_ABANDONO_Y) {
+            getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());
+            return;
+        }
+
+        // Si está muy cerca, impacta al jugador
+        if (distanciaX < RANGO_ATAQUE) {
+            impactarJugador(jugador);
+            return;
+        }
+
+        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION*0.016f;
+        if (getEnemigo().isEnSuelo()) {
+            if (jugadorX > enemigoX) {
+                getEnemigo().setPosX((enemigoX + velocidad));
+                getEnemigo().setDireccionActual(Direccion.DERECHA);
+            } else {
+                getEnemigo().setPosX((enemigoX - velocidad));
+                getEnemigo().setDireccionActual(Direccion.IZQUIERDA);
+            }
+            getEnemigo().notificarObserverMovimiento();
+            getEnemigo().notificarObserverGrafico();
+        }
     }
 
     @Override
-    public void colisionarCon(Enemigo otroEnemigo) {
-        if(otroEnemigo.getClave()==ClaveSkinEntidad.RODANDO){
-            miEnemigo.morir();
-        }    
-    }
+    public void colisionarCon(Enemigo otroEnemigo) {}
 
     @Override
     public void colisionarCon(BolaDeNieve b) {
-        aceptarImpacto(b);    
+        aceptarImpacto(b);
     }
-
-    
 
     @Override
     public void colisionarCon(Plataforma p) {
-        miEnemigo.getComportamientoColision().manejarColisionPlataforma(miEnemigo, p);
-        enPiso=true;
+        getEnemigo().chequearChocandoConPlataforma(p);
+        getEnemigo().chequearEnSuelo(p);
+
+        getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());
     }
 
     @Override
     public void colisionarCon(Pared p) {
-        miEnemigo.getComportamientoColision().manejarColisionPared(miEnemigo, p);
+        float ajuste = (getEnemigo().getDireccionActual() == Direccion.DERECHA) ? -5 : 5;
+        getEnemigo().setPosX(getEnemigo().getPosX() + ajuste);
     }
 
     @Override
     public void colisionarCon(Jugador j) {
-        j.colisionarCon(getEnemigo());
-        //System.out.println("Jugador colisionó con enemigo, pero el daño se maneja del lado del enemigo.");    
+        impactarJugador(j);
     }
 
     @Override
     public void colisionarCon(ParedDestructible p) {
-        miEnemigo.getComportamientoColision().manejarColisionParedDestructible(miEnemigo, p);
+        float ajuste = (getEnemigo().getDireccionActual() == Direccion.DERECHA) ? -5 : 5;
+        getEnemigo().setPosX(getEnemigo().getPosX() + ajuste);
     }
 
     @Override
     public void noHayColisiones() {
-         miEnemigo.getComportamientoColision().manejarNoColisiones(miEnemigo);
-         enPiso=false;
- 
+        getEnemigo().setPosY(getEnemigo().getPosY()+2);
+        getEnemigo().setEnSuelo(false);
+        getEnemigo().notificarObserverMovimiento();
+        getEnemigo().notificarObserverGrafico();
     }
-
-    @Override
-    public void patrullar() {
-       miEnemigo.cambiarEstado(new EstadoEnemigoPatrullando());
-    }
-
-    @Override
-    public void perseguir() {
-       Jugador jugador= Jugador.getInstance();
-       if(jugador== null){
-            miEnemigo.cambiarEstado(new EstadoEnemigoPatrullando());
-            return;
-       }
-       float jugadorX= jugador.getPosX();
-       float enemigoX= miEnemigo.getPosX();
-       float distancia= Math.abs(jugadorX-enemigoX);
-
-       if(distancia>RANGO_ABANDONO){
-            miEnemigo.cambiarEstado(new EstadoEnemigoPatrullando());
-            return;
-       }
-       if(distancia<RANGO_ATAQUE){
-            impactarJugador(jugador);
-            return;
-       }
-       float velocidad= miEnemigo.getVelocidadMovimiento()*VELOCIDAD_PERSECUCION;
-       if(enPiso){
-            if(jugadorX>enemigoX){
-                miEnemigo.setPosX(enemigoX+velocidad);
-                miEnemigo.setDireccionActual(Direccion.DERECHA);
-            } else{
-                miEnemigo.setPosX(enemigoX-velocidad);
-                miEnemigo.setDireccionActual(Direccion.IZQUIERDA);
-            }
-            miEnemigo.notificarObserverMovimiento();
-       }
-
-      
-    }
-
+    
 }

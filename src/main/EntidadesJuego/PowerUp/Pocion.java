@@ -1,69 +1,82 @@
 package EntidadesJuego.PowerUp;
 
+import javax.swing.SwingUtilities;
+
 import EntidadesJuego.Personaje.Jugador;
-import Fabricas.Sprite;
 
 public abstract class Pocion extends PowerUp {
     protected float tiempoEfecto;
-    protected Sprite spriteActual;
-    protected float tiempoVidaRestante;
-    protected Thread threadDesaparicion;
-    protected final Object lockTiempo = new Object();
-    private static final float tiempoVidaSegundos = 15.0f;
+    protected static final int puntos = 300;
+    protected Thread threadEfecto;
+    protected volatile boolean efectoActivo = false;
 
     public Pocion(float[] posiciones) {
         super(posiciones);
-        this.tiempoEfecto = tiempoVidaSegundos;
-        this.tiempoDesaparicion = tiempoVidaSegundos;
-        this.tiempoVidaRestante = tiempoVidaSegundos;
-        inicializarSprite();
-        iniciarThreadDesaparicion();
+        setRelevanteEnPasajeDeNivel(true);
+        System.out.println("pocion relevante en pasaje de nivel: " + relevanteEnPasajeDeNivel);
     }
-
-    private void iniciarThreadDesaparicion() {
-        threadDesaparicion = new Thread(() -> {
+    
+    protected void iniciarEfectoTemporal(long duracionMs, Runnable accionAplicar, Runnable accionRevertir) {
+        // Detener efecto anterior si existe
+        detenerEfecto();
+        
+        efectoActivo = true;
+        
+        threadEfecto = new Thread(() -> {
             try {
-                long tiempoMilisegundos = (long)(tiempoVidaRestante * 1000);
-                Thread.sleep(tiempoMilisegundos);
+                // Aplicar efecto inmediatamente
+                SwingUtilities.invokeLater(accionAplicar);
                 
-                synchronized(lockTiempo) {
-                    tiempoDesaparicion = 0;
+                // Esperar duración del efecto
+                Thread.sleep(duracionMs);
+                
+                // Revertir efecto al terminar
+                if (efectoActivo) {
+                    SwingUtilities.invokeLater(() -> {
+                        accionRevertir.run();
+                        efectoActivo = false;
+                        System.out.println(this.getClass().getSimpleName() + 
+                                         " - Efecto terminado");
+                    });
                 }
+                
             } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
+                System.out.println(this.getClass().getSimpleName() + " - Thread interrumpido");
+                // Si se interrumpe, revertir efecto de todos modos
+                SwingUtilities.invokeLater(() -> {
+                    accionRevertir.run();
+                    efectoActivo = false;
+                });
             }
         });
-        threadDesaparicion.setDaemon(true);
-        threadDesaparicion.start();
+        
+        threadEfecto.setName("Thread-" + this.getClass().getSimpleName());
+        threadEfecto.setDaemon(true); // Se detiene con la aplicación
+        threadEfecto.start();
     }
-
-    @Override
-    public boolean estaActiva() {
-        synchronized(lockTiempo) {
-            return tiempoDesaparicion > 0;
+    
+    public void detenerEfecto() {
+        if (threadEfecto != null && threadEfecto.isAlive()) {
+            efectoActivo = false;
+            threadEfecto.interrupt();
+            try {
+                threadEfecto.join(100); // Esperar máximo 100ms
+            } catch (InterruptedException e) {
+                // Ignorar
+            }
         }
     }
-
-    protected abstract void inicializarSprite();
-
-    public float getTiempoEfecto() {
-        return tiempoEfecto;
+    
+    public boolean isEfectoActivo() {
+        return efectoActivo;
     }
 
-    public void setTiempoEfecto(float tiempoEfecto) {
-        this.tiempoEfecto = tiempoEfecto;
-    }
+    
 
     @Override
-    public void colisionarCon(Jugador j) {
-        this.visitarJugador(j);
+    public void visitarJugador(Jugador jugador) {
+        aplicarEfecto(jugador);
     }
 
-    public Sprite getSpriteActual() {
-        return spriteActual;
-    }
-
-    public void setSpriteActual(Sprite sprite) {
-        this.spriteActual = sprite;
-    }
+    public abstract void aplicarEfecto(Jugador jugador);
 }
