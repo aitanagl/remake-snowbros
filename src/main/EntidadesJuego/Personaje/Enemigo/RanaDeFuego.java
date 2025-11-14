@@ -45,7 +45,6 @@ public class RanaDeFuego extends Enemigo {
         powerUpManager.dropPocion(posX, posY);
     }
 
-//Metodos
     @Override
     public void actualizar(){
         estado.actualizar();
@@ -59,21 +58,23 @@ public class RanaDeFuego extends Enemigo {
             spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
     }
+
     @Override
     public void colisionarCon(EntidadJuego ent) {
         if(ent!=this)
             ent.colisionarCon(this);
     }
+
     @Override
     public void cambiarAEstadoPerseguir(){
         cambiarEstado(new EstadoPerseguirDisparando());
     }
+
     @Override
     public void disparar(){
         if(!disparando){
-        
             spriteAutomatico(ClaveSkinEntidad.DISPARANDO);
-            Fuego proyectil=dispararFuego();
+            Fuego proyectil = dispararFuego();
             float ajuste = getDireccionActual() == Direccion.DERECHA ? getAncho() : -proyectil.getAncho();
             proyectil.setPosX(getPosX() + ajuste);
             proyectil.setPosY(getPosY() + getAlto()/2);
@@ -82,35 +83,43 @@ public class RanaDeFuego extends Enemigo {
             }
         }
     }
+
     private Fuego dispararFuego(){
         disparando=true;
         Fuego fuego=fabricaEntidades.crearFuego(posX,posY, direccionActual);
         fuego.setDuenio(this);
         return fuego;
     }
+
     public DisparoListener getDisparoListener() {
         return disparoListener;
     }
+
     @Override
     public void setDisparoListener(DisparoListener d){
         disparoListener=d;
     }
+
     @Override
     public boolean disparando() {
         return disparando;
     }
+
     @Override
     public void setDisparando(boolean disparando) {
         this.disparando = disparando;
     }
+
     @Override
     public float getCoolDownDisparo() {
         return coolDownDisparo;
     }
+
     @Override
     public float getTiempoDesdeQueDisparo() {
         return tiempoDesdeQueDisparo;
     }
+
     @Override
     public void setTiempoDesdeQueDisparo(float tiempoDesdeQueDisparo) {
         this.tiempoDesdeQueDisparo = tiempoDesdeQueDisparo;

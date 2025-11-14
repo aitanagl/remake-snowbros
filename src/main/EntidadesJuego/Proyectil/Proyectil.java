@@ -33,7 +33,7 @@ public abstract class Proyectil extends EntidadJuego {
 
     @Override
     public void agregarObserverGrafico(ObserverGrafico o) {
-        observadoresGrafico.add(o);;
+        observadoresGrafico.add(o);
     }
 
     @Override
@@ -55,7 +55,9 @@ public abstract class Proyectil extends EntidadJuego {
     }
 
     @Override
-    public void colisionarCon(EntidadJuego e) {}
+    public void colisionarCon(EntidadJuego e) {
+        e.colisionarCon(this);
+    }
 
     @Override
     public void colisionarCon(Enemigo enemigo) {
@@ -76,7 +78,6 @@ public abstract class Proyectil extends EntidadJuego {
 
     @Override
     public void colisionarCon(Pared p) {
-        desaparecer();
     }
 
     public void colisionarCon(Trampa t){
@@ -88,9 +89,7 @@ public abstract class Proyectil extends EntidadJuego {
         j.colisionarCon(this);
     }
     
-    public void colisionarCon(ParedDestructible p) {
-        desaparecer();
-    }
+    public void colisionarCon(ParedDestructible p) {}
 
     @Override
     public void noHayColisiones() {}
@@ -101,13 +100,12 @@ public abstract class Proyectil extends EntidadJuego {
         j.perderUnaVida();
         desaparecer();
     }
+    
     public void desaparecer() {
         setActivo(false);
     }
 
     public abstract void impactarEnemigo(Enemigo enemigo);
-
-    //public abstract void ImpactarParedDestructible(ParedDestructible pareddestructible);
 
     public EntidadJuego getDuenio() {
       return duenio;
