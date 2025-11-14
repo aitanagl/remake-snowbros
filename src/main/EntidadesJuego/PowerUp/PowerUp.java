@@ -16,6 +16,7 @@ import Observers.ObserverGrafico;
 public abstract class PowerUp extends EntidadJuego {
     protected static final int tiempoEnPantalla = 1500; //1.5 segundos mas o menos
     protected int tiempoTranscurrido;
+    protected boolean recogido;
 
     public PowerUp(float[] posiciones) {
         super(posiciones);
@@ -24,6 +25,7 @@ public abstract class PowerUp extends EntidadJuego {
 
     private void inicializarAtributos() {
         tiempoTranscurrido = 0;
+        recogido = false;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
@@ -56,6 +58,14 @@ public abstract class PowerUp extends EntidadJuego {
         return activo;
     }
 
+    public void setRecogido(boolean valor) {
+        recogido = valor;
+    }
+
+    public boolean isRecogido() {
+        return recogido;
+    }
+
     public void colisionarCon(EntidadJuego e) {
         e.colisionarCon(this);
     }
@@ -82,7 +92,7 @@ public abstract class PowerUp extends EntidadJuego {
 
     public void colisionarCon(Jugador j) {
         if (!activo) return;
-        this.visitarJugador(j);
+        j.colisionarCon(this);
     }
 
 

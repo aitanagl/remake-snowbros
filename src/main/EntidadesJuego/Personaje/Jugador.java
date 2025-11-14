@@ -442,24 +442,27 @@ public class Jugador extends Personaje {
 
    @Override
 public void colisionarCon(PowerUp p) {
-    estadoActual.colisionarCon(p);
-    
-    // Si es una poción, agregarla a la lista de pociones activas
-    if (p.getClass().getSimpleName().equals("Pocion")) {
-        // Primero, remover pociones del mismo tipo que ya no están activas
-        misPocionesActivas.removeIf(pocion -> 
-            pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
-        );
+    if(!p.isRecogido()) {
+        p.setRecogido(true);
+        estadoActual.colisionarCon(p);
         
-        // Detener efecto de pociones del mismo tipo
-        for (PowerUp pocion : misPocionesActivas) {
-            if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
-                ((Pocion)pocion).detenerEfecto();
+        // Si es una poción, agregarla a la lista de pociones activas
+        if (p.getClass().getSimpleName().equals("Pocion")) {
+            // Primero, remover pociones del mismo tipo que ya no están activas
+            misPocionesActivas.removeIf(pocion -> 
+                pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
+            );
+            
+            // Detener efecto de pociones del mismo tipo
+            for (PowerUp pocion : misPocionesActivas) {
+                if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
+                    ((Pocion)pocion).detenerEfecto();
+                }
             }
+            // Agregar la nueva poción
+            misPocionesActivas.add(p);
+            System.out.println("Pociones activas: " + misPocionesActivas.size());
         }
-        // Agregar la nueva poción
-        misPocionesActivas.add(p);
-        System.out.println("Pociones activas: " + misPocionesActivas.size());
     }
 }
 
