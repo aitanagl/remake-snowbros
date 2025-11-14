@@ -61,7 +61,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     @Override
     public void actualizar() {
         if(!getEnemigo().isEnSuelo()) {
-            getEnemigo().setPosY(getEnemigo().getPosY() + 2);
+            getEnemigo().setPosY(getEnemigo().getPosY() + 5 );
         }
         
         perseguir();

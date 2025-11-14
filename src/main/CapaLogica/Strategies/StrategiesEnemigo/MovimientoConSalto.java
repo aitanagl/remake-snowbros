@@ -42,8 +42,6 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
             }
         }
 
-        
-        enemigo.notificarObserverGrafico();
-        enemigo.notificarObserverMovimiento();
+     
     }
 }

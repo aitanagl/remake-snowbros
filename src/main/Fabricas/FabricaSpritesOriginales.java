@@ -347,8 +347,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperokamakichi = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Kamakichi/";
 
-        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.APARECIENDO), ruta + "kamakichi_aparece.gif");
-        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.APARECIENDO), ruta + "kamakichi_aparece.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.APARECIENDO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.APARECIENDO), ruta + "kamakichi_quieto.gif");
 
         roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "kamakichi_quieto.gif");
         roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "kamakichi_quieto.gif");
@@ -356,8 +356,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO), ruta + "kamakichi_quieto.gif");
         roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAMINANDO), ruta + "kamakichi_quieto.gif");
 
-        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_ruge.gif");
-        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_ruge.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_quieto.gif");
     }
 
     public void inicializarRoperoMoghera() {
@@ -475,7 +475,7 @@ public class FabricaSpritesOriginales implements FabricaSprites {
     }
 
     public Sprite crearMoghera() {
-        return roperoMoghera(Direccion.DERECHA, ClaveSkinEntidad.QUIETO);
+        return roperoMoghera(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO);
     }
 
     public Sprite crearPocionAzul() {

@@ -6,6 +6,7 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Estructura.Trampa;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -77,8 +78,10 @@ public abstract class Proyectil extends EntidadJuego {
     public void colisionarCon(Escalera e) {}
 
     @Override
-    public void colisionarCon(Pared p) {
-    }
+    public void colisionarCon(Pared p) {}
+
+    @Override
+    public void colisionarCon(Jefe j) {}
 
     public void colisionarCon(Trampa t){
         desaparecer();
@@ -106,6 +109,8 @@ public abstract class Proyectil extends EntidadJuego {
     }
 
     public abstract void impactarEnemigo(Enemigo enemigo);
+
+    public abstract void impactarJefe(Jefe jefe);
 
     public EntidadJuego getDuenio() {
       return duenio;

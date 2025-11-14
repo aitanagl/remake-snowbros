@@ -10,6 +10,7 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -57,7 +58,7 @@ public abstract class EntidadJuego {
         observadoresMovimiento = new ArrayList<ObserverMovimiento>();
         activo=true;
         entidadEnemigo = false;
-        opacidadSilueta = 1f;
+        setOpacidadSilueta(1f);
         setActivo(true);
         relevanteEnPasajeDeNivel=false; //false por defecto
         fabricasprites = FabricaSpritesManager.getfabricasprites();
@@ -263,6 +264,8 @@ public abstract class EntidadJuego {
     public abstract void colisionarCon(EntidadJuego e);
 
     public abstract void colisionarCon(Enemigo enemigo);
+
+    public abstract void colisionarCon(Jefe j);
 
     public abstract void colisionarCon(Proyectil proyectil);
 

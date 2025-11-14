@@ -3,6 +3,7 @@ package EntidadesJuego.Proyectil;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
@@ -45,6 +46,14 @@ public class BolaDeNieve extends Proyectil {
   public void impactarEnemigo(Enemigo enemigo) {
     if (activo) {
       enemigo.aumentarNieve(fuerza);
+      desaparecer();
+    }
+  }
+  
+  @Override
+  public void impactarJefe(Jefe jefe) {
+    if (activo) {
+      jefe.aumentarNieve(fuerza);
       desaparecer();
     }
   }

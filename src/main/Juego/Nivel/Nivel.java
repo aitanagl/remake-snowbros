@@ -28,6 +28,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected int entidadesRestantes; //restantes para que se complete el nivel  
     protected GestorCondicionesNivel gestorCondiciones;
     //calabaza
+    protected boolean permiteCalabaza;
     protected boolean calabazaAparecida;
     protected float tiempoAcumuladoCalabaza;
     protected float tiempoParaCalabaza;
@@ -49,6 +50,13 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         this.calabazaAparecida = false;
         this.tiempoAcumuladoCalabaza = 0f;
         this.tiempoParaCalabaza = 20f;
+
+        if(numero==1 || numero==3 || numero==5) {
+            permiteCalabaza=true;
+        }
+        else {
+            permiteCalabaza = false;
+        }
 
         posicionesFantasma= new ArrayList<>();
         posicionesFantasma.add(new float[]{ConstantesVistas.PANEL_ANCHO*0.4f,250});
@@ -189,24 +197,26 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     public void actualizar() {}
 
     public void actualizar(float deltaTime) {
+        if(permiteCalabaza) {
         // Actualizar sistema de spawn de calabazas
-        if (!calabazaAparecida) {
-            tiempoAcumuladoCalabaza += deltaTime;
-            
-            //System.out.println("Tiempo acumulado: " + tiempoAcumuladoCalabaza + "s / " + tiempoParaCalabaza + "s");
-            
-            if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
-                calabazaAparecida = true;
-                System.out.println("¡SPAWNEANDO CALABAZA!");
-                aparecerCalabaza();
-                aparecerFantasma();
-            }
-            return;
-        }else{
-            tiempoAcumuladoFantasma+=0.016f;
-            if(tiempoAcumuladoFantasma>=tiempoParaFantasma && cantFantasmas<maxFantasmas){
-                tiempoAcumuladoFantasma=0f;
-                aparecerFantasma();
+            if (!calabazaAparecida) {
+                tiempoAcumuladoCalabaza += deltaTime;
+                
+                //System.out.println("Tiempo acumulado: " + tiempoAcumuladoCalabaza + "s / " + tiempoParaCalabaza + "s");
+                
+                if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
+                    calabazaAparecida = true;
+                    System.out.println("¡SPAWNEANDO CALABAZA!");
+                    aparecerCalabaza();
+                    aparecerFantasma();
+                }
+                return;
+            }else{
+                tiempoAcumuladoFantasma+=0.016f;
+                if(tiempoAcumuladoFantasma>=tiempoParaFantasma && cantFantasmas<maxFantasmas){
+                    tiempoAcumuladoFantasma=0f;
+                    aparecerFantasma();
+                }
             }
         }
     
