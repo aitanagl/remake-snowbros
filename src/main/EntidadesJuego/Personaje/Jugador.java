@@ -350,7 +350,7 @@ public class Jugador extends Personaje {
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveActual = estado;
-        Sprite nuevosprite = fabricasprites.roperoJugador(getDireccionActual(), claveActual);
+        Sprite nuevosprite = fabricasprites.roperoJugador(direccionActual, claveActual);
         setSpriteActual(nuevosprite);
     }
 
@@ -429,7 +429,7 @@ public class Jugador extends Personaje {
     }
     
     public void aplicarPocionAzul(float incrementoVelocidad) {
-        spriteAutomatico(ClaveSkinEntidad.CORRIENDO);
+        //spriteAutomatico(ClaveSkinEntidad.CORRIENDO);
         System.out.println("incremento velocidad pocion azul: " + incrementoVelocidad);
         this.setVelocidadMovimiento(this.getVelocidadMovimiento()+incrementoVelocidad);
         notificarObserverGrafico();

@@ -198,8 +198,6 @@ public class Nivel extends EntornoMovimiento implements DisparoListener, Observe
         if (!calabazaAparecida) {
             tiempoAcumuladoCalabaza += deltaTime;
             
-            System.out.println("Tiempo acumulado: " + tiempoAcumuladoCalabaza + "s / " + tiempoParaCalabaza + "s");
-            
             if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
                 calabazaAparecida = true;
                 System.out.println("¡SPAWNEANDO CALABAZA!");

@@ -1,6 +1,7 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Estados.Enemigos.EstadoInmovilizadoEnemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -33,14 +34,14 @@ public class Calabaza extends Enemigo {
         j.perderUnaVida();
     }
 
+    @Override
     public void colisionarCon(BolaDeNieve b) {
-        //detenerMovimiento();
+        this.cambiarEstado(new EstadoInmovilizadoEnemigo());
     }
 
     @Override
     public void colisionarCon(Proyectil proyectil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+        this.cambiarEstado(new EstadoInmovilizadoEnemigo());
     }
     
 }
