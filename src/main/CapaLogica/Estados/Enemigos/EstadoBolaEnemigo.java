@@ -20,7 +20,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     //atributos para que se descongele
     private int cantidadNieveActual;
     private int tiempoCongelado;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 30; //es mas chico porque por algun motivo tarda mas
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 50;
     private boolean descongelando;
     
 

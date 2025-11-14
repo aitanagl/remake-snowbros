@@ -134,8 +134,6 @@ public class MapeoPosiciones {
         int celdaFinalX = obtenerCelda(x + ancho);
         int celdaFinalY = obtenerCelda(y + alto);
 
-        
-
         // caso especial: una celda
         if (celdaInicioX == celdaFinalX && celdaInicioY == celdaFinalY) {
             List<EntidadJuego> celda = entidades.get(hash(x, y));

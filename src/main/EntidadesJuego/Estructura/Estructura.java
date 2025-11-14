@@ -54,8 +54,7 @@ public abstract class Estructura extends EntidadJuego {
         this.soportaEntidades = soportaEntidades;
     }
 
-    public void colisionarCon(EntidadJuego e) {
-    }
+    public void colisionarCon(EntidadJuego e) {}
 
     public void colisionarCon(Enemigo enemigo) {}
 
@@ -72,6 +71,7 @@ public abstract class Estructura extends EntidadJuego {
     public void colisionarCon(Jugador jugador) {}
 
     public void noHayColisiones() {}
+    
     @Override   
     public boolean isSolido(){
         return true;

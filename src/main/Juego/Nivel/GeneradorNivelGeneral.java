@@ -138,13 +138,14 @@ public class GeneradorNivelGeneral extends GeneradorNivel {
         mapeoSwitchExtremosIzquierda.add(2);
         mapeoSwitchExtremosIzquierda.add(25);
         mapeoSwitchExtremosIzquierda.add(38);
+        mapeoSwitchExtremosIzquierda.add(41);
 
         mapeoSwitchExtremosDerecho.add(4);
         mapeoSwitchExtremosDerecho.add(39);
         mapeoSwitchExtremosDerecho.add(27);
         mapeoSwitchExtremosDerecho.add(42);
+        mapeoSwitchExtremosDerecho.add(40);
 
-        
         mapeoSwitchPlataforma.add(2);
         mapeoSwitchPlataforma.add(3);
         mapeoSwitchPlataforma.add(4);
@@ -161,7 +162,9 @@ public class GeneradorNivelGeneral extends GeneradorNivel {
         mapeoSwitchPlataforma.add(37);
         mapeoSwitchPlataforma.add(38);
         mapeoSwitchPlataforma.add(39);
-
+        mapeoSwitchPlataforma.add(40);
+        mapeoSwitchPlataforma.add(41);
         mapeoSwitchPlataforma.add(42);
+        mapeoSwitchPlataforma.add(43);
     }
 }

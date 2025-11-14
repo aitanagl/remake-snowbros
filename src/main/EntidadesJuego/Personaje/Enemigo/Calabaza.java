@@ -28,6 +28,9 @@ public class Calabaza extends Enemigo {
         Sprite nuevosprite = fabricasprites.roperoCalabaza(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
+
+    @Override
+    public void colisionarCon(Enemigo otro){}
     
     @Override
     public void colisionarCon(Jugador j) {
