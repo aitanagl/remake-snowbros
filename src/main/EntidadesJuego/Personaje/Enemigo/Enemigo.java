@@ -171,8 +171,8 @@ public abstract class Enemigo extends EntidadJuego {
     
     public void colisionarCon(EntidadJuego e){
         e.colisionarCon(this);
-    
     }
+    
     public void colisionarCon(Enemigo otroEnemigo){
        estado.colisionarCon(otroEnemigo);
     }

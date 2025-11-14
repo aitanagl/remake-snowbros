@@ -195,7 +195,7 @@ public class MapeoPosiciones {
         );
 
         for (EntidadJuego e : posibles) {
-            if (e == entidad) continue; // evita autocolisión
+            if (e == entidad) continue;
             if (nuevoRect.intersects(e.getBounds())) {
             entidad.colisionarCon(e);
             e.colisionarCon(entidad);

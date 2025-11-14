@@ -24,30 +24,24 @@ public class PlataformaMovil extends Estructura {
     }
     @Override
     public void actualizar() {
+        float deltaTime = 0.016f;
+        float desplazamiento = (direccionActual == Direccion.DERECHA)? -velocidadMovimiento : velocidadMovimiento;
 
-    float desplazamiento = (direccionActual == Direccion.DERECHA)
-            ? -velocidadMovimiento
-            : velocidadMovimiento;
+        float nuevaPosX = posX + desplazamiento*deltaTime;
 
-    float nuevaPosX = posX + desplazamiento*0.016f; // sin delta para probar
+        float izquierda = nuevaPosX;
+        float derecha = nuevaPosX + ancho;
 
-    float izquierda = nuevaPosX;
-    float derecha = nuevaPosX + ancho;
+        if (izquierda >= 0 && derecha <= ConstantesVistas.PANEL_ANCHO) {
+            posX = nuevaPosX;
+        }
+        else {
+            direccionActual = (direccionActual == Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
+        }
 
-    // Si está dentro de pantalla → mover
-    if (izquierda >= 0 && derecha <= ConstantesVistas.PANEL_ANCHO) {
-        posX = nuevaPosX;
-    } 
-    // Si toca borde → rebotar
-    else {
-        direccionActual = (direccionActual == Direccion.DERECHA)
-                ? Direccion.IZQUIERDA
-                : Direccion.DERECHA;
+        notificarObserverGrafico();
+        notificarObserverMovimiento();
     }
-
-    notificarObserverGrafico();
-    notificarObserverMovimiento();
-}
 
     @Override
     public void colisionarCon(Plataforma p) {
@@ -58,20 +52,17 @@ public class PlataformaMovil extends Estructura {
             direccionActual = Direccion.IZQUIERDA;
     }
 
-
     public void colisionarCon(Jugador j){
         j.colisionarCon(this);
-        primeraVez=false;
     }
+
     public void aplicarEfecto(Jugador j){
 
         // 1. Colocar al jugador arriba
         j.setPosY(posY - j.getAlto());
 
         // 2. Mover al jugador junto a la plataforma
-        float desplazamiento = (direccionActual == Direccion.DERECHA)
-                ? -velocidadMovimiento
-                : velocidadMovimiento;
+        float desplazamiento = (direccionActual == Direccion.DERECHA) ? -velocidadMovimiento : velocidadMovimiento;
 
         j.setPosX(j.getPosX() + desplazamiento);
 

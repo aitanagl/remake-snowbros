@@ -1,8 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
 package CapaLogica.Estados.Jugador;
 
 import CapaLogica.ClaveSkinEntidad;
@@ -171,12 +166,13 @@ public class EstadoCayendoJugador extends EstadoJugador {
         if(p.getDuenio() != getJugador());
             getJugador().aceptarImpacto(p);
     }
+
     @Override
-    public void colisionarCon(PlataformaMovil p){
+    public void colisionarCon(PlataformaMovil p) {
         p.aplicarEfecto(getJugador());
-        getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         getJugador().setEnSuelo(true);
     }
+
     @Override
     public void noHayColisiones() {}
 

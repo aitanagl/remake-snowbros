@@ -1,11 +1,8 @@
 package CapaLogica.Estados.Jugador;
 
-import java.security.GuardedObject;
-
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
-import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
@@ -307,11 +304,11 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
 
     @Override
-    public void colisionarCon(PlataformaMovil p){
+    public void colisionarCon(PlataformaMovil p) {
         p.aplicarEfecto(getJugador());
         getJugador().setEnSuelo(true);
-
     }
+
     @Override
     public void noHayColisiones() {
         getJugador().setEnSuelo(false);

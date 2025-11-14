@@ -54,6 +54,9 @@ public abstract class Estructura extends EntidadJuego {
         this.soportaEntidades = soportaEntidades;
     }
 
+    public void colisionarCon(EntidadJuego e) {
+    }
+
     public void colisionarCon(Enemigo enemigo) {}
 
     public void colisionarCon(Proyectil proyectil) {}
