@@ -18,6 +18,7 @@ import Visitors.CollisionManager;
 
 public class Nivel implements DisparoListener, ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
+    protected ModoDeJuego modoDeJuego;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
     protected float[] puntoInicial;
@@ -26,11 +27,17 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected List<ObserverNuevasEntidades> observerNuevasEntidades;
     protected int entidadesRestantes; //restantes para que se complete el nivel  
     protected GestorCondicionesNivel gestorCondiciones;
+    //calabaza
     protected boolean calabazaAparecida;
-    protected boolean fantasmaAparecido;
     protected float tiempoAcumuladoCalabaza;
     protected float tiempoParaCalabaza;
-    protected ModoDeJuego modoDeJuego;
+    //spawn fantasma
+    protected float tiempoParaFantasma=20f;
+    protected float tiempoAcumuladoFantasma=0f;
+    protected List<float[]> posicionesFantasma; 
+    int maxFantasmas=5;
+    int cantFantasmas;
+    
     
     public Nivel(int ancho, int alto, int cellSize, int numero){
         mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
@@ -38,10 +45,17 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         collisionManager = new CollisionManager(mapeoEntidades);
         observadoresNivel = new ArrayList<>();
         observerNuevasEntidades=new ArrayList<>();
-        
+        cantFantasmas=0;
         this.calabazaAparecida = false;
         this.tiempoAcumuladoCalabaza = 0f;
         this.tiempoParaCalabaza = 20f;
+
+        posicionesFantasma= new ArrayList<>();
+        posicionesFantasma.add(new float[]{ConstantesVistas.PANEL_ANCHO*0.4f,250});
+        posicionesFantasma.add(new float[]{ ConstantesVistas.PANEL_ANCHO * 0.4f, 250 });
+        posicionesFantasma.add(new float[]{ ConstantesVistas.PANEL_ANCHO * 0.6f, 250 });
+        posicionesFantasma.add(new float[]{ ConstantesVistas.PANEL_ANCHO * 0.8f, 250 });
+        posicionesFantasma.add(new float[]{ ConstantesVistas.PANEL_ANCHO * 0.5f, 150 });
     }
 
     public void setModo(ModoDeJuego modo) {
@@ -185,11 +199,17 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
                 calabazaAparecida = true;
                 System.out.println("¡SPAWNEANDO CALABAZA!");
                 aparecerCalabaza();
+                aparecerFantasma();
             }
-        }else if(!fantasmaAparecido){
-            aparecerFantasma();
-            fantasmaAparecido=true;
+            return;
+        }else{
+            tiempoAcumuladoFantasma+=0.016f;
+            if(tiempoAcumuladoFantasma>=tiempoParaFantasma && cantFantasmas<maxFantasmas){
+                tiempoAcumuladoFantasma=0f;
+                aparecerFantasma();
+            }
         }
+    
     }
 
     private void aparecerCalabaza() {
@@ -220,19 +240,16 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
 
     private void aparecerFantasma(){
         Jugador jugador = Jugador.getInstance();
+        cantFantasmas++;
         if (jugador == null) {
             System.err.println("ERROR: Jugador es NULL, no se puede spawnear calabaza");
             return;
         }
 
-        float x = ConstantesVistas.PANEL_ANCHO/2f;
-        float y = 250;
+        int index=(int)(Math.random()*posicionesFantasma.size());
+        float[] pos= posicionesFantasma.get(index);
 
-        float[] nuevaPos = { x, y };
-
-
-
-        Fantasma fantasma = new Fantasma(nuevaPos);
+        Fantasma fantasma = new Fantasma(pos);
 
         fantasma.setMapeoPosiciones(mapeoEntidades);
         agregarEntidad(fantasma);
@@ -241,7 +258,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
             obs.agregarEntidadNueva(fantasma);
         }
 
-        System.out.println("soy un fantasma aparecido en posición: [" + nuevaPos[0] + ", " + nuevaPos[1] + "]");
+        System.out.println("soy un fantasma aparecido en posición: [" + pos[0] + ", " + pos[1] + "]");
 
     }
 
