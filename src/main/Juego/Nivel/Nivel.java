@@ -4,16 +4,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 import CapaDatos.MapeoPosiciones;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Enemigo.Calabaza;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Helpers.EntornoMovimiento;
 import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
+import Juego.ModoDeJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
 
-public class Nivel extends EntornoMovimiento implements DisparoListener,ObserverMovimiento {
+public class Nivel extends EntornoMovimiento implements DisparoListener, ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
@@ -23,6 +26,10 @@ public class Nivel extends EntornoMovimiento implements DisparoListener,Observer
     protected List<ObserverNuevasEntidades> observerNuevasEntidades;
     protected int entidadesRestantes; //restantes para que se complete el nivel  
     protected GestorCondicionesNivel gestorCondiciones;
+    protected boolean calabazaAparecida;
+    protected float tiempoAcumuladoCalabaza;
+    protected float tiempoParaCalabaza;
+    protected ModoDeJuego modoDeJuego;
     
     public Nivel(int ancho, int alto, int cellSize, int numero){
         mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
@@ -30,6 +37,14 @@ public class Nivel extends EntornoMovimiento implements DisparoListener,Observer
         collisionManager = new CollisionManager(mapeoEntidades);
         observadoresNivel = new ArrayList<>();
         observerNuevasEntidades=new ArrayList<>();
+        
+        this.calabazaAparecida = false;
+        this.tiempoAcumuladoCalabaza = 0f;
+        this.tiempoParaCalabaza = 10f; // 10 segundos
+    }
+
+    public void setModo(ModoDeJuego modo) {
+        this.modoDeJuego = modo;
     }
     
     public int getNumeroNivel(){
@@ -100,10 +115,6 @@ public class Nivel extends EntornoMovimiento implements DisparoListener,Observer
         observadoresNivel.clear();
         observerNuevasEntidades.clear();
     }
-
-
-    @Override
-    public void actualizar() {}
 
     @Override
     public void actualizar(EntidadJuego ent) {
@@ -179,7 +190,66 @@ public class Nivel extends EntornoMovimiento implements DisparoListener,Observer
         return e.getPosY()+e.getAlto();
     }
 
- 
+    @Override
+    public void actualizar(){}
 
+    public void actualizar(float deltaTime) {
+        // Actualizar sistema de spawn de calabazas
+        if (!calabazaAparecida) {
+            tiempoAcumuladoCalabaza += deltaTime;
+            
+            System.out.println("Tiempo acumulado: " + tiempoAcumuladoCalabaza + "s / " + tiempoParaCalabaza + "s");
+            
+            if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
+                calabazaAparecida = true;
+                System.out.println("¡SPAWNEANDO CALABAZA!");
+                aparecerCalabaza();
+            }
+        }
+    }
+
+    private void aparecerCalabaza() {
+        Jugador jugador = Jugador.getInstance();
+        if (jugador == null) {
+            System.err.println("ERROR: Jugador es NULL, no se puede spawnear calabaza");
+            return;
+        }
+        
+        // Posición cerca del jugador pero no encima
+        float offsetX = 100; // 100 píxeles a la derecha
+        float offsetY = -50; // 50 píxeles arriba
+        
+        float[] nuevaPos = {
+            jugador.getPosX() + offsetX, 
+            jugador.getPosY() + offsetY
+        };
+        
+        Calabaza calabaza = new Calabaza(nuevaPos);
+        
+        // IMPORTANTE: Registrar en el mapeo
+        calabaza.setMapeoPosiciones(mapeoEntidades);
+        agregarEntidad(calabaza);
+        
+        // Notificar a todos los observers (esto registra en la capa gráfica)
+        for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
+            obs.agregarEntidadNueva(calabaza);
+        }
+        
+        System.out.println("¡Calabaza spawneada en posición: [" + nuevaPos[0] + ", " + nuevaPos[1] + "]");
+    }
+
+    // ===== MÉTODOS AUXILIARES =====
+    public void resetearSpawnCalabaza() {
+        calabazaAparecida = false;
+        tiempoAcumuladoCalabaza = 0f;
+    }
+    
+    public void setTiempoParaCalabaza(float segundos) {
+        this.tiempoParaCalabaza = segundos;
+    }
+    
+    public boolean haSpawneadoCalabaza() {
+        return calabazaAparecida;
+    }
 
 }

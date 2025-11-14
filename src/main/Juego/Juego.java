@@ -168,6 +168,10 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             if (sistemaFisica != null) {
                 sistemaFisica.actualizar();
             }
+
+            if (nivelActual != null) {
+                nivelActual.actualizar(deltaTime);
+            }
             
             if (sistemaPowerUp != null) {
                 sistemaPowerUp.actualizar(deltaTime);
@@ -187,7 +191,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                 if(jugador != null) {
                     gestor.onPuntajeActualizado(jugador.getPuntaje());
                 }
-                
+
                 // Verificar fin de partida
                 if(gestor.debeTerminarPartida()) {
                     finalizarPartida();
