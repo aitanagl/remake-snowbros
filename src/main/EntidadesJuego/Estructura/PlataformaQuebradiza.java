@@ -9,7 +9,7 @@ import EntidadesJuego.Personaje.Jugador;
 
 public class PlataformaQuebradiza extends Plataforma {
     protected int tiempoTranscurrido;
-    protected static final int TIEMPO_MAX = 500;
+    protected static final float TIEMPO_MAX = 300;
     protected static final int puntos = 300;
 
     public PlataformaQuebradiza(float[] posiciones) {

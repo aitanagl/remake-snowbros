@@ -166,5 +166,6 @@ public class GeneradorNivelGeneral extends GeneradorNivel {
         mapeoSwitchPlataforma.add(40);
         mapeoSwitchPlataforma.add(41);
         mapeoSwitchPlataforma.add(42);
+        mapeoSwitchPlataforma.add(43);
     }
 }

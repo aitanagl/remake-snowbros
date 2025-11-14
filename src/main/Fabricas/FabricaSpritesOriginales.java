@@ -288,6 +288,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.CUSTOM_GIRO_ABAJO), ruta + "plataforma_custom_giro_abajo_derecha.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.CUSTOM_GIRO_ABAJO), ruta+"plataforma_custom_giro_abajo_izquierda.png");
+
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUEBRADIZA), ruta+ "plataforma_destructible.png");
     }
 
     public void inicializarRoperoBolaDeNieve() {
