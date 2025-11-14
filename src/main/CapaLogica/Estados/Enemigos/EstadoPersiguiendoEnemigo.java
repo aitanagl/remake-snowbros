@@ -116,6 +116,17 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     public void colisionarCon(Plataforma p) {
         getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());
         getEnemigo().setEnSuelo(true);
+            float posX, anchoSprite;
+            posX = getEnemigo().getPosX();
+            anchoSprite = getEnemigo().getSpriteActual().getWidth();
+        
+        if((posX + anchoSprite + 4) >= p.getLimiteRealDerecha() || posX <= p.getLimiteRealIzquierda()) {
+            getEnemigo().setEnSuelo(false);
+        }
+        else {
+            getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());
+            getEnemigo().setEnSuelo(true);
+        }
     }
 
     @Override

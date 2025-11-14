@@ -24,12 +24,16 @@ public abstract class ModoDeJuego implements GestorCondicionesNivel {
   public abstract Nivel cargarNivel(int i);
   public abstract List<Enemigo> obtenerEnemigosNivelActual();
   public abstract int getNivelInterno();
+
+  public boolean permiteCalabaza() {
+    return true;
+  }
   
-  public int getNumeroNivelActual(){
+  public int getNumeroNivelActual() {
     return nivelActual;
   }
   
-  public int getTiempoLimite(){
+  public int getTiempoLimite() {
     return tiempoLimite;
   }
 
