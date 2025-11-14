@@ -3,7 +3,6 @@ package Juego;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.FabricaEntidades;
-import Helpers.TransicionManager;
 import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
 import java.util.HashMap;

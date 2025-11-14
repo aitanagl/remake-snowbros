@@ -43,8 +43,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected PanelGameOver panelGameOver;
   protected PanelNombreJugador panelNombreJugador;
   protected TransicionManager transicionManager;
-
-  protected JPanel panelPruebas;
   protected PanelMenu panelMenu;
   protected JFrame pantalla;
   protected ControladorJuego controladorJuego;
