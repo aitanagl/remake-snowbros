@@ -14,12 +14,12 @@ import Juego.ModoDeJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
-import Visitors.CollisionManager;
+import Visitors.ColisionManager;
 
 public class Nivel implements DisparoListener, ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected ModoDeJuego modoDeJuego;
-    protected CollisionManager collisionManager;
+    protected ColisionManager collisionManager;
     protected ConfiguracionNivel config;
     protected float[] puntoInicial;
     protected int numeroNivel;
@@ -36,14 +36,14 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected float tiempoParaFantasma=20f;
     protected float tiempoAcumuladoFantasma=0f;
     protected List<float[]> posicionesFantasma; 
-    int maxFantasmas=5;
-    int cantFantasmas;
+    protected int maxFantasmas=5;
+    protected int cantFantasmas;
     
     
     public Nivel(int ancho, int alto, int cellSize, int numero){
         mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
         numeroNivel = numero;
-        collisionManager = new CollisionManager(mapeoEntidades);
+        collisionManager = new ColisionManager(mapeoEntidades);
         observadoresNivel = new ArrayList<>();
         observerNuevasEntidades=new ArrayList<>();
         cantFantasmas=0;

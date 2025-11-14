@@ -1,18 +1,18 @@
 package Helpers;
 
-import Visitors.CollisionManager;
+import Visitors.ColisionManager;
 import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
 import java.util.ArrayList;
 import java.util.List;
 
 public class SistemaFisica {
-    private CollisionManager collisionManager;
+    private ColisionManager collisionManager;
     private Nivel nivel;
 
     public SistemaFisica(Nivel nivel) {
         this.nivel = nivel;
-        this.collisionManager = new CollisionManager(nivel.obtenerMapeo());
+        this.collisionManager = new ColisionManager(nivel.obtenerMapeo());
     }
 
     /**
@@ -35,6 +35,6 @@ public class SistemaFisica {
 
     public void cambiarNivel(Nivel nuevoNivel) {
         this.nivel = nuevoNivel;
-        this.collisionManager = new CollisionManager(nuevoNivel.obtenerMapeo());
+        this.collisionManager = new ColisionManager(nuevoNivel.obtenerMapeo());
     }
 }
