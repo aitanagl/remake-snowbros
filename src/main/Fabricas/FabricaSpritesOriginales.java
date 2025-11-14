@@ -506,7 +506,7 @@ public class FabricaSpritesOriginales implements FabricaSprites {
     }
 
     public Sprite crearPlataformaMovil() {
-        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.MOVIL);
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.PLATAFORMAMEDIO);
     }
 
     public Sprite crearPlataformaQuebradiza() {

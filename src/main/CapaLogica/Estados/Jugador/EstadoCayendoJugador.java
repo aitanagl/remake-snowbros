@@ -23,7 +23,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-
+import EntidadesJuego.Estructura.PlataformaMovil;
 
 public class EstadoCayendoJugador extends EstadoJugador {
     protected CaerStrategy caerStrategy;
@@ -171,7 +171,10 @@ public class EstadoCayendoJugador extends EstadoJugador {
         if(p.getDuenio() != getJugador());
             getJugador().aceptarImpacto(p);
     }
-    
+    @Override
+    public void colisionarCon(PlataformaMovil p){
+
+    }
     @Override
     public void noHayColisiones() {}
 
