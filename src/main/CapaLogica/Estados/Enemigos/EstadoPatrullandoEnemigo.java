@@ -79,6 +79,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         verificarJugadorCercano();
         
     }
+
     public void verificarJugadorCercano(){
         Jugador jugador= Jugador.getInstance();
         if(jugador!=null){
@@ -89,6 +90,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
             }
         }
     }
+
     public void patrullar(){
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
@@ -100,15 +102,19 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         getEnemigo().notificarObserverGrafico();
         getEnemigo().notificarObserverMovimiento();
     }
+
     public void setPlataformaActual(Plataforma plataforma){
         this.plataformaActual=plataforma;
     }
+
     public Plataforma getPlataformaActual(){
         return plataformaActual;
     }
+
     public boolean isBordeDetectado(){
         return bordeDetectado;
     }
+    
     public void setBordeDetectado(boolean bordeDetectado){
         this.bordeDetectado=bordeDetectado;
     }

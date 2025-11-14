@@ -102,6 +102,10 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado.entrar();
     }
 
+    public Direccion getDireccionActual(){
+        return direccionActual;
+    }
+
     public float getVelocidadMovimiento() {
         return velocidadMovimiento;
     }

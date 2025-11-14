@@ -20,28 +20,28 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
     @Override
     public void ejecutar(Enemigo e) {
         TrollAmarillo enemigo = (TrollAmarillo) e;
+        float deltaTime = 0.016f;
 
-        if(contadorMientrasCamina < maximoEntreMovimientos) {
-            contadorMientrasCamina += 0.016f;
-            if(!enemigo.isSaltando() && enemigo.isEnSuelo()) {
-                int multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
-                enemigo.moverHorizontal(multiplicadorDireccion);
+        int multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
+        enemigo.moverHorizontal(multiplicadorDireccion);
+        
+        if (enemigo.isEnSuelo() && !enemigo.isSaltando()) {
+            contadorMientrasCamina += deltaTime;
+            
+            // Cuando se cumple el tiempo, ejecutar acción
+            if (contadorMientrasCamina >= maximoEntreMovimientos) {
+                if (tocaSaltar) {
+                    enemigo.saltar();
+                    tocaSaltar = false;
+                } else {
+                    enemigo.bajar();
+                    tocaSaltar = true;
+                }
+                
+                contadorMientrasCamina = 0; // Resetear contador
             }
         }
-        else
-            if(contadorMientrasCamina>=maximoEntreMovimientos) {
 
-                if(tocaSaltar) {
-                    tocaSaltar = false;
-                    enemigo.saltar();
-                }
-                else {
-                    tocaSaltar = true;
-                    enemigo.bajar();
-                }
-
-                contadorMientrasCamina = 0;
-            }
         
         enemigo.notificarObserverGrafico();
         enemigo.notificarObserverMovimiento();

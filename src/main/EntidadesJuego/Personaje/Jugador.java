@@ -6,7 +6,6 @@ import java.util.List;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.SoundManager;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import CapaLogica.Estados.Jugador.EstadoVelocidadAumentadaJugador;

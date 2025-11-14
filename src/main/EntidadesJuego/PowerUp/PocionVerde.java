@@ -29,7 +29,7 @@ public class PocionVerde extends Pocion {
         System.out.println("PocionVerde recogida por jugador");
         SoundManager.playSound("pocion", "pocion.wav");
         manager.aplicarPocionVerde();
-        jugador.aumentarPuntaje(puntos); // Dar puntos por recoger la poción
+        jugador.aumentarPuntaje(puntos);
         setActivo(false); 
     }
 
