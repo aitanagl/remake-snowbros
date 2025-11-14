@@ -48,6 +48,8 @@ public abstract class EntidadJuego {
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
+
+        enSuelo = true;
         
         saltando = false;
         chocandoConPlataforma = null;

@@ -558,6 +558,10 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.PARED);
     }
 
+    public Sprite crearParedDestructible() {
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.DESTRUCTIBLE);
+    }
+
     public String crearPathIcon(String nombreclase) {
         switch (nombreclase) {
             case "Jugador":

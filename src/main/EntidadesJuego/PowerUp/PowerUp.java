@@ -48,7 +48,7 @@ public abstract class PowerUp extends EntidadJuego {
     }
 
     public void actualizar() {
-        tiempoTranscurrido++;
+        tiempoTranscurrido += 0.016f;
         if(tiempoTranscurrido >= tiempoEnPantalla){
             setActivo(false);
         }

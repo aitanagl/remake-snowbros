@@ -23,7 +23,7 @@ public class PlataformaQuebradiza extends Plataforma {
     }
 
     public void actualizar(){
-        tiempoTranscurrido++;
+        tiempoTranscurrido += 0.016f;
     }
 
     public void desaparecer(){

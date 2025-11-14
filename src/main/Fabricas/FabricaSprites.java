@@ -113,5 +113,7 @@ public interface FabricaSprites {
 
     public Sprite crearPared();
 
+    public Sprite crearParedDestructible();
+
     public String crearPathIcon(String nombreclase);
 }

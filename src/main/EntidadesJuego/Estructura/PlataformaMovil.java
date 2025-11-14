@@ -15,6 +15,7 @@ public class PlataformaMovil extends Plataforma {
         super(posiciones);
         primeraVez = true;
         direccionActual = Direccion.IZQUIERDA;
+        spriteActual = fabricasprites.crearPlataformaMovil();
     }
 
     @Override

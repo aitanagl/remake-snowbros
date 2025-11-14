@@ -86,14 +86,14 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
 
     @Override
     public void actualizar() {
-        tiempoCongelado++;
+        tiempoCongelado += 0.016f;
 
         if(tiempoCongelado>=TIEMPO_MAX_CONGELADO){
             if(!descongelando){
                 descongelando = true;
                 contadorDescongelamiento=0;
             }else {
-                contadorDescongelamiento++;
+                contadorDescongelamiento += 0.016f;
                 if (contadorDescongelamiento >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
 
                     contadorDescongelamiento = 0;

@@ -49,7 +49,7 @@ public class Jugador extends Personaje {
     protected boolean enEscalera;
     protected Enemigo enemigoQueEmpujo;
 
-    private static final float velocidadMovimientoBase = 140.0f;
+    private static final float velocidadMovimientoBase = 160.0f;
     private static final int fuerzaBase = 1;
     private boolean enPlataformaResbaladiza = false;
 
@@ -63,7 +63,7 @@ public class Jugador extends Personaje {
     
     // ==================== INICIALIZACIÓN ====================
     private void inicializarAtributos() {
-        enSuelo = false;
+        enSuelo = true;
         disparando = false;
         invulnerabilidad = false;
         empujandoBola = false;

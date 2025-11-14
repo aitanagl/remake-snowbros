@@ -85,7 +85,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         if (derritiendose) {
             getEnemigo().setPosX(getEnemigo().getPosX());
 
-            contadorFrames++;
+            contadorFrames += 0.016f;
 
             if (contadorFrames >= DURACION_DERRETIR) {
                 getEnemigo().setActivo(false);

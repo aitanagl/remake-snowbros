@@ -20,7 +20,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     //atributos para que se descongelxe
     private int cantidadNieveActual;
     private int tiempoCongelado;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 50;
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 15;
     private boolean descongelando;
     
 
@@ -65,7 +65,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
     @Override
     public void actualizar() {
-        tiempoCongelado++;
+        tiempoCongelado += 0.016f;
         getEnemigo().notificarObserverMovimiento();
         
         if (jugadorEmpujando) {

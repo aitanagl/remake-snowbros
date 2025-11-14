@@ -90,7 +90,7 @@ public class TimerManager {
         onTiempoAgotado();
       }
     } else {
-      segundosTranscurridos++;
+      segundosTranscurridos += 0.016f;
 
       if (segundosTranscurridos >= limiteSegundos && limiteSegundos != Integer.MAX_VALUE) {
         onTiempoAgotado();

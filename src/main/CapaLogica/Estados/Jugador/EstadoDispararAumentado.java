@@ -177,7 +177,7 @@ public class EstadoDispararAumentado extends EstadoJugador {
             getJugador().setInvulnerable(false);
 
         }else{
-            tiempoVida++;
+            tiempoVida += 0.016f;
         }
         if(!(getJugador().isSaltando() || getJugador().isTrepando()) && !getJugador().isEnSuelo()) {
             getJugador().setPosY(getJugador().getPosY()+2);
@@ -300,7 +300,7 @@ public class EstadoDispararAumentado extends EstadoJugador {
 
     @Override
     public void colisionarCon(Trampa t) {
-        if(getJugador().getPosY()+getJugador().getSpriteActual().getHeight() >= t.getPosY() + 5)
+        if(getJugador().getPosY()+getJugador().getSpriteActual().getHeight() >= t.getPosY() + 8)
             getJugador().perderUnaVida();
     }
     

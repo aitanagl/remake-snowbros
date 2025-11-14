@@ -10,7 +10,6 @@ import java.util.List;
 public class ModoClasico extends ModoDeJuego {
   protected int enemigosRestantes;
   protected boolean quedanEnemigos = false;
-  private FaseNivel faseActual = FaseNivel.NORMAL;
  
 
   public ModoClasico(){
@@ -18,14 +17,14 @@ public class ModoClasico extends ModoDeJuego {
     generadorNivel=new GeneradorNivelGeneral();
     nivelActual=1;
     rutaNiveles=new HashMap<>();
-    rutaNiveles.put(7, "resources/Niveles/NivelClasico1.txt");
+    rutaNiveles.put(1, "resources/Niveles/NivelClasico1.txt");
     rutaNiveles.put(2, "resources/Niveles/NivelClasicoMoghera.txt");
 
     rutaNiveles.put(3, "resources/Niveles/NivelClasico2.txt");
     rutaNiveles.put(4, "resources/Niveles/NivelClasicoMoghera.txt");
 
     rutaNiveles.put(5, "resources/Niveles/NivelClasico3.txt");
-    rutaNiveles.put(1, "resources/Niveles/NivelClasicoKamakichi.txt");
+    rutaNiveles.put(6, "resources/Niveles/NivelClasicoKamakichi.txt");
   }
   
   @Override
@@ -64,13 +63,13 @@ public class ModoClasico extends ModoDeJuego {
   
   @Override
   public void onEntidadEliminada(EntidadJuego entidad, int entidadesRestantes) {
-    if (entidadesRestantes != 0) 
-      notificarAvanceNivel();
+    if (entidadesRestantes == 0) {
 
       nivelReal++;
       nivelInterno = nivelReal;
 
       notificarAvanceNivel();
+    }
     
   }
   
@@ -84,7 +83,7 @@ public class ModoClasico extends ModoDeJuego {
   public Nivel cargarNivel(int i) {
     if (i != 0) {
       Nivel nivel = generadorNivel.crearNivel(i, this);
-      nivel.setGestorCondiciones(this); // IMPORTANTISIMO
+      nivel.setGestorCondiciones(this); 
       return nivel;
     } else {
       throw new IllegalArgumentException("El numero de nivel no puede ser 0");

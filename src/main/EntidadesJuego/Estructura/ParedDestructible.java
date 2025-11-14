@@ -9,6 +9,7 @@ public class ParedDestructible extends Pared {
 
     public ParedDestructible(float[] posiciones) {
         super(posiciones);
+        spriteActual = fabricasprites.crearParedDestructible();
     }
 
     public int getPuntos() {
