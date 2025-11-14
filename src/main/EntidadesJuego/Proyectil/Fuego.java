@@ -3,6 +3,7 @@ package EntidadesJuego.Proyectil;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 
@@ -49,8 +50,11 @@ public class Fuego extends Proyectil {
   }
   
   @Override
-  public void impactarEnemigo(Enemigo enemigo) {
-  }
+  public void impactarEnemigo(Enemigo enemigo) {}
+
+  @Override
+  public void impactarJefe(Jefe jefe) {}
+
   public void spriteAutomatico(ClaveSkinEntidad estado) {
     claveSkinActual = estado;
     Sprite nuevosprite = fabricasprites.roperoProyectil(direccionActual, estado);

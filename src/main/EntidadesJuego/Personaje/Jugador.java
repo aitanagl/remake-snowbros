@@ -18,6 +18,7 @@ import EntidadesJuego.Estructura.PlataformaQuebradiza;
 import EntidadesJuego.Estructura.PlataformaResbaladiza;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Estructura.Trampa;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -48,7 +49,7 @@ public class Jugador extends Personaje {
     protected boolean enEscalera;
     protected Enemigo enemigoQueEmpujo;
 
-    private static final float velocidadMovimientoBase = 100.0f;
+    private static final float velocidadMovimientoBase = 140.0f;
     private static final int fuerzaBase = 1;
     private boolean enPlataformaResbaladiza = false;
 
@@ -432,6 +433,10 @@ public class Jugador extends Personaje {
     
     public void colisionarCon(Enemigo e) {
         e.colisionarCon(this);
+    }
+    
+    public void colisionarCon(Jefe j) {
+        j.colisionarCon(this);
     }
 
    @Override

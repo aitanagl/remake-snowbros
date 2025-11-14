@@ -1,12 +1,22 @@
-package EntidadesJuego.Personaje.Enemigo;
+package EntidadesJuego.Jefe;
 
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
 import Fabricas.Sprite;
+import Juego.EntidadJuego;
+
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
+import EntidadesJuego.Estructura.Escalera;
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
+import EntidadesJuego.Proyectil.Proyectil;
+import CapaLogica.Estados.Jefes.EstadoJefe;
 
 public class Moghera extends Jefe {
     
@@ -14,16 +24,13 @@ public class Moghera extends Jefe {
         super(posiciones);
         System.out.println("new moghera en posicion: " + posiciones[0] + ", " + posiciones[1]);
         
-        // Obtener la fábrica de sprites
-        FabricaSprites fabricaSprites = FabricaSpritesManager.getfabricasprites();
-        
-        if(fabricaSprites == null) {
+        if(fabricasprites == null) {
             System.err.println("ERROR: FabricaSprites es null!");
             return;
         }
         
         // Crear el sprite inicial
-        spriteActual = fabricaSprites.crearMoghera();
+        spriteActual = fabricasprites.crearMoghera();
         
         if(spriteActual == null) {
             System.err.println("ERROR: spriteActual de Moghera es null!");
@@ -52,7 +59,7 @@ public class Moghera extends Jefe {
 
     @Override
     public void spriteAutomatico(ClaveSkinEntidad estado) {
-        setClaveSkinActual(estado);
+        claveSkinActual = estado;
         
         // Obtener la fábrica cada vez que se necesite cambiar el sprite
         FabricaSprites fabricaSprites = FabricaSpritesManager.getfabricasprites();
@@ -84,7 +91,7 @@ public class Moghera extends Jefe {
         super.actualizar();
         
         // Lógica de muerte
-        if(contadorNieve >= resistenciaFase2 && claveSkinActual == ClaveSkinEntidad.MUERTO){
+        if(cantidadNieveActual >= resistencia){
             timeOut++;
             if(timeOut >= tiempoMuerte){
                 desaparecer();
@@ -97,8 +104,8 @@ public class Moghera extends Jefe {
             return;
         }
         
-        contadorNieve += b.getFuerza();
-        System.out.println("Moghera recibió nieve. Contador: " + contadorNieve + "/" + resistencia);
+        cantidadNieveActual += b.getFuerza();
+        System.out.println("Moghera recibió nieve. Contador: " + cantidadNieveActual + "/" + resistencia);
         
         FabricaSprites fabricaSprites = FabricaSpritesManager.getfabricasprites();
         
@@ -108,30 +115,49 @@ public class Moghera extends Jefe {
         }
         
         // Fase 1: Congelado
-        if(contadorNieve >= resistencia && claveSkinActual != ClaveSkinEntidad.MURIENDO){
+        if(cantidadNieveActual >= resistencia && claveSkinActual != ClaveSkinEntidad.MURIENDO){
             System.out.println("Moghera entrando en fase MURIENDO");
-            setClaveSkinActual(ClaveSkinEntidad.MURIENDO);
-            spriteActual = fabricaSprites.roperoMoghera(direccionActual, claveSkinActual);
+            spriteActual = fabricaSprites.roperoMoghera(direccionActual, ClaveSkinEntidad.MURIENDO);
             
             if(spriteActual != null) {
                 ancho = spriteActual.getWidth();
                 alto = spriteActual.getHeight();
                 hitbox.setSize(ancho, alto);
             }
-            contadorNieve = 0;
+            cantidadNieveActual = 0;
         }
-        
-        // Fase 2: Muerte
-        if(contadorNieve >= resistenciaFase2 && claveSkinActual == ClaveSkinEntidad.MURIENDO){
-            System.out.println("Moghera entrando en fase MUERTO");
-            setClaveSkinActual(ClaveSkinEntidad.MUERTO);
-            spriteActual = fabricaSprites.roperoMoghera(direccionActual, claveSkinActual);
-            
-            if(spriteActual != null) {
-                ancho = spriteActual.getWidth();
-                alto = spriteActual.getHeight();
-                hitbox.setSize(ancho, alto);
-            }
-        }
+    }
+
+    @Override
+    public void colisionarCon(EntidadJuego e) {}
+
+    @Override
+    public void colisionarCon(Enemigo enemigo) {}
+
+    @Override
+    public void colisionarCon(Proyectil proyectil) {}
+
+    @Override
+    public void colisionarCon(PowerUp powerup) {}
+
+    @Override
+    public void colisionarCon(Escalera escalera) {}
+
+    @Override
+    public void colisionarCon(Plataforma plataforma) {}
+
+    @Override
+    public void colisionarCon(Pared pared) {}
+
+    @Override
+    public void colisionarCon(Jugador jugador) {}
+
+    @Override
+    public void noHayColisiones() {}
+
+    @Override
+    public void colisionarCon(Jefe j) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
     }
 }

@@ -17,7 +17,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     private static final float velocidadEmpuje=2f;
     private boolean jugadorEmpujando;
 
-    //atributos para que se descongele
+    //atributos para que se descongelxe
     private int cantidadNieveActual;
     private int tiempoCongelado;
     private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 50;

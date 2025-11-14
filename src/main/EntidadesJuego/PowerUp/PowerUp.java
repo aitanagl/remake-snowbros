@@ -5,6 +5,7 @@ import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -66,40 +67,51 @@ public abstract class PowerUp extends EntidadJuego {
         return recogido;
     }
 
+    @Override
     public void colisionarCon(EntidadJuego e) {
         e.colisionarCon(this);
     }
 
+    @Override
     public void colisionarCon(Enemigo otroEnemigo) {}
 
+    @Override
     public void colisionarCon(Proyectil proyectil) {}
 
+    @Override
     public void colisionarCon(PowerUp powerup) {}
+
+    @Override
+    public void colisionarCon(Jefe j) {}
 
     public void colisionarCon(BolaDeNieve boladenieve) {}
 
+    @Override
     public void colisionarCon(Plataforma p) {
         this.setActivo(false);
     }
 
+    @Override
     public void colisionarCon(Escalera e) {
         this.setActivo(false);
     }
 
+    @Override
     public void colisionarCon(Pared p) {
         this.setActivo(false);
     }
 
+    @Override
     public void colisionarCon(Jugador j) {
         if (!activo) return;
         j.colisionarCon(this);
     }
 
-
     public void colisionarCon(ParedDestructible p) {
         this.setActivo(false);
     }
 
+    @Override
     public void noHayColisiones() {}
 
     public float getTiempoDesaparicion() {
