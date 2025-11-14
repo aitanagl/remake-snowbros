@@ -1,12 +1,13 @@
 package Juego;
 
+import java.util.HashMap;
+import java.util.List;
+
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.FabricaEntidades;
 import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
-import java.util.HashMap;
-import java.util.List;
 
 public class ModoContrarreloj extends ModoDeJuego {
     protected int tiempoLimite;
@@ -14,7 +15,7 @@ public class ModoContrarreloj extends ModoDeJuego {
     protected boolean tiempoAgotadoNotificado = false;
 
     public ModoContrarreloj(){
-        tiempoLimite = 10;
+        tiempoLimite = 59;
         fabrica = FabricaEntidades.getfabricaentidades();
         generadorNivel = new GeneradorNivelGeneral();
         nivelActual = 1;
