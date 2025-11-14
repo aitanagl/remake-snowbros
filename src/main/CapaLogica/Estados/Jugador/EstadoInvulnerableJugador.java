@@ -16,6 +16,7 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
+import EntidadesJuego.Estructura.PlataformaMovil;
 
 public class EstadoInvulnerableJugador extends EstadoJugador {
     
@@ -164,6 +165,10 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Pared p) {}
+    @Override
+    public void colisionarCon(PlataformaMovil p){
+
+    }
 
     @Override
     public void noHayColisiones() {}

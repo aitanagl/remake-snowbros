@@ -23,7 +23,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-
+import EntidadesJuego.Estructura.PlataformaMovil;
 public class EstadoNormalJugador extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
     protected SaltarStrategy saltarStrategy;
@@ -306,7 +306,10 @@ public class EstadoNormalJugador extends EstadoJugador {
             getJugador().aceptarImpacto(p);
     }
 
-
+    @Override
+    public void colisionarCon(PlataformaMovil p){
+        p.aplicarEfecto(getJugador());
+    }
     @Override
     public void noHayColisiones() {
         getJugador().setEnSuelo(false);

@@ -47,8 +47,8 @@ public class Plataforma extends Estructura {
 
     public float getLargoReal() {
         EntidadJuego primero, ultimo;
-        primero = listaPlataformaEntera.getFirst();
-        ultimo = listaPlataformaEntera.getLast();
+        primero = listaPlataformaEntera.get(0);
+        ultimo = listaPlataformaEntera.get(listaPlataformaEntera.size()-1);
 
         float resultado = ((ultimo.getPosX() + ultimo.getSpriteActual().getWidth()) - primero.getPosX());
         
@@ -63,15 +63,21 @@ public class Plataforma extends Estructura {
         return listaPlataformaEntera;
     }
     
-    public float getLimiteRealDerecha() {
-       // System.out.println("me piden el lim real derecha.. " + listaPlataformaEntera.getFirst().getPosX());
-        return (listaPlataformaEntera.getLast().getPosX() + listaPlataformaEntera.getLast().getSpriteActual().getWidth());
+    public float getLimiteRealIzquierda() {
+        if (listaPlataformaEntera == null || listaPlataformaEntera.isEmpty())
+            return this.getPosX();
+
+        return listaPlataformaEntera.get(0).getPosX();
     }
 
-    public float getLimiteRealIzquierda() {
-        //System.out.println("me piden el lim real derecha.. " + listaPlataformaEntera.getLast().getPosX() + listaPlataformaEntera.getLast().getSpriteActual().getWidth());
-        return (listaPlataformaEntera.getFirst().getPosX());
-    }
+    public float getLimiteRealDerecha() {
+        if (listaPlataformaEntera == null || listaPlataformaEntera.isEmpty())
+            return this.getPosX() + this.getSpriteActual().getWidth();
+
+        EntidadJuego ultima = listaPlataformaEntera.get(listaPlataformaEntera.size()-1);
+        return ultima.getPosX() + ultima.getSpriteActual().getWidth();
+    }   
+
 
     @Override
     public void colisionarCon(EntidadJuego e) {

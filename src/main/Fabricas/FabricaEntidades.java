@@ -133,8 +133,9 @@ public class FabricaEntidades {
         return plataforma;
     }
 
-    public PlataformaMovil crearPlataformaMovil(float x, float y) {
+    public PlataformaMovil crearPlataformaMovil(float x, float y, Direccion dir) {
         PlataformaMovil plataformamovil = new PlataformaMovil(nuevaPos(x, y));
+        plataformamovil.setDireccionActual(dir);
         return plataformamovil;
     }
 
