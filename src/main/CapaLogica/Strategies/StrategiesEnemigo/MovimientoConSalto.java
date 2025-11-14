@@ -23,7 +23,7 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
 
         if(contadorMientrasCamina < maximoEntreMovimientos) {
             contadorMientrasCamina += 0.016f;
-            if(!enemigo.isSaltando() && !enemigo.isCayendo()) {
+            if(!enemigo.isSaltando() && enemigo.isEnSuelo()) {
                 int multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
                 enemigo.moverHorizontal(multiplicadorDireccion);
             }
@@ -37,8 +37,7 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
                 }
                 else {
                     tocaSaltar = true;
-                    System.out.println("troll inicia caida");
-                    enemigo.iniciarCaida();
+                    enemigo.bajar();
                 }
 
                 contadorMientrasCamina = 0;

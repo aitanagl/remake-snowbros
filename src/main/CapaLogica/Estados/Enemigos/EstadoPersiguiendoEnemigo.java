@@ -122,7 +122,6 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
         getEnemigo().chequearEnSuelo(p);
 
         getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());
-        
     }
 
     @Override
