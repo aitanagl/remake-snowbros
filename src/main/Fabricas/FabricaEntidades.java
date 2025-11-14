@@ -113,8 +113,8 @@ public class FabricaEntidades {
         return vida;
     }
 
-    public BolaDeNieve crearBolaDeNieve(float x, float y, Direccion direccionDuenio) {
-        BolaDeNieve boladenieve = new BolaDeNieve(nuevaPos(x, y), direccionDuenio);
+    public BolaDeNieve crearBolaDeNieve(float x, float y, Direccion direccionDuenio, int fuerza) {
+        BolaDeNieve boladenieve = new BolaDeNieve(nuevaPos(x, y), direccionDuenio, fuerza);
         return boladenieve;
     }
 

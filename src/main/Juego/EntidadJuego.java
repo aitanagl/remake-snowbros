@@ -330,26 +330,38 @@ public abstract class EntidadJuego {
         float jugadorAncho = getAncho();
         float jugadorAlto = getAlto();
 
-        float plataformaXIzq = p.getLimiteRealIzquierda();
-        float plataformaXDer = p.getLimiteRealDerecha();
+        float limiteIzqPlataforma = p.getLimiteRealIzquierda();
+        float limiteDerPlataforma = p.getLimiteRealDerecha();
         float plataformaY = p.getPosY();
         float plataformaAlto = p.getAlto();
 
         // Comprobamos que estén más o menos a la misma altura (solapamiento vertical)
-        boolean solapanVerticalmente = (jugadorY + jugadorAlto > plataformaY + 5) && (jugadorY < plataformaY + plataformaAlto);
+        boolean intersectanVerticalmente =
+            (jugadorY < plataformaY + plataformaAlto) &&
+            (jugadorY + jugadorAlto > plataformaY);
 
-        if (solapanVerticalmente) {
-            // Si el borde derecho del jugador entra dentro del borde izquierdo de la plataforma
-            float margen = 1f;
-            if (jugadorX + jugadorAncho >= plataformaXIzq && jugadorX + jugadorAncho <= plataformaXIzq + margen)
+        if (intersectanVerticalmente) {
+            float margen = 6f;
+
+            // Choca lado izquierdo de plataforma → bloquea derecha
+            if (jugadorX + jugadorAncho >= limiteIzqPlataforma &&
+                jugadorX + jugadorAncho <= limiteIzqPlataforma + margen)
+            {
                 setChocandoConPlataforma(Direccion.DERECHA);
-            else if (jugadorX <= plataformaXDer && jugadorX >= plataformaXDer - margen)
+            }
+
+            // Choca lado derecho de plataforma → bloquea izquierda
+            else if (jugadorX <= limiteDerPlataforma &&
+                    jugadorX >= limiteDerPlataforma - margen)
+            {
                 setChocandoConPlataforma(Direccion.IZQUIERDA);
-            else
-                setChocandoConPlataforma(null);
+            }
+
+            else setChocandoConPlataforma(null);
 
         } else {
             setChocandoConPlataforma(null);
         }
+
     }
 }

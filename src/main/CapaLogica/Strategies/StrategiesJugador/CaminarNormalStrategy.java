@@ -14,18 +14,25 @@ public class CaminarNormalStrategy implements CaminarStrategy {
 
     public void ejecutar(Jugador jugador, Direccion dir) {
         
-        if(jugador.getPosX()<ConstantesVistas.PANEL_ANCHO && jugador.getPosX()>0) {
-            if(jugador.getClaveJugador()!=ClaveSkinEntidad.SALTANDO && jugador.getClaveJugador()!=ClaveSkinEntidad.CAYENDO)
-                jugador.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
+        if(jugador.getPosX() < ConstantesVistas.PANEL_ANCHO && jugador.getPosX() > 0) {
+            
+            // La condición para MOVER es: No estoy chocado en la dirección que intento mover.
+            if(jugador.isChocandoConPlataforma() != dir) { 
+                
+                if(jugador.getClaveJugador() != ClaveSkinEntidad.SALTANDO && jugador.getClaveJugador() != ClaveSkinEntidad.CAYENDO)
+                    jugador.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
-            int multiplicadorDireccion = (dir == Direccion.IZQUIERDA) ? -1 : 1;
-            float desplazamiento = multiplicadorDireccion * jugador.getVelocidadMovimiento();
+                int multiplicadorDireccion = (dir == Direccion.IZQUIERDA) ? -1 : 1;
+                float desplazamiento = multiplicadorDireccion * jugador.getVelocidadMovimiento();
 
-            float nuevaX = jugador.getPosX() + desplazamiento;
+                float nuevaX = jugador.getPosX() + desplazamiento;
 
-            if (nuevaX >= 0 && nuevaX + jugador.getAncho() <= ConstantesVistas.PANEL_ANCHO) {
-                jugador.setPosX(nuevaX);
-            }
+                if (nuevaX >= 0 && nuevaX + jugador.getAncho() <= ConstantesVistas.PANEL_ANCHO) {
+                    jugador.setPosX(nuevaX);
+                }
+            } 
+            // Si SÍ estoy chocado en la dirección que intento mover (chocandoConPlataforma == dir),
+            // el jugador se detiene. No necesitas un else {} aquí.
         }
         
     }

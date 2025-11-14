@@ -49,6 +49,7 @@ public class Jugador extends Personaje {
     protected Enemigo enemigoQueEmpujo;
 
     private static final float velocidadMovimientoBase = 3.0f;
+    private static final int fuerzaBase = 1;
     private boolean enPlataformaResbaladiza = false;
 
 
@@ -71,7 +72,7 @@ public class Jugador extends Personaje {
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
         this.vidas = 3;
-        this.fuerza = 1;
+        this.fuerza = fuerzaBase;
         this.velocidadMovimiento = velocidadMovimientoBase;
         this.puntaje = 0;
         this.direccionActual = Direccion.DERECHA;
@@ -169,6 +170,10 @@ public class Jugador extends Personaje {
 
     public int getFuerza() {
         return fuerza;
+    }
+
+    public float getFuerzaBase() {
+        return fuerzaBase;
     }
 
     public void setFuerza(int fuerza) {

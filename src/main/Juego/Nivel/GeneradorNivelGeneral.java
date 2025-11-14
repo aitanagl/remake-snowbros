@@ -67,7 +67,6 @@ public class GeneradorNivelGeneral extends GeneradorNivel {
                         }
 
                         if(mapeoSwitchExtremosDerecho.contains(tipo)) {
-                            plataformaEntera.add(entidad);
                             for(EntidadJuego ent : plataformaEntera) {
                                 Plataforma plataforma = (Plataforma) ent;
                                 plataforma.setPlataformaEntera(plataformaEntera);
