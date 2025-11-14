@@ -5,8 +5,8 @@ import CapaLogica.SoundManager;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 public class EstadoMuriendoEnemigo extends EstadoEnemigo {
@@ -16,6 +16,9 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
   @Override
   public void entrar() {
     SoundManager.playSound(this.toString(), "winddead.wav");
+    Jugador jugador = Jugador.getInstance();
+    System.out.println("sume 300 ptos");
+    jugador.aumentarPuntaje(getEnemigo().getPuntosAlEmpujar());
     getEnemigo().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
     contadorFrames = 0;
   }
