@@ -25,9 +25,7 @@ public class TrollAmarillo extends Enemigo {
         ancho=spriteActual.getWidth();
         alto=spriteActual.getHeight();
         resistencia = 1;
-        System.out.println("=== CREANDO TROLL AMARILLO ===");
-        System.out.println("Posición recibida: X=" + posiciones[0] + ", Y=" + posiciones[1]);
-        System.out.println("Tamaño sprite: ancho=" + ancho + ", alto=" + alto);
+     
 
         posX-=ancho/2;
         posY-=alto/2;
@@ -36,7 +34,7 @@ public class TrollAmarillo extends Enemigo {
         comportamientoMovimiento=new MovimientoConSalto();
         cambiarEstado(new EstadoPatrullandoTroll(this));
         
-        velocidadMovimiento = 40f;
+        velocidadMovimiento = 10f;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
