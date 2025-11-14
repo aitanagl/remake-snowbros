@@ -17,7 +17,6 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
 import Fabricas.Sprite;
-import Helpers.EntornoMovimiento;
 import Juego.Nivel.DisparoListener;
 import Observers.ObserverGrafico;
 import Observers.ObserverMovimiento;
@@ -300,7 +299,6 @@ public abstract class EntidadJuego {
         return false;
     }
     
-    public void setEntornoMovimiento(EntornoMovimiento e){}
 
     
     public void chequearEnSuelo(Plataforma p) {
