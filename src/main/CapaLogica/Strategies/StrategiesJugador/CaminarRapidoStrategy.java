@@ -17,7 +17,7 @@ public class CaminarRapidoStrategy implements CaminarStrategy {
         if(jugador.getPosX()<ConstantesVistas.PANEL_ANCHO && jugador.getPosX()>0) {
             if(jugador.isChocandoConPlataforma() == null || jugador.isChocandoConPlataforma()!=dir) {
                 if(jugador.getClaveJugador()!=ClaveSkinEntidad.SALTANDO && jugador.getClaveJugador()!=ClaveSkinEntidad.CAYENDO)
-                    jugador.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
+                    jugador.spriteAutomatico(ClaveSkinEntidad.CORRIENDO);
 
                 int multiplicadorDireccion = (dir == Direccion.IZQUIERDA) ? -1 : 1;
                 float desplazamiento = multiplicadorDireccion * jugador.getVelocidadMovimiento();

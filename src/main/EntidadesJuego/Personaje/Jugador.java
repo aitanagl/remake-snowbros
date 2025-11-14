@@ -394,29 +394,7 @@ public class Jugador extends Personaje {
         notificarCambioPuntaje();
     }
     
-    public void aplicarPocionVerde() {
-        System.out.println("PocionVerde aplicada - Efecto de congelación activo");
-        
-        // Aquí puedes implementar la lógica de congelar enemigos
-        // Opción 1: A través del nivel (si tienes acceso)
-        /*
-        if (nivelActual != null) {
-            nivelActual.congelarEnemigos();
-        }
-        */
-        
-        // Opción 2: A través de observers
-        /*
-        for (ObserverEstadoJugador obs : observadoresEstado) {
-            if (obs instanceof GestorNivel) {
-                ((GestorNivel)obs).congelarEnemigos();
-            }
-        }
-        */
-        
-        // Por ahora, solo un efecto visual en el jugador
-        spriteAutomatico(ClaveSkinEntidad.QUIETO);
-    }
+   
     
     public void aplicarPocionRoja(int incrementoFuerza) {
         fuerza += incrementoFuerza;

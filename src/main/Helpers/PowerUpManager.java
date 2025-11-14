@@ -1,15 +1,18 @@
 package Helpers;
 
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
+
+import CapaLogica.Estados.Enemigos.EstadoInmovilizadoEnemigo;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PocionAzul;
 import EntidadesJuego.PowerUp.PocionRoja;
 import EntidadesJuego.PowerUp.PocionVerde;
 import EntidadesJuego.PowerUp.PowerUp;
 import Fabricas.FabricaEntidades;
+import Juego.EntidadJuego;
 import Juego.Juego;
-import EntidadesJuego.PowerUp.Pocion;
-
-import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class PowerUpManager {
     private static PowerUpManager instancia;
@@ -117,9 +120,17 @@ public class PowerUpManager {
     public void setIntervaloChequeo(float intervalo) {
         this.intervaloChequeo = intervalo;
     }
-
+    public void aplicarPocionVerde(){
+        for(EntidadJuego e: juego.getNivelActual().obtenerMapeo().obtenerTodasLasEntidades()){
+            if(e.isEntidadEnemigo()) {//si es enemigo
+                Enemigo enemigo= (Enemigo)e;
+                enemigo.cambiarEstado(new EstadoInmovilizadoEnemigo());
+            }
+        }
+    }
     // Getters
     public PowerUp getUltimoPowerUpSpawneado() {
         return ultimoSpawneado;
     }
+
 }

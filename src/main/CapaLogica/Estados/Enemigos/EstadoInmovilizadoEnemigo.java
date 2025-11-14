@@ -4,13 +4,14 @@ import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoInmovilizadoEnemigo extends EstadoEnemigo {
-
+    protected float tiempo;
+    protected static float tiempoInmovil=10f;
     @Override
     public void entrar() {
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.QUIETO);
@@ -36,7 +37,12 @@ public class EstadoInmovilizadoEnemigo extends EstadoEnemigo {
     @Override
     public void aumentarNieve(int fuerza) {}
     @Override
-    public void actualizar() {}
+    public void actualizar() {
+        tiempo+=0.016f;
+        if(tiempo>=tiempoInmovil){
+            getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());
+        }
+    }
 
     @Override
     public void colisionarCon(Enemigo otroEnemigo) {}
