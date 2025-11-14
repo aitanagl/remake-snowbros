@@ -159,7 +159,6 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
     @Override
     public void colisionarCon(BolaDeNieve b) {
-        System.out.println("jefe con bola");
         aceptarImpacto(b);
     }
 

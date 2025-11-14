@@ -455,7 +455,6 @@ public void colisionarCon(PowerUp p) {
             }
             // Agregar la nueva poción
             misPocionesActivas.add(p);
-            System.out.println("Pociones activas: " + misPocionesActivas.size());
         }
     }
 }
