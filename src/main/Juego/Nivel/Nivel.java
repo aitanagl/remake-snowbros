@@ -191,14 +191,14 @@ public class Nivel extends EntornoMovimiento implements DisparoListener, Observe
     }
 
     @Override
-    public void actualizar(){}
+    public void actualizar() {}
 
     public void actualizar(float deltaTime) {
         // Actualizar sistema de spawn de calabazas
         if (!calabazaAparecida) {
             tiempoAcumuladoCalabaza += deltaTime;
             
-            System.out.println("Tiempo acumulado: " + tiempoAcumuladoCalabaza + "s / " + tiempoParaCalabaza + "s");
+            //System.out.println("Tiempo acumulado: " + tiempoAcumuladoCalabaza + "s / " + tiempoParaCalabaza + "s");
             
             if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
                 calabazaAparecida = true;
