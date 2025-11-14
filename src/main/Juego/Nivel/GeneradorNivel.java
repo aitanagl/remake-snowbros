@@ -98,9 +98,6 @@ public abstract class GeneradorNivel{
         case 17: //fantasma
             entidad = fabricaentidades.crearFantasma(x, y);
             break;
-        case 18: //bomba
-            entidad = fabricaentidades.crearBomba(x, y);
-            break;
         case 19: //suelo nivel
             entidad = fabricaentidades.crearPlataforma(x,y);
             entidad.spriteAutomatico(ClaveSkinEntidad.SUELO);

@@ -33,7 +33,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
 
                 threadSalto = new Thread(() -> {
                     try {
-                        final int alturaMax = 25;
+                        final int alturaMax = 23;
                         int paso = 0;
 
                         while (hiloActivo && paso < alturaMax) {
@@ -47,11 +47,6 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                             });
 
                             paso++;
-
-                            // si el jugador choca el techo o entra en estado cayendo, detener
-                            if (jugador.getEstadoActual().getClass().getSimpleName().equals("EstadoCayendoJugador")) {
-                                break;
-                            }
                         }
 
                     } catch (InterruptedException e) {

@@ -106,7 +106,7 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
         threadMuriendo.interrupt();
         getJugador().setPosX(70);
         getJugador().setPosY(480);
-        getJugador().spriteAutomatico(ClaveSkinEntidad.MUERTO);
+        getJugador().spriteAutomatico(ClaveSkinEntidad.INVISIBLE);
         getJugador().notificarObserverMovimiento();
 
         SwingUtilities.invokeLater(() -> {
