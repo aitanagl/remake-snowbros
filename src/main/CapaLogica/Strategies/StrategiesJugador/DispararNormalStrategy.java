@@ -27,8 +27,8 @@ public class DispararNormalStrategy implements DispararStrategy {
             }
         }
         else {
-            SoundManager.playSound("disparo bros", "snowshot.wav");
             BolaDeNieve bola = fabricaentidades.crearBolaDeNieve(jugador.getPosX(), jugador.getPosY(), jugador.getDireccionActual(), jugador.getFuerza());
+            SoundManager.playSound(bola.toString(), "snowshot.wav");
             toRet = bola;
         }
         return toRet;

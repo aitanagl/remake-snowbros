@@ -16,7 +16,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     protected Direccion direccionRodar;
     private volatile boolean derritiendose;
     private static final int MAX_REBOTES=3;
-    private static final int DURACION_DERRETIR=900;
+    private static final int DURACION_DERRETIR=5;
     private float velocidadBola;
     private int contadorRebotes, contadorFrames;
     private static final float velocidadRodando=1f;

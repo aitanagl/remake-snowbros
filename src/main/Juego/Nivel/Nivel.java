@@ -229,7 +229,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         
         float[] nuevaPos = {
             (ConstantesVistas.PANEL_ANCHO / 2f),
-            20
+            14
         };
         
         Calabaza calabaza = new Calabaza(nuevaPos);
