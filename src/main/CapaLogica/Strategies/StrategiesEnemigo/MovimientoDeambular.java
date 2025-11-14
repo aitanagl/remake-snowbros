@@ -4,28 +4,31 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Enemigo.Fantasma;
 
 public class MovimientoDeambular implements ComportamientoMovimiento {
-    private float angulo = 0f;
-    private float velocidadAngular = 0.08f;
+    private float t = 0f;
+ 
 
     @Override
     public void ejecutar(Enemigo e) {
-        Fantasma miFantasma = (Fantasma) e;
+        Fantasma f = (Fantasma) e;
 
-        float radio = miFantasma.getRadioDeambular();
-        float centroX = miFantasma.getXCentroRadio();
-        float centroY = miFantasma.getYCentroRadio();
+        float a = f.getRadioDeambular()*2;     // radio horizontal
+        float b = f.getRadioDeambular() * 0.6f; // radio vertical (más chico para que no se vaya muy arriba/abajo)
 
-        // avanzar angulo suavemente
-        angulo += velocidadAngular*0.016f;
+        float centroX = f.getXCentroRadio();
+        float centroY = f.getYCentroRadio();
 
-        // movimiento circular
-        float nuevaX = centroX + (float)(radio * Math.cos(angulo));
-        float nuevaY = centroY + (float)(radio * Math.sin(angulo));
+        // avanzar parámetro sin deltaTime (pero estable)
+        t += f.getVelocidadMovimiento() * 0.016f;   // si tu loop corre aprox a 60 FPS
 
-        miFantasma.setPosX(nuevaX);
-        miFantasma.setPosY(nuevaY);
-        miFantasma.notificarObserverGrafico();
-        miFantasma.notificarObserverMovimiento();
+        // Fórmula lemniscata:
+        float nuevaX = centroX + (float)(a * Math.cos(t));
+        float nuevaY = centroY + (float)(b * Math.sin(t) * Math.cos(t));
+
+        f.setPosX(nuevaX);
+        f.setPosY(nuevaY);
+
+        f.notificarObserverGrafico();
+        f.notificarObserverMovimiento();
     }
     
 }

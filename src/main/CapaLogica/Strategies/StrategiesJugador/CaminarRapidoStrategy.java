@@ -22,7 +22,7 @@ public class CaminarRapidoStrategy implements CaminarStrategy {
                 int multiplicadorDireccion = (dir == Direccion.IZQUIERDA) ? -1 : 1;
                 float desplazamiento = multiplicadorDireccion * jugador.getVelocidadMovimiento();
 
-                float nuevaX = jugador.getPosX() + desplazamiento;
+                float nuevaX = jugador.getPosX() + desplazamiento*0.016f;
 
                 if (nuevaX >= 0 && nuevaX + jugador.getAncho() <= ConstantesVistas.PANEL_ANCHO) {
                     jugador.setPosX(nuevaX);
