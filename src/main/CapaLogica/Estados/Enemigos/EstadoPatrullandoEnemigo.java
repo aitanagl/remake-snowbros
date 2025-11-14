@@ -92,9 +92,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     public void patrullar(){
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
-      
-        
-        
+    
         if(estaCercaDelBorde()){
             cambiarDireccion();
         }

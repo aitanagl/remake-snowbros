@@ -17,18 +17,17 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
     @Override
     public void perseguir() {
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
-        VELOCIDAD_PERSECUCION = 0.5f;
         if (!getEnemigo().isEnSuelo()) return;
 
-        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION;
+        float velocidad = getEnemigo().getVelocidadMovimiento();
         float jugadorX = jugador.getPosX();
         float enemigoX = getEnemigo().getPosX();
 
         if (jugadorX > enemigoX) {
-            getEnemigo().setPosX(enemigoX + velocidad);
+            getEnemigo().setPosX((enemigoX + velocidad)*0.016f);
             getEnemigo().setDireccionActual(Direccion.DERECHA);
         } else {
-            getEnemigo().setPosX(enemigoX - velocidad);
+            getEnemigo().setPosX((enemigoX - velocidad)*0.016f);
             getEnemigo().setDireccionActual(Direccion.IZQUIERDA);
         }
     }
