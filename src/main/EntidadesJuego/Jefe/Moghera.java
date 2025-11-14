@@ -29,6 +29,7 @@ public class Moghera extends Jefe {
         alto=spriteActual.getHeight();
         posX-=ancho/2;
         posY-=alto/2;
+        direccionActual = Direccion.IZQUIERDA;
         setPosY(getPosY() - 30);
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia=30;

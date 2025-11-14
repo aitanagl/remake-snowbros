@@ -2,7 +2,6 @@ package EntidadesJuego.Estructura;
 
 import java.awt.Rectangle;
 
-import CapaLogica.Estados.Jugador.EstadoCayendoJugador;
 import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaerStrategy;
 import EntidadesJuego.Personaje.Jugador;
@@ -41,8 +40,7 @@ public class PlataformaQuebradiza extends Plataforma {
             j.aumentarPuntaje(puntos);
             soportaEntidades = false;
             desaparecer();
-            CaerStrategy caerStrategy = new CaerNormalStrategy();
-            j.cambiarEstadoJugador(new EstadoCayendoJugador(caerStrategy));
+            j.setEnSuelo(false);
         }
         j.actualizarHitbox();  //por las dudas hago estas dos cosas
         j.notificarObserverGrafico();

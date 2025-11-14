@@ -306,7 +306,7 @@ public class EstadoVelocidadAumentadaJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Trampa t) {
-        if(getJugador().getPosY()+getJugador().getSpriteActual().getHeight() >= t.getPosY() + 5 5)
+        if(getJugador().getPosY()+getJugador().getSpriteActual().getHeight() >= t.getPosY() + 5)
             getJugador().perderUnaVida();
     }
     

@@ -31,7 +31,6 @@ public class Kamakichi extends Jefe {
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia=30;
-        comportamientoMovimiento = new AtaqueKamakichi();
 
 
         posicionesParaAtacar.add(getPosY());
