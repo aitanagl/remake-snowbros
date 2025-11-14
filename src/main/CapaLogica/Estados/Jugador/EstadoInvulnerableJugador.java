@@ -1,7 +1,5 @@
 package CapaLogica.Estados.Jugador;
 
-import java.time.temporal.JulianFields;
-
 import javax.swing.SwingUtilities;
 
 import CapaLogica.ClaveSkinEntidad;
@@ -165,10 +163,9 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Pared p) {}
-    @Override
-    public void colisionarCon(PlataformaMovil p){
 
-    }
+    @Override
+    public void colisionarCon(PlataformaMovil p) {}
 
     @Override
     public void noHayColisiones() {}

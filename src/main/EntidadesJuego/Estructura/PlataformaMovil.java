@@ -1,85 +1,92 @@
 package EntidadesJuego.Estructura;
 
-import java.awt.Rectangle;
-
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.ConstantesVistas;
+import Juego.EntidadJuego;
 
-public class PlataformaMovil extends Estructura {
+public class PlataformaMovil extends Plataforma {
     protected static final int puntos = 200;
-    private static final float velocidadMovimiento=5f;
+    private static final float velocidadMovimiento = 10f;
     private boolean primeraVez;
-
 
     public PlataformaMovil(float[] posiciones) {
         super(posiciones);
-        spriteActual = fabricasprites.crearPlataformaMovil();
-         
-        ancho = spriteActual.getWidth();
-        alto = spriteActual.getHeight();
-        
-        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         primeraVez = true;
+        direccionActual = Direccion.IZQUIERDA;
     }
+
     @Override
     public void actualizar() {
+        if (listaPlataformaEntera == null || listaPlataformaEntera.size() < 2) {
+            System.err.println("PlataformaMovil: lista incompleta, tamaño = " + 
+                (listaPlataformaEntera != null ? listaPlataformaEntera.size() : "null"));
+            return;
+        }
 
-    float desplazamiento = (direccionActual == Direccion.DERECHA)
-            ? -velocidadMovimiento
-            : velocidadMovimiento;
+        float deltaTime = 0.016f;
+        float desplazamiento = (direccionActual == Direccion.DERECHA)
+                ? velocidadMovimiento * deltaTime
+                : -velocidadMovimiento * deltaTime;
 
-    float nuevaPosX = posX + desplazamiento*0.016f; // sin delta para probar
+        // Obtener límites de la plataforma ANTES de mover
+        EntidadJuego primerBloque = listaPlataformaEntera.get(0);
+        EntidadJuego ultimoBloque = listaPlataformaEntera.get(listaPlataformaEntera.size() - 1);
+        
+        float posIzqActual = primerBloque.getPosX();
+        float anchoTotal = getLargoReal();
+        
+        float nuevaIzquierda = posIzqActual + desplazamiento;
+        float nuevaDerecha = nuevaIzquierda + anchoTotal;
 
-    float izquierda = nuevaPosX;
-    float derecha = nuevaPosX + ancho;
+        // Verificar colisión con bordes
+        if (nuevaIzquierda < 0 || nuevaDerecha > ConstantesVistas.PANEL_ANCHO) {
+            direccionActual = (direccionActual == Direccion.DERECHA)
+                    ? Direccion.IZQUIERDA
+                    : Direccion.DERECHA;
+            return; // No mover este frame
+        }
 
-    // Si está dentro de pantalla → mover
-    if (izquierda >= 0 && derecha <= ConstantesVistas.PANEL_ANCHO) {
-        posX = nuevaPosX;
-    } 
-    // Si toca borde → rebotar
-    else {
-        direccionActual = (direccionActual == Direccion.DERECHA)
-                ? Direccion.IZQUIERDA
-                : Direccion.DERECHA;
+        // Mover TODOS los bloques el mismo desplazamiento
+        for (EntidadJuego bloque : listaPlataformaEntera) {
+            // IMPORTANTE: No actualizar si el bloque ES esta misma instancia
+            if (bloque != this) {
+                bloque.setPosX(bloque.getPosX() + desplazamiento);
+                bloque.actualizarHitbox();
+                bloque.notificarObserverGrafico();
+            }
+        }
+
+        // Actualizar esta instancia (el bloque izquierdo) UNA SOLA VEZ
+        this.posX += desplazamiento;
+        actualizarHitbox();
+        notificarObserverGrafico();
+        notificarObserverMovimiento();
     }
-
-    notificarObserverGrafico();
-    notificarObserverMovimiento();
-}
 
     @Override
-    public void colisionarCon(Plataforma p) {
-        if (this.posX < p.getPosX() && direccionActual == Direccion.IZQUIERDA)
-            direccionActual = Direccion.DERECHA;
-
-        else if (this.posX + ancho > p.getPosX() + p.getAncho() && direccionActual == Direccion.DERECHA)
-            direccionActual = Direccion.IZQUIERDA;
-    }
-
-
-    public void colisionarCon(Jugador j){
-        j.colisionarCon(this);
-        primeraVez=false;
-    }
-    public void aplicarEfecto(Jugador j){
-
-        // 1. Colocar al jugador arriba
+    public void aplicarEfecto(Jugador j) {
+        // Posicionar al jugador encima de la plataforma
         j.setPosY(posY - j.getAlto());
+        j.setEnSuelo(true);
+        j.setEnPlataformaResbaladiza(false);
 
-        // 2. Mover al jugador junto a la plataforma
-        float desplazamiento = (direccionActual == Direccion.DERECHA)
-                ? -velocidadMovimiento
-                : velocidadMovimiento;
+        // Mover al jugador junto con la plataforma
+        float deltaTime = 0.016f;
+        float desplazamiento = (direccionActual == Direccion.DERECHA)? velocidadMovimiento * deltaTime : -velocidadMovimiento * deltaTime;
 
         j.setPosX(j.getPosX() + desplazamiento);
-
         j.actualizarHitbox();
+        
+        // Cambiar sprite a QUIETO si está cayendo
+        if (j.getClaveSkinActual().equals(ClaveSkinEntidad.CAYENDO)) {
+            j.spriteAutomatico(ClaveSkinEntidad.QUIETO);
+        }
+        
         j.notificarObserverGrafico();
 
-        // 3. Puntos solo la primera vez
-        if(primeraVez){
+        if (primeraVez) {
             j.aumentarPuntaje(puntos);
             primeraVez = false;
         }
@@ -87,4 +94,8 @@ public class PlataformaMovil extends Estructura {
         soportaEntidades = true;
     }
 
+    @Override
+    public void colisionarCon(Jugador j) {
+        j.colisionarCon(this);
+    }
 }

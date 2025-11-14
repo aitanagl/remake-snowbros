@@ -223,6 +223,15 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperocalabaza = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Calabaza/";
 
+        roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA1), ruta + "calabaza_derecha.gif");
+        roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA1), ruta + "calabaza_izquierda.gif");
+
+        roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA2), ruta + "calabaza_derecha.gif");
+        roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA2), ruta + "calabaza_izquierda.gif");
+
+        roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CONGELADO), ruta + "calabaza_derecha.gif");
+        roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CONGELADO), ruta + "calabaza_izquierda.gif");
+
         roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "calabaza_derecha.gif");
         roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "calabaza_izquierda.gif");
 

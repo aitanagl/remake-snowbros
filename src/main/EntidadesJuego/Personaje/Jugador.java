@@ -428,9 +428,7 @@ public class Jugador extends Personaje {
         e.colisionarCon(this);
     }
 
-    public void colisionarCon(Jugador j) {
-        // Jugador no colisiona consigo mismo
-    }
+    public void colisionarCon(Jugador j) {}
     
     public void colisionarCon(Enemigo e) {
         e.colisionarCon(this);

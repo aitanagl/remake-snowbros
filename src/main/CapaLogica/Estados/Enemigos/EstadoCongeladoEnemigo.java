@@ -94,7 +94,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
                 descongelando = true;
                 contadorDescongelamiento=0;
             }else {
-                contadorDescongelamiento+=0.016f;
+                contadorDescongelamiento++;
                 if (contadorDescongelamiento >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
 
                     contadorDescongelamiento = 0;

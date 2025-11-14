@@ -210,6 +210,10 @@ public abstract class GeneradorNivel{
             entidad= fabricaentidades.crearPlataformaQuebradiza(x, y);
             entidad.spriteAutomatico(ClaveSkinEntidad.QUEBRADIZA);
             break;
+        case 43:
+            entidad = fabricaentidades.crearPlataformaMovil(x, y, Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAMEDIO);
+            break;
         default:
             System.err.println("Tipo de entidad desconocido: " + tipo);
             return null;

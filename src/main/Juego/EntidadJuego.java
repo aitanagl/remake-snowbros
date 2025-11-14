@@ -260,9 +260,7 @@ public abstract class EntidadJuego {
         }
     }
 
-    public void colisionarCon(EntidadJuego e) {
-        e.colisionarCon(this);
-    }
+    public abstract void colisionarCon(EntidadJuego e);
 
     public abstract void colisionarCon(Enemigo enemigo);
 

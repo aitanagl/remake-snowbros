@@ -1,7 +1,6 @@
 package EntidadesJuego.Personaje.Enemigo;
 
 import Fabricas.FabricaEntidades;
-import Fabricas.FabricaSprites;
 import Fabricas.Sprite;
 import Juego.Nivel.DisparoListener;
 
