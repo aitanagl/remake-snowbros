@@ -30,9 +30,8 @@ public class EstadoNormalJugador extends EstadoJugador {
     protected int tiempoVida;
     protected static final int tiempoInvulnerable=200;
 
-    public EstadoNormalJugador(){
-       
-    }
+    public EstadoNormalJugador() {}
+
     @Override
     public void caminar(Direccion dire) {
         if(caminarStrategy == null) {
@@ -234,6 +233,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void colisionarCon(Enemigo e){
         e.impactarJugador(getJugador());
     }
+
     @Override
     public void colisionarCon(PowerUp p) {
         getJugador().recogerPowerUp(p);
