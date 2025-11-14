@@ -1,5 +1,7 @@
 package CapaLogica.Estados.Jefes;
 
+import java.util.List;
+
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
@@ -12,22 +14,16 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoAtaqueJefe extends EstadoJefe {
 
-    // Manejo de plataformas
-    protected Plataforma plataformaActual;
-    protected float limiteIzquierdoPlataforma;
-    protected float limiteDerechoPlataforma;
+    protected float contadorEntreAtaques;
+    protected float contadorEntreMovimientos;
+    protected Thread hiloMovimiento = null;
+    protected volatile boolean mover = false;
+    protected int indicePos = 0;  // índice actual en lista de posiciones
 
-    private int cantidadNieveActual;
-    private int tiempoCongelado;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 50;
-    private boolean descongelando;
-
-    protected static final float rangoDeteccion = 250f;
 
     public EstadoAtaqueJefe() {
-        this.plataformaActual = null;
-        this.limiteIzquierdoPlataforma = 0;
-        this.limiteDerechoPlataforma = 0;
+        contadorEntreMovimientos = 0;
+        contadorEntreAtaques = 0;
     }
 
     @Override
@@ -36,7 +32,13 @@ public class EstadoAtaqueJefe extends EstadoJefe {
     }
 
     @Override
-    public void salir() {}
+    public void salir() {
+        mover = false;
+        if (hiloMovimiento != null && hiloMovimiento.isAlive()) {
+            hiloMovimiento.interrupt();
+        }
+    }
+
 
     @Override
     public void saltar() {
@@ -71,54 +73,83 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
     @Override
     public void actualizar() {
-        atacar();
+        contadorEntreAtaques += 0.016f;
+        contadorEntreMovimientos += 0.016f;
+
+        if(contadorEntreMovimientos >= getJefe().getTiempoMaxEntreMovimientos()) {
+            contadorEntreMovimientos = 0;
+            moverASiguientePosicion();
+        }
+        
+        if(contadorEntreAtaques >= getJefe().getTiempoMaxEntreAtaques()) {
+            contadorEntreAtaques = 0;
+            atacar();
+        }
     }
 
+    private void moverASiguientePosicion() {
+
+        // Evitar lanzar otro thread si uno ya está corriendo
+        if (hiloMovimiento != null && hiloMovimiento.isAlive()) return;
+
+        mover = true;
+
+        hiloMovimiento = new Thread(() -> {
+
+            Jefe jefe = getJefe();
+
+            List<Float> lista = jefe.getListaPosiciones(); // ahora es List<Float>
+
+            if (lista == null || lista.isEmpty()) return;
+
+            // Si pasamos el final → volver al principio
+            if (indicePos >= lista.size()) indicePos = 0;
+
+            float yDestino = lista.get(indicePos);
+            indicePos++; // preparar siguiente
+
+            float yActual = jefe.getPosY();
+
+            // No tocamos X
+            float xConstante = jefe.getPosX();
+
+            // Movimiento suave
+            float pasos = 30f;
+            float dy = (yDestino - yActual) / pasos;
+
+            for (int i = 0; i < pasos && mover; i++) {
+
+                jefe.setPosX(xConstante);   // asegurar que NO cambie X
+                jefe.setPosY(jefe.getPosY() + dy);
+
+                jefe.notificarObserverMovimiento();
+                jefe.notificarObserverGrafico();
+
+                try {
+                    Thread.sleep(16); // ~60 FPS
+                } catch (InterruptedException e) {
+                    break;
+                }
+            }
+
+            // Forzar llegada exacta
+            jefe.setPosX(xConstante);
+            jefe.setPosY(yDestino);
+            jefe.notificarObserverMovimiento();
+            jefe.notificarObserverGrafico();
+
+        });
+
+        hiloMovimiento.setName("MovimientoVerticalKamakichi");
+        hiloMovimiento.start();
+    }
 
     private void atacar() {
-
-
-        if(estaCercaDelBorde()) {
-            cambiarDireccion();
-        }
 
         getJefe().getComportamientoMovimiento().ejecutar(getJefe());
 
         getJefe().notificarObserverGrafico();
         getJefe().notificarObserverMovimiento();
-    }
-
-    private boolean estaCercaDelBorde() {
-        if(plataformaActual == null) return false;
-
-        float x = getJefe().getPosX();
-        float ancho = getJefe().getAncho();
-
-        return (x + ancho >= limiteDerechoPlataforma || x <= limiteIzquierdoPlataforma);
-    }
-
-    private void cambiarDireccion() {
-        if (getJefe().getDireccionActual() == Direccion.DERECHA) {
-            getJefe().setDireccionActual(Direccion.IZQUIERDA);
-        } else {
-            getJefe().setDireccionActual(Direccion.DERECHA);
-        }
-
-        getJefe().spriteAutomatico(ClaveSkinEntidad.QUIETO);
-    }
-
-    private void registrarPlataforma(Plataforma p){
-        if(plataformaActual != p) {
-            plataformaActual = p;
-            calcularLimitesPlataforma();
-        }
-    }
-
-    private void calcularLimitesPlataforma(){
-        if(plataformaActual != null){
-            limiteDerechoPlataforma = plataformaActual.getLimiteRealDerecha();
-            limiteIzquierdoPlataforma = plataformaActual.getLimiteRealIzquierda();
-        }
     }
 
     @Override

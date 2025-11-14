@@ -12,8 +12,6 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoMuriendoJefe extends EstadoJefe {
 
-    protected static final float rangoDeteccion = 250f;
-
     public EstadoMuriendoJefe() {}
 
     @Override

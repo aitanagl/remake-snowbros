@@ -10,7 +10,7 @@ import java.awt.Rectangle;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Jefes.EstadoJefe;
-import CapaLogica.Strategies.StrategiesJefe.ComportamientoAtaqueJefe;
+import CapaLogica.Strategies.StrategiesJefe.AtaqueKamakichi;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
@@ -31,7 +31,12 @@ public class Kamakichi extends Jefe {
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia=30;
-        comportamientoMovimiento = new ComportamientoAtaqueJefe();
+        comportamientoMovimiento = new AtaqueKamakichi();
+
+
+        posicionesParaAtacar.add(getPosY());
+        posicionesParaAtacar.add(getPosY() - 46*6);
+        posicionesParaAtacar.add(getPosY() - 46*6 - 46*4);
     }
 
     @Override

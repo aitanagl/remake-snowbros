@@ -9,15 +9,20 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
 import Helpers.PowerUpManager;
 import Juego.EntidadJuego;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Jefes.EstadoAtaqueJefe;
 import CapaLogica.Estados.Jefes.EstadoJefe;
 import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoMovimiento;
-import CapaLogica.Strategies.StrategiesJefe.ComportamientoMovimientoJefe;
+import CapaLogica.Strategies.StrategiesJefe.ComportamientoAtaqueJefe;
 
 public abstract class Jefe extends EntidadJuego {
+
     protected EstadoJefe estado;
     protected int resistencia;
     protected static final int resistenciaBase = 40;
@@ -26,40 +31,32 @@ public abstract class Jefe extends EntidadJuego {
     protected int cantidadNieveActual;
     protected static final int puntosAlCongelar = 1000;
     protected static final int puntosAlEmpujar = 5000;
-    protected ComportamientoMovimientoJefe comportamientoMovimiento;
+    protected ComportamientoAtaqueJefe comportamientoMovimiento;
+
+    protected List<Float> posicionesParaAtacar;
     
     // Atributos para movimiento vertical (antiguo sistema, aún disponible)
     protected float velocidadVertical;
-    protected float limiteInferior;
-    protected float limiteSuperior;
+    protected float tiempoEntreMovimientos;
+    protected float tiempoEntreAtaques;
+    protected final float MAX_tiempoEntreMovimientos = 5;
+    protected final float MAX_tiempoEntreAtaques = 15;
     protected boolean moviendoAbajo;
-    protected boolean usarMovimientoPlataformas;
 
     public Jefe(float[] posiciones) {
         super(posiciones);
         resistencia = resistenciaBase;
         cantidadNieveActual = 0;
+        tiempoEntreMovimientos = 0;
+        tiempoEntreAtaques = 0;
         timeOut = 0;
         this.relevanteEnPasajeDeNivel = true;
         estado = new EstadoAtaqueJefe();
         estado.setJefe(this);
-        this.usarMovimientoPlataformas = false; // Por defecto usa movimiento vertical simple
-        inicializarMovimientoVertical(posiciones);
+        posicionesParaAtacar = new ArrayList<>();
+
     }
     
-    /**
-     * Inicializa el sistema de movimiento vertical simple
-     */
-    private void inicializarMovimientoVertical(float[] posiciones) {
-        this.velocidadVertical = 2.0f;
-        this.moviendoAbajo = true;
-        this.limiteInferior = posiciones[1] + 150;
-        this.limiteSuperior = posiciones[1] - 150;
-    }
-    
-    /**
-     * Actualización con movimiento vertical automático
-     */
     @Override
     public void actualizar() {
         if (!isActivo()) {
@@ -72,43 +69,6 @@ public abstract class Jefe extends EntidadJuego {
         }
     }
     
-    /**
-     * Movimiento vertical continuo (estilo Snow Bros)
-     */
-    protected void moverVerticalmente() {
-        if (moviendoAbajo) {
-            posY += velocidadVertical;
-            if (posY >= limiteInferior) {
-                posY = limiteInferior;
-                moviendoAbajo = false;
-                cambiarDireccionSprite();
-            }
-        } else {
-            posY -= velocidadVertical;
-            if (posY <= limiteSuperior) {
-                posY = limiteSuperior;
-                moviendoAbajo = true;
-                cambiarDireccionSprite();
-            }
-        }
-        
-        actualizarHitbox();
-        notificarObserverMovimiento();
-    }
-    
-    /**
-     * Cambia la dirección del sprite al cambiar de dirección vertical
-     */
-    protected void cambiarDireccionSprite() {
-        // Alterna entre derecha e izquierda al cambiar de dirección vertical
-        direccionActual = (direccionActual == Direccion.DERECHA) 
-            ? Direccion.IZQUIERDA 
-            : Direccion.DERECHA;
-        
-        if (claveSkinActual != null) {
-            spriteAutomatico(claveSkinActual);
-        }
-    }
 
     public void cambiarEstado(EstadoJefe estado) {
         if(this.estado!=null){
@@ -157,25 +117,24 @@ public abstract class Jefe extends EntidadJuego {
         this.cantidadNieveActual = cantidadNieveActual;
     }
 
-    public ComportamientoMovimientoJefe getComportamientoMovimiento() {
+    public ComportamientoAtaqueJefe getComportamientoMovimiento() {
         return comportamientoMovimiento;
     }
 
-    public void setComportamientoMovimiento(ComportamientoMovimientoJefe comportamientoMovimiento) {
+    public void setComportamientoMovimiento(ComportamientoAtaqueJefe comportamientoMovimiento) {
         this.comportamientoMovimiento = comportamientoMovimiento;
     }
-    
-    public void setLimitesMovimiento(float inferior, float superior) {
-        this.limiteInferior = inferior;
-        this.limiteSuperior = superior;
-    }
-    
+
     public int getContadorNieve() {
         return cantidadNieveActual;
     }
     
     public void setContadorNieve(int contador) {
         this.cantidadNieveActual = contador;
+    }
+
+    public List<Float> getListaPosiciones() {
+        return posicionesParaAtacar;
     }
     
      public int getResistencia() {
@@ -184,6 +143,13 @@ public abstract class Jefe extends EntidadJuego {
 
     public void setResistencia(int resistencia) {
         this.resistencia = resistencia;
+    }
+    
+    public float getTiempoMaxEntreMovimientos() {
+        return MAX_tiempoEntreMovimientos;
+    }
+    public float getTiempoMaxEntreAtaques() {
+        return MAX_tiempoEntreAtaques;
     }
     
     @Override
