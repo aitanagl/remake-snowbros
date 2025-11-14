@@ -71,12 +71,6 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
     @Override
     public void actualizar() {
-
-        // gravedad simple si está en el aire
-        if (!getJefe().isEnSuelo()) {
-            getJefe().setPosY(getJefe().getPosY() + 2);
-        }
-
         atacar();
     }
 
