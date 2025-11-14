@@ -6,13 +6,13 @@ import java.util.List;
 import CapaDatos.MapeoPosiciones;
 import Juego.EntidadJuego;
  
-public class CollisionManager {
+public class ColisionManager {
     private static final float MARGEN_BUSQUEDA = 0f;
     private static final int EXTENSION_HITBOX_SUELO = 2;
     
     private MapeoPosiciones grid;
     
-    public CollisionManager(MapeoPosiciones mapeo) {
+    public ColisionManager(MapeoPosiciones mapeo) {
         grid = mapeo;
     }
     

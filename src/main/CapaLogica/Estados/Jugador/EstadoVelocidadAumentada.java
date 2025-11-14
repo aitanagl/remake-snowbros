@@ -21,7 +21,7 @@ import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 import EntidadesJuego.Estructura.PlataformaMovil;
-public class EstadoVelocidadAumentadaJugador extends EstadoJugador {
+public class EstadoVelocidadAumentada extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
     protected SaltarStrategy saltarStrategy;
     protected DispararStrategy dispararStrategy;
@@ -31,7 +31,7 @@ public class EstadoVelocidadAumentadaJugador extends EstadoJugador {
 
     protected Thread threadEfectoPocion;
 
-    public EstadoVelocidadAumentadaJugador(float velocidadExtra, float tiempoEfecto) {
+    public EstadoVelocidadAumentada(float velocidadExtra, float tiempoEfecto) {
         this.velocidadExtra = velocidadExtra;
         this.tiempoEfecto = tiempoEfecto;
     }
