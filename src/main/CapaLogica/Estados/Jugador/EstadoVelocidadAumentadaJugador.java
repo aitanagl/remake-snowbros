@@ -330,6 +330,8 @@ public class EstadoVelocidadAumentadaJugador extends EstadoJugador {
     @Override
     public void colisionarCon(PlataformaMovil p){
         p.aplicarEfecto(getJugador());
+        getJugador().setEnSuelo(true);
+
     }
 
     @Override

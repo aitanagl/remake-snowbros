@@ -173,7 +173,9 @@ public class EstadoCayendoJugador extends EstadoJugador {
     }
     @Override
     public void colisionarCon(PlataformaMovil p){
-
+        p.aplicarEfecto(getJugador());
+        getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+        getJugador().setEnSuelo(true);
     }
     @Override
     public void noHayColisiones() {}

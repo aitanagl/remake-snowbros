@@ -22,43 +22,69 @@ public class PlataformaMovil extends Estructura {
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         primeraVez = true;
     }
+    @Override
+    public void actualizar() {
 
-    public void actualizar(){
-        float desplazamiento = (direccionActual == Direccion.DERECHA) ? -velocidadMovimiento : velocidadMovimiento;
-        float nuevaPosX = this.getPosX() + desplazamiento*0.016f;
+    float desplazamiento = (direccionActual == Direccion.DERECHA)
+            ? -velocidadMovimiento
+            : velocidadMovimiento;
 
-        int multiplicadorDireccion = (direccionActual == Direccion.IZQUIERDA) ? -1 : 1;
+    float nuevaPosX = posX + desplazamiento*0.016f; // sin delta para probar
 
-        float resultado = nuevaPosX + ((this.getSpriteActual().getWidth())*multiplicadorDireccion);
-        
-        if(resultado > 0 && resultado < ConstantesVistas.PANEL_ANCHO)
-            this.setPosX(nuevaPosX); 
-        if(posX<=5 || posX>=ConstantesVistas.PANEL_ANCHO-5){
-            direccionActual=(direccionActual==Direccion.DERECHA)? Direccion.IZQUIERDA: Direccion.DERECHA;
-        }
-        notificarObserverGrafico();
-        notificarObserverMovimiento();
-        
+    float izquierda = nuevaPosX;
+    float derecha = nuevaPosX + ancho;
+
+    // Si está dentro de pantalla → mover
+    if (izquierda >= 0 && derecha <= ConstantesVistas.PANEL_ANCHO) {
+        posX = nuevaPosX;
+    } 
+    // Si toca borde → rebotar
+    else {
+        direccionActual = (direccionActual == Direccion.DERECHA)
+                ? Direccion.IZQUIERDA
+                : Direccion.DERECHA;
     }
 
-    public void colisionarCon(Plataforma p){
-        direccionActual = (direccionActual == Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
+    notificarObserverGrafico();
+    notificarObserverMovimiento();
+}
+
+    @Override
+    public void colisionarCon(Plataforma p) {
+        if (this.posX < p.getPosX() && direccionActual == Direccion.IZQUIERDA)
+            direccionActual = Direccion.DERECHA;
+
+        else if (this.posX + ancho > p.getPosX() + p.getAncho() && direccionActual == Direccion.DERECHA)
+            direccionActual = Direccion.IZQUIERDA;
     }
+
 
     public void colisionarCon(Jugador j){
         j.colisionarCon(this);
         primeraVez=false;
     }
     public void aplicarEfecto(Jugador j){
+
+        // 1. Colocar al jugador arriba
+        j.setPosY(posY - j.getAlto());
+
+        // 2. Mover al jugador junto a la plataforma
+        float desplazamiento = (direccionActual == Direccion.DERECHA)
+                ? -velocidadMovimiento
+                : velocidadMovimiento;
+
+        j.setPosX(j.getPosX() + desplazamiento);
+
+        j.actualizarHitbox();
+        j.notificarObserverGrafico();
+
+        // 3. Puntos solo la primera vez
         if(primeraVez){
-            System.out.println("sume 200 ptos plataforma");
             j.aumentarPuntaje(puntos);
             primeraVez = false;
         }
-        j.setPosX(posX-j.getAncho());
-        j.setPosY(posY-j.getAlto());
-        j.actualizarHitbox();  //Actualizar hitbox después de cambiar posición
-        j.notificarObserverGrafico();
+
         soportaEntidades = true;
     }
+
 }
