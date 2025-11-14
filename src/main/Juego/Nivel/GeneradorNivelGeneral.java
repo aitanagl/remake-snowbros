@@ -78,7 +78,6 @@ public class GeneradorNivelGeneral extends GeneradorNivel {
                         List<EntidadJuego> existentes = nivel.obtenerMapeo().obtenerTodasLasEntidades();
                         if (!existentes.contains(entidad)) {
                             nivel.agregarEntidad(entidad);
-                            entidad.setEntornoMovimiento(nivel);
                             entidad.setDisparoListener(nivel); //solo afecta a enemigos que disparan
                             entidad.agregarObserverMovimiento(nivel);
                         }

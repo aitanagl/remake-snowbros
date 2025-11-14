@@ -4,10 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import CapaDatos.MapeoPosiciones;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Calabaza;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Helpers.EntornoMovimiento;
+import EntidadesJuego.Personaje.Jugador;
 import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
@@ -16,7 +14,7 @@ import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
 
-public class Nivel extends EntornoMovimiento implements DisparoListener, ObserverMovimiento {
+public class Nivel implements DisparoListener,ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
@@ -170,33 +168,17 @@ public class Nivel extends EntornoMovimiento implements DisparoListener, Observe
         }
     }
 
-    @Override
-    public boolean plataformaEn(float x, float y) {
-        for(EntidadJuego e: mapeoEntidades.obtenerEntidadesEnArea(x, y, 5, 5)){ 
-            if(e.isSolido()){
-                return true;
-            }
-        }
-        return false;
-    }
     
-    @Override
-    public float getAlturaPlataformaDebajo(Enemigo e){
-        for(EntidadJuego entidad:mapeoEntidades.obtenerEntidadesEnArea(e.getPosX(), e.getPosY()+e.getAlto(),e.getAncho(),5)){
-            if(entidad.isSolido()){
-                return entidad.getPosY();
-            }
-        }
-        return e.getPosY()+e.getAlto();
-    }
 
     @Override
-    public void actualizar(){}
+    public void actualizar() {}
 
     public void actualizar(float deltaTime) {
         // Actualizar sistema de spawn de calabazas
         if (!calabazaAparecida) {
             tiempoAcumuladoCalabaza += deltaTime;
+            
+            //System.out.println("Tiempo acumulado: " + tiempoAcumuladoCalabaza + "s / " + tiempoParaCalabaza + "s");
             
             if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
                 calabazaAparecida = true;

@@ -17,7 +17,6 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
 import Fabricas.Sprite;
-import Helpers.EntornoMovimiento;
 import Juego.Nivel.DisparoListener;
 import Observers.ObserverGrafico;
 import Observers.ObserverMovimiento;
@@ -34,17 +33,23 @@ public abstract class EntidadJuego {
     protected List<ObserverGrafico> observadoresGrafico; 
     protected List<ObserverMovimiento> observadoresMovimiento;
     protected boolean activo;
+    protected boolean saltando;
     protected FabricaSprites fabricasprites;
     protected Direccion direccionActual;
     protected ClaveSkinEntidad claveSkinActual;
     protected MapeoPosiciones mapeoPosiciones;
+    protected Direccion chocandoConPlataforma;
     protected boolean enSuelo;
     protected boolean relevanteEnPasajeDeNivel;
     protected boolean entidadEnemigo;
+    protected boolean esPlataforma;
 
     public EntidadJuego(float[] posiciones) {
         this.posX = posiciones[0];
         this.posY = posiciones[1];
+        
+        saltando = false;
+        chocandoConPlataforma = null;
        
         this.claveSkinActual = ClaveSkinEntidad.QUIETO;
         
@@ -127,10 +132,30 @@ public abstract class EntidadJuego {
         enSuelo = valor;
     }
 
+    public boolean isSaltando() {
+        return saltando;
+    }
+
+    public void setSaltando(boolean valor) {
+        saltando = valor;
+    }
+
+    public Direccion isChocandoConPlataforma() {
+        return chocandoConPlataforma;
+    }
+
+    public void setChocandoConPlataforma(Direccion valor) {
+        chocandoConPlataforma = valor;
+    }
+
     public boolean isEntidadEnemigo() {
         return entidadEnemigo;
     }
 
+    public boolean isPlataforma() {
+        return esPlataforma;
+    }
+    
     public void setEntidadEnemigo(boolean valor) {
         entidadEnemigo = valor;
     }
@@ -255,7 +280,7 @@ public abstract class EntidadJuego {
 
     public abstract void noHayColisiones();
     
-    public void actualizar(){}
+    public void actualizar() {}
     
 
     public void setObservadoresGrafico(List<ObserverGrafico> observadoresGrafico) {
@@ -274,5 +299,57 @@ public abstract class EntidadJuego {
         return false;
     }
     
-    public void setEntornoMovimiento(EntornoMovimiento e){}
+
+    
+    public void chequearEnSuelo(Plataforma p) {
+        float jugadorX = getPosX();
+        float jugadorY = getPosY();
+        float jugadorAncho = getAncho();
+        float jugadorAlto = getAlto();
+
+        float plataformaX = p.getPosX();
+        float plataformaY = p.getPosY();
+        float plataformaAncho = p.getAncho();
+
+        float tolerancia = 5f; // margen para aterrizar
+
+        boolean sobreHorizontal = (jugadorX + jugadorAncho > plataformaX) && (jugadorX < plataformaX + plataformaAncho);
+        boolean sobreVertical = (jugadorY + jugadorAlto >= plataformaY - tolerancia) && (jugadorY + jugadorAlto <= plataformaY + tolerancia);
+
+        setEnSuelo(sobreHorizontal && sobreVertical);
+
+        // Solo ajustar la posición si NO está saltando ni trepando
+        if(isEnSuelo() && !isSaltando()) {
+            setPosY(plataformaY - jugadorAlto);
+        }
+    }
+
+    public void chequearChocandoConPlataforma(Plataforma p) {
+        float jugadorX = getPosX();
+        float jugadorY = getPosY();
+        float jugadorAncho = getAncho();
+        float jugadorAlto = getAlto();
+
+        float plataformaXIzq = p.getLimiteRealIzquierda();
+        float plataformaXDer = p.getLimiteRealDerecha();
+        float plataformaY = p.getPosY();
+        float plataformaAlto = p.getAlto();
+
+        // Comprobamos que estén más o menos a la misma altura (solapamiento vertical)
+        boolean solapanVerticalmente = (jugadorY + jugadorAlto > plataformaY + 5) && (jugadorY < plataformaY + plataformaAlto);
+
+        if (solapanVerticalmente) {
+            // Si el borde derecho del jugador entra dentro del borde izquierdo de la plataforma
+            float margen = 1f;
+            if (jugadorX + jugadorAncho >= plataformaXIzq && jugadorX + jugadorAncho <= plataformaXIzq + margen)
+                setChocandoConPlataforma(Direccion.DERECHA);
+            else if (jugadorX <= plataformaXDer && jugadorX >= plataformaXDer - margen)
+                setChocandoConPlataforma(Direccion.IZQUIERDA);
+            else
+                setChocandoConPlataforma(null);
+
+        } else {
+            setChocandoConPlataforma(null);
+        }
+    }
 }

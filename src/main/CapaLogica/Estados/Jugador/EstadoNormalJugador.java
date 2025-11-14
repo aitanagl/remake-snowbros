@@ -235,10 +235,11 @@ public class EstadoNormalJugador extends EstadoJugador {
         e.impactarJugador(getJugador());
     }
     @Override
-    public void colisionarCon(PowerUp p){
+    public void colisionarCon(PowerUp p) {
         getJugador().recogerPowerUp(p);
     }
-   @Override
+
+    @Override
     public void colisionarCon(Pared p) {
         float posJugador = getJugador().getPosX();
         float anchoJugador = getJugador().getAncho();

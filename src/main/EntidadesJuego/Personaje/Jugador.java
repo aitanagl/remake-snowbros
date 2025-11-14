@@ -45,7 +45,6 @@ public class Jugador extends Personaje {
     protected boolean saltando;
     protected boolean trepando;
     protected boolean enEscalera;
-    protected boolean chocandoConPlataforma;
     protected Enemigo enemigoQueEmpujo;
 
     private static final float velocidadMovimientoBase = 3.0f;
@@ -67,7 +66,6 @@ public class Jugador extends Personaje {
         empujandoBola = false;
         saltando = false;
         enEscalera = false;
-        chocandoConPlataforma = false;
         trepando = false;
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
@@ -212,14 +210,6 @@ public class Jugador extends Personaje {
         saltando = valor;
     }
 
-    public boolean isChocandoConPlataforma() {
-        return chocandoConPlataforma;
-    }
-
-    public void setChocandoConPlataforma(boolean valor) {
-        chocandoConPlataforma = valor;
-    }
-
     public boolean isEnEscalera() {
         return enEscalera;
     }
@@ -241,7 +231,6 @@ public class Jugador extends Personaje {
     }
 
     public void setDisparando(boolean valor) {
-        SoundManager.playSound("disparo bros", "snowshot.wav");
         disparando = valor;
     }
     
@@ -431,7 +420,9 @@ public class Jugador extends Personaje {
     public void aplicarPocionAzul(float incrementoVelocidad) {
         //spriteAutomatico(ClaveSkinEntidad.CORRIENDO);
         System.out.println("incremento velocidad pocion azul: " + incrementoVelocidad);
-        this.setVelocidadMovimiento(this.getVelocidadMovimiento()+incrementoVelocidad);
+        float velocidadActual = getVelocidadMovimiento();
+        System.out.println("velocidad antes de pocion: " + velocidadActual);
+        this.setVelocidadMovimiento(velocidadActual + incrementoVelocidad);
         notificarObserverGrafico();
         notificarObserverMovimiento();
         System.out.println("nueva velocidad jugador: " + this.getVelocidadMovimiento());
@@ -453,24 +444,27 @@ public class Jugador extends Personaje {
 
    @Override
 public void colisionarCon(PowerUp p) {
-    estadoActual.colisionarCon(p);
-    
-    // Si es una poción, agregarla a la lista de pociones activas
-    if (p.getClass().getSimpleName().equals("Pocion")) {
-        // Primero, remover pociones del mismo tipo que ya no están activas
-        misPocionesActivas.removeIf(pocion -> 
-            pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
-        );
+    if(!p.isRecogido()) {
+        p.setRecogido(true);
+        estadoActual.colisionarCon(p);
         
-        // Detener efecto de pociones del mismo tipo
-        for (PowerUp pocion : misPocionesActivas) {
-            if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
-                ((Pocion)pocion).detenerEfecto();
+        // Si es una poción, agregarla a la lista de pociones activas
+        if (p.getClass().getSimpleName().equals("Pocion")) {
+            // Primero, remover pociones del mismo tipo que ya no están activas
+            misPocionesActivas.removeIf(pocion -> 
+                pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
+            );
+            
+            // Detener efecto de pociones del mismo tipo
+            for (PowerUp pocion : misPocionesActivas) {
+                if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
+                    ((Pocion)pocion).detenerEfecto();
+                }
             }
+            // Agregar la nueva poción
+            misPocionesActivas.add(p);
+            System.out.println("Pociones activas: " + misPocionesActivas.size());
         }
-        // Agregar la nueva poción
-        misPocionesActivas.add(p);
-        System.out.println("Pociones activas: " + misPocionesActivas.size());
     }
 }
 
@@ -519,50 +513,6 @@ public void colisionarCon(PowerUp p) {
 
     public void setEmpujandoBola(boolean empujandoBola) {
         this.empujandoBola = empujandoBola;
-    }
-       
-    // Chequea si el jugador está sobre la plataforma
-    // Dentro del jugador
-    public void chequearEnSuelo(Plataforma p) {
-        float jugadorX = getPosX();
-        float jugadorY = getPosY();
-        float jugadorAncho = getAncho();
-        float jugadorAlto = getAlto();
-
-        float plataformaX = p.getPosX();
-        float plataformaY = p.getPosY();
-        float plataformaAncho = p.getAncho();
-
-        float tolerancia = 5f; // margen para aterrizar
-
-        boolean sobreHorizontal = (jugadorX + jugadorAncho > plataformaX) && (jugadorX < plataformaX + plataformaAncho);
-        boolean sobreVertical = (jugadorY + jugadorAlto >= plataformaY - tolerancia) && (jugadorY + jugadorAlto <= plataformaY + tolerancia);
-
-        setEnSuelo(sobreHorizontal && sobreVertical);
-
-        // Solo ajustar la posición si NO está saltando ni trepando
-        if(isEnSuelo() && !isSaltando() && !isTrepando()) {
-            setPosY(plataformaY - jugadorAlto);
-        }
-    }
-
-    public void chequearChocandoConPlataforma(Plataforma p) {
-        float jugadorX = getPosX();
-        float jugadorY = getPosY();
-        float jugadorAncho = getAncho();
-        float jugadorAlto = getAlto();
-
-        float plataformaX = p.getPosX();
-        float plataformaY = p.getPosY();
-        float plataformaAncho = p.getAncho();
-        float plataformaAlto = p.getAlto();
-
-        boolean solapamientoVertical = (jugadorY + jugadorAlto > plataformaY) && (jugadorY < plataformaY + plataformaAlto);
-        boolean chocando = solapamientoVertical &&
-                        ((jugadorX + jugadorAncho <= plataformaX && jugadorX + jugadorAncho + 5 >= plataformaX) ||  // derecha
-                            (jugadorX >= plataformaX + plataformaAncho - 5 && jugadorX - 5 <= plataformaX + plataformaAncho)); // izquierda
-
-        setChocandoConPlataforma(chocando);
     }
 
 

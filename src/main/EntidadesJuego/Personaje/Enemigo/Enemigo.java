@@ -15,7 +15,6 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Helpers.EntornoMovimiento;
 import Helpers.PowerUpManager;
 import Juego.EntidadJuego;
  
@@ -33,7 +32,6 @@ public abstract class Enemigo extends EntidadJuego {
     protected int resistencia;
     protected PowerUpManager powerUpManager;
     protected ComportamientoMovimiento comportamientoMovimiento;
-    protected EntornoMovimiento entornoMovimiento;    
     public Enemigo(float[] posiciones) {
         super(posiciones);
         inicializarAtributos();
@@ -221,12 +219,6 @@ public abstract class Enemigo extends EntidadJuego {
     public void setTiempoDesdeQueDisparo(float tiempo){}
     public void setDisparando(boolean b){}
 
-    public EntornoMovimiento getEntornoMovimiento(){
-        return entornoMovimiento;
-    }
 
-    public void setEntornoMovimiento(EntornoMovimiento entornoMovimiento) {
-        this.entornoMovimiento = entornoMovimiento;
-    }
 }
 

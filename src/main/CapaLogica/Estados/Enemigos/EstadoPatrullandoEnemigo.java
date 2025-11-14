@@ -71,6 +71,10 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
     @Override
     public void actualizar() {
+        if(!getEnemigo().isEnSuelo()) {
+            getEnemigo().setPosY(getEnemigo().getPosY() + 2);
+        }
+        
         patrullar();
         verificarJugadorCercano();
         
@@ -130,10 +134,11 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
    @Override
     public void colisionarCon(Plataforma p) {
-        getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());
-        getEnemigo().setEnSuelo(true);
-        registrarPlataforma(p);
+        getEnemigo().chequearChocandoConPlataforma(p);
+        getEnemigo().chequearEnSuelo(p);
 
+        getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());
+        registrarPlataforma(p);
     }
 
 

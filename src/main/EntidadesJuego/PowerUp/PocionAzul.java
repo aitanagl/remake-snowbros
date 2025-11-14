@@ -20,11 +20,16 @@ public class PocionAzul extends Pocion {
 
     @Override
     public void visitarJugador(Jugador jugador) {
+        aplicarEfecto(jugador);
+    }
+
+    @Override
+    public void aplicarEfecto(Jugador jugador) {
         System.out.println("PocionAzul recogida por jugador");
         SoundManager.playSound("pocion", "pocion.wav");
         jugador.aplicarPocionAzul(incrementoVelocidad);
         jugador.aumentarPuntaje(puntos); // Dar puntos por recoger la poción
-        setActivo(false); 
+        setActivo(false);
     }
 
     public Sprite getSpriteActual() {

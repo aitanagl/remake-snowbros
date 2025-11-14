@@ -10,6 +10,11 @@ public class TrollAmarillo extends Enemigo {
     protected static final int puntosAlCongelar = 300;
     protected static final int puntosAlEmpujar = 500;
     protected Sprite spriteActual;
+    private float velocidadVertical=0f;
+    private static final float gravedad=20f;
+    private static final float impulsoBajar=100f;
+    private static final float impulsoSalto=50f;
+    private static final float maxCaida=100f;
 
     public TrollAmarillo(float[] posiciones) {
         super(posiciones);
@@ -36,6 +41,31 @@ public class TrollAmarillo extends Enemigo {
     }
 
 //Metodos
+    public void aplicarFisica(){
+        if(!enSuelo){
+            velocidadVertical+=gravedad*0.016f;
+            if(velocidadVertical>maxCaida){
+                velocidadVertical=maxCaida;
+            }
+            posY+=velocidadVertical;
+        }else{
+            velocidadVertical=0;
+        }
+    }
+    public void saltar(){
+        if(enSuelo){
+            velocidadVertical = -impulsoSalto;
+            enSuelo=true;
+        }
+    }
+    public void bajar(){
+        if(enSuelo){
+            velocidadVertical=impulsoBajar;
+            enSuelo=false;
+        }
+    }
+    public void moverHorizontal(int dir){
+        posX+=velocidadMovimiento*dir*0.016f;
+    }
 
-    public void convertirEnBola() {}
 }
