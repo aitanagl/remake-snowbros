@@ -475,7 +475,7 @@ public class FabricaSpritesOriginales implements FabricaSprites {
     }
 
     public Sprite crearMoghera() {
-        return roperoMoghera(Direccion.DERECHA, ClaveSkinEntidad.QUIETO);
+        return roperoMoghera(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO);
     }
 
     public Sprite crearPocionAzul() {
