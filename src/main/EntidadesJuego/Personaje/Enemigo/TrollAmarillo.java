@@ -22,6 +22,7 @@ public class TrollAmarillo extends Enemigo {
         enSuelo=true;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         comportamientoMovimiento=new MovimientoConSalto();
+        velocidadMovimiento=20f;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
