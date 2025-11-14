@@ -7,6 +7,7 @@ import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
 import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
+import CapaLogica.Strategies.StrategiesJugador.CaminarRapidoStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
@@ -41,7 +42,7 @@ public class EstadoVelocidadAumentadaJugador extends EstadoJugador {
     @Override
     public void caminar(Direccion dire) {
         if(caminarStrategy == null) {
-            caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
+            caminarStrategy = new CaminarRapidoStrategy(getJugador().getDireccionActual());
         }
 
         if(!getJugador().isTrepando()) {
@@ -120,12 +121,11 @@ public class EstadoVelocidadAumentadaJugador extends EstadoJugador {
 
     @Override
     public void entrar() {
-        caminarStrategy=new CaminarNormalStrategy(getJugador().getDireccionActual());
+        caminarStrategy=new CaminarRapidoStrategy(getJugador().getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
         tiempoVida=0;
         getJugador().setVelocidadMovimiento(getJugador().getVelocidadMovimientoBase() + velocidadExtra);
-        getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
 
         // --- Inicio del Thread efectoPocion ---
         long tiempoEsperaMs = (long) (tiempoEfecto * 1000); // Convertir segundos (float) a milisegundos (long)
