@@ -36,10 +36,6 @@ public class Fantasma extends Enemigo {
         comportamientoMovimiento=new MovimientoDeambular();
 
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        resistencia=999;
-        velocidadMovimiento=2.0f;
-        comportamientoColision=new ColisionAtravesable();
-        comportamientoMovimiento=new MovimientoLibre();
          
     }
 

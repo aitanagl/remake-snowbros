@@ -7,11 +7,6 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
 
-import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
-import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
-import Fabricas.Sprite;
-
 public class DemonioRojo extends Enemigo {
 
     public DemonioRojo(float[] posiciones) {

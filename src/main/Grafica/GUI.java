@@ -11,6 +11,9 @@ import javax.swing.SwingUtilities;
 import java.awt.Color;
 
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.FabricaEntidades;
+import Fabricas.FabricaSprites;
+import Fabricas.FabricaSpritesManager;
 import Grafica.Paneles.PanelGameOver;
 import Grafica.Paneles.PanelJugable;
 import Grafica.Paneles.PanelMenu;
@@ -30,10 +33,6 @@ import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
 import Juego.Ranking.PuntajeJugador;
 import Juego.Ranking.Ranking;
-import Juego.ModoClasico;
-import Juego.ModoContrarreloj;
-import Juego.ModoSupervivencia;
-import Juego.ModoDeJuego;
 import Observers.ObserverGrafico;
 import Observers.ObserverMuerte;
 import CapaLogica.SoundManager;
@@ -53,6 +52,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected ControladorJuego controladorJuego;
   protected Ranking ranking;
   protected InputHandler inputHandler;
+  protected FabricaSprites fabricasprites;
 
   private String modoActual;
   
@@ -223,7 +223,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void accionarInicioJuego() {
-    SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
+    fabricasprites = FabricaSpritesManager.getfabricasprites();
+    SoundManager.playSound("musicanivel", fabricasprites.getMusicaFondo());
     if (controladorJuego != null) {
       mostrarPantallaJugable();
       Jugador jugador = Jugador.getInstance();
@@ -252,24 +253,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
   @Override
   public void cambiarModoJuego(int modo) {
-    ModoDeJuego nuevoModo = null;
-        switch (modo) {
-            case 1: // 1 = Clasico
-                nuevoModo = new ModoClasico();
-                break;
-            case 2: // 2 = Contrarreloj
-                nuevoModo = new ModoContrarreloj();
-                break;
-            case 3: // 3 = Supervivencia
-                nuevoModo = new ModoSupervivencia();
-                break;
-        }
-        
-        if (nuevoModo != null && controladorJuego != null) {
-            controladorJuego.seleccionarModo(nuevoModo);
-        } else {
-            System.err.println("Error: No se pudo seleccionar el modo de juego.");
-        }
+    // Implementar cambio de modo
+    System.out.println("Cambiar modo de juego: " + modo); 
   }
 
   @Override

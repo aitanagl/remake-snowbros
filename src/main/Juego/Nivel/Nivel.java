@@ -179,11 +179,13 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         return mapeoEntidades;
     }
 
-
+    @Override
     public void onDisparoCreado(EntidadJuego proyectil) {
         mapeoEntidades.agregarEntidad(proyectil);
         collisionManager.registrarEntidad(proyectil);
+    
         proyectil.setMapeoPosiciones(mapeoEntidades);
+    
         proyectil.agregarObserverMovimiento(this);
     
         for(ObserverNuevasEntidades obs : observerNuevasEntidades) {

@@ -57,6 +57,10 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         return "src/main/resources/Assets/Sprites/fondo_navidad.png";
     }
 
+    public String getMusicaFondo() {
+        return "Last-Christmas-_8-Bit-Version_.wav";
+    }
+
 //===========INICIALIZACION ROPEROS INVIDIVIDUALES===========
 
     public void inicializarRoperoJugador() {
@@ -337,8 +341,8 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         roperoproyectil = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Proyectil/";
 
-        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_derecha.png");
-        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_izquierda.png");
+        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_bomba_derecha.png");
+        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_bomba_izquierda.png");
 
         roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOMBA), ruta + "bomba_derecha.png");
         roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOMBA), ruta + "bomba_izquierda.png");

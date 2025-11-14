@@ -8,7 +8,6 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;

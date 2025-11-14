@@ -8,10 +8,6 @@ public class PocionRoja extends Pocion {
     protected int incrementoFuerza;
     private static final int INCREMENTO_FUERZA_DEFAULT = 5; // Valor por defecto
 
-    /**
-     * @param posiciones Posicion [x, y]
-     * @param incrementoFuerza Valor de fuerza a incrementar
-     */
     public PocionRoja(float[] posiciones) {
         super(posiciones);
         

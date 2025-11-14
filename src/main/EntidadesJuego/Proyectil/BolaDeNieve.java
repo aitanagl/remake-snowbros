@@ -6,8 +6,9 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Personaje;
 import Fabricas.Sprite;
+import Juego.EntidadJuego;
+ 
 
 public class BolaDeNieve extends Proyectil {
   private float velocidadVertical;

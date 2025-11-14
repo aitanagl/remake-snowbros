@@ -18,6 +18,7 @@ import CapaLogica.Commands.CommandSaltar;
 import CapaLogica.Commands.CommandSaltarRelease;
 import CapaLogica.Commands.CommandWink;
 import CapaLogica.Direccion;
+import CapaLogica.SoundManager;
 import CapaLogica.Estados.Jugador.EstadoInvulnerableJugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
@@ -199,17 +200,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                     return;
                 }
             }
-            
-            // ✅ ACTUALIZAR FÍSICA (colisiones)
-            if (sistemaFisica != null) {
-                sistemaFisica.actualizar();
-            }
-            
-            // ✅ ACTUALIZAR POWER-UPS
-            if (sistemaPowerUp != null) {
-                sistemaPowerUp.actualizar();
-                sistemaPowerUp.verificarColisiones(jugador);
-            }
         }
         
         // Eliminar entidades inactivas
@@ -278,6 +268,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     public void finalizarPartida() {
         System.out.println("=== FINALIZANDO PARTIDA ===");
         
+        SoundManager.stopSound("musicanivel");
+        
         // IMPORTANTE: Detener el timer PRIMERO
         if (timerManager != null) {
             timerManager.detenerTimer();
@@ -298,6 +290,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         jugador = null;
         sistemaFisica = null;
     }
+
 
     @Override
     public void cargarNivel(int numero) {

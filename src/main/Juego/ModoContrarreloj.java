@@ -7,9 +7,6 @@ import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
 import java.util.HashMap;
 import java.util.List;
-import java.util.HashMap;
-import Fabricas.FabricaEntidades;
-import Juego.Nivel.GeneradorNivelContrarreloj;
 
 public class ModoContrarreloj extends ModoDeJuego {
     protected int tiempoLimite;

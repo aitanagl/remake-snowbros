@@ -1,3 +1,4 @@
+
 package CapaDatos;
 
 import java.awt.Rectangle;
@@ -10,10 +11,6 @@ import java.util.Set;
 
 import Juego.EntidadJuego;
 
-/**
- * MapeoPosiciones thread-safe usando spatial hashing
- * Mantiene tu lógica de hash pero con sincronización
- */
 public class MapeoPosiciones {
     protected HashMap<Long,List<EntidadJuego>> entidades;
     protected List<EntidadJuego> enemigos;
@@ -94,10 +91,10 @@ public class MapeoPosiciones {
                     if (lista.isEmpty()) {
                         entidades.remove(key);
                     }
-                }
-                
-                if(e.isEntidadEnemigo() && enemigos.contains(e)) {
-                    enemigos.remove(e);
+                    
+                    if(e.isEntidadEnemigo() && enemigos.contains(e)) {
+                        enemigos.remove(e);
+                    }
                 }
             }
         }
@@ -130,6 +127,7 @@ public class MapeoPosiciones {
     }
 
     public List<EntidadJuego> obtenerEntidadesEnArea(float x, float y, float ancho, float alto){
+    
         int celdaInicioX = obtenerCelda(x);
         int celdaInicioY = obtenerCelda(y);
         int celdaFinalX = obtenerCelda(x + ancho);
@@ -141,6 +139,7 @@ public class MapeoPosiciones {
             return celda != null ? new ArrayList<>(celda) : new ArrayList<>();
         }
 
+        // celdas múltiples
         Set<EntidadJuego> resultado = new HashSet<>();
 
         synchronized(entidades){//no modifico mientras recorro el mapa

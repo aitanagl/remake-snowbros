@@ -28,21 +28,7 @@ public abstract class Proyectil extends EntidadJuego {
     }
 
     private void inicializarAtributos() {
-        this.tiempoVida = 5.0f; // segundos
-        this.activo = true;
-
-    }
-    
-    public float getX() {
-        return posX;
-    }
-
-    public float getY() {
-        return posY;
-    }
-
-    public boolean esActivo() {
-        return activo;
+        
     }
 
 

@@ -1,3 +1,4 @@
+
 package CapaLogica.Estados.Enemigos;
 
 import java.util.HashMap;

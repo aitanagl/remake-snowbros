@@ -2,16 +2,11 @@ package EntidadesJuego.PowerUp;
 
 import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
-import CapaLogica.ClaveSkinEntidad;
 import Fabricas.Sprite;
 
 public class PocionAzul extends Pocion {
     protected static final float incrementoVelocidad = 5f; // Incremento más notable
 
-    /**
-     * @param posiciones Posicion [x, y]
-     * @param incrementoVelocidad Valor de velocidad a incrementar
-     */
     public PocionAzul(float[] posiciones) {
         super(posiciones);
         tiempoEfecto = 5;

@@ -28,6 +28,7 @@ public abstract class Enemigo extends EntidadJuego {
     protected int cantidadNieveActual;
     protected int umbralEstadoEnemigo;
     protected float velocidadMovimiento;
+    protected float velocidadRodando;
     protected boolean empujable;
     protected int resistencia;
     protected PowerUpManager powerUpManager;
@@ -76,107 +77,6 @@ public abstract class Enemigo extends EntidadJuego {
         return puntosAlEmpujar;
     }
 
-    // ==================== COLISIONES ====================
-    
-    public void colisionarCon(EntidadJuego e) {
-        estado.colisionarCon(e);
-    }
-    
-    public void colisionarCon(Enemigo otroEnemigo) {
-        estado.colisionarCon(otroEnemigo);
-    }
-    
-    public void colisionarCon(BolaDeNieve b) {
-        estado.colisionarCon(b);
-    }
-
-    public void colisionarCon(PowerUp powerup) {}
-
-    public void colisionarCon(Plataforma p) {
-        estado.colisionarCon(p);
-    }
-
-    public void colisionarCon(Pared p) {
-        estado.colisionarCon(p);
-    }
-
-    public void colisionarCon(Jugador j) {
-        estado.colisionarCon(j);
-    }
-
-    public void colisionarCon(ParedDestructible p) {
-        estado.colisionarCon(p);
-    }
-    
-    public void colisionarCon(Proyectil p) {}
-
-    public void noHayColisiones() {
-        estado.noHayColisiones();
-    }
-
-    // ==================== MUERTE ====================
-    
-    public void morir() {
-        Jugador jugador = Jugador.getInstance();
-        this.activo = false;
-        
-        if (mapeoPosiciones != null) {
-            mapeoPosiciones.eliminarEntidad(this);
-        }
-    }
-    
-    public void detectoJugador() {
-        cambiarEstado(new EstadoPersiguiendoEnemigo());
-    }
-
-   
-
-    // ==================== GETTERS Y SETTERS ====================
-    
-    public ComportamientoMovimiento getComportamientoMovimiento() {
-        return comportamientoMovimiento;
-    }
-    
-    public ComportamientoColision getComportamientoColision() {
-        return comportamientoColision;
-    }
-    
-    public void setComportamientoMovimiento(ComportamientoMovimiento c) {
-        this.comportamientoMovimiento = c;
-    }
-    
-    public void setComportamientoColision(ComportamientoColision c) {
-        this.comportamientoColision = c;
-    }
-    
-    public int getResistencia() {
-        return resistencia;
-    }
-    
-    public void setResistencia(int res) {
-        resistencia = res;
-    }
-
-    public float getVelocidadMovimiento() {
-        return velocidadMovimiento;
-    }
-
-    public void setVelocidadMovimiento(float velocidadMovimiento) {
-        this.velocidadMovimiento = velocidadMovimiento;
-    }
-    
-    public MapeoPosiciones getMapeoPosiciones() {
-        return mapeoPosiciones;
-    }
-    
-    public ClaveSkinEntidad getClave() {
-        return clave;
-    }
-
-    public void setClave(ClaveSkinEntidad estado) {
-        this.clave = estado;
-    }
-    
     public int getCantidadNieveActual() {
         return cantidadNieveActual;
     }

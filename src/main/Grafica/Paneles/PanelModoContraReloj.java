@@ -6,9 +6,6 @@ import java.awt.event.ActionListener;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.LineEvent;
-import CapaLogica.SoundManager;
 
 import Grafica.ConstantesVistas;
 import Interfaces.ControladorVistas;

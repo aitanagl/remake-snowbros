@@ -14,9 +14,7 @@ import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
-import Fabricas.FabricaEntidades;
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
 import Fabricas.Sprite;
@@ -73,6 +71,7 @@ public abstract class EntidadJuego {
     this.posX = posX;
     if (hitbox != null) 
         hitbox.setLocation((int) posX, (int) posY);
+        actualizarHitbox();
     }
 
     public float getPosY() {
@@ -82,6 +81,7 @@ public abstract class EntidadJuego {
     this.posY = posY;
     if (hitbox != null) 
         hitbox.setLocation((int) posX, (int) posY);
+        actualizarHitbox();
     }
 
     public List<Sprite> getSprites() {
@@ -175,17 +175,11 @@ public abstract class EntidadJuego {
     }
 
     public void actualizarHitbox() {
-        if(hitbox!=null) {
-        if(spriteActual!=null) {
-            ancho = spriteActual.getWidth();
-            alto = spriteActual.getHeight();
-        }
-        if (hitbox == null) {
-            hitbox = new Rectangle((int) getPosX(), (int) getPosY(), ancho, alto);
-            } else {
-                hitbox.setLocation((int) getPosX(), (int) getPosY());
-                hitbox.setSize(ancho, alto);
-            }
+    if (hitbox == null) {
+        hitbox = new Rectangle((int) posX, (int) posY, ancho, alto);
+        } else {
+            hitbox.setLocation((int) posX, (int) posY);
+            hitbox.setSize(ancho, alto);
         }
     }
 
@@ -274,8 +268,6 @@ public abstract class EntidadJuego {
     public abstract void colisionarCon(Jefe j);
 
     public abstract void colisionarCon(Proyectil proyectil);
-
-    public abstract void colisionarCon(BolaDeNieve boladenieve);
 
     public abstract void colisionarCon(PowerUp powerup);
 

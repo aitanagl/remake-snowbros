@@ -58,7 +58,6 @@ public class Jugador extends Personaje {
     private Jugador(float[] posiciones) {
         super(posiciones);
         inicializarAtributos();
-        estadoJugador.setJugador(this);
     }
 
     

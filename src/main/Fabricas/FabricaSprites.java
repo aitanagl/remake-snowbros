@@ -10,6 +10,8 @@ public interface FabricaSprites {
 
     public String getFondo();
 
+    public String getMusicaFondo();
+
 //===========INICIALIZACION ROPEROS INVIDIVIDUALES===========
 
     public void inicializarRoperoJugador();

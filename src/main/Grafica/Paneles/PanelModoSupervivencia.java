@@ -3,9 +3,6 @@ package Grafica.Paneles;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.LineEvent;
-import CapaLogica.SoundManager;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -88,25 +85,6 @@ public class PanelModoSupervivencia extends PanelVista {
       @Override
       public void actionPerformed(ActionEvent e) {
         controladorVistas.accionarPantallaPuntajes();
-      }
-    });
-  }
-  private void registrarOyenteBotonInicio() {
-    botonIncio.addActionListener(new ActionListener() {
-    	@Override
-      public void actionPerformed(ActionEvent e) {
-      	//Reproduce el sonido de inicio
-        Clip startClip = SoundManager.playSound("start", "/01 Start.wav");
-       	if (startClip != null) {
-        	startClip.addLineListener(event -> {
-						if (event.getType() == LineEvent.Type.STOP) {
-							controladorVistas.accionarInicioJuego(); // Inicia el juego
-						}
-        	});
-      	} else {
-          // Fallback por si el sonido falla
-          controladorVistas.accionarInicioJuego();
-        }
       }
     });
   }

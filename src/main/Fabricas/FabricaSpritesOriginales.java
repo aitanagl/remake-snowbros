@@ -37,6 +37,11 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         return fabricasprites;
     }
 
+    public String getMusicaFondo() {
+        return "05. Yukidama Ondo (World 1).wav";
+    }
+
+
     
     public void inicializarRoperos() {
         inicializarRoperoJugador();
@@ -337,8 +342,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperoproyectil = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Proyectil/";
 
-        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_derecha.png");
-        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_izquierda.png");
+        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_bomba_derecha.png");
+        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_bomba_izquierda.png");
 
         roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOMBA), ruta + "bomba_derecha.png");
         roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOMBA), ruta + "bomba_izquierda.png");

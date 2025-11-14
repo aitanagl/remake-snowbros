@@ -34,7 +34,7 @@ public class PanelJugable extends PanelVista {
     agregarImagenFondo(fabricasprites.getFondo());
     inicializarPanelSuperior();
     
-    //this.setComponentZOrder(imagenFondo, getComponentCount()-1);
+    this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     setComponentZOrder(panelHUD, 0);
     panelHUD.repaint();
   }

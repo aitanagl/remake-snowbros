@@ -7,18 +7,9 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import java.awt.Rectangle;
-
-import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.Estados.Enemigos.EstadoCongeladoEnemigo;
-import CapaLogica.Estados.Enemigos.EstadoEnemigoPatrullando;
-import CapaLogica.Strategies.StrategiesEnemigo.ColisionNormal;
-import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
-import Fabricas.Sprite;
  
 
 public class Calabaza extends Enemigo {
-    private int tiempoInvulnerable = 0;
-    private static final int DURACION_INVULNERABLE = 180;
 
     public Calabaza(float[] posiciones) {
         super(posiciones);

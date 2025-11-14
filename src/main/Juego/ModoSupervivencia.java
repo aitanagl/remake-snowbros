@@ -6,9 +6,6 @@ import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
 
 import java.util.List;
-import java.util.HashMap;
-import Fabricas.FabricaEntidades;
-import Juego.Nivel.GeneradorNivelSupervivencia;
 
 import java.util.HashMap;
 
