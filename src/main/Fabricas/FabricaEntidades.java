@@ -8,7 +8,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.PlataformaQuebradiza;
 import EntidadesJuego.Estructura.PlataformaResbaladiza;
-import EntidadesJuego.Estructura.PlataformaTrampa;
+import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Personaje.Enemigo.Calabaza;
 import EntidadesJuego.Personaje.Enemigo.DemonioRojo;
 import EntidadesJuego.Personaje.Enemigo.Fantasma;
@@ -143,9 +143,9 @@ public class FabricaEntidades {
         return plataformaquebradiza;
     }
 
-    public PlataformaTrampa crearPlataformaTrampa(float x, float y) {
-        PlataformaTrampa plataformatrampa = new PlataformaTrampa(nuevaPos(x, y));
-        return plataformatrampa;
+    public Trampa crearTrampa(float x, float y) {
+        Trampa Trampa = new Trampa(nuevaPos(x, y));
+        return Trampa;
     }
 
     public PlataformaResbaladiza crearPlataformaResbaladiza(float x, float y) {

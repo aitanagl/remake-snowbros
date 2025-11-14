@@ -15,6 +15,7 @@ import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -284,7 +285,12 @@ public class EstadoNormalJugador extends EstadoJugador {
             }
         }
     }
-    
+
+    @Override
+    public void colisionarCon(Trampa t) {
+        getJugador().perderUnaVida();
+    }
+     
     @Override
     public void colisionarCon(Escalera p) {
         getJugador().setEnEscalera(true);

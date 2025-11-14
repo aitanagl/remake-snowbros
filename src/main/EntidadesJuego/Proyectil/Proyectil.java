@@ -5,7 +5,7 @@ import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Estructura.PlataformaTrampa;
+import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -79,7 +79,7 @@ public abstract class Proyectil extends EntidadJuego {
         desaparecer();
     }
 
-    public void colisionarCon(PlataformaTrampa t){
+    public void colisionarCon(Trampa t){
         desaparecer();
     }
 

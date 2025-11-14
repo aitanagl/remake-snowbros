@@ -120,7 +120,7 @@ public abstract class GeneradorNivel{
             entidad.spriteAutomatico(ClaveSkinEntidad.PARED);
             break;
         case 23: //trampa
-            entidad = fabricaentidades.crearPlataformaTrampa(x, y);
+            entidad = fabricaentidades.crearTrampa(x, y);
             entidad.spriteAutomatico(ClaveSkinEntidad.TRAMPA);
             break;
         case 24: //pared destructible

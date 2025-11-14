@@ -198,8 +198,8 @@ public class FabricaSpritesManager {
         return fabricaElegida.crearPlataformaQuebradiza();
     }
 
-    public Sprite crearPlataformaTrampa() {
-        return fabricaElegida.crearPlataformaTrampa();
+    public Sprite crearTrampa() {
+        return fabricaElegida.crearTrampa();
     }
 
     public Sprite crearPlataformaResbaladiza() {

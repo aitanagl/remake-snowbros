@@ -101,7 +101,7 @@ public interface FabricaSprites {
 
     public Sprite crearPlataformaQuebradiza();
 
-    public Sprite crearPlataformaTrampa();
+    public Sprite crearTrampa();
 
     public Sprite crearPlataformaResbaladiza();
 
