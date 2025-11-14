@@ -13,7 +13,7 @@ public class TrollAmarillo extends Enemigo {
     private float velocidadVertical=0f;
     private static final float gravedad=20f;
     private static final float impulsoBajar=100f;
-    private static final float impulsoSalto=50f;
+    private static final float impulsoSalto=40f;
     private static final float maxCaida=100f;
 
     public TrollAmarillo(float[] posiciones) {
@@ -51,15 +51,18 @@ public class TrollAmarillo extends Enemigo {
         }else{
             velocidadVertical=0;
         }
+       
     }
     public void saltar(){
         if(enSuelo){
+            
             velocidadVertical = -impulsoSalto;
-            enSuelo=true;
+            enSuelo=false;
         }
     }
     public void bajar(){
         if(enSuelo){
+            spriteAutomatico(ClaveSkinEntidad.SALTANDO);
             velocidadVertical=impulsoBajar;
             enSuelo=false;
         }

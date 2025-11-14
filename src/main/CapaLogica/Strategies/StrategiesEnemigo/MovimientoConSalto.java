@@ -32,10 +32,10 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
             contadorBajar++;
         }
         
-
         // Movimiento horizontal usando EntornoMovimiento
         enemigo.moverHorizontal(multiplicadorDireccion);
         enemigo.aplicarFisica();
+      
 
     }
   
