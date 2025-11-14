@@ -122,13 +122,6 @@ public abstract class Enemigo extends EntidadJuego {
         this.comportamientoMovimiento = comportamientoMovimiento;
     }
 
-    /*public ComportamientoColision getComportamientoColision() {
-        return comportamientoColision;
-    }
-
-    public void setComportamientoColision(ComportamientoColision comportamientoColision) {
-        this.comportamientoColision = comportamientoColision;
-    }*/
     
     //metodos 
     public void disparar(){}
@@ -223,5 +216,7 @@ public abstract class Enemigo extends EntidadJuego {
     public void setTiempoDesdeQueDisparo(float tiempo){}
     public void setDisparando(boolean b){}
 
-
+    public void cambiarEstadoPatrullando(){
+        cambiarEstado(new EstadoPatrullandoEnemigo());
+    }
 }

@@ -4,6 +4,7 @@ import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.Estados.Enemigos.EstadoPatrullandoTroll;
 import CapaLogica.SoundManager;
 import CapaLogica.Strategies.StrategiesEnemigo.MovimientoConSalto;
 import Fabricas.Sprite;
@@ -25,7 +26,6 @@ public class TrollAmarillo extends Enemigo {
         ancho=spriteActual.getWidth();
         alto=spriteActual.getHeight();
         resistencia = 1;
-
         System.out.println("=== CREANDO TROLL AMARILLO ===");
         System.out.println("Posición recibida: X=" + posiciones[0] + ", Y=" + posiciones[1]);
         System.out.println("Tamaño sprite: ancho=" + ancho + ", alto=" + alto);
@@ -35,7 +35,9 @@ public class TrollAmarillo extends Enemigo {
         enSuelo=true;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         comportamientoMovimiento=new MovimientoConSalto();
-        velocidadMovimiento = 3f;
+        cambiarEstado(new EstadoPatrullandoTroll(this));
+        
+        velocidadMovimiento = 40f;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
@@ -54,46 +56,7 @@ public class TrollAmarillo extends Enemigo {
         }
     }
 
-    /*public void saltar(){
-        if (isEnSuelo()) {
-                hiloActivo = true;
-                setEnSuelo(false);
-                setSaltando(true);
-                SoundManager.playSound("jump", "jump.wav");
-
-                threadSalto = new Thread(() -> {
-                    try {
-                        final int alturaMax = 30;
-                        int paso = 0;
-
-                        while (hiloActivo && paso<alturaMax) {
-                            Thread.sleep(10);
-
-                            javax.swing.SwingUtilities.invokeLater(() -> {
-                                setPosY(getPosY() - impulsoBajar * 0.016f);
-                                actualizarHitbox();
-                                notificarObserverMovimiento();
-                                notificarObserverGrafico();
-                            });
-
-                            paso++;
-                        }
-
-                    } catch (InterruptedException e) {
-                        System.out.println("Thread de salto interrumpido");
-                    } finally {
-                        javax.swing.SwingUtilities.invokeLater(() -> {
-                            setSaltando(false);
-                            hiloActivo = false;
-                        });
-                    }
-                });
-
-                threadSalto.setName("Thread-SaltoJugador");
-                threadSalto.start();
-            }
-    }*/
-
+   
     public void saltar(){
         if(isEnSuelo()){
             spriteAutomatico(ClaveSkinEntidad.SALTANDO);
@@ -104,31 +67,6 @@ public class TrollAmarillo extends Enemigo {
         }
     }
 
-    @Override
-    public void actualizar() {
-        float deltaTime = 0.016f; // Idealmente esto debería venir del game loop
-        
-        if (!isEnSuelo()) {
-            velocidadVertical += gravedad * deltaTime;
-            
-            if (velocidadVertical > maxCaida) {
-                velocidadVertical = maxCaida;
-            }
-            
-            setPosY(getPosY() + velocidadVertical * deltaTime);
-        } else {
-            velocidadVertical = 0;
-        }
-        
-        if (comportamientoMovimiento != null) {
-            comportamientoMovimiento.ejecutar(this);
-        }
-        
-        actualizarHitbox();
-        
-        notificarObserverMovimiento();
-        notificarObserverGrafico();
-    }
     
     public void bajar(){
         if (isEnSuelo()) {
@@ -140,6 +78,7 @@ public class TrollAmarillo extends Enemigo {
 
     public void moverHorizontal(int dir){
          float nuevaX = posX + velocidadMovimiento*dir*0.016f; //deltatime
+         spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
         if (nuevaX <= 0) {
             posX = 0;
@@ -152,6 +91,18 @@ public class TrollAmarillo extends Enemigo {
         } else {
             posX = nuevaX;
         }
+    }
+    @Override
+    public void cambiarEstadoPatrullando(){
+        cambiarEstado(new EstadoPatrullandoTroll(this));
+    }
+
+    public void setVelocidadVertical(float velocidadVertical) {
+        this.velocidadVertical = velocidadVertical;
+    }
+
+    public float getVelocidadVertical() {
+        return velocidadVertical;
     }
 
 }

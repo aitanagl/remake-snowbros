@@ -102,7 +102,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
                     if (cantidadNieveActual > 0) {
                         cantidadNieveActual--;    
                         if(cantidadNieveActual==0) {
-                            miEnemigo.cambiarEstado(new EstadoPatrullandoEnemigo());
+                            miEnemigo.cambiarEstadoPatrullando();
                         }
                         else {
                             ClaveSkinEntidad claveNieve = mapeoSkins.get(cantidadNieveActual);
@@ -110,7 +110,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
                         }
                     }
                     else {
-                        miEnemigo.cambiarEstado(new EstadoPatrullandoEnemigo());
+                        miEnemigo.cambiarEstadoPatrullando();
                     }
                 }
             }
