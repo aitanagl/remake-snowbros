@@ -420,7 +420,9 @@ public class Jugador extends Personaje {
     public void aplicarPocionAzul(float incrementoVelocidad) {
         spriteAutomatico(ClaveSkinEntidad.CORRIENDO);
         System.out.println("incremento velocidad pocion azul: " + incrementoVelocidad);
-        this.setVelocidadMovimiento(this.getVelocidadMovimiento()+incrementoVelocidad);
+        float velocidadActual = getVelocidadMovimiento();
+        System.out.println("velocidad antes de pocion: " + velocidadActual);
+        this.setVelocidadMovimiento(velocidadActual + incrementoVelocidad);
         notificarObserverGrafico();
         notificarObserverMovimiento();
         System.out.println("nueva velocidad jugador: " + this.getVelocidadMovimiento());

@@ -2,6 +2,8 @@ package EntidadesJuego.PowerUp;
 
 import javax.swing.SwingUtilities;
 
+import EntidadesJuego.Personaje.Jugador;
+
 public abstract class Pocion extends PowerUp {
     protected float tiempoEfecto;
     protected static final int puntos = 300;
@@ -68,4 +70,13 @@ public abstract class Pocion extends PowerUp {
     public boolean isEfectoActivo() {
         return efectoActivo;
     }
+
+    
+
+    @Override
+    public void visitarJugador(Jugador jugador) {
+        aplicarEfecto(jugador);
+    }
+
+    public abstract void aplicarEfecto(Jugador jugador);
 }

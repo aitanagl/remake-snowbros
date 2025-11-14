@@ -31,6 +31,11 @@ public class PocionRoja extends Pocion {
 
     @Override
     public void visitarJugador(Jugador jugador) {
+        aplicarEfecto(jugador);
+    }
+
+    @Override
+    public void aplicarEfecto(Jugador jugador) {
         System.out.println("PocionRoja aplicada - Incremento de fuerza: " + incrementoFuerza);
         SoundManager.playSound("pocion", "pocion.wav");
         jugador.aplicarPocionRoja(incrementoFuerza); 
