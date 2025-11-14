@@ -1,5 +1,9 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import java.awt.Rectangle;
+
+import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Strategies.StrategiesEnemigo.MovimientoDeambular;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
@@ -10,12 +14,6 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
-import java.awt.Rectangle;
-
-import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.Estados.Enemigos.EstadoPatrullandoEnemigo;
-import CapaLogica.Strategies.StrategiesEnemigo.MovimientoDeambular;
-import CapaLogica.Strategies.StrategiesEnemigo.MovimientoNormal;
  
 
 public class Fantasma extends Enemigo {
@@ -34,6 +32,7 @@ public class Fantasma extends Enemigo {
 
         xCentroRadio = getPosX();
         yCentroRadio = getPosY();
+        velocidadMovimiento=10f;
 
         comportamientoMovimiento=new MovimientoDeambular();
 

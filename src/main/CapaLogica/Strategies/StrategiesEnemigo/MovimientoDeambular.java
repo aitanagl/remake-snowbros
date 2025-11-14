@@ -5,7 +5,7 @@ import EntidadesJuego.Personaje.Enemigo.Fantasma;
 
 public class MovimientoDeambular implements ComportamientoMovimiento {
     private float angulo = 0f;
-    private float velocidadAngular = 0.02f;
+    private float velocidadAngular = 0.08f;
 
     @Override
     public void ejecutar(Enemigo e) {
@@ -16,7 +16,7 @@ public class MovimientoDeambular implements ComportamientoMovimiento {
         float centroY = miFantasma.getYCentroRadio();
 
         // avanzar angulo suavemente
-        angulo += velocidadAngular;
+        angulo += velocidadAngular*0.016f;
 
         // movimiento circular
         float nuevaX = centroX + (float)(radio * Math.cos(angulo));
