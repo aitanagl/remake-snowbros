@@ -15,8 +15,9 @@ public class BolaDeNieve extends Proyectil {
   private float posYInicial;
   private float tiempoTranscurrido;
   private float tiempoVida;
+  private int fuerza;
   
-  public BolaDeNieve(float[] posiciones, Direccion direccionDuenio) {
+  public BolaDeNieve(float[] posiciones, Direccion direccionDuenio, int fuerza) {
     super(posiciones);
     spriteActual = fabricasprites.crearBolaDeNieve(direccionDuenio);
     if (spriteActual != null) {
@@ -27,6 +28,7 @@ public class BolaDeNieve extends Proyectil {
     
     danio=1;
     velocidad=4;
+    this.fuerza = fuerza;
     duenio=Jugador.getInstance();
     activo=true;
     this.direccionActual = duenio.getDireccionActual();
@@ -42,8 +44,7 @@ public class BolaDeNieve extends Proyectil {
   @Override
   public void impactarEnemigo(Enemigo enemigo) {
     if (activo) {
-      danio = Jugador.getInstance().getFuerza();
-      enemigo.aumentarNieve(danio);
+      enemigo.aumentarNieve(fuerza);
       desaparecer();
     }
   }

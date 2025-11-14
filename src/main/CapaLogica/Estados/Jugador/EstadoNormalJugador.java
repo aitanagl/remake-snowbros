@@ -39,7 +39,8 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         if(!getJugador().isTrepando()) {
-            mecanismoCaminarNormal(dire);
+            // La estrategia se encargará de verificar isChocandoConPlataforma
+            mecanismoCaminarNormal(dire); 
         }
     }
 
@@ -254,11 +255,28 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
     }
+    
+    // EstadoNormalJugador.java
     @Override
     public void colisionarCon(Plataforma p){
         if(!getJugador().isSaltando()) {
             getJugador().chequearEnSuelo(p);
             getJugador().chequearChocandoConPlataforma(p);
+
+            // --- LÓGICA DE REPOSICIONAMIENTO LATERAL ---
+            Direccion choqueLateral = getJugador().isChocandoConPlataforma();
+            if (choqueLateral != null) {
+                // Reposicionamiento para que no penetre
+                if (choqueLateral == Direccion.DERECHA) {
+                    // Chocando por la izquierda (moviéndose a la derecha)
+                    getJugador().setPosX(p.getLimiteRealIzquierda() - getJugador().getAncho());
+                } else if (choqueLateral == Direccion.IZQUIERDA) {
+                    // Chocando por la derecha (moviéndose a la izquierda)
+                    getJugador().setPosX(p.getLimiteRealDerecha());
+                }
+            }
+            // --- FIN LÓGICA DE REPOSICIONAMIENTO ---
+
 
             if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
                 getJugador().setEnEscalera(false);
