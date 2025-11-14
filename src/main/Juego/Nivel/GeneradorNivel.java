@@ -98,9 +98,6 @@ public abstract class GeneradorNivel{
         case 17: //fantasma
             entidad = fabricaentidades.crearFantasma(x, y);
             break;
-        case 18: //bomba
-            entidad = fabricaentidades.crearBomba(x, y);
-            break;
         case 19: //suelo nivel
             entidad = fabricaentidades.crearPlataforma(x,y);
             entidad.spriteAutomatico(ClaveSkinEntidad.SUELO);
@@ -205,20 +202,16 @@ public abstract class GeneradorNivel{
             entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_GIRO_ARRIBA);
             break;
         case 40:
-            entidad= fabricaentidades.crearPlataformaMovil(x, y);
-            entidad.setDireccionActual(Direccion.IZQUIERDA);
+            entidad= fabricaentidades.crearPlataformaMovil(x, y,Direccion.DERECHA);
+            
             entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
             break;
         case 41:
-            entidad= fabricaentidades.crearPlataformaMovil(x, y);
-            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAMEDIO);
-            break;
-        case 42:
-            entidad= fabricaentidades.crearPlataformaMovil(x, y);
-            entidad.setDireccionActual(Direccion.DERECHA);
+            entidad= fabricaentidades.crearPlataformaMovil(x, y,Direccion.IZQUIERDA);
             entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
             break;
-        case 43:
+   
+        case 42:
             entidad= fabricaentidades.crearPlataformaQuebradiza(x, y);
             entidad.spriteAutomatico(ClaveSkinEntidad.QUEBRADIZA);
             break;

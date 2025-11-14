@@ -24,7 +24,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-
+import EntidadesJuego.Estructura.PlataformaMovil;
 public class EstadoDispararAumentado extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
     protected SaltarStrategy saltarStrategy;
@@ -327,7 +327,10 @@ public class EstadoDispararAumentado extends EstadoJugador {
         if(p.getDuenio() != getJugador());
             getJugador().aceptarImpacto(p);
     }
+    @Override
+    public void colisionarCon(PlataformaMovil p){
 
+    }
 
     @Override
     public void noHayColisiones() {

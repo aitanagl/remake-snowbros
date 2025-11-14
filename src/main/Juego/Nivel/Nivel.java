@@ -14,7 +14,7 @@ import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
 
-public class Nivel implements DisparoListener,ObserverMovimiento {
+public class Nivel implements DisparoListener, ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;

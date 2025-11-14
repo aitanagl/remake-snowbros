@@ -11,6 +11,7 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
+import EntidadesJuego.Estructura.PlataformaMovil;
 
 public abstract class EstadoJugador {
     protected Jugador jugador;
@@ -45,5 +46,6 @@ public abstract class EstadoJugador {
     public abstract void colisionarCon(Escalera p);
     public abstract void colisionarCon(PowerUp p);
     public abstract void colisionarCon(Pared p);
+    public abstract void colisionarCon(PlataformaMovil p);
     public abstract void noHayColisiones();
 }

@@ -123,8 +123,8 @@ public class FabricaEntidades {
         return fuego;
     }
 
-    public Bomba crearBomba(float x, float y) {
-        Bomba bomba = new Bomba(nuevaPos(x, y));
+    public Bomba crearBomba(float x, float y, Direccion direccion, int fuerza) {
+        Bomba bomba = new Bomba(nuevaPos(x, y), direccion, fuerza);
         return bomba;
     }
 
@@ -133,8 +133,9 @@ public class FabricaEntidades {
         return plataforma;
     }
 
-    public PlataformaMovil crearPlataformaMovil(float x, float y) {
+    public PlataformaMovil crearPlataformaMovil(float x, float y, Direccion dir) {
         PlataformaMovil plataformamovil = new PlataformaMovil(nuevaPos(x, y));
+        plataformamovil.setDireccionActual(dir);
         return plataformamovil;
     }
 

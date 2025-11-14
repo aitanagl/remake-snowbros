@@ -6,10 +6,9 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.ConstantesVistas;
 
-public class PlataformaMovil extends Plataforma {
+public class PlataformaMovil extends Estructura {
     protected static final int puntos = 200;
-    private static final float velocidadMovimiento=0.5f;
-    private Direccion direccionMovimiento;
+    private static final float velocidadMovimiento=5f;
     private boolean primeraVez;
 
 
@@ -25,23 +24,31 @@ public class PlataformaMovil extends Plataforma {
     }
 
     public void actualizar(){
-        float desplazamiento = (direccionMovimiento == Direccion.DERECHA) ? velocidadMovimiento : -velocidadMovimiento;
-        float nuevaPosX = this.getPosX() + desplazamiento;
+        float desplazamiento = (direccionActual == Direccion.DERECHA) ? -velocidadMovimiento : velocidadMovimiento;
+        float nuevaPosX = this.getPosX() + desplazamiento*0.016f;
 
-        int multiplicadorDireccion = (direccionMovimiento == Direccion.IZQUIERDA) ? -1 : 1;
+        int multiplicadorDireccion = (direccionActual == Direccion.IZQUIERDA) ? -1 : 1;
 
         float resultado = nuevaPosX + ((this.getSpriteActual().getWidth())*multiplicadorDireccion);
         
         if(resultado > 0 && resultado < ConstantesVistas.PANEL_ANCHO)
             this.setPosX(nuevaPosX); 
+        if(posX<=5 || posX>=ConstantesVistas.PANEL_ANCHO-5){
+            direccionActual=(direccionActual==Direccion.DERECHA)? Direccion.IZQUIERDA: Direccion.DERECHA;
+        }
+        notificarObserverGrafico();
+        notificarObserverMovimiento();
         
     }
 
     public void colisionarCon(Plataforma p){
-        direccionMovimiento = (direccionMovimiento == Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
+        direccionActual = (direccionActual == Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
     }
 
-    @Override
+    public void colisionarCon(Jugador j){
+        j.colisionarCon(this);
+        primeraVez=false;
+    }
     public void aplicarEfecto(Jugador j){
         if(primeraVez){
             System.out.println("sume 200 ptos plataforma");
@@ -54,5 +61,4 @@ public class PlataformaMovil extends Plataforma {
         j.notificarObserverGrafico();
         soportaEntidades = true;
     }
-    
 }
