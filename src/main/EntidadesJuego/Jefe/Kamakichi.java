@@ -20,6 +20,7 @@ public class Kamakichi extends Jefe {
     protected boolean disparando; 
     protected DisparoListener disparoListener;
     protected float tiempoDesdeQueDisparo;
+   
     public Kamakichi(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearKamakichi();
@@ -34,6 +35,7 @@ public class Kamakichi extends Jefe {
         posicionesParaAtacar.add(getPosY());
         posicionesParaAtacar.add(getPosY() - 46*6);
         posicionesParaAtacar.add(getPosY() - 46*6 - 46*4);
+        MAX_tiempoEntreAtaques=2;
     }
     @Override
     public void actualizar(){
@@ -67,9 +69,9 @@ public class Kamakichi extends Jefe {
     private Bomba dispararBomba(){
         disparando=true;
         float [] pos={posX,posY};
-        Bomba bomba= new Bomba(pos, direccionActual, alto);
+        Bomba bomba= new Bomba(pos, direccionActual);
         bomba.setDuenio(this);
-        bomba.setDireccionActual(direccionActual);
+        direccionActual=(direccionActual==Direccion.DERECHA)? Direccion.IZQUIERDA:Direccion.DERECHA;
         return bomba;
     }
     @Override

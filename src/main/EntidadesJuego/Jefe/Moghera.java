@@ -10,7 +10,6 @@ import java.awt.Rectangle;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Jefes.EstadoJefe;
-import CapaLogica.Strategies.StrategiesJefe.AtaqueKamakichi;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
@@ -18,10 +17,14 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Bomba;
+import EntidadesJuego.Proyectil.Fuego;
 import EntidadesJuego.Proyectil.Proyectil;
 
 public class Moghera extends Jefe {
-
+    protected boolean disparando;
+    protected DisparoListener disparoListener;
+    protected FabricaEntidades fabricaEntidades;
+    protected float tiempoDesdeQueDisparo;
     public Moghera(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearMoghera();
@@ -45,7 +48,25 @@ public class Moghera extends Jefe {
         Sprite nuevosprite = fabricasprites.roperoMoghera(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
-    
+    @Override
+    public void disparar(){
+        if(!disparando){
+            spriteAutomatico(ClaveSkinEntidad.DISPARANDO);
+            Fuego proyectil = dispararfuego();
+            float ajuste = getDireccionActual() == Direccion.DERECHA ? getAncho() : -proyectil.getAncho();
+            proyectil.setPosX(getPosX() + ajuste);
+            proyectil.setPosY(getPosY() + getAlto()/2);
+            if(disparoListener!=null){
+                disparoListener.onDisparoCreado(proyectil);
+            }
+        }
+    }
+    public Fuego dispararfuego(){
+        float[] pos={posX,posY};
+        Fuego fuego= new Fuego(pos, direccionActual);
+        fuego.setDuenio(this);
+        return fuego;
+    }
     @Override
     public void colisionarCon(EntidadJuego e) {}
 
@@ -75,4 +96,8 @@ public class Moghera extends Jefe {
 
     @Override
     public void colisionarCon(Jefe j) {}
+     @Override
+    public void setDisparoListener(DisparoListener disparo){
+        disparoListener=disparo;
+    }
 }
