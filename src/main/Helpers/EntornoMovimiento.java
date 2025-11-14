@@ -3,9 +3,9 @@ package Helpers;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public abstract class EntornoMovimiento {
-    private static final float gravedad=0.4f;
-    private static final float impulsoSalto=8f;
-
+    private static final float gravedad=20f;
+    private static final float impulsoSalto=50f;
+    private static final float impulsoBajar=100f;
     public static float getImpulsoSalto() {
         return impulsoSalto;
     }
@@ -14,9 +14,9 @@ public abstract class EntornoMovimiento {
     public void actualizarMovimiento(Enemigo enemigo) {
     if (!plataformaDebajoDe(enemigo)) {
         // Aumentar velocidad de caída solo hasta un máximo
-        velocidadVertical += gravedad;
-        if (velocidadVertical > 8f)  // límite de caída
-            velocidadVertical = 8f;
+        velocidadVertical += gravedad*0.016;
+        if (velocidadVertical > 100f)  // límite de caída
+            velocidadVertical = 100f;
 
         enemigo.setEnSuelo(false);
         enemigo.setPosY(enemigo.getPosY() + velocidadVertical);
@@ -32,11 +32,21 @@ public abstract class EntornoMovimiento {
 
 
 }
+    public void moverHorizontal(Enemigo enemigo, int direccion){
+        enemigo.setPosX(enemigo.getPosX() + enemigo.getVelocidadMovimiento() * direccion*0.016f);
+    }
 
     public void saltar(Enemigo enemigo){
         System.out.println("se llama a saltar");
         if(enemigo.isEnSuelo()){
             velocidadVertical=-impulsoSalto;
+            enemigo.setEnSuelo(false);
+        }
+    }
+    public void bajar(Enemigo enemigo){
+        System.out.println("se llama a bajar");
+        if(enemigo.isEnSuelo()){
+            velocidadVertical=impulsoBajar;
             enemigo.setEnSuelo(false);
         }
     }
