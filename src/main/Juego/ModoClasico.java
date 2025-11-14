@@ -2,7 +2,6 @@ package Juego;
 
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Fabricas.FabricaEntidades;
 import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
 import java.util.HashMap;
@@ -10,14 +9,12 @@ import java.util.List;
 
 public class ModoClasico extends ModoDeJuego {
   protected int enemigosRestantes;
-  protected FabricaEntidades fabrica;
   protected boolean quedanEnemigos = false;
   private FaseNivel faseActual = FaseNivel.NORMAL;
  
 
   public ModoClasico(){
     tiempoLimite = 0; // Sin limite de tiempo
-    fabrica= FabricaEntidades.getfabricaentidades();
     generadorNivel=new GeneradorNivelGeneral();
     nivelActual=1;
     rutaNiveles=new HashMap<>();

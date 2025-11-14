@@ -13,8 +13,6 @@ import Juego.Nivel.DisparoListener;
 
 
 public class RanaDeFuego extends Enemigo {
-
-    
     protected boolean disparando;
     protected DisparoListener disparoListener;
     protected FabricaEntidades fabricaEntidades;

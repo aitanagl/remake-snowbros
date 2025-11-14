@@ -13,7 +13,6 @@ import Grafica.ConstantesVistas;
 public class TrollAmarillo extends Enemigo {
     protected static final int puntosAlCongelar = 300;
     protected static final int puntosAlEmpujar = 500;
-    protected Sprite spriteActual;
     private float velocidadVertical = 0f;
     private static final float gravedad = 800f; // px/s²
     private static final float impulsoBajar = 400f; // Velocidad para bajar rápido

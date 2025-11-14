@@ -17,7 +17,6 @@ import Juego.EntidadJuego;
  
 
 public class Fantasma extends Enemigo {
-    protected Sprite spriteActual;
     protected float radioDeambular = 120f;
     protected float xCentroRadio, yCentroRadio;
 
