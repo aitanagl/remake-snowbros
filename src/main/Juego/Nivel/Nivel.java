@@ -6,8 +6,8 @@ import java.util.List;
 import CapaDatos.MapeoPosiciones;
 import EntidadesJuego.Personaje.Enemigo.Calabaza;
 import EntidadesJuego.Personaje.Enemigo.Fantasma;
-import Grafica.ConstantesVistas;
 import EntidadesJuego.Personaje.Jugador;
+import Grafica.ConstantesVistas;
 import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
@@ -49,7 +49,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         cantFantasmas=0;
         this.calabazaAparecida = false;
         this.tiempoAcumuladoCalabaza = 0f;
-        this.tiempoParaCalabaza = 20f;
+        this.tiempoParaCalabaza = 30f;
 
         if(numero==1 || numero==3 || numero==5) {
             permiteCalabaza=true;

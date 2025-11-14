@@ -1,11 +1,12 @@
 package Juego;
 
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Juego.Nivel.GeneradorNivelGeneral;
-import Juego.Nivel.Nivel;
 import java.util.HashMap;
 import java.util.List;
+
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
+import Juego.Nivel.GeneradorNivelGeneral;
+import Juego.Nivel.Nivel;
 
 public class ModoClasico extends ModoDeJuego {
   protected int enemigosRestantes;
@@ -63,14 +64,11 @@ public class ModoClasico extends ModoDeJuego {
   
   @Override
   public void onEntidadEliminada(EntidadJuego entidad, int entidadesRestantes) {
-    if (entidadesRestantes == 0) {
-
+    if (entidadesRestantes == 0){
       nivelReal++;
       nivelInterno = nivelReal;
-
       notificarAvanceNivel();
     }
-    
   }
   
   @Override

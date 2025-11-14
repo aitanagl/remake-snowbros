@@ -28,7 +28,7 @@ public class Fantasma extends Enemigo {
         alto=spriteActual.getHeight();
         posX-=ancho/2;
         posY-=alto/2;
-
+        this.relevanteEnPasajeDeNivel=false;
         xCentroRadio = getPosX();
         yCentroRadio = getPosY();
         velocidadMovimiento=0.08f;
