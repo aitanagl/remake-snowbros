@@ -4,6 +4,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
 
 
@@ -79,5 +80,8 @@ public class Bomba extends Proyectil {
 
   @Override
   public void impactarEnemigo(Enemigo enemigo) {}
+
+  @Override
+  public void impactarJefe(Jefe jefe) {}
     
 }

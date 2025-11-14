@@ -11,6 +11,7 @@ import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -32,6 +33,7 @@ public abstract class Enemigo extends EntidadJuego {
     protected int resistencia;
     protected PowerUpManager powerUpManager;
     protected ComportamientoMovimiento comportamientoMovimiento;
+
     public Enemigo(float[] posiciones) {
         super(posiciones);
         inicializarAtributos();
@@ -56,6 +58,7 @@ public abstract class Enemigo extends EntidadJuego {
 
         entidadEnemigo=true;
     }
+
     //setters y getters
     public ClaveSkinEntidad getClaveSkinActual() {
         return claveSkinActual;
@@ -81,6 +84,7 @@ public abstract class Enemigo extends EntidadJuego {
     public void setCantidadNieveActual(int cantidadNieveActual) {
         this.cantidadNieveActual = cantidadNieveActual;
     }
+    
      public int getResistencia() {
         return resistencia;
     }
@@ -162,10 +166,12 @@ public abstract class Enemigo extends EntidadJuego {
         posY += 2; 
     }*/
     
+    @Override
     public void colisionarCon(EntidadJuego e){
         e.colisionarCon(this);
     }
     
+    @Override
     public void colisionarCon(Enemigo otroEnemigo){
        estado.colisionarCon(otroEnemigo);
     }
@@ -174,24 +180,30 @@ public abstract class Enemigo extends EntidadJuego {
         estado.colisionarCon(b);
     }
 
-    public void colisionarCon(Proyectil p) {
+    @Override
+    public void colisionarCon(Jefe j) {}
 
-    }
+    @Override
+    public void colisionarCon(Proyectil p) {}
 
+    @Override
     public void colisionarCon(PowerUp powerup) {}
 
+    @Override
     public void colisionarCon(Plataforma p) {
         estado.colisionarCon(p);
     }
 
+    @Override
     public void colisionarCon(Escalera e) {}
     
-
+    @Override
     public void colisionarCon(Pared p) {
         estado.colisionarCon(p);
     }
 
-   public void colisionarCon(Jugador j) {
+    @Override
+    public void colisionarCon(Jugador j) {
         estado.colisionarCon(j);
     }
 
