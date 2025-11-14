@@ -14,12 +14,12 @@ import Juego.ModoDeJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
-import Visitors.CollisionManager;
+import Visitors.ColisionManager;
 
 public class Nivel implements DisparoListener, ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected ModoDeJuego modoDeJuego;
-    protected CollisionManager collisionManager;
+    protected ColisionManager collisionManager;
     protected ConfiguracionNivel config;
     protected float[] puntoInicial;
     protected int numeroNivel;
@@ -28,6 +28,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected int entidadesRestantes; //restantes para que se complete el nivel  
     protected GestorCondicionesNivel gestorCondiciones;
     //calabaza
+    protected boolean permiteCalabaza;
     protected boolean calabazaAparecida;
     protected float tiempoAcumuladoCalabaza;
     protected float tiempoParaCalabaza;
@@ -35,20 +36,27 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected float tiempoParaFantasma=20f;
     protected float tiempoAcumuladoFantasma=0f;
     protected List<float[]> posicionesFantasma; 
-    int maxFantasmas=5;
-    int cantFantasmas;
+    protected int maxFantasmas=5;
+    protected int cantFantasmas;
     
     
     public Nivel(int ancho, int alto, int cellSize, int numero){
         mapeoEntidades = new MapeoPosiciones(ancho, alto, cellSize);
         numeroNivel = numero;
-        collisionManager = new CollisionManager(mapeoEntidades);
+        collisionManager = new ColisionManager(mapeoEntidades);
         observadoresNivel = new ArrayList<>();
         observerNuevasEntidades=new ArrayList<>();
         cantFantasmas=0;
         this.calabazaAparecida = false;
         this.tiempoAcumuladoCalabaza = 0f;
         this.tiempoParaCalabaza = 20f;
+
+        if(numero==1 || numero==3 || numero==5) {
+            permiteCalabaza=true;
+        }
+        else {
+            permiteCalabaza = false;
+        }
 
         posicionesFantasma= new ArrayList<>();
         posicionesFantasma.add(new float[]{ConstantesVistas.PANEL_ANCHO*0.4f,250});
@@ -189,24 +197,26 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     public void actualizar() {}
 
     public void actualizar(float deltaTime) {
+        if(permiteCalabaza) {
         // Actualizar sistema de spawn de calabazas
-        if (!calabazaAparecida) {
-            tiempoAcumuladoCalabaza += deltaTime;
-            
-            //System.out.println("Tiempo acumulado: " + tiempoAcumuladoCalabaza + "s / " + tiempoParaCalabaza + "s");
-            
-            if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
-                calabazaAparecida = true;
-                System.out.println("¡SPAWNEANDO CALABAZA!");
-                aparecerCalabaza();
-                aparecerFantasma();
-            }
-            return;
-        }else{
-            tiempoAcumuladoFantasma+=0.016f;
-            if(tiempoAcumuladoFantasma>=tiempoParaFantasma && cantFantasmas<maxFantasmas){
-                tiempoAcumuladoFantasma=0f;
-                aparecerFantasma();
+            if (!calabazaAparecida) {
+                tiempoAcumuladoCalabaza += deltaTime;
+                
+                //System.out.println("Tiempo acumulado: " + tiempoAcumuladoCalabaza + "s / " + tiempoParaCalabaza + "s");
+                
+                if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
+                    calabazaAparecida = true;
+                    System.out.println("¡SPAWNEANDO CALABAZA!");
+                    aparecerCalabaza();
+                    aparecerFantasma();
+                }
+                return;
+            }else{
+                tiempoAcumuladoFantasma+=0.016f;
+                if(tiempoAcumuladoFantasma>=tiempoParaFantasma && cantFantasmas<maxFantasmas){
+                    tiempoAcumuladoFantasma=0f;
+                    aparecerFantasma();
+                }
             }
         }
     

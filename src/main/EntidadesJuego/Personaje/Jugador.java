@@ -8,7 +8,7 @@ import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
-import CapaLogica.Estados.Jugador.EstadoVelocidadAumentadaJugador;
+import CapaLogica.Estados.Jugador.EstadoVelocidadAumentada;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
@@ -418,7 +418,7 @@ public class Jugador extends Personaje {
 
         System.out.println("velocidad antes de pocion: " + (velocidadAumentada-incrementoVelocidad));
 
-        cambiarEstadoJugador(new EstadoVelocidadAumentadaJugador(incrementoVelocidad, tiempoEfecto));
+        cambiarEstadoJugador(new EstadoVelocidadAumentada(incrementoVelocidad, tiempoEfecto));
 
         System.out.println("nueva velocidad jugador: " + this.getVelocidadMovimiento());
     }

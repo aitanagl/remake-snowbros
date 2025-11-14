@@ -72,7 +72,6 @@ public class MapeoPosiciones {
         System.out.println("Total celdas ocupadas: " + entidades.size());
     }
 
-
     public synchronized void eliminarEntidad(EntidadJuego e) {
         // Buscar en todas las celdas donde podría estar la entidad
         int celdaInicioX = obtenerCelda(e.getPosX());
@@ -166,6 +165,7 @@ public class MapeoPosiciones {
         limpiarEntidad(e);
         agregarEntidad(e);
     }
+    
     public void clear() {
         entidades.clear();
     }

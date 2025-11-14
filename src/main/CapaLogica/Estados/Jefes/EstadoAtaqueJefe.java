@@ -9,6 +9,7 @@ import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
+import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
@@ -116,6 +117,8 @@ public class EstadoAtaqueJefe extends EstadoJefe {
             // Movimiento suave
             float pasos = 30f;
             float dy = (yDestino - yActual) / pasos;
+            
+            getJefe().spriteAutomatico(ClaveSkinEntidad.SALTANDO);
 
             for (int i = 0; i < pasos && mover; i++) {
 
@@ -132,6 +135,8 @@ public class EstadoAtaqueJefe extends EstadoJefe {
                 }
             }
 
+            getJefe().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+
             // Forzar llegada exacta
             jefe.setPosX(xConstante);
             jefe.setPosY(yDestino);
@@ -140,7 +145,7 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
         });
 
-        hiloMovimiento.setName("MovimientoVerticalKamakichi");
+        hiloMovimiento.setName("MovimientoVerticalJefe");
         hiloMovimiento.start();
     }
 

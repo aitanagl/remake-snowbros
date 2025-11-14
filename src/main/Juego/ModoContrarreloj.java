@@ -20,7 +20,7 @@ public class ModoContrarreloj extends ModoDeJuego {
         nivelActual = 1;
         rutaNiveles = new HashMap<>();
         rutaNiveles.put(1, "resources/Niveles/NivelContrarreloj1.txt");
-        rutaNiveles.put(2, "resources/Niveles/NivelContrarreloj2.txt");
+        rutaNiveles.put(3, "resources/Niveles/NivelContrarreloj2.txt");
         jugador = Jugador.getInstance();
     }
     

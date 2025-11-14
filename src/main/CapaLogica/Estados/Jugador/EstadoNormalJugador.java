@@ -285,7 +285,7 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Trampa t) {
-        if(getJugador().getPosY()+getJugador().getSpriteActual().getHeight() >= t.getPosY() + 35)
+        if(getJugador().getPosY()+getJugador().getSpriteActual().getHeight() >= t.getPosY() + 5)
             getJugador().perderUnaVida();
     }
      
