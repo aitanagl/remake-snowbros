@@ -4,6 +4,7 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -40,6 +41,7 @@ public abstract class EstadoJugador {
     public abstract void colisionarCon(BolaDeNieve b);
     public abstract void colisionarCon(Proyectil p);
     public abstract void colisionarCon(Plataforma p);
+    public abstract void colisionarCon(Trampa p);
     public abstract void colisionarCon(Escalera p);
     public abstract void colisionarCon(PowerUp p);
     public abstract void colisionarCon(Pared p);

@@ -16,6 +16,7 @@ import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -305,6 +306,12 @@ public class EstadoVelocidadAumentadaJugador extends EstadoJugador {
                 p.aplicarEfecto(getJugador());
             }
         }
+    }
+
+    @Override
+    public void colisionarCon(Trampa t) {
+        if(getJugador().getPosY()+getJugador().getSpriteActual().getHeight() >= t.getPosY() + 25)
+            getJugador().perderUnaVida();
     }
     
     @Override

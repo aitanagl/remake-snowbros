@@ -2,7 +2,7 @@ package EntidadesJuego.Estructura;
 
 import Juego.EntidadJuego;
 
-public class Pared extends Estructura{
+public class Pared extends Estructura {
 
     public Pared(float[] posiciones){
         super(posiciones);

@@ -18,6 +18,7 @@ import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.PlataformaQuebradiza;
 import EntidadesJuego.Estructura.PlataformaResbaladiza;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -452,17 +453,26 @@ public void colisionarCon(PowerUp p) {
     }
 }
 
-
+    @Override
     public void colisionarCon(Pared p) {
         estadoActual.colisionarCon(p);
     }
+    
+    public void colisionarCon(Trampa t) {
+        estadoActual.colisionarCon(t);
+    }
+    
+    @Override
     public void colisionarCon(ParedDestructible p){
         estadoActual.colisionarCon(p);
     }
+    
+    @Override
     public void colisionarCon(Plataforma p) {
         estadoActual.colisionarCon(p);
     }
 
+    @Override
     public void colisionarCon(Proyectil p) {
         estadoActual.colisionarCon(p);
     }
@@ -471,6 +481,7 @@ public void colisionarCon(PowerUp p) {
         estadoActual.colisionarCon(b);
     }
 
+    @Override
     public void colisionarCon(Escalera e) {
         estadoActual.colisionarCon(e);
     }

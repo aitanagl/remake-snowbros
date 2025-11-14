@@ -15,6 +15,7 @@ import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -151,6 +152,9 @@ public class EstadoCayendoJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Escalera e) {}
+
+    @Override
+    public void colisionarCon(Trampa t) {}
 
     @Override
     public void colisionarCon(Plataforma p) {

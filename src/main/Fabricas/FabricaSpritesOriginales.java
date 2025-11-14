@@ -511,7 +511,7 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.QUEBRADIZA);
     }
 
-    public Sprite crearPlataformaTrampa() {
+    public Sprite crearTrampa() {
         return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.TRAMPA);
     }
 
