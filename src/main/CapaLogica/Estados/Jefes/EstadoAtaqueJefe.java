@@ -145,9 +145,9 @@ public class EstadoAtaqueJefe extends EstadoJefe {
     }
 
     private void atacar() {
+        getJefe().setDireccionActual(getJefe().getDireccionActual()==Direccion.DERECHA? Direccion.IZQUIERDA:Direccion.DERECHA);
 
-        getJefe().getComportamientoMovimiento().ejecutar(getJefe());
-
+        getJefe().disparar();
         getJefe().notificarObserverGrafico();
         getJefe().notificarObserverMovimiento();
     }

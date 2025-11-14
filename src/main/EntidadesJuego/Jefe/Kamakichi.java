@@ -1,27 +1,25 @@
 package EntidadesJuego.Jefe;
 
-import Fabricas.FabricaEntidades;
-import Fabricas.Sprite;
-import Juego.EntidadJuego;
-import Juego.Nivel.DisparoListener;
-
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.Jefes.EstadoJefe;
-import CapaLogica.Strategies.StrategiesJefe.AtaqueKamakichi;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Bomba;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.Sprite;
+import Juego.EntidadJuego;
+import Juego.Nivel.DisparoListener;
 
 public class Kamakichi extends Jefe {
-
+    protected boolean disparando; 
+    protected DisparoListener disparoListener;
+    protected float tiempoDesdeQueDisparo;
     public Kamakichi(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearKamakichi();
@@ -31,21 +29,49 @@ public class Kamakichi extends Jefe {
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia=30;
-        comportamientoMovimiento = new AtaqueKamakichi();
-
-
+        tiempoDesdeQueDisparo=0;
+        direccionActual=Direccion.DERECHA;
         posicionesParaAtacar.add(getPosY());
         posicionesParaAtacar.add(getPosY() - 46*6);
         posicionesParaAtacar.add(getPosY() - 46*6 - 46*4);
     }
+    @Override
+    public void actualizar(){
+        super.actualizar();
 
+        if(disparando){
+            tiempoDesdeQueDisparo+=0.016f;
+        }
+        if(tiempoDesdeQueDisparo>=MAX_tiempoEntreAtaques){
+            tiempoDesdeQueDisparo=0;
+            disparando=false;
+        }
+    }
     @Override
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveSkinActual = estado;
         Sprite nuevosprite = fabricasprites.roperoKamakichi(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
-    
+    public void disparar(){
+        if(!disparando){
+            Bomba proyectil=dispararBomba();
+            float ajuste=getDireccionActual()==Direccion.DERECHA? getAncho(): -proyectil.getAncho();
+            proyectil.setPosX(getPosX()+ajuste);
+            proyectil.setPosY(getPosY()+getAlto()/2);
+            if(disparoListener!=null){
+                disparoListener.onDisparoCreado(proyectil);
+            }
+        }
+    }
+    private Bomba dispararBomba(){
+        disparando=true;
+        float [] pos={posX,posY};
+        Bomba bomba= new Bomba(pos, direccionActual, alto);
+        bomba.setDuenio(this);
+        bomba.setDireccionActual(direccionActual);
+        return bomba;
+    }
     @Override
     public void colisionarCon(EntidadJuego e) {}
 
@@ -77,5 +103,9 @@ public class Kamakichi extends Jefe {
     public void colisionarCon(Jefe j) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
+    @Override
+    public void setDisparoListener(DisparoListener disparo){
+        disparoListener=disparo;
     }
 }

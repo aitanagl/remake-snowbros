@@ -15,7 +15,7 @@ public class Bomba extends Proyectil {
   private float gravedad;
   private float posYInicial;
   private float tiempoTranscurrido;
-  private static final float tiempoVida = 10; //egundos antes de explotar
+  private static final float tiempoVida = 7; //egundos antes de explotar
   private int fuerza;
 
   public Bomba(float[] posiciones, Direccion direccionDuenio, int fuerza) {
@@ -29,10 +29,10 @@ public class Bomba extends Proyectil {
     
     danio=1;
     velocidad=4;
+    duenio=null;
     this.fuerza = fuerza;
-    duenio = Jugador.getInstance();
     activo = true;
-    this.direccionActual = duenio.getDireccionActual();
+    this.direccionActual = direccionDuenio;
     this.posYInicial = posiciones[1];
     this.velocidadVertical = -4f;
     this.gravedad = 0.2f;
