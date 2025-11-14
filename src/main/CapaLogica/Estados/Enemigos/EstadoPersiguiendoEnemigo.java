@@ -12,7 +12,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     private static final float RANGO_ATAQUE = 50f;
     protected  static final float RANGO_ABANDONO_X = 300f;
-    protected static final float RANGO_ABANDONO_Y = 50f;
+    protected static final float RANGO_ABANDONO_Y = 100f;
     protected float VELOCIDAD_PERSECUCION = 1.5f;
     @Override
     public void entrar() {

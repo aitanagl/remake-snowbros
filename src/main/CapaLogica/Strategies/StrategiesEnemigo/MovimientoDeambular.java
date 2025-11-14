@@ -24,6 +24,8 @@ public class MovimientoDeambular implements ComportamientoMovimiento {
 
         miFantasma.setPosX(nuevaX);
         miFantasma.setPosY(nuevaY);
+        miFantasma.notificarObserverGrafico();
+        miFantasma.notificarObserverMovimiento();
     }
     
 }
