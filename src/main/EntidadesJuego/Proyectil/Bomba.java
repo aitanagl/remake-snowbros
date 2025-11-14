@@ -60,7 +60,7 @@ public class Bomba extends Proyectil {
     }
     
     // Movimiento normal
-    float dx = (direccionActual == Direccion.DERECHA) ? velocidad : -velocidad;            
+    float dx = (direccionActual == Direccion.DERECHA) ? -velocidad : velocidad;            
     setPosX(posX + dx);
     velocidadVertical += gravedad;
     setPosY(posY + velocidadVertical);
