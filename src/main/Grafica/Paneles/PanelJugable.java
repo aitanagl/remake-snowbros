@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.FabricaSprites;
+import Fabricas.FabricaSpritesManager;
 import Grafica.ConstantesVistas;
 import Helpers.TimerManager;
 import Hilos.GameLoopThread;
@@ -20,14 +22,16 @@ public class PanelJugable extends PanelVista {
   private ControladorJuego controladorJuego;
   private GameLoopThread gameLoopThread;
   private ObserverHUD panelHUD;
+  private FabricaSprites fabricasprites;
 
 
   public PanelJugable(ControladorVistas controladorVistas) {
     super(controladorVistas);
     setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
     setLayout(null);
+    fabricasprites = FabricaSpritesManager.getfabricasprites();
 
-    agregarImagenFondo("src/main/resources/Assets/Sprites/clasico_fondo_nivel_1.png");
+    agregarImagenFondo(fabricasprites.getFondo());
     inicializarPanelSuperior();
     
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);

@@ -31,7 +31,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
     @Override
     public void entrar() {
-        //System.out.println("estado patrullando");
         getEnemigo().setPosY(getEnemigo().getPosY() + 5);
     }
 
@@ -165,7 +164,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
     public void registrarPlataforma(Plataforma p){
         if(plataformaActual!=p){
-            //System.out.println("registrar plataforma");
             plataformaActual=p;
             calcularLimitesPlataforma();
         }

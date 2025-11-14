@@ -83,11 +83,9 @@ public class TrollAmarillo extends Enemigo {
         if (nuevaX <= 0) {
             posX = 0;
             direccionActual = (this.getDireccionActual() == Direccion.IZQUIERDA) ? Direccion.DERECHA: Direccion.IZQUIERDA;
-            System.out.println("¡Troll tocó borde IZQUIERDO! Cambiando dirección");
         } else if (nuevaX + ancho >= ConstantesVistas.PANEL_ANCHO) { // Ajusta 800 al ancho de tu pantalla
             posX = ConstantesVistas.PANEL_ANCHO - ancho;
             direccionActual = (this.getDireccionActual() == Direccion.DERECHA) ? Direccion.IZQUIERDA: Direccion.DERECHA;
-            System.out.println("¡Troll tocó borde DERECHO! Cambiando dirección");
         } else {
             posX = nuevaX;
         }

@@ -8,6 +8,8 @@ public interface FabricaSprites {
 
     public void inicializarRoperos();
 
+    public String getFondo();
+
 //===========INICIALIZACION ROPEROS INVIDIVIDUALES===========
 
     public void inicializarRoperoJugador();

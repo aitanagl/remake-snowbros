@@ -368,7 +368,6 @@ public class Jugador extends Personaje {
     
     // ==================== GESTIÓN DE VIDAS Y MUERTE ====================
     public void morir() {
-        System.out.println("MORI!");
         List<ObserverMuerte> copiaObservers = new ArrayList<>(observadoresMuerte);
         for (ObserverMuerte obsmuerte : copiaObservers) {
             obsmuerte.muereJugador(this);
@@ -413,14 +412,10 @@ public class Jugador extends Personaje {
     }
     
     public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {
-        System.out.println("incremento velocidad pocion azul: " + incrementoVelocidad);
         float velocidadAumentada = getVelocidadMovimiento() + incrementoVelocidad;
-
-        System.out.println("velocidad antes de pocion: " + (velocidadAumentada-incrementoVelocidad));
 
         cambiarEstadoJugador(new EstadoVelocidadAumentada(incrementoVelocidad, tiempoEfecto));
 
-        System.out.println("nueva velocidad jugador: " + this.getVelocidadMovimiento());
     }
 
     

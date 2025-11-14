@@ -32,40 +32,30 @@ public class SistemaInput {
 public synchronized void actualizar() {
     if (jugador == null) setMiJugador();
 
-    //System.out.println("actualizar | this=" + this + " | tamaño=" + teclasPresionadas.size());
-
     for (int key : teclasPresionadas) {
         Command cmd = mapeoPresionadas.get(key);
         if (cmd != null) {
             cmd.execute(jugador);
-            //System.out.println("ejecutar comando " + cmd);
         }
     }
 }
 
 public synchronized void teclaPresionada(int keycode) {
-    //System.out.println("tecla presionada: " + keycode + " | this=" + this);
     if (jugador == null) setMiJugador();
     if (mapeoPresionadas.containsKey(keycode)) {
         teclasPresionadas.add(keycode);
-            //System.err.println("PRESIONADA agregue key: " + keycode);
     }
 }
 
 public synchronized void teclaSoltada(int keycode) {
-    //System.out.println("tecla soltada: " + keycode);
     if (jugador == null) setMiJugador();
 
-    // Ejecutar comando de "soltar"
     Command comando = mapeoSoltadas.get(keycode);
     if (comando != null) {
         comando.execute(jugador);
     }
 
-    // Quitar tecla de la lista
-    if (teclasPresionadas.remove(keycode)) {
-        //System.err.println("removi tecla: " + keycode);
-    }
+    if (teclasPresionadas.remove(keycode)) {}
 }
 
 
@@ -79,10 +69,8 @@ public synchronized void teclaSoltada(int keycode) {
         this.mapeoSoltadas = soltadas;
     }
     
-    // NUEVO: Procesar teclas que deben ejecutarse continuamente
     public void procesarMovimientoContinuo() {
         synchronized (teclasPresionadas) {
-            // Procesar movimiento horizontal
             if (teclasPresionadas.contains(KeyEvent.VK_A)) {
                 new CommandCaminar(Direccion.IZQUIERDA).execute(jugador);
             } else if (teclasPresionadas.contains(KeyEvent.VK_D)) {

@@ -97,7 +97,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
             }
             // CORRECCIÓN: Verificar descongelamiento
             if (tiempoCongelado >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
-                System.out.println("me estoy descongelamdo estadoBola");
                 iniciarDescongelamiento();
             }
         }
@@ -107,7 +106,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
     private void iniciarDescongelamiento(){
         tiempoCongelado = 0;
-        System.out.println("iniciarDescongelamiento desde estadoBola");
         getEnemigo().cambiarEstado(new EstadoCongeladoEnemigo(cantidadNieveActual));
     }
 
@@ -127,7 +125,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Pared p) {
-        System.out.println("bolita colisione con pared..");
         miEnemigo.setPosX(p.getPosX()-miEnemigo.getAncho());
       
     }
@@ -136,7 +133,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     public void colisionarCon(Jugador j) {
         tiempoCongelado = 0;
         if(!jugadorEmpujando) {
-            //System.out.println("me empezo a empujar el jugador");
             getEnemigo().setDireccionActual(j.getDireccionActual());
             getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
             jugadorEmpujando=true;
