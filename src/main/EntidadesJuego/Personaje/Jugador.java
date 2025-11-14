@@ -83,6 +83,8 @@ public class Jugador extends Personaje {
         alto = spriteActual.getHeight();
         posX -= ancho / 2;
         posY -= alto / 2;
+        posXInicial = posX;
+        posXInicial = posY;
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         observadoresGrafico = new ArrayList<>();
@@ -138,6 +140,14 @@ public class Jugador extends Personaje {
 
     
     // ==================== GETTERS Y SETTERS BÁSICOS ====================
+    public float getPosXInicial() {
+        return posXInicial;
+    }
+    
+    public float getPosYInicial() {
+        return posYInicial;
+    }
+
     public EstadoJugador getEstadoActual() {
         return estadoActual;
     }

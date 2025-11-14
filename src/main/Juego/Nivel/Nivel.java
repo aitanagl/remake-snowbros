@@ -5,6 +5,8 @@ import java.util.List;
 
 import CapaDatos.MapeoPosiciones;
 import EntidadesJuego.Personaje.Enemigo.Calabaza;
+import EntidadesJuego.Personaje.Enemigo.Fantasma;
+import Grafica.ConstantesVistas;
 import EntidadesJuego.Personaje.Jugador;
 import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
@@ -25,6 +27,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected int entidadesRestantes; //restantes para que se complete el nivel  
     protected GestorCondicionesNivel gestorCondiciones;
     protected boolean calabazaAparecida;
+    protected boolean fantasmaAparecido;
     protected float tiempoAcumuladoCalabaza;
     protected float tiempoParaCalabaza;
     protected ModoDeJuego modoDeJuego;
@@ -38,7 +41,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         
         this.calabazaAparecida = false;
         this.tiempoAcumuladoCalabaza = 0f;
-        this.tiempoParaCalabaza = 60f; // 10 segundos
+        this.tiempoParaCalabaza = 20f;
     }
 
     public void setModo(ModoDeJuego modo) {
@@ -168,8 +171,6 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         }
     }
 
-    
-
     @Override
     public void actualizar() {}
 
@@ -185,6 +186,9 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
                 System.out.println("¡SPAWNEANDO CALABAZA!");
                 aparecerCalabaza();
             }
+        }else if(!fantasmaAparecido){
+            aparecerFantasma();
+            fantasmaAparecido=true;
         }
     }
 
@@ -195,13 +199,9 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
             return;
         }
         
-        // Posición cerca del jugador pero no encima
-        float offsetX = 100; // 100 píxeles a la derecha
-        float offsetY = -50; // 50 píxeles arriba
-        
         float[] nuevaPos = {
-            jugador.getPosX() + offsetX, 
-            jugador.getPosY() + offsetY
+            (ConstantesVistas.PANEL_ANCHO / 2f),
+            20
         };
         
         Calabaza calabaza = new Calabaza(nuevaPos);
@@ -216,6 +216,33 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         }
         
         System.out.println("¡Calabaza spawneada en posición: [" + nuevaPos[0] + ", " + nuevaPos[1] + "]");
+    }
+
+    private void aparecerFantasma(){
+        Jugador jugador = Jugador.getInstance();
+        if (jugador == null) {
+            System.err.println("ERROR: Jugador es NULL, no se puede spawnear calabaza");
+            return;
+        }
+
+        float x = ConstantesVistas.PANEL_ANCHO/2f;
+        float y = 250;
+
+        float[] nuevaPos = { x, y };
+
+
+
+        Fantasma fantasma = new Fantasma(nuevaPos);
+
+        fantasma.setMapeoPosiciones(mapeoEntidades);
+        agregarEntidad(fantasma);
+
+        for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
+            obs.agregarEntidadNueva(fantasma);
+        }
+
+        System.out.println("soy un fantasma aparecido en posición: [" + nuevaPos[0] + ", " + nuevaPos[1] + "]");
+
     }
 
     // ===== MÉTODOS AUXILIARES =====
