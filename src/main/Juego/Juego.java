@@ -81,22 +81,23 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     public void iniciarPartida(String modo) {
         sistemaInput.setMiJugador();
         System.out.println("=== INICIANDO PARTIDA ===");
-        if (nivelActual != null) {
-            nivelActual.limpiarEntidades(); 
-        }
 
-        // LUEGO cargar el nivel
-        cargarNivel(1);
+        desactivarEntidadesNivelActual();
         
         // PRIMERO crear el modo de juego
         if(modo.equals("Contrarreloj")) {
             modoJuego = new ModoContrarreloj();
         } else if(modo.equals("Supervivencia")) {
             modoJuego = new ModoSupervivencia();
-            modoJuego.iniciar(nivelActual);
         } else {
             modoJuego = new ModoClasico();
         }
+
+        // LUEGO cargar el nivel
+        cargarNivel(1);
+
+        if(modo.equals("Supervivencia"))
+            modoJuego.iniciar(nivelActual);
         
         controladorGrafica.mostrarPantallaJugable();
         controladorGrafica.registrarHUDJugador(jugador);

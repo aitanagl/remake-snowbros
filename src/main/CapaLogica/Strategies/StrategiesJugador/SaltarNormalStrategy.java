@@ -47,11 +47,6 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                             });
 
                             paso++;
-
-                            // si el jugador choca el techo o entra en estado cayendo, detener
-                            if (jugador.getEstadoActual().getClass().getSimpleName().equals("EstadoCayendoJugador")) {
-                                break;
-                            }
                         }
 
                     } catch (InterruptedException e) {
