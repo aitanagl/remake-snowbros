@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import CapaDatos.MapeoPosiciones;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Helpers.EntornoMovimiento;
 import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
 import Observers.ObserverMovimiento;
@@ -13,7 +11,7 @@ import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
 import Visitors.CollisionManager;
 
-public class Nivel extends EntornoMovimiento implements DisparoListener,ObserverMovimiento {
+public class Nivel implements DisparoListener,ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected CollisionManager collisionManager;
     protected ConfiguracionNivel config;
@@ -159,25 +157,7 @@ public class Nivel extends EntornoMovimiento implements DisparoListener,Observer
         }
     }
 
-    @Override
-    public boolean plataformaEn(float x, float y) {
-        for(EntidadJuego e: mapeoEntidades.obtenerEntidadesEnArea(x, y, 5, 5)){ 
-            if(e.isSolido()){
-                return true;
-            }
-        }
-        return false;
-    }
     
-    @Override
-    public float getAlturaPlataformaDebajo(Enemigo e){
-        for(EntidadJuego entidad:mapeoEntidades.obtenerEntidadesEnArea(e.getPosX(), e.getPosY()+e.getAlto(),e.getAncho(),5)){
-            if(entidad.isSolido()){
-                return entidad.getPosY();
-            }
-        }
-        return e.getPosY()+e.getAlto();
-    }
 
  
 

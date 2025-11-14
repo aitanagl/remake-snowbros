@@ -14,7 +14,7 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
 
         // Saltar cada X frames si está en suelo
         if (contadorSalto >= 600 && enemigo.isEnSuelo()) {
-            enemigo.getEntornoMovimiento().saltar(enemigo);
+            saltar();
             contadorSalto = 0;
             salte=true;
         } else {
@@ -22,7 +22,7 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
             
         }
         if(contadorBajar>=600 && salte){
-            enemigo.getEntornoMovimiento().bajar(enemigo);
+            bajar();
             contadorBajar=0;
             salte=false;
         }else{
@@ -31,10 +31,17 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
         
 
         // Movimiento horizontal usando EntornoMovimiento
-        enemigo.getEntornoMovimiento().moverHorizontal(enemigo, multiplicadorDireccion);
+        moverHorizontal(enemigo, multiplicadorDireccion);
 
-        // Actualizar física vertical
-        enemigo.getEntornoMovimiento().actualizarMovimiento(enemigo);
+    }
+    private void saltar(){
+
+    }
+    private void bajar(){
+
+    }
+    private void moverHorizontal(Enemigo enemigo, int multiplicadorDireccion){
+        
     }
 
 }

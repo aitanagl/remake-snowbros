@@ -17,7 +17,6 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
 import Fabricas.Sprite;
-import Helpers.EntornoMovimiento;
 import Juego.Nivel.DisparoListener;
 import Observers.ObserverGrafico;
 import Observers.ObserverMovimiento;
@@ -273,6 +272,5 @@ public abstract class EntidadJuego {
     public boolean isSolido(){
         return false;
     }
-    
-    public void setEntornoMovimiento(EntornoMovimiento e){}
+
 }
