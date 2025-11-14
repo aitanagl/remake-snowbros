@@ -4,22 +4,37 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public class MovimientoConSalto implements ComportamientoMovimiento {
-    int contador=0;
+    int contadorSalto=0;
+    int contadorBajar=0;
+    boolean salte=false;
 
     @Override
     public void ejecutar(Enemigo enemigo) {
-        float multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
-        float posSaltar=enemigo.getPosY()-enemigo.getEntornoMovimiento().getImpulsoSalto();
-        contador++;
-        if(contador>=120 && enemigo.isEnSuelo()){
+        int multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
+
+        // Saltar cada X frames si está en suelo
+        if (contadorSalto >= 600 && enemigo.isEnSuelo()) {
             enemigo.getEntornoMovimiento().saltar(enemigo);
-            contador=0;
+            contadorSalto = 0;
+            salte=true;
+        } else {
+            contadorSalto++;
+            
         }
-        float velocidad=enemigo.getVelocidadMovimiento();
-        velocidad = (velocidad*multiplicadorDireccion);
-        float nuevaPosX= enemigo.getPosX();
-        nuevaPosX += velocidad;
-        enemigo.setPosX(nuevaPosX);
+        if(contadorBajar>=600 && salte){
+            enemigo.getEntornoMovimiento().bajar(enemigo);
+            contadorBajar=0;
+            salte=false;
+        }else{
+            contadorBajar++;
+        }
+        
+
+        // Movimiento horizontal usando EntornoMovimiento
+        enemigo.getEntornoMovimiento().moverHorizontal(enemigo, multiplicadorDireccion);
+
+        // Actualizar física vertical
         enemigo.getEntornoMovimiento().actualizarMovimiento(enemigo);
     }
+
 }

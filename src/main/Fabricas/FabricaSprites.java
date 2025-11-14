@@ -93,7 +93,7 @@ public interface FabricaSprites {
 
     public Sprite crearFuego(Direccion direccion);
 
-    public Sprite crearBomba();
+    public Sprite crearBomba(Direccion direccion);
    
     public Sprite crearPlataforma();
 

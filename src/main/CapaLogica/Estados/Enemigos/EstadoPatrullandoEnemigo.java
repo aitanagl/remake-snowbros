@@ -33,7 +33,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     public void entrar() {
         //System.out.println("estado patrullando");
         getEnemigo().setPosY(getEnemigo().getPosY() + 5);
-        getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
     }
 
     @Override
@@ -87,10 +86,12 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         }
     }
     public void patrullar(){
+        getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
+
         getEnemigo().notificarObserverGrafico();
         getEnemigo().notificarObserverMovimiento();
         
-        if(!getEnemigo().isEnSuelo() && plataformaActual==null)
+        if(!getEnemigo().isEnSuelo() && plataformaActual==null) //para que pise bien la plataforma
             getEnemigo().setPosY(getEnemigo().getPosY() + 3);
 
         if(estaCercaDelBorde()){

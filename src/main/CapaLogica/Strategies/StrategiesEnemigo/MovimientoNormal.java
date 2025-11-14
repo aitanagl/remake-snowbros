@@ -15,7 +15,7 @@ public class MovimientoNormal implements ComportamientoMovimiento {
 
         float nuevaPosX= enemigo.getPosX();
         //System.out.println("velocidad: " + velocidad);
-        nuevaPosX += velocidad;
+        nuevaPosX += velocidad*0.016;
         //System.out.println("nueva pos x: " + nuevaPosX);
 
         enemigo.setPosX(nuevaPosX);
