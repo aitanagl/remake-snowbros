@@ -12,7 +12,7 @@ public abstract class GeneradorNivel{
   protected ModoDeJuego modoJuego;
   protected FabricaEntidades fabricaEntidades; 
   
-  private float[] nuevaPos(float x, float y) {
+  public float[] nuevaPos(float x, float y) {
     float[] nuevapos = new float[2];
     nuevapos[0] = x;
     nuevapos[1] = y;
