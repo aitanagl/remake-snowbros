@@ -13,7 +13,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     private static final float RANGO_ATAQUE = 50f;
     protected  static final float RANGO_ABANDONO_X = 300f;
     protected static final float RANGO_ABANDONO_Y = 50f;
-    protected float VELOCIDAD_PERSECUCION = 0.5f;
+    protected float VELOCIDAD_PERSECUCION = 1.5f;
     @Override
     public void entrar() {
         //System.out.println("enemigo persiguiendo ");
@@ -94,13 +94,13 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
             return;
         }
 
-        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION;
+        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION*0.016f;
         if (getEnemigo().isEnSuelo()) {
             if (jugadorX > enemigoX) {
-                getEnemigo().setPosX(enemigoX + velocidad);
+                getEnemigo().setPosX((enemigoX + velocidad));
                 getEnemigo().setDireccionActual(Direccion.DERECHA);
             } else {
-                getEnemigo().setPosX(enemigoX - velocidad);
+                getEnemigo().setPosX((enemigoX - velocidad));
                 getEnemigo().setDireccionActual(Direccion.IZQUIERDA);
             }
             getEnemigo().notificarObserverMovimiento();
