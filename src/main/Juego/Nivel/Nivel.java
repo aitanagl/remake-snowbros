@@ -38,7 +38,7 @@ public class Nivel implements DisparoListener,ObserverMovimiento {
         
         this.calabazaAparecida = false;
         this.tiempoAcumuladoCalabaza = 0f;
-        this.tiempoParaCalabaza = 10f; // 10 segundos
+        this.tiempoParaCalabaza = 60f; // 10 segundos
     }
 
     public void setModo(ModoDeJuego modo) {
