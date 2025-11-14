@@ -2,6 +2,7 @@ package CapaLogica.Strategies.StrategiesEnemigo;
 
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
 
 public class MovimientoConSalto implements ComportamientoMovimiento {
     int contadorSalto=0;
@@ -9,20 +10,22 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
     boolean salte=false;
 
     @Override
-    public void ejecutar(Enemigo enemigo) {
+    public void ejecutar(Enemigo e) {
+        TrollAmarillo enemigo= (TrollAmarillo) e;
         int multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
 
         // Saltar cada X frames si está en suelo
         if (contadorSalto >= 600 && enemigo.isEnSuelo()) {
-            saltar();
+            enemigo.saltar();
             contadorSalto = 0;
+            contadorBajar = 0;
             salte=true;
         } else {
             contadorSalto++;
             
         }
         if(contadorBajar>=600 && salte){
-            bajar();
+            enemigo.bajar();
             contadorBajar=0;
             salte=false;
         }else{
@@ -31,17 +34,10 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
         
 
         // Movimiento horizontal usando EntornoMovimiento
-        moverHorizontal(enemigo, multiplicadorDireccion);
+        enemigo.moverHorizontal(multiplicadorDireccion);
+        enemigo.aplicarFisica();
 
     }
-    private void saltar(){
-
-    }
-    private void bajar(){
-
-    }
-    private void moverHorizontal(Enemigo enemigo, int multiplicadorDireccion){
-        
-    }
+  
 
 }
