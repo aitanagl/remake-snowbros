@@ -151,6 +151,7 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
     private void atacar() {
 
+        getJefe().disparar();
         getJefe().notificarObserverGrafico();
         getJefe().notificarObserverMovimiento();
     }

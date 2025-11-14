@@ -1,25 +1,18 @@
 package EntidadesJuego.Jefe;
 
-import EntidadesJuego.Estructura.Escalera;
-import EntidadesJuego.Estructura.Pared;
-import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.Proyectil.Proyectil;
-import Helpers.PowerUpManager;
-import Juego.EntidadJuego;
-
 import java.util.ArrayList;
 import java.util.List;
 
-import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.Direccion;
-import CapaLogica.Estados.Enemigos.EstadoEnemigo;
 import CapaLogica.Estados.Jefes.EstadoAtaqueJefe;
 import CapaLogica.Estados.Jefes.EstadoJefe;
-import CapaLogica.Strategies.StrategiesEnemigo.ComportamientoMovimiento;
-import CapaLogica.Strategies.StrategiesJefe.ComportamientoAtaqueJefe;
+import EntidadesJuego.Estructura.Escalera;
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.Proyectil;
+import Juego.EntidadJuego;
 
 public abstract class Jefe extends EntidadJuego {
 
@@ -31,7 +24,6 @@ public abstract class Jefe extends EntidadJuego {
     protected int cantidadNieveActual;
     protected static final int puntosAlCongelar = 1000;
     protected static final int puntosAlEmpujar = 5000;
-    protected ComportamientoAtaqueJefe comportamientoMovimiento;
 
     protected List<Float> posicionesParaAtacar;
     
@@ -40,7 +32,7 @@ public abstract class Jefe extends EntidadJuego {
     protected float tiempoEntreMovimientos;
     protected float tiempoEntreAtaques;
     protected final float MAX_tiempoEntreMovimientos = 5;
-    protected final float MAX_tiempoEntreAtaques = 15;
+    protected  float MAX_tiempoEntreAtaques = 5;
     protected boolean moviendoAbajo;
 
     public Jefe(float[] posiciones) {
@@ -69,7 +61,7 @@ public abstract class Jefe extends EntidadJuego {
         }
     }
     
-
+    public void disparar(){}
     public void cambiarEstado(EstadoJefe estado) {
         if(this.estado!=null){
             this.estado.salir();
@@ -117,14 +109,7 @@ public abstract class Jefe extends EntidadJuego {
         this.cantidadNieveActual = cantidadNieveActual;
     }
 
-    public ComportamientoAtaqueJefe getComportamientoMovimiento() {
-        return comportamientoMovimiento;
-    }
-
-    public void setComportamientoMovimiento(ComportamientoAtaqueJefe comportamientoMovimiento) {
-        this.comportamientoMovimiento = comportamientoMovimiento;
-    }
-
+   
     public int getContadorNieve() {
         return cantidadNieveActual;
     }

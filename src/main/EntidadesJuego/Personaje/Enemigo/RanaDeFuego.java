@@ -30,7 +30,6 @@ public class RanaDeFuego extends Enemigo {
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia=1;
-        fabricaEntidades=FabricaEntidades.getfabricaentidades();
         disparando=false;
         tiempoDesdeQueDisparo=0;
     }
@@ -86,7 +85,8 @@ public class RanaDeFuego extends Enemigo {
 
     private Fuego dispararFuego(){
         disparando=true;
-        Fuego fuego=fabricaEntidades.crearFuego(posX,posY, direccionActual);
+        float[] pos= {posX,posY};
+        Fuego fuego=new Fuego(pos, direccionActual);
         fuego.setDuenio(this);
         return fuego;
     }
