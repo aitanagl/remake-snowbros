@@ -87,7 +87,6 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
                 SwingUtilities.invokeLater(() -> {
                     getJugador().setOpacidadSilueta(1f);
                     getJugador().setInvulnerable(false);
-                    System.out.println("Jugador ya no es invulnerable");
                 });
 
             } catch (InterruptedException e) {

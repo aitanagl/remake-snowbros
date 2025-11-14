@@ -33,7 +33,6 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
 
     @Override
     public void entrar() {
-        System.out.println("enemigo paso a estado congelado");
         mapeoSkins.put(1*miEnemigo.getResistencia(),ClaveSkinEntidad.BOLA1);
         mapeoSkins.put(2*miEnemigo.getResistencia(),ClaveSkinEntidad.BOLA2);
         mapeoSkins.put(3*miEnemigo.getResistencia(),ClaveSkinEntidad.CONGELADO);

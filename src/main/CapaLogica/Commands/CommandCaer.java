@@ -9,6 +9,5 @@ public class CommandCaer implements Command {
 
     @Override
     public void execute(Jugador jugador) {
-        System.out.println("commandcaer execute");
     }
 }

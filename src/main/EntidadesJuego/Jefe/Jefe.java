@@ -32,7 +32,7 @@ public abstract class Jefe extends EntidadJuego {
     protected float tiempoEntreMovimientos;
     protected float tiempoEntreAtaques;
     protected final float MAX_tiempoEntreMovimientos = 5;
-    protected final float MAX_tiempoEntreAtaques = 1;
+    protected  float MAX_tiempoEntreAtaques = 5;
     protected boolean moviendoAbajo;
 
     public Jefe(float[] posiciones) {

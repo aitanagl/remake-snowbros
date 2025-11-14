@@ -18,7 +18,7 @@ public class Bomba extends Proyectil {
   private static final float tiempoVida = 7; //egundos antes de explotar
   private int fuerza;
 
-  public Bomba(float[] posiciones, Direccion direccionDuenio, int fuerza) {
+  public Bomba(float[] posiciones, Direccion direccionDuenio) {
     super(posiciones);
     spriteActual = fabricasprites.crearBomba(direccionDuenio);
     if (spriteActual != null) {

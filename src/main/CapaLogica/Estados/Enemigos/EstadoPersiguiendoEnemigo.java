@@ -16,7 +16,6 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     protected float VELOCIDAD_PERSECUCION = 1f;
     @Override
     public void entrar() {
-        //System.out.println("enemigo persiguiendo ");
     }
 
     @Override

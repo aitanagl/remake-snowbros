@@ -53,6 +53,10 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         inicializarRoperoMoghera();
     }
 
+    public String getFondo() {
+        return "src/main/resources/Assets/Sprites/clasico_fondo_nivel_1.png";
+    }
+
 //===========INICIALIZACION ROPEROS INVIDIVIDUALES===========
 
     public void inicializarRoperoJugador() {

@@ -10,7 +10,6 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
     private boolean enRango;
     @Override
     public void entrar(){
-        //System.out.println("estado persiguiendo disparando");
         jugador=Jugador.getInstance();
         enRango=false;
     }

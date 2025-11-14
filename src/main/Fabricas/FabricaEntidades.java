@@ -123,8 +123,8 @@ public class FabricaEntidades {
         return fuego;
     }
 
-    public Bomba crearBomba(float x, float y, Direccion direccion, int fuerza) {
-        Bomba bomba = new Bomba(nuevaPos(x, y), direccion, fuerza);
+    public Bomba crearBomba(float x, float y, Direccion direccion) {
+        Bomba bomba = new Bomba(nuevaPos(x, y), direccion);
         return bomba;
     }
 

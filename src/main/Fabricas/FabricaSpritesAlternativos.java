@@ -53,6 +53,10 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         inicializarRoperoMoghera();
     }
 
+    public String getFondo() {
+        return "src/main/resources/Assets/Sprites/fondo_navidad.png";
+    }
+
 //===========INICIALIZACION ROPEROS INVIDIVIDUALES===========
 
     public void inicializarRoperoJugador() {
@@ -90,7 +94,7 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.TREPANDO), ruta + "nick_cayendo_izquierda.png");
 
         roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CORRIENDO), ruta + "nick_corriendo_derecha.gif");
-        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CORRIENDO), ruta + "nick_corriendo_derecha.gif");
+        roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CORRIENDO), ruta + "nick_corriendo_izquierda.gif");
 
         roperojugador.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EMPUJANDO), ruta + "nick_empujando_derecha.gif");
         roperojugador.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EMPUJANDO), ruta + "nick_empujando_derecha.gif");
@@ -223,6 +227,15 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         roperocalabaza = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Calabaza/";
 
+        roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA1), ruta + "calabaza_derecha.gif");
+        roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA1), ruta + "calabaza_izquierda.gif");
+
+        roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLA2), ruta + "calabaza_derecha.gif");
+        roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLA2), ruta + "calabaza_izquierda.gif");
+
+        roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CONGELADO), ruta + "calabaza_derecha.gif");
+        roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CONGELADO), ruta + "calabaza_izquierda.gif");
+
         roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "calabaza_derecha.gif");
         roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "calabaza_izquierda.gif");
 
@@ -260,8 +273,8 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.TRAMPA), ruta + "trampa.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.TRAMPA), ruta + "trampa.png");
 
-        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DESTRUCTIBLE), ruta + "pared_destructible.png");
-        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DESTRUCTIBLE), ruta + "pared_destructible.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DESTRUCTIBLE), ruta + "pared_destructible.gif");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DESTRUCTIBLE), ruta + "pared_destructible.gif");
         
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.RESBALADIZAEXTREMO), ruta+ "plataforma_resbaladiza_der.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.RESBALADIZAEXTREMO),ruta + "plataforma_resbaladiza_izq.png");
@@ -288,6 +301,8 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.CUSTOM_GIRO_ABAJO), ruta + "plataforma_custom_giro_abajo_derecha.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.CUSTOM_GIRO_ABAJO), ruta+"plataforma_custom_giro_abajo_izquierda.png");
+
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUEBRADIZA), ruta+ "plataforma_destructible.png");
     }
 
     public void inicializarRoperoBolaDeNieve() {
@@ -336,11 +351,14 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         roperokamakichi = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Kamakichi/";
 
-        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.APARECIENDO), ruta + "kamakichi_aparece.gif");
-        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.APARECIENDO), ruta + "kamakichi_aparece.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.APARECIENDO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.APARECIENDO), ruta + "kamakichi_quieto.gif");
 
-        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "kamakichi_quieto.gif");
-        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "kamakichi_quieto.gif");
+
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAMINANDO), ruta + "kamakichi_quieto.gif");
 
         roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.SALTANDO), ruta + "kamakichi_quieto.gif");
         roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.SALTANDO), ruta + "kamakichi_quieto.gif");
@@ -348,11 +366,11 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
         roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAYENDO), ruta + "kamakichi_quieto.gif");
         roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAYENDO), ruta + "kamakichi_quieto.gif");
 
-        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO), ruta + "kamakichi_quieto.gif");
-        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAMINANDO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_quieto.gif");
 
-        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_ruge.gif");
-        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_ruge.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "kamakichi_quieto.gif");
     }
 
     public void inicializarRoperoMoghera() {
@@ -370,7 +388,6 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
 
         roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAYENDO), ruta + "moghera_saltando_derecha.png");
         roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAYENDO), ruta + "moghera_saltando_izquierda.png");
-
 
         roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DISPARANDO), ruta + "moghera_dispara_derecha.png");
         roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DISPARANDO), ruta + "moghera_dispara_izquierda.png");

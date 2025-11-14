@@ -38,7 +38,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         //alturaFijaY=getEnemigo().getPosY();
         getEnemigo().setEnSuelo(true);
         velocidadY=0;
-        System.out.println("entre a bola rodando");
     }
 
     @Override
@@ -84,7 +83,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
                     morir();
 
         if (derritiendose) {
-            //System.out.println("derritiendose("+derritiendose+")");
             getEnemigo().setPosX(getEnemigo().getPosX());
 
             contadorFrames++;
@@ -96,7 +94,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         }
         // comportamiento normal de movimiento y rebote
         else {
-            //System.out.println("derritiendose("+derritiendose+")");
             float posX = getEnemigo().getPosX();
             //float posY = getEnemigo().getPosY();
             float ancho = getEnemigo().getAncho();
