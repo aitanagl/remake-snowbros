@@ -1,12 +1,8 @@
 package CapaLogica.Estados.Jugador;
 
-import java.security.GuardedObject;
-
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.SoundManager;
-import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
-import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarRapidoStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
@@ -327,11 +323,11 @@ public class EstadoVelocidadAumentadaJugador extends EstadoJugador {
         if(p.getDuenio() != getJugador());
             getJugador().aceptarImpacto(p);
     }
+
     @Override
-    public void colisionarCon(PlataformaMovil p){
+    public void colisionarCon(PlataformaMovil p) {
         p.aplicarEfecto(getJugador());
         getJugador().setEnSuelo(true);
-
     }
 
     @Override

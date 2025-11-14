@@ -6,7 +6,6 @@ import java.util.List;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.SoundManager;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
 import CapaLogica.Estados.Jugador.EstadoVelocidadAumentadaJugador;
@@ -49,7 +48,7 @@ public class Jugador extends Personaje {
     protected boolean enEscalera;
     protected Enemigo enemigoQueEmpujo;
 
-    private static final float velocidadMovimientoBase = 3.0f;
+    private static final float velocidadMovimientoBase = 100.0f;
     private static final int fuerzaBase = 1;
     private boolean enPlataformaResbaladiza = false;
 
@@ -429,9 +428,7 @@ public class Jugador extends Personaje {
         e.colisionarCon(this);
     }
 
-    public void colisionarCon(Jugador j) {
-        // Jugador no colisiona consigo mismo
-    }
+    public void colisionarCon(Jugador j) {}
     
     public void colisionarCon(Enemigo e) {
         e.colisionarCon(this);

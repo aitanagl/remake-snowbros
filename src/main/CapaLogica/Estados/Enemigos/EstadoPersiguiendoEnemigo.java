@@ -10,10 +10,10 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
-    private static final float RANGO_ATAQUE = 50f;
+    private static final float RANGO_ATAQUE = 20f;
     protected  static final float RANGO_ABANDONO_X = 300f;
     protected static final float RANGO_ABANDONO_Y = 100f;
-    protected float VELOCIDAD_PERSECUCION = 1.5f;
+    protected float VELOCIDAD_PERSECUCION = 1f;
     @Override
     public void entrar() {
         //System.out.println("enemigo persiguiendo ");

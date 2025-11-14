@@ -102,6 +102,10 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado.entrar();
     }
 
+    public Direccion getDireccionActual(){
+        return direccionActual;
+    }
+
     public float getVelocidadMovimiento() {
         return velocidadMovimiento;
     }
@@ -118,13 +122,6 @@ public abstract class Enemigo extends EntidadJuego {
         this.comportamientoMovimiento = comportamientoMovimiento;
     }
 
-    /*public ComportamientoColision getComportamientoColision() {
-        return comportamientoColision;
-    }
-
-    public void setComportamientoColision(ComportamientoColision comportamientoColision) {
-        this.comportamientoColision = comportamientoColision;
-    }*/
     
     //metodos 
     public void disparar(){}
@@ -167,8 +164,8 @@ public abstract class Enemigo extends EntidadJuego {
     
     public void colisionarCon(EntidadJuego e){
         e.colisionarCon(this);
-    
     }
+    
     public void colisionarCon(Enemigo otroEnemigo){
        estado.colisionarCon(otroEnemigo);
     }
@@ -219,5 +216,7 @@ public abstract class Enemigo extends EntidadJuego {
     public void setTiempoDesdeQueDisparo(float tiempo){}
     public void setDisparando(boolean b){}
 
-
+    public void cambiarEstadoPatrullando(){
+        cambiarEstado(new EstadoPatrullandoEnemigo());
+    }
 }

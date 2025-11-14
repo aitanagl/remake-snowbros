@@ -40,7 +40,7 @@ public class EstadoInmovilizadoEnemigo extends EstadoEnemigo {
     public void actualizar() {
         tiempo+=0.016f;
         if(tiempo>=tiempoInmovil){
-            getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());
+            getEnemigo().cambiarEstadoPatrullando();
         }
     }
 

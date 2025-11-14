@@ -1,6 +1,4 @@
 package CapaLogica.Estados.Enemigos;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Random;
 
 import CapaLogica.ClaveSkinEntidad;
@@ -14,13 +12,11 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoJefeEnemigo extends EstadoEnemigo{
-    private Map<Integer,ClaveSkinEntidad> mapeoSkins;
     private Direccion direccion;
     private Plataforma plataformaActual;
     private static final float velocidadCaminando=1f;
 
     public EstadoJefeEnemigo() {
-        mapeoSkins = new HashMap<>();
         
         Random random = new Random();
         int valor = random.nextInt(2) + 1; // devuelve 1 o 2

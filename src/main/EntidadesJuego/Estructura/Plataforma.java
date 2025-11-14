@@ -9,7 +9,6 @@ import java.util.ArrayList;
 
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import EntidadesJuego.Proyectil.BolaDeNieve;
 import Juego.EntidadJuego;
 
 public class Plataforma extends Estructura {

@@ -47,11 +47,11 @@ public class ModoClasico extends ModoDeJuego {
 
   @Override
   public int getNumeroNivelActual() {
-    return nivelReal; // <-- HUD mostrará este SIEMPRE
+    return nivelReal;
   }
   public int getNivelInterno() {
-    return nivelInterno; // <-- usado SOLO por el generador
-}
+    return nivelInterno; 
+  }
 
   @Override
   public boolean debeAvanzarNivel() {
@@ -70,54 +70,45 @@ public class ModoClasico extends ModoDeJuego {
     if (entidadesRestantes != 0) 
       return;
 
-    // FASE NORMAL → pasar a subnivel jefe
     if (faseActual == FaseNivel.NORMAL) {
+      faseActual = FaseNivel.JEFE;
 
-        faseActual = FaseNivel.JEFE;
+      // determinar subnivel
+      nivelInterno = switch (nivelReal) {
+        case 1 -> 101;
+        case 2 -> 102;
+        case 3 -> 103;
+        default -> throw new IllegalStateException("Nivel sin jefe");
+      };
 
-        // determinar subnivel
-        nivelInterno = switch (nivelReal) {
-            case 1 -> 101;
-            case 2 -> 102;
-            case 3 -> 103;
-            default -> throw new IllegalStateException("Nivel sin jefe");
-        };
+      notificarAvanceNivel();
 
-        notificarAvanceNivel(); // solo notifica, el HUD muestra nivelReal
-
-        return;
+      return;
     }
-
-    // FASE JEFE → pasar al siguiente nivel real
     if (faseActual == FaseNivel.JEFE) {
+      faseActual = FaseNivel.NORMAL;
 
-        faseActual = FaseNivel.NORMAL;
+      nivelReal++;
+      nivelInterno = nivelReal;
 
-        nivelReal++;           // HUD ahora sube
-        nivelInterno = nivelReal; // ahora carga el mapa real (2, 3, 4…)
-
-        notificarAvanceNivel();
+      notificarAvanceNivel();
     }
   }
   
   @Override
-  public void onTiempoActualizado(int segundosRestantes) {
-    // Modo clásico no usa tiempo
-  }
+  public void onTiempoActualizado(int segundosRestantes) {}
   
   @Override
-  public void onPuntajeActualizado(int puntaje) {
-    // Modo clásico no termina por puntaje
-  }
+  public void onPuntajeActualizado(int puntaje) {}
   
   @Override
   public Nivel cargarNivel(int i) {
     if (i != 0) {
-        Nivel nivel = generadorNivel.crearNivel(i, this);
-        nivel.setGestorCondiciones(this); // IMPORTANTISIMO
-        return nivel;
+      Nivel nivel = generadorNivel.crearNivel(i, this);
+      nivel.setGestorCondiciones(this); // IMPORTANTISIMO
+      return nivel;
     } else {
-        throw new IllegalArgumentException("El numero de nivel no puede ser 0");
+      throw new IllegalArgumentException("El numero de nivel no puede ser 0");
     }
   }
   

@@ -3,7 +3,6 @@ package EntidadesJuego.Personaje.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.Enemigos.EstadoJefeEnemigo;
 
 public abstract class Jefe extends Enemigo {
     protected static final int resistencia = 40;
