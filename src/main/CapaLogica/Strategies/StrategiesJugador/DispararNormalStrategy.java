@@ -1,5 +1,6 @@
 package CapaLogica.Strategies.StrategiesJugador;
 
+import CapaLogica.SoundManager;
 import CapaLogica.Estados.Enemigos.EstadoBolaDisparadaEnemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -26,6 +27,7 @@ public class DispararNormalStrategy implements DispararStrategy {
             }
         }
         else {
+            SoundManager.playSound("disparo bros", "snowshot.wav");
             BolaDeNieve bola = fabricaentidades.crearBolaDeNieve(jugador.getPosX(), jugador.getPosY(), jugador.getDireccionActual());
             toRet = bola;
         }
