@@ -43,6 +43,8 @@ public abstract class EstadoJefe {
 
     public abstract void colisionarCon(BolaDeNieve b);
 
+    public abstract void colisionarCon(Proyectil p);
+
     public abstract void colisionarCon(Plataforma p);
 
     public abstract void colisionarCon(Pared p);

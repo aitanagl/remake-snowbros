@@ -119,7 +119,8 @@ public class BolaDeNieve extends Proyectil {
     }
   }
   public void colisionarCon(Jefe j){
-    j.colisionarCon(this);
+    if(activo)
+      j.colisionarCon(this);
   }
   public int getFuerza() {
     return danio;

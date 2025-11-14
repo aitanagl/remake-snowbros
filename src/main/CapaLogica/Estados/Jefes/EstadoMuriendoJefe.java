@@ -1,7 +1,6 @@
 package CapaLogica.Estados.Jefes;
 
 import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -17,6 +16,8 @@ public class EstadoMuriendoJefe extends EstadoJefe {
     @Override
     public void entrar() {
         getJefe().spriteAutomatico(ClaveSkinEntidad.MUERTO);
+        Jugador.getInstance().aumentarPuntaje(getJefe().getPuntosAlEliminar());
+        getJefe().desaparecer();
     }
 
     @Override
@@ -24,7 +25,6 @@ public class EstadoMuriendoJefe extends EstadoJefe {
 
     @Override
     public void saltar() {
-        // Un jefe que patrulla normalmente no salta
     }
 
     @Override
@@ -32,6 +32,7 @@ public class EstadoMuriendoJefe extends EstadoJefe {
 
     @Override
     public void aceptarImpacto(Proyectil p) {}
+
     @Override
     public void impactarJugador(Jugador j) {}
 
@@ -39,11 +40,13 @@ public class EstadoMuriendoJefe extends EstadoJefe {
     public void aumentarNieve(int fuerza) {}
 
     @Override
-    public void actualizar() {
-    }
+    public void actualizar() {}
 
     @Override
     public void colisionarCon(BolaDeNieve b) {}
+
+    @Override
+    public void colisionarCon(Proyectil p){}
 
     @Override
     public void colisionarCon(Jefe otroJefe) {}

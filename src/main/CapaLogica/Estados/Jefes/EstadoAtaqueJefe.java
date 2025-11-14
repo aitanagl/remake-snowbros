@@ -3,13 +3,11 @@ package CapaLogica.Estados.Jefes;
 import java.util.List;
 
 import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
-import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
@@ -63,11 +61,18 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
     @Override
     public void aumentarNieve(int fuerza) {
-        // Normalmente los jefes no se congelan,
-        // pero si tu juego sí lo permite, lo incluimos:
+        System.out.println("=== EstadoAtaqueJefe.aumentarNieve LLAMADO ===");
+        System.out.println("jefe nivel nieve inicial: " + getJefe().getCantidadNieveActual());
+        
         getJefe().setCantidadNieveActual(getJefe().getCantidadNieveActual() + fuerza);
+        
+        System.out.println("jefe nivel nieve después: " + getJefe().getCantidadNieveActual());
+        System.out.println("jefe resistencia: " + getJefe().getResistencia());
+        
+        Jugador.getInstance().aumentarPuntaje(getJefe().getPuntosAlCongelar());
 
         if(getJefe().getCantidadNieveActual() >= getJefe().getResistencia()) {
+            System.out.println("¡Jefe alcanzó resistencia máxima! Muriendo...");
             morir();
         }
     }
@@ -154,7 +159,6 @@ public class EstadoAtaqueJefe extends EstadoJefe {
     }
 
     private void atacar() {
-
         getJefe().disparar();
         getJefe().notificarObserverGrafico();
         getJefe().notificarObserverMovimiento();
@@ -162,7 +166,9 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
     @Override
     public void colisionarCon(BolaDeNieve b) {
-        aceptarImpacto(b);
+        if (b.isActivo()) {
+            aceptarImpacto(b);
+        }
     }
 
 
@@ -178,6 +184,11 @@ public class EstadoAtaqueJefe extends EstadoJefe {
     @Override
     public void colisionarCon(Jugador j) {
         j.perderUnaVida();
+    }
+
+    @Override
+    public void colisionarCon(Proyectil p){
+        p.colisionarCon(getJefe());
     }
 
     @Override

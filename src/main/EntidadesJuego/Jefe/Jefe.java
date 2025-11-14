@@ -1,6 +1,5 @@
 package EntidadesJuego.Jefe;
 
-import java.security.ProtectionDomain;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,12 +19,12 @@ public abstract class Jefe extends EntidadJuego {
 
     protected EstadoJefe estado;
     protected int resistencia;
-    protected static final int resistenciaBase = 40;
+    protected static final int resistenciaBase = 20;
     protected static final int tiempoMuerte = 300;
     protected int timeOut;
     protected int cantidadNieveActual;
     protected static final int puntosAlCongelar = 1000;
-    protected static final int puntosAlEmpujar = 5000;
+    protected static final int puntosAlEliminar = 5000;
 
     protected List<Float> posicionesParaAtacar;
     
@@ -72,7 +71,7 @@ public abstract class Jefe extends EntidadJuego {
         this.estado.setJefe(this);
         this.estado.entrar();
     }
-
+    
     public void aumentarNieve(int fuerza) {
        estado.aumentarNieve(fuerza);
     }
@@ -83,8 +82,8 @@ public abstract class Jefe extends EntidadJuego {
 
             Jugador jugador = Jugador.getInstance();
             if(jugador != null) {
-                jugador.aumentarPuntaje(puntosAlEmpujar);
-                System.out.println("Jugador recibió " + puntosAlEmpujar + " puntos por derrotar al jefe");
+                jugador.aumentarPuntaje(puntosAlEliminar);
+                System.out.println("Jugador recibió " + puntosAlEliminar + " puntos por derrotar al jefe");
             }
             
             // Limpiar del mapeo
@@ -135,8 +134,17 @@ public abstract class Jefe extends EntidadJuego {
     public float getTiempoMaxEntreMovimientos() {
         return MAX_tiempoEntreMovimientos;
     }
+
     public float getTiempoMaxEntreAtaques() {
         return MAX_tiempoEntreAtaques;
+    }
+
+    public int getPuntosAlCongelar() {
+        return puntosAlCongelar;
+    }
+
+    public int getPuntosAlEliminar() {
+        return puntosAlEliminar;
     }
     
     @Override
@@ -146,9 +154,7 @@ public abstract class Jefe extends EntidadJuego {
     public void colisionarCon(Enemigo enemigo) {}
 
     @Override
-    public void colisionarCon(Proyectil proyectil) {
-        
-    }
+    public void colisionarCon(Proyectil proyectil) {}
 
     @Override
     public void colisionarCon(PowerUp powerup) {}

@@ -9,15 +9,12 @@ import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.Jefes.EstadoJefe;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
-import EntidadesJuego.Proyectil.BolaDeNieve;
-import EntidadesJuego.Proyectil.Bomba;
 import EntidadesJuego.Proyectil.Fuego;
 import EntidadesJuego.Proyectil.Proyectil;
 

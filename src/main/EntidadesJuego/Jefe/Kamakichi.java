@@ -38,6 +38,7 @@ public class Kamakichi extends Jefe {
         posicionesParaAtacar.add(getPosY() - 46*6 - 46*4);
         MAX_tiempoEntreAtaques=2;
     }
+
     @Override
     public void actualizar(){
         super.actualizar();
@@ -50,12 +51,14 @@ public class Kamakichi extends Jefe {
             disparando=false;
         }
     }
+
     @Override
     public void spriteAutomatico(ClaveSkinEntidad estado) {
         claveSkinActual = estado;
         Sprite nuevosprite = fabricasprites.roperoKamakichi(direccionActual, claveSkinActual);
         setSpriteActual(nuevosprite);
     }
+
     public void disparar(){
         if(!disparando){
             Bomba proyectil=dispararBomba();
@@ -67,6 +70,7 @@ public class Kamakichi extends Jefe {
             }
         }
     }
+
     private Bomba dispararBomba(){
         disparando=true;
         float [] pos={posX,posY};
@@ -75,6 +79,7 @@ public class Kamakichi extends Jefe {
         direccionActual=(direccionActual==Direccion.DERECHA)? Direccion.IZQUIERDA:Direccion.DERECHA;
         return bomba;
     }
+
     @Override
     public void colisionarCon(EntidadJuego e) {}
 
@@ -82,7 +87,9 @@ public class Kamakichi extends Jefe {
     public void colisionarCon(Enemigo enemigo) {}
 
     @Override
-    public void colisionarCon(Proyectil proyectil) {}
+    public void colisionarCon(Proyectil proyectil) {
+        estado.colisionarCon(proyectil);
+    }
 
     @Override
     public void colisionarCon(PowerUp powerup) {}
