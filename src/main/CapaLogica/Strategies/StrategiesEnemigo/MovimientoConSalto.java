@@ -5,39 +5,46 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
 
 public class MovimientoConSalto implements ComportamientoMovimiento {
-    int contadorSalto=0;
-    int contadorBajar=0;
-    boolean salte=false;
+    protected float contadorMientrasSaltaOBaja;
+    protected float contadorMientrasCamina;
+    protected final float maximoEntreMovimientos = 10;
+    protected boolean tocaSaltar;
+
+    public MovimientoConSalto() {
+        contadorMientrasCamina = 0;
+        contadorMientrasSaltaOBaja = 0;
+
+        tocaSaltar = true;
+    }
 
     @Override
     public void ejecutar(Enemigo e) {
-        TrollAmarillo enemigo= (TrollAmarillo) e;
-        int multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
+        TrollAmarillo enemigo = (TrollAmarillo) e;
 
-        // Saltar cada X frames si está en suelo
-        if (contadorSalto >= 600 && enemigo.isEnSuelo()) {
-            enemigo.saltar();
-            contadorSalto = 0;
-            contadorBajar = 0;
-            salte=true;
-        } else {
-            contadorSalto++;
-            
+        if(contadorMientrasCamina < maximoEntreMovimientos) {
+            contadorMientrasCamina += 0.016f;
+            if(!enemigo.isSaltando() && !enemigo.isCayendo()) {
+                int multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
+                enemigo.moverHorizontal(multiplicadorDireccion);
+            }
         }
-        if(contadorBajar>=600 && salte){
-            enemigo.bajar();
-            contadorBajar=0;
-            salte=false;
-        }else{
-            contadorBajar++;
-        }
+        else
+            if(contadorMientrasCamina>=maximoEntreMovimientos) {
+
+                if(tocaSaltar) {
+                    tocaSaltar = false;
+                    enemigo.saltar();
+                }
+                else {
+                    tocaSaltar = true;
+                    System.out.println("troll inicia caida");
+                    enemigo.iniciarCaida();
+                }
+
+                contadorMientrasCamina = 0;
+            }
         
-        // Movimiento horizontal usando EntornoMovimiento
-        enemigo.moverHorizontal(multiplicadorDireccion);
-        enemigo.aplicarFisica();
-      
-
+        enemigo.notificarObserverGrafico();
+        enemigo.notificarObserverMovimiento();
     }
-  
-
 }
