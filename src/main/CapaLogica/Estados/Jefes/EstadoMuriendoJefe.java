@@ -16,7 +16,7 @@ public class EstadoMuriendoJefe extends EstadoJefe {
 
     @Override
     public void entrar() {
-        getJefe().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+        getJefe().spriteAutomatico(ClaveSkinEntidad.MUERTO);
     }
 
     @Override

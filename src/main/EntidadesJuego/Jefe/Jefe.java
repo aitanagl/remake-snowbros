@@ -1,5 +1,6 @@
 package EntidadesJuego.Jefe;
 
+import java.security.ProtectionDomain;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,6 +12,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 
@@ -144,7 +146,9 @@ public abstract class Jefe extends EntidadJuego {
     public void colisionarCon(Enemigo enemigo) {}
 
     @Override
-    public void colisionarCon(Proyectil proyectil) {}
+    public void colisionarCon(Proyectil proyectil) {
+        
+    }
 
     @Override
     public void colisionarCon(PowerUp powerup) {}
@@ -160,6 +164,9 @@ public abstract class Jefe extends EntidadJuego {
 
     @Override
     public void colisionarCon(Jugador jugador) {}
+    public void colisionarCon(BolaDeNieve b){
+        estado.colisionarCon(b);
+    }
 
     @Override
     public void noHayColisiones() {}

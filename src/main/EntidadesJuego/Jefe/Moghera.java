@@ -16,6 +16,7 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Bomba;
 import EntidadesJuego.Proyectil.Fuego;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -35,7 +36,7 @@ public class Moghera extends Jefe {
         direccionActual = Direccion.IZQUIERDA;
         setPosY(getPosY() - 30);
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        resistencia=30;
+        resistencia=5;
 
 
         posicionesParaAtacar.add(getPosY());
@@ -90,6 +91,7 @@ public class Moghera extends Jefe {
 
     @Override
     public void colisionarCon(Jugador jugador) {}
+    
 
     @Override
     public void noHayColisiones() {}
