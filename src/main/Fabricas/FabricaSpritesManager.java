@@ -5,10 +5,6 @@ import CapaLogica.Direccion;
 
 public class FabricaSpritesManager {
     protected static FabricaSprites fabricaElegida;
-    
-    /*private FabricaSpritesManager() {
-        fabricaElegida = FabricaSpritesManager.getfabricasprites(ClaveFabricaSprites.ORIGINALES);
-    }*/
 
     public static synchronized void setDominioSprites(ClaveFabricaSprites dominioElegido) {
         if(dominioElegido.equals(ClaveFabricaSprites.ORIGINALES)) {
