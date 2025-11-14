@@ -1,12 +1,13 @@
 package EntidadesJuego.Personaje.Enemigo;
 
+import java.awt.Rectangle;
+
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Estados.Enemigos.EstadoInmovilizadoEnemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
-import java.awt.Rectangle;
  
 
 public class Calabaza extends Enemigo {
@@ -19,6 +20,7 @@ public class Calabaza extends Enemigo {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
+        this.relevanteEnPasajeDeNivel=false;
         resistencia = 999; //esta mal creo yo, simplemente tengo que hacer que se deje de mover y se ponga celeste
         //como si estuviera congelado cunado le pega una bola de nieve idk
     }
@@ -45,6 +47,10 @@ public class Calabaza extends Enemigo {
     @Override
     public void colisionarCon(Proyectil proyectil) {
         this.cambiarEstado(new EstadoInmovilizadoEnemigo());
+    }
+    @Override
+    public void morir(){
+        cambiarEstado(new EstadoInmovilizadoEnemigo());
     }
     
 }
