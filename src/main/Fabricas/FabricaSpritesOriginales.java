@@ -225,6 +225,9 @@ public class FabricaSpritesOriginales implements FabricaSprites {
 
         roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "calabaza_derecha.gif");
         roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "calabaza_izquierda.gif");
+
+        roperocalabaza.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO), ruta + "calabaza_derecha.gif");
+        roperocalabaza.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAMINANDO), ruta + "calabaza_izquierda.gif");
     }
 
     public void inicializarRoperoFantasma() {
@@ -233,6 +236,9 @@ public class FabricaSpritesOriginales implements FabricaSprites {
 
         roperofantasma.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUIETO), ruta + "fantasma_derecha.gif");
         roperofantasma.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.QUIETO), ruta + "fantasma_izquierda.gif");
+
+        roperofantasma.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO), ruta + "fantasma_derecha.gif");
+        roperofantasma.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.CAMINANDO), ruta + "fantasma_izquierda.gif");
     }
 
     public void inicializarRoperoEstructura() {
@@ -446,13 +452,11 @@ public class FabricaSpritesOriginales implements FabricaSprites {
     }
 
     public Sprite crearCalabaza() {
-        String rutaCompleta = rutaACarpeta + "Calabaza/";
-        return new Sprite(rutaCompleta);
+        return roperoFantasma(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO);
     }
 
     public Sprite crearFantasma() {
-        String rutaCompleta = rutaACarpeta + "Fantasma/";
-        return new Sprite(rutaCompleta);
+        return roperoFantasma(Direccion.DERECHA, ClaveSkinEntidad.CAMINANDO);
     }
 
     public Sprite crearKamakichi() {
@@ -491,9 +495,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         return roperoProyectil(direccion, ClaveSkinEntidad.FUEGO);
     }
 
-    public Sprite crearBomba() {
-        String rutaCompleta = rutaACarpeta + "Bomba/";
-        return new Sprite(rutaCompleta);
+    public Sprite crearBomba(Direccion direccion) {
+        return roperoProyectil(direccion, ClaveSkinEntidad.BOMBA);
     }
    
     public Sprite crearPlataforma() {
@@ -501,13 +504,11 @@ public class FabricaSpritesOriginales implements FabricaSprites {
     }
 
     public Sprite crearPlataformaMovil() {
-        String rutaCompleta = rutaACarpeta + "Estructura/plataforma_medio.png"; //lo hice asi pq no tengo el cosito
-        return new Sprite(rutaCompleta);
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.MOVIL);
     }
 
     public Sprite crearPlataformaQuebradiza() {
-        String rutaCompleta = rutaACarpeta + "Estructura/plataforma_destructible.png";//idem lo d arriba
-        return new Sprite(rutaCompleta);
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.QUEBRADIZA);
     }
 
     public Sprite crearPlataformaTrampa() {
@@ -523,8 +524,7 @@ public class FabricaSpritesOriginales implements FabricaSprites {
     }
 
     public Sprite crearPared() {
-        String rutaCompleta = rutaACarpeta + "Estructura/pared.png";
-        return new Sprite(rutaCompleta);
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.PARED);
     }
 
     public String crearPathIcon(String nombreclase) {

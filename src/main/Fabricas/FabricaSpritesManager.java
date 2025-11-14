@@ -182,8 +182,8 @@ public class FabricaSpritesManager {
         return fabricaElegida.crearFuego(direccion);
     }
 
-    public Sprite crearBomba() {
-        return fabricaElegida.crearBomba();
+    public Sprite crearBomba(Direccion direccion) {
+        return fabricaElegida.crearBomba(direccion);
     }
    
     public Sprite crearPlataforma() {
