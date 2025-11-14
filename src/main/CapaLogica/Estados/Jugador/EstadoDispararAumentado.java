@@ -129,12 +129,10 @@ public class EstadoDispararAumentado extends EstadoJugador {
         
         threadEfectoPocion = new Thread(() -> {
             try {
-                System.out.println("Efecto de fuerza aumentada iniciado. Duración: " + tiempoEfecto + " segundos.");
                 
                 // Espera el tiempo definido
                 Thread.sleep(tiempoEsperaMs); 
                 
-                System.out.println("Tiempo de efecto de fuerza aumentada finalizado.");
                 
                 // Vuelve al estado normal del jugador, asegurando la ejecución en el hilo de Swing/Juego (si aplica)
                 javax.swing.SwingUtilities.invokeLater(() -> {
@@ -191,8 +189,6 @@ public class EstadoDispararAumentado extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
-        //System.out.println("recibirDaño() invulnerable=" + getJugador().isInvulnerable() + 
-        //           " estado=" + getJugador().getEstadoActual().getClass().getSimpleName());
         if(!getJugador().isInvulnerable()) {
             getJugador().setInvulnerable(true);
             getJugador().notificarObserverGrafico();

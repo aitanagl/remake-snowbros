@@ -2,7 +2,6 @@ package Juego;
 
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Fabricas.FabricaEntidades;
 import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
 import java.util.HashMap;
@@ -10,19 +9,17 @@ import java.util.List;
 
 public class ModoClasico extends ModoDeJuego {
   protected int enemigosRestantes;
-  protected FabricaEntidades fabrica;
   protected boolean quedanEnemigos = false;
   private FaseNivel faseActual = FaseNivel.NORMAL;
  
 
   public ModoClasico(){
     tiempoLimite = 0; // Sin limite de tiempo
-    fabrica= FabricaEntidades.getfabricaentidades();
     generadorNivel=new GeneradorNivelGeneral();
     nivelActual=1;
     rutaNiveles=new HashMap<>();
-    rutaNiveles.put(4, "resources/Niveles/NivelClasico1.txt");
-    rutaNiveles.put(1, "resources/Niveles/NivelClasicoMoghera.txt");
+    rutaNiveles.put(1, "resources/Niveles/NivelClasico2.txt");
+    rutaNiveles.put(2, "resources/Niveles/NivelClasicoMoghera.txt");
 
     rutaNiveles.put(3, "resources/Niveles/NivelClasico2.txt");
     rutaNiveles.put(4, "resources/Niveles/NivelClasicoMoghera.txt");
@@ -68,31 +65,13 @@ public class ModoClasico extends ModoDeJuego {
   @Override
   public void onEntidadEliminada(EntidadJuego entidad, int entidadesRestantes) {
     if (entidadesRestantes != 0) 
-      return;
-
-    if (faseActual == FaseNivel.NORMAL) {
-      faseActual = FaseNivel.JEFE;
-
-      // determinar subnivel
-      nivelInterno = switch (nivelReal) {
-        case 1 -> 101;
-        case 2 -> 102;
-        case 3 -> 103;
-        default -> throw new IllegalStateException("Nivel sin jefe");
-      };
-
       notificarAvanceNivel();
-
-      return;
-    }
-    if (faseActual == FaseNivel.JEFE) {
-      faseActual = FaseNivel.NORMAL;
 
       nivelReal++;
       nivelInterno = nivelReal;
 
       notificarAvanceNivel();
-    }
+    
   }
   
   @Override

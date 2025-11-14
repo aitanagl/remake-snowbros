@@ -198,11 +198,9 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
 
     public void actualizar(float deltaTime) {
         if(permiteCalabaza) {
-        // Actualizar sistema de spawn de calabazas
             if (!calabazaAparecida) {
                 tiempoAcumuladoCalabaza += deltaTime;
                 
-                //System.out.println("Tiempo acumulado: " + tiempoAcumuladoCalabaza + "s / " + tiempoParaCalabaza + "s");
                 
                 if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
                     calabazaAparecida = true;

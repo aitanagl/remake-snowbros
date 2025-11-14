@@ -5,7 +5,6 @@ import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 
 public class PocionAzul extends Pocion {
-    protected Sprite spriteActual;
     protected static final float incrementoVelocidad = 5f; // Incremento más notable
 
     public PocionAzul(float[] posiciones) {

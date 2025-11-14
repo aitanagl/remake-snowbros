@@ -32,6 +32,7 @@ import Juego.Ranking.PuntajeJugador;
 import Juego.Ranking.Ranking;
 import Observers.ObserverGrafico;
 import Observers.ObserverMuerte;
+import CapaLogica.SoundManager;
 
 public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte {
   protected PanelRanking panelRanking;
@@ -218,7 +219,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void accionarInicioJuego() {
-    //SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
+    SoundManager.playSound("juego", "05. Yukidama Ondo (World 1).wav");
     if (controladorJuego != null) {
       mostrarPantallaJugable();
       Jugador jugador = Jugador.getInstance();

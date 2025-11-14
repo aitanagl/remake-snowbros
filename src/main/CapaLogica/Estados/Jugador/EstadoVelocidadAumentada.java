@@ -129,12 +129,10 @@ public class EstadoVelocidadAumentada extends EstadoJugador {
         
         threadEfectoPocion = new Thread(() -> {
             try {
-                System.out.println("Efecto de velocidad aumentada iniciado. Duración: " + tiempoEfecto + " segundos.");
                 
                 // Espera el tiempo definido
                 Thread.sleep(tiempoEsperaMs); 
                 
-                System.out.println("Tiempo de efecto de velocidad aumentada finalizado.");
                 
                 // Vuelve al estado normal del jugador, asegurando la ejecución en el hilo de Swing/Juego (si aplica)
                 javax.swing.SwingUtilities.invokeLater(() -> {
@@ -192,8 +190,6 @@ public class EstadoVelocidadAumentada extends EstadoJugador {
 
     @Override
     public void recibirDaño() {
-        //System.out.println("recibirDaño() invulnerable=" + getJugador().isInvulnerable() + 
-        //           " estado=" + getJugador().getEstadoActual().getClass().getSimpleName());
         if(!getJugador().isInvulnerable()) {
             getJugador().setInvulnerable(true);
             getJugador().notificarObserverGrafico();
@@ -208,7 +204,6 @@ public class EstadoVelocidadAumentada extends EstadoJugador {
                     getJugador().notificarCambioVidas();
                 }
 
-                System.out.println("Jugador recibió daño estado normal. Vidas restantes: " + (vidas - 1));
                 getJugador().cambiarEstadoJugador(new EstadoInvulnerableJugador());
             }
         }
