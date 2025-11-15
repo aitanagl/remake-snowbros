@@ -132,7 +132,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
 
   public void mostrarPantallaRanking(){
-    // Refrescar el ranking con el modo actual antes de mostrarlo
     if (modoActual != null) {
         panelRanking.setModoYActualizar(modoActual);
     }
@@ -147,7 +146,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     pantalla.repaint();
   }
 
-  public void mostrarPantallaPanelNombreJugador(PuntajeJugador nuevo) {
+  public void mostrarPantallaNombreJugador(PuntajeJugador nuevo) {
     panelNombreJugador = new PanelNombreJugador(nuevo, () -> {
       mostrarPantallaRanking();
     });
@@ -155,7 +154,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     pantalla.setContentPane(panelNombreJugador);
     pantalla.revalidate();
     pantalla.repaint();
-}
+  }
 
 
   @Override
@@ -253,7 +252,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
   @Override
   public void cambiarModoJuego(int modo) {
-    // Implementar cambio de modo
     System.out.println("Cambiar modo de juego: " + modo); 
   }
 
@@ -282,14 +280,15 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
             mostrarPantallaRanking();
           };
           panelNombreJugador = new PanelNombreJugador(nuevo, callback);
-          mostrarPantallaPanelNombreJugador(nuevo);
+          mostrarPantallaNombreJugador(nuevo);
         }
       });
     });
     
     limpiarPanelJugable();
     Jugador.resetInstancia();
-  } 
+  }
+
 
   private void mostrarGifGameOver(Runnable callback) {
     JPanel panelGif = new JPanel();
@@ -306,11 +305,9 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     pantalla.revalidate();
     pantalla.repaint();
     
-    // Timer para esperar 5 segundos antes de ejecutar el callback
     Thread threadEspera = new Thread(() -> {
       try {
-        Thread.sleep(5000); // Esperar 5 segundos
-        // Ejecutar el callback en el Event Dispatch Thread
+        Thread.sleep(5000);
         SwingUtilities.invokeLater(callback);
           
       } catch (InterruptedException e) {
@@ -334,12 +331,9 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public void eliminarEntidad(EntidadJuego entidad) {
     if (entidad == null) return;
-    //  Ejecutar en el Event Dispatch Thread
     SwingUtilities.invokeLater(() -> {
-      // Remover visualmente
       panelJugable.eliminarElemento(entidad);
       
-      // Limpiar observers
       if (entidad.getObservadoresGrafico() != null) {
         List<ObserverGrafico> observersCopy = new ArrayList<>(entidad.getObservadoresGrafico());
         
@@ -347,7 +341,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
           entidad.eliminarObserverGrafico(obs);
         }
       }
-      // Actualizar pantalla
       pantalla.repaint();
     });
   }
