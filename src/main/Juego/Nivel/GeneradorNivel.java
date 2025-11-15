@@ -102,7 +102,7 @@ public abstract class GeneradorNivel{
             entidad = fabricaentidades.crearPlataforma(x,y);
             entidad.spriteAutomatico(ClaveSkinEntidad.SUELO);
             break;
-        case 20: //suelo nivel
+        case 20: //escalera
             entidad = fabricaentidades.crearEscalera(x,y);
             entidad.spriteAutomatico(ClaveSkinEntidad.ESCALERA);
             break;

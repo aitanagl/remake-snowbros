@@ -98,7 +98,6 @@ public class PowerUpManager {
         } else {
             nuevo = fabricaEntidades.crearFruta(x, y); // Asumiendo que tenés esta clase
         }
-
         juego.agregarEntidadNueva(nuevo);
         this.ultimoSpawneado = nuevo;
     }

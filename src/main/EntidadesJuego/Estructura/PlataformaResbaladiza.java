@@ -13,7 +13,7 @@ public class PlataformaResbaladiza extends Plataforma {
         spriteActual = fabricasprites.crearPlataformaResbaladiza();
 
         Jugador jugador = Jugador.getInstance();
-        velocidadResbaladiza = jugador.getVelocidadMovimiento() - 2.0f;
+        velocidadResbaladiza = jugador.getVelocidadMovimiento() - 50.0f;
 
         ancho = spriteActual.getWidth();
         alto = spriteActual.getHeight();
@@ -33,9 +33,9 @@ public class PlataformaResbaladiza extends Plataforma {
         
         ClaveSkinEntidad clave = j.getClaveSkinActual();
 
-        if(clave == ClaveSkinEntidad.CAYENDO) {
-            j.spriteAutomatico(ClaveSkinEntidad.QUIETO);
-        }
+        
+        j.spriteAutomatico(ClaveSkinEntidad.CORRIENDO);
+        
         soportaEntidades = true;
         j.setVelocidadMovimiento(velocidadResbaladiza);
         j.actualizarHitbox();
