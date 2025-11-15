@@ -61,8 +61,8 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
     @Override
     public void aumentarNieve(int fuerza) {
-        System.out.println("=== EstadoAtaqueJefe.aumentarNieve LLAMADO ===");
-        System.out.println("jefe nivel nieve inicial: " + getJefe().getCantidadNieveActual());
+        //System.out.println("=== EstadoAtaqueJefe.aumentarNieve LLAMADO ===");
+        //System.out.println("jefe nivel nieve inicial: " + getJefe().getCantidadNieveActual());
         
         getJefe().setCantidadNieveActual(getJefe().getCantidadNieveActual() + fuerza);
         
