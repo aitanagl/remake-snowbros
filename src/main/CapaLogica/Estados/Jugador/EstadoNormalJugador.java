@@ -248,10 +248,13 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
     
     @Override
-    public void colisionarCon(Plataforma p){
+    public void colisionarCon(Plataforma p) {
+
         if(!getJugador().isSaltando()) {
             getJugador().chequearEnSuelo(p);
             getJugador().chequearChocandoConPlataforma(p);
+        }
+
 
             Direccion choqueLateral = getJugador().isChocandoConPlataforma();
             if (choqueLateral != null) {
@@ -267,7 +270,6 @@ public class EstadoNormalJugador extends EstadoJugador {
                 getJugador().setEnEscalera(false);
                 p.aplicarEfecto(getJugador());
             }
-        }
     }
 
     @Override

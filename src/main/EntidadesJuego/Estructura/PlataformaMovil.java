@@ -12,9 +12,12 @@ public class PlataformaMovil extends Plataforma {
     private boolean primeraVez;
 
     public PlataformaMovil(float[] posiciones) {
+        /*En una de las ultimas versiones de hoy la plataforma movil funcionaba correctamente y en el proceso de debuggeo del codigo 
+         * empezó a fallar, estuvimos hasta antes de entregar testeando los motivos por los que podria persistir el error y no
+         * logramos solucionarlo de una manera que nos dejara cómodas con el resultado. No nos queda más que comentar el error.
+         */
         super(posiciones);
         primeraVez = true;
-        direccionActual = Direccion.IZQUIERDA;
         spriteActual = fabricasprites.crearPlataformaMovil();
     }
 

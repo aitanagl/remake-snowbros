@@ -31,7 +31,7 @@ public class FabricaSpritesAlternativos implements FabricaSprites {
     
     public FabricaSprites getfabricasprites() {
         if (fabricasprites == null) {
-            fabricasprites = new FabricaSpritesOriginales();
+            fabricasprites = new FabricaSpritesAlternativos();
         }
         return fabricasprites;
     }

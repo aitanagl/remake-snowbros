@@ -18,8 +18,8 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     private Map<Integer,ClaveSkinEntidad> mapeoSkins;
     private int cantidadNieveActual;
     private int tiempoCongelado;
-    private static final int TIEMPO_MAX_CONGELADO = 30;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 15;
+    private static final int TIEMPO_MAX_CONGELADO = 200;
+    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 7000;
 
     private int contadorDescongelamiento;
     private boolean descongelando;
@@ -79,7 +79,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
         if(miEnemigo.getCantidadNieveActual()>=3){
             miEnemigo.cambiarEstado(new EstadoBolaEnemigo());
         }
-        tiempoCongelado = 0; 
+        tiempoCongelado = 0; //deberia resetear el contador
         contadorDescongelamiento = 0;
     }
 
@@ -93,7 +93,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
                 descongelando = true;
                 contadorDescongelamiento=0;
             }else {
-                contadorDescongelamiento += 0.016f;
+                contadorDescongelamiento++;
                 if (contadorDescongelamiento >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
 
                     contadorDescongelamiento = 0;

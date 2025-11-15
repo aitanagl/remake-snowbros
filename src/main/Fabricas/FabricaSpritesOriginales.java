@@ -396,8 +396,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DISPARANDO), ruta + "moghera_dispara_derecha.png");
         roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DISPARANDO), ruta + "moghera_dispara_izquierda.png");
 
-        roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "moghera_muere_derecha.gif");
-        roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "moghera_muere_izquierda.gif");
+        roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "moghera_agachado_derecha.gif");
+        roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "moghera_agachado_izquierda.gif");
     }
 
 

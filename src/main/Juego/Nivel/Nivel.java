@@ -115,8 +115,6 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         mapeoEntidades.limpiarEntidad(e);
         if(e.isRelevanteEnPasajeDeNivel()){
             entidadesRestantes--;
-
-            // DELEGAMOS la decisión al gestor
             if(gestorCondiciones != null) {
                 gestorCondiciones.onEntidadEliminada(e, entidadesRestantes);
             }
@@ -282,6 +280,10 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     
     public boolean haSpawneadoCalabaza() {
         return calabazaAparecida;
+    }
+
+    public void setEntidadesRestantes(int entidadesRestantes) {
+        this.entidadesRestantes = entidadesRestantes;
     }
 
 }

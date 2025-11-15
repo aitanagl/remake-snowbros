@@ -196,7 +196,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
                 // Verificar fin de partida
                 if(gestor.debeTerminarPartida()) {
-                    if(jugador.getVidas()>0)
                     finalizarPartida();
                     return;
                 }

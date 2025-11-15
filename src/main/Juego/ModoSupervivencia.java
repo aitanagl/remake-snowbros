@@ -18,9 +18,9 @@ public class ModoSupervivencia extends ModoDeJuego {
   protected boolean partidaTerminada;
 
   public ModoSupervivencia() {
-    tiempoLimite = 0; // no tiene limite, solo contador
-    tiempoEntreOleadas = 30; // segundos?
-    puntajeObjetivo = 99999;
+    tiempoLimite = 0;
+    tiempoEntreOleadas = 30;
+    puntajeObjetivo = 999999;
     oleadaActual = 0;
     esperandoSiguienteOleada = false;
     partidaTerminada = false;
@@ -52,36 +52,27 @@ public class ModoSupervivencia extends ModoDeJuego {
   public void actualizar(float deltaTime) {
     if (partidaTerminada || nivelActualRef == null) return;
 
-    // Si ya ganó o perdió, no seguimos
     if (debeTerminarPartida()) {
       partidaTerminada = true;
-      System.out.println("Fin del modo supervivencia (jugador sin vidas o puntaje alcanzado)");
       return;
     }
-    // Si estamos esperando para la siguiente oleada
     if (esperandoSiguienteOleada) {
       tiempoEsperaActual += deltaTime;
       if (tiempoEsperaActual >= tiempoEntreOleadas) {
-        System.out.println("Revisando si se inicia oleada: esperando=" + esperandoSiguienteOleada + ", tiempo=" + tiempoEsperaActual);
         avanzarOleada();
       }
     }
   }
 
   private void avanzarOleada() {
-    System.out.println("⚔️ Entró a avanzarOleada()");
     oleadaActual++;
     esperandoSiguienteOleada = false;
     tiempoEsperaActual = 0;
 
-    System.out.println("⚔️ Iniciando oleada " + oleadaActual);
-
     if (nivelActualRef == null) {
-      System.err.println("No hay nivel actual activo para agregar enemigos.");
       return;
     }
 
-    // Cargamos los enemigos de la oleada (desde el archivo fijo)
     String rutaOleada = rutaNiveles.get(2);
     if (rutaOleada == null) {
       rutaOleada = "resources/Niveles/Oleada.txt";
@@ -90,30 +81,24 @@ public class ModoSupervivencia extends ModoDeJuego {
 
     Nivel oleada = generadorNivel.crearNivel(2, this);
 
-    // Agregamos las entidades de la oleada al nivel actual
     int agregados = 0;
     for (EntidadJuego e : oleada.obtenerMapeo().obtenerTodasLasEntidades()) {
 
-      // Paso lógico
       nivelActualRef.agregarEntidad(e);
       e.setMapeoPosiciones(nivelActualRef.obtenerMapeo());
       e.agregarObserverMovimiento(nivelActualRef);
 
-      // Encapsulado: registramos colisiones y notificación sin romper visibilidad
       nivelActualRef.registrarEnColisiones(e);
       nivelActualRef.notificarNuevaEntidad(e);
 
       agregados++;
     }
-
-    System.out.println("✅ Oleada " + oleadaActual + " cargada con " + agregados + " enemigos.");
   }
 
   @Override
   public void onEntidadEliminada(EntidadJuego entidad, int entidadesRestantes) {
     if (partidaTerminada) return;
 
-    // Si no quedan entidades relevantes, esperamos la siguiente oleada
     if (entidadesRestantes <= 0 && !esperandoSiguienteOleada) {
       esperandoSiguienteOleada = true;
       tiempoEsperaActual = 0;
@@ -131,10 +116,8 @@ public class ModoSupervivencia extends ModoDeJuego {
     if (nivelActualRef == null || nivelActualRef.obtenerMapeo() == null)
       return java.util.Collections.emptyList();
 
-    // Obtenemos todas las entidades del mapeo
     List<EntidadJuego> todas = nivelActualRef.obtenerMapeo().obtenerTodasLasEntidades();
 
-    // Filtramos las que sean enemigos
     List<Enemigo> enemigos = new java.util.ArrayList<>();
     for (EntidadJuego e : todas) {
       if (e.isEntidadEnemigo())
@@ -150,7 +133,6 @@ public class ModoSupervivencia extends ModoDeJuego {
 
   @Override
   public boolean debeAvanzarNivel() {
-    // Supervivencia NO cambia de nivel, solo de oleada
     return false;
   }
 
@@ -183,7 +165,6 @@ public class ModoSupervivencia extends ModoDeJuego {
 
   @Override
   public int getNivelInterno() {
-    // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'getNivelInterno'");
   }
 }

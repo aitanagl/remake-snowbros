@@ -1,6 +1,7 @@
 package EntidadesJuego.Estructura;
 
 import CapaLogica.ClaveSkinEntidad;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 import Juego.EntidadJuego;
@@ -30,6 +31,12 @@ public class Escalera extends Estructura {
     @Override
     public void colisionarCon(Escalera escalera) {}
 
+    @Override
+    public void colisionarCon(Enemigo e){
+        e.setPosY(e.getPosY()-posY+alto);
+        e.notificarObserverGrafico();
+        e.notificarObserverMovimiento();
+    }
     @Override
     public void colisionarCon(Jugador jugador) {
         jugador.colisionarCon(this);
