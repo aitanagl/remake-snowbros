@@ -15,7 +15,7 @@ public class Bomba extends Proyectil {
   private float gravedad;
   private float posYInicial;
   private float tiempoTranscurrido;
-  private static final float tiempoVida = 7; //egundos antes de explotar
+  private static final float tiempoVida = 7;
   private int fuerza;
 
   public Bomba(float[] posiciones, Direccion direccionDuenio) {
@@ -59,7 +59,6 @@ public class Bomba extends Proyectil {
       return;
     }
     
-    // Movimiento normal
     float dx = (direccionActual == Direccion.DERECHA) ? -velocidad : velocidad;            
     setPosX(posX + dx);
     velocidadVertical += gravedad;
@@ -69,7 +68,6 @@ public class Bomba extends Proyectil {
     notificarObserverMovimiento();
     notificarObserverGrafico();
     
-    // Desaparecer si sale de pantalla o cae muy abajo
     if (posX < -100 || posX > 900 || posY > posYInicial + 100) {
       desaparecer();
     }

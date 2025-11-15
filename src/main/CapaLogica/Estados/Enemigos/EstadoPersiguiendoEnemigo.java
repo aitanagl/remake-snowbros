@@ -80,13 +80,11 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
         float distanciaX = Math.abs(jugadorX - enemigoX);
         float distanciaY = Math.abs(jugadorY - enemigoY);
 
-        // Si se aleja demasiado en X o Y, abandona la persecución
         if (distanciaX > RANGO_ABANDONO_X || distanciaY > RANGO_ABANDONO_Y) {
             getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());
             return;
         }
 
-        // Si está muy cerca, impacta al jugador
         if (distanciaX < RANGO_ATAQUE) {
             impactarJugador(jugador);
             return;

@@ -28,7 +28,6 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
         if (enemigo.isEnSuelo() && !enemigo.isSaltando()) {
             contadorMientrasCamina += deltaTime;
             
-            // Cuando se cumple el tiempo, ejecutar acción
             if (contadorMientrasCamina >= maximoEntreMovimientos) {
                 if (tocaSaltar) {
                     enemigo.saltar();
@@ -38,7 +37,7 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
                     tocaSaltar = true;
                 }
                 
-                contadorMientrasCamina = 0; // Resetear contador
+                contadorMientrasCamina = 0;
             }
         }
 

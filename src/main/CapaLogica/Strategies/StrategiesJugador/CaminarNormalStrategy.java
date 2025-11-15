@@ -16,7 +16,6 @@ public class CaminarNormalStrategy implements CaminarStrategy {
         
         if(jugador.getPosX() < ConstantesVistas.PANEL_ANCHO && jugador.getPosX() > 0) {
             
-            // La condición para MOVER es: No estoy chocado en la dirección que intento mover.
             if(jugador.isChocandoConPlataforma() != dir) { 
                 
                 if(jugador.getClaveJugador() != ClaveSkinEntidad.SALTANDO && jugador.getClaveJugador() != ClaveSkinEntidad.CAYENDO)
@@ -31,8 +30,6 @@ public class CaminarNormalStrategy implements CaminarStrategy {
                     jugador.setPosX(nuevaX);
                 }
             } 
-            // Si SÍ estoy chocado en la dirección que intento mover (chocandoConPlataforma == dir),
-            // el jugador se detiene. No necesitas un else {} aquí.
         }
         
     }

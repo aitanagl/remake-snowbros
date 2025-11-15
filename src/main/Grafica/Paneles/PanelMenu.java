@@ -78,7 +78,6 @@ public class PanelMenu extends PanelVista {
 			@Override
 			public void actionPerformed(ActionEvent e){
 				SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
-					// Este código se ejecuta cuando el sonido termina
 					FabricaSpritesManager.setDominioSprites(ClaveFabricaSprites.ORIGINALES);
 					controladorVistas.accionarPantallaModoJuego();
 				});
@@ -91,7 +90,6 @@ public class PanelMenu extends PanelVista {
 			@Override
 			public void actionPerformed(ActionEvent e){
 				SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
-					// Este código se ejecuta cuando el sonido termina
 					FabricaSpritesManager.setDominioSprites(ClaveFabricaSprites.ALTERNATIVOS);
 					controladorVistas.accionarPantallaModoJuego();
 				});

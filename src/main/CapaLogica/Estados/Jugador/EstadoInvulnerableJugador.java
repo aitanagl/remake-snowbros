@@ -69,21 +69,16 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
         getJugador().setOpacidadSilueta(0.5f);
         getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
 
-        // Thread parpadeo
         Thread threadTiempoInvulnerable = new Thread(() -> {
             try {
-                int repeticiones = 4; // 4 veces
+                int repeticiones = 4;
                 for (int i = 0; i < repeticiones; i++) {
-                    // Set opacidad a 1
                     SwingUtilities.invokeLater(() -> getJugador().setOpacidadSilueta(1f));
-                    Thread.sleep(150); // espera 0.5 segundos
+                    Thread.sleep(150);
 
-                    // Set opacidad a 0.5
                     SwingUtilities.invokeLater(() -> getJugador().setOpacidadSilueta(0.5f));
-                    Thread.sleep(150); // espera 0.5 segundos
+                    Thread.sleep(150);
                 }
-
-                // Al final, jugador deja de ser invulnerable y opacidad normal
                 SwingUtilities.invokeLater(() -> {
                     getJugador().setOpacidadSilueta(1f);
                     getJugador().setInvulnerable(false);

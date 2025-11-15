@@ -79,7 +79,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
         if(miEnemigo.getCantidadNieveActual()>=3){
             miEnemigo.cambiarEstado(new EstadoBolaEnemigo());
         }
-        tiempoCongelado = 0; //deberia resetear el contador
+        tiempoCongelado = 0; 
         contadorDescongelamiento = 0;
     }
 

@@ -37,7 +37,6 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         if(!getJugador().isTrepando()) {
-            // La estrategia se encargará de verificar isChocandoConPlataforma
             mecanismoCaminarNormal(dire); 
         }
     }
@@ -86,13 +85,11 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
 
     private void dispararBolaDeNieve(DisparoListener disparoListener) {
-        // Calcular posición inicial del proyectil frente al jugador usando getters
-        float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32; // 32 es el ancho aproximado del proyectil
-        float offsetY = getJugador().getAlto() / 2; // Centrar verticalmente
+        float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32;
+        float offsetY = getJugador().getAlto() / 2;
 
         float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
 
-        //BolaDeNieve proyectil = new BolaDeNieve(posProyectil, getJugador().getDireccionActual());
         EntidadJuego proyectil= dispararStrategy.ejecutar(getJugador());
         if(disparoListener != null) {
             disparoListener.onDisparoCreado(proyectil);
@@ -100,7 +97,6 @@ public class EstadoNormalJugador extends EstadoJugador {
             System.err.println("ERROR: DisparoListener no configurado!");
         }
 
-        // Asegurar que el jugador vuelve a estado normal después de disparar
         if (getJugador().getClaveSkinActual() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveSkinActual() != ClaveSkinEntidad.CAYENDO) {
             getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
@@ -201,7 +197,7 @@ public class EstadoNormalJugador extends EstadoJugador {
 
                 Thread threadWink = new Thread(() -> {
                     try {
-                        Thread.sleep(850); // 850ms
+                        Thread.sleep(850);
                         
                         javax.swing.SwingUtilities.invokeLater(() -> {
                             getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
@@ -251,33 +247,29 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     }
     
-    // EstadoNormalJugador.java
     @Override
-    public void colisionarCon(Plataforma p){
+    public void colisionarCon(Plataforma p) {
+
         if(!getJugador().isSaltando()) {
             getJugador().chequearEnSuelo(p);
             getJugador().chequearChocandoConPlataforma(p);
+        }
 
-            // --- LÓGICA DE REPOSICIONAMIENTO LATERAL ---
+
             Direccion choqueLateral = getJugador().isChocandoConPlataforma();
             if (choqueLateral != null) {
-                // Reposicionamiento para que no penetre
                 if (choqueLateral == Direccion.DERECHA) {
-                    // Chocando por la izquierda (moviéndose a la derecha)
                     getJugador().setPosX(p.getLimiteRealIzquierda() - getJugador().getAncho());
                 } else if (choqueLateral == Direccion.IZQUIERDA) {
-                    // Chocando por la derecha (moviéndose a la izquierda)
                     getJugador().setPosX(p.getLimiteRealDerecha());
                 }
             }
-            // --- FIN LÓGICA DE REPOSICIONAMIENTO ---
 
 
             if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
                 getJugador().setEnEscalera(false);
                 p.aplicarEfecto(getJugador());
             }
-        }
     }
 
     @Override

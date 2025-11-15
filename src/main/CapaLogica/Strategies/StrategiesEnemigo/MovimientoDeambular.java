@@ -11,16 +11,14 @@ public class MovimientoDeambular implements ComportamientoMovimiento {
     public void ejecutar(Enemigo e) {
         Fantasma f = (Fantasma) e;
 
-        float a = f.getRadioDeambular()*2;     // radio horizontal
-        float b = f.getRadioDeambular() * 0.6f; // radio vertical (más chico para que no se vaya muy arriba/abajo)
+        float a = f.getRadioDeambular()*2;
+        float b = f.getRadioDeambular() * 0.6f;
 
         float centroX = f.getXCentroRadio();
         float centroY = f.getYCentroRadio();
 
-        // avanzar parámetro sin deltaTime (pero estable)
-        t += f.getVelocidadMovimiento() * 0.016f;   // si tu loop corre aprox a 60 FPS
+        t += f.getVelocidadMovimiento() * 0.016f;
 
-        // Fórmula lemniscata:
         float nuevaX = centroX + (float)(a * Math.cos(t));
         float nuevaY = centroY + (float)(b * Math.sin(t) * Math.cos(t));
 

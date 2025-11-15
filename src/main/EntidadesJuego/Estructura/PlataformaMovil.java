@@ -31,7 +31,6 @@ public class PlataformaMovil extends Plataforma {
                 ? velocidadMovimiento * deltaTime
                 : -velocidadMovimiento * deltaTime;
 
-        // Obtener límites de la plataforma ANTES de mover
         EntidadJuego primerBloque = listaPlataformaEntera.get(0);
         EntidadJuego ultimoBloque = listaPlataformaEntera.get(listaPlataformaEntera.size() - 1);
         
@@ -41,17 +40,14 @@ public class PlataformaMovil extends Plataforma {
         float nuevaIzquierda = posIzqActual + desplazamiento;
         float nuevaDerecha = nuevaIzquierda + anchoTotal;
 
-        // Verificar colisión con bordes
         if (nuevaIzquierda < 0 || nuevaDerecha > ConstantesVistas.PANEL_ANCHO) {
             direccionActual = (direccionActual == Direccion.DERECHA)
                     ? Direccion.IZQUIERDA
                     : Direccion.DERECHA;
-            return; // No mover este frame
+            return;
         }
 
-        // Mover TODOS los bloques el mismo desplazamiento
         for (EntidadJuego bloque : listaPlataformaEntera) {
-            // IMPORTANTE: No actualizar si el bloque ES esta misma instancia
             if (bloque != this) {
                 bloque.setPosX(bloque.getPosX() + desplazamiento);
                 bloque.actualizarHitbox();
@@ -59,7 +55,6 @@ public class PlataformaMovil extends Plataforma {
             }
         }
 
-        // Actualizar esta instancia (el bloque izquierdo) UNA SOLA VEZ
         this.posX += desplazamiento;
         actualizarHitbox();
         notificarObserverGrafico();
@@ -68,19 +63,16 @@ public class PlataformaMovil extends Plataforma {
 
     @Override
     public void aplicarEfecto(Jugador j) {
-        // Posicionar al jugador encima de la plataforma
         j.setPosY(posY - j.getAlto());
         j.setEnSuelo(true);
         j.setEnPlataformaResbaladiza(false);
 
-        // Mover al jugador junto con la plataforma
         float deltaTime = 0.016f;
         float desplazamiento = (direccionActual == Direccion.DERECHA)? velocidadMovimiento * deltaTime : -velocidadMovimiento * deltaTime;
 
         j.setPosX(j.getPosX() + desplazamiento);
         j.actualizarHitbox();
         
-        // Cambiar sprite a QUIETO si está cayendo
         if (j.getClaveSkinActual().equals(ClaveSkinEntidad.CAYENDO)) {
             j.spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }

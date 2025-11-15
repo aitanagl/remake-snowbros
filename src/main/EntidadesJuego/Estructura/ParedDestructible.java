@@ -17,8 +17,6 @@ public class ParedDestructible extends Pared {
     }
 
     public void desaparecer(){
-        //animacion destruccion 
-       //spriteAutomatico(claveSkinActual.PAREDDESTRUIDA); 
        setActivo(false);
        notificarObserverGrafico();
     }

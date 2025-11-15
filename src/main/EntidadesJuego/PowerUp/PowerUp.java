@@ -15,7 +15,7 @@ import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
 public abstract class PowerUp extends EntidadJuego {
-    protected static final int tiempoEnPantalla = 1500; //1.5 segundos mas o menos
+    protected static final int tiempoEnPantalla = 1500;
     protected int tiempoTranscurrido;
     protected boolean recogido;
 

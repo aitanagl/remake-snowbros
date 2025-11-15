@@ -5,7 +5,7 @@ import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 
 public class PocionAzul extends Pocion {
-    protected static final float incrementoVelocidad = 5f; // Incremento más notable
+    protected static final float incrementoVelocidad = 5f;
 
     public PocionAzul(float[] posiciones) {
         super(posiciones);
@@ -28,7 +28,7 @@ public class PocionAzul extends Pocion {
         System.out.println("PocionAzul recogida por jugador");
         SoundManager.playSound("pocion", "pocion.wav");
         jugador.aplicarPocionAzul(incrementoVelocidad, tiempoEfecto);
-        jugador.aumentarPuntaje(puntos); // Dar puntos por recoger la poción
+        jugador.aumentarPuntaje(puntos);
         setActivo(false);
     }
 

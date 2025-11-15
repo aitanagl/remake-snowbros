@@ -16,32 +16,26 @@ public abstract class Pocion extends PowerUp {
     }
     
     protected void iniciarEfectoTemporal(long duracionMs, Runnable accionAplicar, Runnable accionRevertir) {
-        // Detener efecto anterior si existe
         detenerEfecto();
         
         efectoActivo = true;
         
         threadEfecto = new Thread(() -> {
             try {
-                // Aplicar efecto inmediatamente
                 SwingUtilities.invokeLater(accionAplicar);
                 
-                // Esperar duración del efecto
                 Thread.sleep(duracionMs);
                 
-                // Revertir efecto al terminar
                 if (efectoActivo) {
                     SwingUtilities.invokeLater(() -> {
                         accionRevertir.run();
                         efectoActivo = false;
-                        System.out.println(this.getClass().getSimpleName() + 
-                                         " - Efecto terminado");
+                        System.out.println(this.getClass().getSimpleName() + " - Efecto terminado");
                     });
                 }
                 
             } catch (InterruptedException e) {
                 System.out.println(this.getClass().getSimpleName() + " - Thread interrumpido");
-                // Si se interrumpe, revertir efecto de todos modos
                 SwingUtilities.invokeLater(() -> {
                     accionRevertir.run();
                     efectoActivo = false;
@@ -50,7 +44,7 @@ public abstract class Pocion extends PowerUp {
         });
         
         threadEfecto.setName("Thread-" + this.getClass().getSimpleName());
-        threadEfecto.setDaemon(true); // Se detiene con la aplicación
+        threadEfecto.setDaemon(true); 
         threadEfecto.start();
     }
     
@@ -59,9 +53,8 @@ public abstract class Pocion extends PowerUp {
             efectoActivo = false;
             threadEfecto.interrupt();
             try {
-                threadEfecto.join(100); // Esperar máximo 100ms
+                threadEfecto.join(100);
             } catch (InterruptedException e) {
-                // Ignorar
             }
         }
     }
@@ -69,8 +62,6 @@ public abstract class Pocion extends PowerUp {
     public boolean isEfectoActivo() {
         return efectoActivo;
     }
-
-    
 
     @Override
     public void visitarJugador(Jugador jugador) {

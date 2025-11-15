@@ -196,6 +196,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
                 // Verificar fin de partida
                 if(gestor.debeTerminarPartida()) {
+                    if(jugador.getVidas()>0)
                     finalizarPartida();
                     return;
                 }
@@ -266,6 +267,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
     @Override
     public void finalizarPartida() {
+
         System.out.println("=== FINALIZANDO PARTIDA ===");
         
         SoundManager.stopSound("musicanivel");
@@ -285,6 +287,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             System.out.println("ENTIDADES ELIMINADAS");
         }
         
+        // Resetear estado
         estado = EstadoJuego.MENU_INICIAL;
         nivelActual = null;
         jugador = null;

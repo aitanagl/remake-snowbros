@@ -85,7 +85,6 @@ public class BolaDeNieve extends Proyectil {
       return;
     }
     
-    // Movimiento normal
     float dx = (direccionActual == Direccion.DERECHA) ? velocidad : -velocidad;            
     setPosX(posX + dx);
     velocidadVertical += gravedad;
@@ -95,7 +94,6 @@ public class BolaDeNieve extends Proyectil {
     notificarObserverMovimiento();
     notificarObserverGrafico();
     
-    // Desaparecer si sale de pantalla o cae muy abajo
     if (posX < -100 || posX > 900 || posY > posYInicial + 100) {
       desaparecer();
     }

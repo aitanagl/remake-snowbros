@@ -53,13 +53,12 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado=new EstadoPatrullandoEnemigo();
         this.enSuelo=true;
         this.relevanteEnPasajeDeNivel=true;
-        this.velocidadMovimiento = 20; //default
+        this.velocidadMovimiento = 20;
         this.comportamientoMovimiento=new MovimientoNormal();
 
         entidadEnemigo=true;
     }
 
-    //setters y getters
     public ClaveSkinEntidad getClaveSkinActual() {
         return claveSkinActual;
     }
@@ -126,11 +125,9 @@ public abstract class Enemigo extends EntidadJuego {
         this.comportamientoMovimiento = comportamientoMovimiento;
     }
 
-    
-    //metodos 
     public void disparar(){}
     public void cambiarAEstadoPerseguir(){
-        cambiarEstado(new EstadoPersiguiendoEnemigo()); //persecucion default
+        cambiarEstado(new EstadoPersiguiendoEnemigo());
     }
     public void aceptarImpacto(Proyectil p) {
         estado.aceptarImpacto(p);
@@ -159,10 +156,6 @@ public abstract class Enemigo extends EntidadJuego {
         }
         estado.actualizar();
     }
-    
-    /*private void aplicarGravedad() {
-        posY += 2; 
-    }*/
     
     @Override
     public void colisionarCon(EntidadJuego e){
@@ -209,21 +202,26 @@ public abstract class Enemigo extends EntidadJuego {
         estado.colisionarCon(p);
        
     }
+
     @Override
     public void noHayColisiones() {
         estado.noHayColisiones();
     }
-    //compete a enemigos que disparan
+
     public float getTiempoDesdeQueDisparo(){
         return 0;
     }
+
     public float getCoolDownDisparo(){
         return 0;
     }
+
     public boolean disparando(){
         return false;
     }
+
     public void setTiempoDesdeQueDisparo(float tiempo){}
+
     public void setDisparando(boolean b){}
 
     public void cambiarEstadoPatrullando(){
