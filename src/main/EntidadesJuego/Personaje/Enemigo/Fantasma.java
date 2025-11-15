@@ -56,7 +56,6 @@ public class Fantasma extends Enemigo {
         setSpriteActual(nuevosprite);
     }
 
-//Metodos
     @Override
     public void colisionarCon(EntidadJuego e) {}
 

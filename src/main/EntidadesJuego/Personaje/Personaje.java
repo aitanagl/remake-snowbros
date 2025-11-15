@@ -14,13 +14,12 @@ public abstract class Personaje extends EntidadJuego {
     }
 
     private static final int VIDA_MINIMA = 0;
-    //atributos
     protected int vidas;
     protected float velocidadMovimiento;
     protected Plataforma plataformaActual;
-    protected float posYInicial; // Posición Y cuando comenzó el salto
-    protected float posXInicial; // Posición X cuando comenzó el salto
-    protected float tiempoSalto; // Tiempo transcurrido desde el inicio del salto
+    protected float posYInicial;
+    protected float posXInicial;
+    protected float tiempoSalto;
     
     
     public int getVidas() {

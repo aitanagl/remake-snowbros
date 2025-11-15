@@ -11,13 +11,11 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
-    //manejo de plataformas 
     protected Plataforma plataformaActual;
     protected float limiteIzquierdoPlataforma;
     protected float limiteDerechoPlataforma;
     protected float distanciaRecorrida;
     protected boolean bordeDetectado;
-    //cambio a perseguir
     protected static final float rangoDeteccion=200f;
 
     public EstadoPatrullandoEnemigo() {

@@ -88,8 +88,6 @@ public class PanelModoJuego extends PanelVista{
     botonClasico.setBounds(posX, posY, ConstantesVistas.BOTON_ANCHO, ConstantesVistas.BOTON_ALTO);
   }
 
-  //oyentes no crean los modos de juego solo el modo clasico
-
   private void registrarOyenteBotonSupervivencia() {
     botonSupervivencia.addActionListener(new ActionListener() {
         @Override
@@ -119,6 +117,6 @@ public class PanelModoJuego extends PanelVista{
             });
         }
     });
-}
+  }
   
 }

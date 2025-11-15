@@ -45,22 +45,17 @@ public class PanelJugable extends PanelVista {
     this.add(panelHUD);
   }
 
-  // Conectar el jugador con el HUD
   public void registrarJugador(Jugador jugador) {
     jugador.agregarObserverEstado(panelHUD);
     
-    // Actualizar valores iniciales
     panelHUD.actualizarPuntaje(jugador.getPuntaje());
     panelHUD.actualizarVidas(jugador.getVidas());
   }
   
-  // Conectar el nivel con el HUD
   public void registrarNivel(Nivel nivel) {
     nivel.agregarObserverNivel(panelHUD);
-    
-    // Actualizar valor inicial
-     int nivelReal = controladorJuego.getModoDeJuego().getNumeroNivelActual();
-     panelHUD.actualizarNumeroNivel(nivelReal);
+    int nivelReal = controladorJuego.getModoDeJuego().getNumeroNivelActual();
+    panelHUD.actualizarNumeroNivel(nivelReal);
   }
  
   public void registrarControladorJuego(ControladorJuego controlador) {
@@ -75,7 +70,7 @@ public class PanelJugable extends PanelVista {
 
   public ObserverGrafico agregarElemento(EntidadJuego entidadLogica) {
     ObserverGrafico observer = new Silueta(entidadLogica);
-    this.add(observer); // Agregar al panel para que sea visible
+    this.add(observer);
     entidadLogica.agregarObserverGrafico(observer);
     observer.actualizar();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
@@ -122,17 +117,13 @@ public class PanelJugable extends PanelVista {
       return;
     }
     
-    // Obtener copia de la lista
     List<ObserverGrafico> observersCopy = 
       new ArrayList<>(entidad.getObservadoresGrafico());
     
-    // Remover componentes del panel
     for (ObserverGrafico observer : observersCopy) {
-      // Usar polimorfismo: el observer sabe cómo removerse
       observer.removerDelContenedor(this);
     }
     
-    // Actualizar layout solo si había observers
     if (!observersCopy.isEmpty()) {
       this.revalidate();
     }

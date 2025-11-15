@@ -17,7 +17,7 @@ public class EstadoAtaqueJefe extends EstadoJefe {
     protected float contadorEntreMovimientos;
     protected Thread hiloMovimiento = null;
     protected volatile boolean mover = false;
-    protected int indicePos = 0;  // índice actual en lista de posiciones
+    protected int indicePos = 0;
 
 
     public EstadoAtaqueJefe() {
@@ -40,9 +40,7 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
 
     @Override
-    public void saltar() {
-        // Un jefe que patrulla normalmente no salta
-    }
+    public void saltar() {}
 
     @Override
     public void morir() {
@@ -98,8 +96,6 @@ public class EstadoAtaqueJefe extends EstadoJefe {
     }
 
     private void moverASiguientePosicion() {
-
-        // Evitar lanzar otro thread si uno ya está corriendo
         if (hiloMovimiento != null && hiloMovimiento.isAlive()) return;
 
         mover = true;
@@ -108,22 +104,19 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
             Jefe jefe = getJefe();
 
-            List<Float> lista = jefe.getListaPosiciones(); // ahora es List<Float>
+            List<Float> lista = jefe.getListaPosiciones();
 
             if (lista == null || lista.isEmpty()) return;
 
-            // Si pasamos el final → volver al principio
             if (indicePos >= lista.size()) indicePos = 0;
 
             float yDestino = lista.get(indicePos);
-            indicePos++; // preparar siguiente
+            indicePos++;
 
             float yActual = jefe.getPosY();
 
-            // No tocamos X
             float xConstante = jefe.getPosX();
 
-            // Movimiento suave
             float pasos = 30f;
             float dy = (yDestino - yActual) / pasos;
             
@@ -131,14 +124,14 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
             for (int i = 0; i < pasos && mover; i++) {
 
-                jefe.setPosX(xConstante);   // asegurar que NO cambie X
+                jefe.setPosX(xConstante);
                 jefe.setPosY(jefe.getPosY() + dy);
 
                 jefe.notificarObserverMovimiento();
                 jefe.notificarObserverGrafico();
 
                 try {
-                    Thread.sleep(16); // ~60 FPS
+                    Thread.sleep(16);
                 } catch (InterruptedException e) {
                     break;
                 }
@@ -146,7 +139,6 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
             getJefe().spriteAutomatico(ClaveSkinEntidad.QUIETO);
 
-            // Forzar llegada exacta
             jefe.setPosX(xConstante);
             jefe.setPosY(yDestino);
             jefe.notificarObserverMovimiento();

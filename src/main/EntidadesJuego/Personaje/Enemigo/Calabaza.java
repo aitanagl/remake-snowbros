@@ -21,8 +21,7 @@ public class Calabaza extends Enemigo {
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         this.relevanteEnPasajeDeNivel=false;
-        resistencia = 999; //esta mal creo yo, simplemente tengo que hacer que se deje de mover y se ponga celeste
-        //como si estuviera congelado cunado le pega una bola de nieve idk
+        resistencia = 999;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {

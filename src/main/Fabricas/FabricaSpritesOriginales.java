@@ -29,7 +29,6 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         inicializarRoperos();
     }
     
-    //no estoy segura de si este metodo aun sirve
     public FabricaSprites getfabricasprites() {
         if (fabricasprites == null) {
             fabricasprites = new FabricaSpritesOriginales();

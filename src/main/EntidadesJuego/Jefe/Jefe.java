@@ -27,7 +27,6 @@ public abstract class Jefe extends EntidadJuego {
 
     protected List<Float> posicionesParaAtacar;
     
-    // Atributos para movimiento vertical (antiguo sistema, aún disponible)
     protected float velocidadVertical;
     protected float tiempoEntreMovimientos;
     protected float tiempoEntreAtaques;
@@ -54,7 +53,6 @@ public abstract class Jefe extends EntidadJuego {
             return;
         }
         
-        // Llamar al actualizar del estado
         if (estado != null) {
             estado.actualizar();
         }
@@ -87,7 +85,6 @@ public abstract class Jefe extends EntidadJuego {
         }
     }
     
-    // Getters y Setters para configurar el movimiento
     public void setVelocidadVertical(float velocidad) {
         this.velocidadVertical = velocidad;
     }

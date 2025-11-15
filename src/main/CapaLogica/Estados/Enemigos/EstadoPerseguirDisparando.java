@@ -36,19 +36,16 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
         float distanciaX = Math.abs(getEnemigo().getPosX() - jugador.getPosX());
         float distanciaY = Math.abs(getEnemigo().getPosY() - jugador.getPosY());
 
-        // abandono por X o Y
         if (distanciaX > RANGO_ABANDONO_X || distanciaY > RANGO_ABANDONO_Y) {
             getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());
             return;
         }
 
-        // mantener dirección
         if (jugador.getPosX() > getEnemigo().getPosX())
             getEnemigo().setDireccionActual(Direccion.DERECHA);
         else
             getEnemigo().setDireccionActual(Direccion.IZQUIERDA);
 
-        // Determinar si está en rango de disparo
         if (distanciaX <= rangoDisparo) {
             enRango = true;
         } else {

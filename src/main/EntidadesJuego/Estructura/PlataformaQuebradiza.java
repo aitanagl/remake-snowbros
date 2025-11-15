@@ -42,7 +42,7 @@ public class PlataformaQuebradiza extends Plataforma {
             desaparecer();
             j.setEnSuelo(false);
         }
-        j.actualizarHitbox();  //por las dudas hago estas dos cosas
+        j.actualizarHitbox();
         j.notificarObserverGrafico();
     }
 }

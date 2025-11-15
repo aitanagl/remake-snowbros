@@ -31,7 +31,7 @@ public abstract class EstadoJugador {
     
     public abstract void caminar(Direccion dire);
     public abstract void disparar(DisparoListener disparoListener);
-    public abstract void entrar(); //seteos de cambio de estado
+    public abstract void entrar();
     public abstract void salir();
     public abstract void saltar();
     public abstract void actualizar();

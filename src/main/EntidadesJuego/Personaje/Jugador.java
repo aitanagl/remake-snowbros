@@ -32,7 +32,7 @@ import Observers.ObserverMuerte;
 public class Jugador extends Personaje {
     
     // ==================== ATRIBUTOS ====================
-    protected int fuerza; //para bola de nieve, me la pide SOLO BOLA DE NIEVE
+    protected int fuerza;
     protected int puntaje;
     protected ClaveSkinEntidad claveActual;
     protected EstadoJugador estadoActual;
@@ -98,21 +98,18 @@ public class Jugador extends Personaje {
 
     public static void resetInstancia() {
         if (instancia != null) {
-            // Detener todos los efectos de pociones activas
             for (PowerUp pocion : instancia.misPocionesActivas) {
                 if (pocion.getClass().getSimpleName().equals("Pocion")) {
                     ((Pocion)pocion).detenerEfecto();
                 }
             }
             
-            // Limpiar todas las referencias
             instancia.observadoresEstado.clear();
             instancia.observadoresMuerte.clear();
             instancia.observadoresGrafico.clear();
             instancia.observadoresMovimiento.clear();
             instancia.misPocionesActivas.clear();
-            
-            // Resetear la instancia a null
+
             instancia = null;
         }
     }
@@ -277,9 +274,9 @@ public class Jugador extends Personaje {
 
     public void cambiarEstadoJugador(EstadoJugador estado) {
         if (estadoActual != null)
-            estadoActual.salir();   // Limpia efectos del estado anterior
+            estadoActual.salir();
         estadoActual = estado;
-        estadoActual.entrar();      // Activa el nuevo estado
+        estadoActual.entrar();
     }
 
     
@@ -440,20 +437,16 @@ public void colisionarCon(PowerUp p) {
         p.setRecogido(true);
         estadoActual.colisionarCon(p);
         
-        // Si es una poción, agregarla a la lista de pociones activas
         if (p.getClass().getSimpleName().equals("Pocion")) {
-            // Primero, remover pociones del mismo tipo que ya no están activas
             misPocionesActivas.removeIf(pocion -> 
                 pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
             );
             
-            // Detener efecto de pociones del mismo tipo
             for (PowerUp pocion : misPocionesActivas) {
                 if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
                     ((Pocion)pocion).detenerEfecto();
                 }
             }
-            // Agregar la nueva poción
             misPocionesActivas.add(p);
         }
     }
