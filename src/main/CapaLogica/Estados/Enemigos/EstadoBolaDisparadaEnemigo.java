@@ -16,7 +16,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     protected Direccion direccionRodar;
     private volatile boolean derritiendose;
     private static final int MAX_REBOTES=3;
-    private static final int DURACION_DERRETIR=5;
+    private static final int DURACION_DERRETIR=3;
     private float velocidadBola;
     private int contadorRebotes, contadorFrames;
     private static final float velocidadRodando=1f;
@@ -77,9 +77,10 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         if (contadorRebotes == MAX_REBOTES) {
             morir();
         }
+
         if(getEnemigo().getPosY()>=ConstantesVistas.PANEL_ALTO-10)
             if(getEnemigo().getPosX()<=0 || getEnemigo().getPosX()>=ConstantesVistas.PANEL_ANCHO)
-                if(contadorFrames==MAX_REBOTES)
+                if(contadorFrames>=DURACION_DERRETIR)
                     morir();
 
         if (derritiendose) {
