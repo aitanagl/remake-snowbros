@@ -29,7 +29,6 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     @Override
     public void morir() {
         getEnemigo().cambiarEstado(new EstadoMuriendoEnemigo());
-
     }
 
     @Override

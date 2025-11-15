@@ -48,11 +48,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void morir() {
-        derritiendose = true;
-        setVelocidad(0);
-        velocidadY = 0;
-        getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLACHOCA);
-        getEnemigo().setEnSuelo(true); // asegura que no caiga
+        getEnemigo().cambiarEstado(new EstadoMuriendoEnemigo());
     }
 
     @Override
@@ -86,7 +82,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         if (derritiendose) {
             getEnemigo().setPosX(getEnemigo().getPosX());
 
-            contadorFrames += 0.016f;
+            contadorFrames++;
 
             if (contadorFrames >= DURACION_DERRETIR) {
                 getEnemigo().setActivo(false);
@@ -140,7 +136,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
                 
                 Jugador jugador = Jugador.getInstance();
                 System.out.println("sume 300 ptos");
-                jugador.aumentarPuntaje(300);
+                jugador.aumentarPuntaje(getEnemigo().getPuntosAlEmpujar());
             }
         }
     }

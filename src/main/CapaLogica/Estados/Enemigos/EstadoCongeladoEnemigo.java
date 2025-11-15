@@ -86,7 +86,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
 
     @Override
     public void actualizar() {
-        tiempoCongelado += 0.016f;
+        tiempoCongelado++;
 
         if(tiempoCongelado>=TIEMPO_MAX_CONGELADO){
             if(!descongelando){
