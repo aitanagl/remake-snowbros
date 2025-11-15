@@ -1,10 +1,13 @@
 package EntidadesJuego.Estructura;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.awt.Rectangle;
 
 import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaerStrategy;
 import EntidadesJuego.Personaje.Jugador;
+import Juego.EntidadJuego;
 
 public class PlataformaQuebradiza extends Plataforma {
     protected int tiempoTranscurrido;
@@ -26,9 +29,48 @@ public class PlataformaQuebradiza extends Plataforma {
         tiempoTranscurrido += 0.016f;
     }
 
-    public void desaparecer(){
+    public void desaparecer() {
+        reestablecerPlataformasCompletasAMisLados();
         setActivo(false);
     }
+
+    private void reestablecerPlataformasCompletasAMisLados() {
+        List<EntidadJuego> listaIzquierda = new ArrayList<>();
+        List<EntidadJuego> listaDerecha = new ArrayList<>();
+        List<EntidadJuego> listaEntera = getPlataformaEntera();
+
+        boolean antesDeMi = true;
+
+        for(EntidadJuego ent : listaEntera) {
+            if(ent==this)
+                antesDeMi = false;
+            else {
+                if(antesDeMi) {
+                    listaIzquierda.add(ent);
+                }
+                else {
+                    listaDerecha.add(ent);
+                }
+            }
+        }
+
+        antesDeMi = true;
+        
+        for(EntidadJuego ent : listaEntera) {
+            if(ent==this)
+                antesDeMi = false;
+            else {
+                Plataforma p = (Plataforma) ent;
+                if(antesDeMi) {
+                    p.setPlataformaEntera(listaIzquierda);
+                }
+                else {
+                    p.setPlataformaEntera(listaDerecha);
+                }
+            }
+        }
+    }
+
     @Override
     public void aplicarEfecto(Jugador j){
         if(!(tiempoTranscurrido >= TIEMPO_MAX)){

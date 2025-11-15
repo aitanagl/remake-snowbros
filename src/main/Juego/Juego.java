@@ -18,8 +18,8 @@ import CapaLogica.Commands.CommandSaltar;
 import CapaLogica.Commands.CommandSaltarRelease;
 import CapaLogica.Commands.CommandWink;
 import CapaLogica.Direccion;
-import CapaLogica.SoundManager;
 import CapaLogica.Estados.Jugador.EstadoInvulnerableJugador;
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Helpers.SistemaFisica;
@@ -301,6 +301,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         System.out.println("Modo de juego: " + modoJuego.getClass().getSimpleName());
 
         try {
+            if(nivelActual!=null){
+                desactivarEntidadesNivelActual();
+            }
             nivelActual = modoJuego.cargarNivel(numero);
             
             if (nivelActual == null) {
