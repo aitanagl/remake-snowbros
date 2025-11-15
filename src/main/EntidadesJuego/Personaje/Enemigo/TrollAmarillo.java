@@ -35,7 +35,7 @@ public class TrollAmarillo extends Enemigo {
         comportamientoMovimiento=new MovimientoConSalto();
         cambiarEstado(new EstadoPatrullandoTroll(this));
         
-        velocidadMovimiento = 50f;
+        velocidadMovimiento = 30f;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
