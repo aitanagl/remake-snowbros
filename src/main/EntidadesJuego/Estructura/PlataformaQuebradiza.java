@@ -4,20 +4,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.awt.Rectangle;
 
+import CapaLogica.SoundManager;
 import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaerStrategy;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 
 public class PlataformaQuebradiza extends Plataforma {
-    protected int tiempoTranscurrido;
-    protected static final float TIEMPO_MAX = 300;
+    protected float tiempoTranscurrido;
+    protected static final float TIEMPO_MAX = 1;
     protected static final int puntos = 300;
+    protected boolean empezoContadorTiempo;
 
     public PlataformaQuebradiza(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearPlataformaQuebradiza();
         tiempoTranscurrido = 0;
+        empezoContadorTiempo = false;
 
         ancho = spriteActual.getWidth();
         alto = spriteActual.getHeight();
@@ -25,13 +28,14 @@ public class PlataformaQuebradiza extends Plataforma {
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
-    public void actualizar(){
+    public void actualizar() {
         tiempoTranscurrido += 0.016f;
     }
 
     public void desaparecer() {
-        reestablecerPlataformasCompletasAMisLados();
+        SoundManager.playSound(this.toString(), "lego-breaking.wav");
         setActivo(false);
+        notificarObserverGrafico();
     }
 
     private void reestablecerPlataformasCompletasAMisLados() {
@@ -55,7 +59,7 @@ public class PlataformaQuebradiza extends Plataforma {
         }
 
         antesDeMi = true;
-        
+
         for(EntidadJuego ent : listaEntera) {
             if(ent==this)
                 antesDeMi = false;
@@ -72,19 +76,24 @@ public class PlataformaQuebradiza extends Plataforma {
     }
 
     @Override
-    public void aplicarEfecto(Jugador j){
+    public void aplicarEfecto(Jugador j) {
+        if(!empezoContadorTiempo) {
+            tiempoTranscurrido = 0;
+            empezoContadorTiempo = true;
+        }
+
         if(!(tiempoTranscurrido >= TIEMPO_MAX)){
             j.setPosY(posY-j.getAlto());
             soportaEntidades = true;
         }
+
         else{
             System.out.println("sume 300 ptos");
             j.aumentarPuntaje(puntos);
             soportaEntidades = false;
-            desaparecer();
             j.setEnSuelo(false);
+            reestablecerPlataformasCompletasAMisLados();
+            desaparecer();
         }
-        j.actualizarHitbox();  //por las dudas hago estas dos cosas
-        j.notificarObserverGrafico();
     }
 }

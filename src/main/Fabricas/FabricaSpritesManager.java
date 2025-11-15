@@ -7,6 +7,7 @@ public class FabricaSpritesManager {
     protected static FabricaSprites fabricaElegida;
 
     public static synchronized void setDominioSprites(ClaveFabricaSprites dominioElegido) {
+        System.err.println("setear fabrica: " + dominioElegido);
         if(dominioElegido.equals(ClaveFabricaSprites.ORIGINALES)) {
             fabricaElegida = new FabricaSpritesOriginales();
         }
