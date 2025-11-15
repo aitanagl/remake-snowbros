@@ -15,7 +15,7 @@ public class EstadoMuriendoJefe extends EstadoJefe {
 
     @Override
     public void entrar() {
-        getJefe().spriteAutomatico(ClaveSkinEntidad.MUERTO);
+        getJefe().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
         Jugador.getInstance().aumentarPuntaje(getJefe().getPuntosAlEliminar());
         getJefe().desaparecer();
     }

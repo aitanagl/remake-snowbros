@@ -85,11 +85,7 @@ public abstract class Jefe extends EntidadJuego {
                 jugador.aumentarPuntaje(puntosAlEliminar);
                 System.out.println("Jugador recibió " + puntosAlEliminar + " puntos por derrotar al jefe");
             }
-            
-            // Limpiar del mapeo
-            if (mapeoPosiciones != null) {
-                mapeoPosiciones.limpiarEntidad(this);
-            }
+           
         }
     }
     
