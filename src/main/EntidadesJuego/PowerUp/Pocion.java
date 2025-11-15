@@ -12,8 +12,7 @@ public abstract class Pocion extends PowerUp {
 
     public Pocion(float[] posiciones) {
         super(posiciones);
-        setRelevanteEnPasajeDeNivel(true);
-        System.out.println("pocion relevante en pasaje de nivel: " + relevanteEnPasajeDeNivel);
+       
     }
     
     protected void iniciarEfectoTemporal(long duracionMs, Runnable accionAplicar, Runnable accionRevertir) {

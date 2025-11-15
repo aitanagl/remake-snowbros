@@ -14,7 +14,6 @@ public class PlataformaMovil extends Plataforma {
     public PlataformaMovil(float[] posiciones) {
         super(posiciones);
         primeraVez = true;
-        direccionActual = Direccion.IZQUIERDA;
         spriteActual = fabricasprites.crearPlataformaMovil();
     }
 
