@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.awt.Rectangle;
 
-import CapaLogica.Strategies.StrategiesJugador.CaerNormalStrategy;
-import CapaLogica.Strategies.StrategiesJugador.CaerStrategy;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 

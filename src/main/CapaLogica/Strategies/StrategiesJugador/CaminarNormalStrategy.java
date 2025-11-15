@@ -29,7 +29,7 @@ public class CaminarNormalStrategy implements CaminarStrategy {
                 if (nuevaX >= 0 && nuevaX + jugador.getAncho() <= ConstantesVistas.PANEL_ANCHO) {
                     jugador.setPosX(nuevaX);
                 }
-            } 
+            }
         }
         
     }
