@@ -11,7 +11,6 @@ import Juego.Nivel.Nivel;
 
 public class ModoContrarreloj extends ModoDeJuego {
     protected int tiempoLimite;
-    protected Jugador jugador;
     protected boolean tiempoAgotadoNotificado = false;
 
     public ModoContrarreloj(){
@@ -22,7 +21,6 @@ public class ModoContrarreloj extends ModoDeJuego {
         rutaNiveles = new HashMap<>();
         rutaNiveles.put(1, "resources/Niveles/NivelContrarreloj1.txt");
         rutaNiveles.put(3, "resources/Niveles/NivelContrarreloj2.txt");
-        jugador = Jugador.getInstance();
     }
     
     @Override
@@ -32,7 +30,7 @@ public class ModoContrarreloj extends ModoDeJuego {
     
     @Override
     public boolean debeTerminarPartida() {
-        return jugador.getVidas() <= 0;
+        return Jugador.getInstance().getVidas() <= 0;
     }
     
     @Override
@@ -49,8 +47,8 @@ public class ModoContrarreloj extends ModoDeJuego {
       if (segundosTranscurridos <= 0 && !tiempoAgotadoNotificado) {
           tiempoAgotadoNotificado = true;
           System.out.println("Tiempo agotado en ModoContrarreloj");
-          if (jugador != null) {
-            jugador.morir();
+          if (Jugador.getInstance() != null) {
+            Jugador.getInstance().morir();
           }
       }
     }

@@ -21,6 +21,7 @@ public class Kamakichi extends Jefe {
     protected boolean disparando; 
     protected DisparoListener disparoListener;
     protected float tiempoDesdeQueDisparo;
+    protected static final int resistenciaFija = 30;
    
     public Kamakichi(float[] posiciones) {
         super(posiciones);
@@ -30,7 +31,7 @@ public class Kamakichi extends Jefe {
         posX-=ancho/2;
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        resistencia=30;
+        resistencia = resistenciaFija;
         tiempoDesdeQueDisparo=0;
         direccionActual=Direccion.DERECHA;
         posicionesParaAtacar.add(getPosY());

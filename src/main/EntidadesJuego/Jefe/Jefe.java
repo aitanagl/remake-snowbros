@@ -19,7 +19,6 @@ public abstract class Jefe extends EntidadJuego {
 
     protected EstadoJefe estado;
     protected int resistencia;
-    protected static final int resistenciaBase = 20;
     protected static final int tiempoMuerte = 300;
     protected int timeOut;
     protected int cantidadNieveActual;
@@ -38,7 +37,6 @@ public abstract class Jefe extends EntidadJuego {
 
     public Jefe(float[] posiciones) {
         super(posiciones);
-        resistencia = resistenciaBase;
         cantidadNieveActual = 0;
         tiempoEntreMovimientos = 0;
         tiempoEntreAtaques = 0;
