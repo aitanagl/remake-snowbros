@@ -23,6 +23,8 @@ public class Moghera extends Jefe {
     protected DisparoListener disparoListener;
     protected FabricaEntidades fabricaEntidades;
     protected float tiempoDesdeQueDisparo;
+    protected static final int resistenciaFija = 30;
+
     public Moghera(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearMoghera();
@@ -33,9 +35,7 @@ public class Moghera extends Jefe {
         direccionActual = Direccion.IZQUIERDA;
         setPosY(getPosY() - 30);
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
-        resistencia=5;
-
-
+        resistencia = resistenciaFija;
         posicionesParaAtacar.add(getPosY());
         posicionesParaAtacar.add(getPosY() - 46*7);
     }
@@ -72,7 +72,9 @@ public class Moghera extends Jefe {
     public void colisionarCon(Enemigo enemigo) {}
 
     @Override
-    public void colisionarCon(Proyectil proyectil) {}
+    public void colisionarCon(Proyectil proyectil) {
+        estado.colisionarCon(proyectil);
+    }
 
     @Override
     public void colisionarCon(PowerUp powerup) {}
@@ -95,7 +97,8 @@ public class Moghera extends Jefe {
 
     @Override
     public void colisionarCon(Jefe j) {}
-     @Override
+    
+    @Override
     public void setDisparoListener(DisparoListener disparo){
         disparoListener=disparo;
     }
