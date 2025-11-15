@@ -269,6 +269,9 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     PuntajeJugador nuevo = new PuntajeJugador("???", puntaje, modo);
     Ranking ranking = Ranking.getInstancia();
     
+    
+    SoundManager.playSound("gameover","96.-Mission-Failure.wav");
+    
     this.mostrarTransicion(() -> {
       mostrarGifGameOver(() -> {
         accionarPanelGameOver();
