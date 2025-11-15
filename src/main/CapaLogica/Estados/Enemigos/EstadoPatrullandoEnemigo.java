@@ -11,11 +11,13 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
+    //manejo de plataformas 
     protected Plataforma plataformaActual;
     protected float limiteIzquierdoPlataforma;
     protected float limiteDerechoPlataforma;
     protected float distanciaRecorrida;
     protected boolean bordeDetectado;
+    //cambio a perseguir
     protected static final float rangoDeteccion=200f;
 
     public EstadoPatrullandoEnemigo() {
@@ -29,7 +31,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
 
     @Override
     public void entrar() {
-        getEnemigo().setPosY(getEnemigo().getPosY() + 8);
+        getEnemigo().setPosY(getEnemigo().getPosY() + 5);
     }
 
     @Override
@@ -69,7 +71,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     @Override
     public void actualizar() {
         if(!getEnemigo().isEnSuelo()) {
-            getEnemigo().setPosY(getEnemigo().getPosY() + 8 );
+            getEnemigo().setPosY(getEnemigo().getPosY() + 5 );
         }
         
         patrullar();
