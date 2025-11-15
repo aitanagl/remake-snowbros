@@ -84,7 +84,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                         Thread.sleep(20);
 
                         javax.swing.SwingUtilities.invokeLater(() -> {
-                            jugador.setPosY(jugador.getPosY() - 2); // subir
+                            jugador.setPosY(jugador.getPosY() - 2);
                             jugador.notificarObserverGrafico();
                             jugador.actualizarHitbox();
                             jugador.notificarObserverMovimiento();

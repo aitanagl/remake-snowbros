@@ -20,7 +20,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     private float velocidadBola;
     private int contadorRebotes, contadorFrames;
     private static final float velocidadRodando=1f;
-    //private float alturaFijaY;
     private static final float gravedad=0.8f;
     private float velocidadY;
 
@@ -35,7 +34,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         derritiendose = false;
         setVelocidad(velocidadRodando);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
-        //alturaFijaY=getEnemigo().getPosY();
         getEnemigo().setEnSuelo(true);
         velocidadY=0;
     }
@@ -87,16 +85,13 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
             if (contadorFrames >= DURACION_DERRETIR) {
                 getEnemigo().setActivo(false);
             }
-            return; // corta para no ejecutar más abajo
+            return;
         }
-        // comportamiento normal de movimiento y rebote
         else {
             float posX = getEnemigo().getPosX();
-            //float posY = getEnemigo().getPosY();
             float ancho = getEnemigo().getAncho();
             
             
-            //rebote horizontal
             if (posX <= 0) {
                 direccionRodar = Direccion.DERECHA;
                 contadorRebotes++;
@@ -110,11 +105,9 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
             float desplazamiento = ((direccionRodar == Direccion.DERECHA) ? 1 : -1) * getVelocidad();
             posX += desplazamiento;
             
-            // Movimiento vertical
             float nuevaY = getEnemigo().getPosY() + velocidadY;
             getEnemigo().setPosY(nuevaY);
 
-            // Aplicar gravedad solo si no está en el suelo
             if (!getEnemigo().isEnSuelo()) {
                 velocidadY += gravedad;
             } else {
@@ -150,12 +143,10 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         float alto = getEnemigo().getAlto();
         float posPlataforma = p.getPosY();
 
-        // Si viene cayendo y toca la plataforma desde arriba
         if (velocidadY >= 0 && posY + alto >= posPlataforma && posY + alto - velocidadY <= posPlataforma) {
             getEnemigo().setPosY(posPlataforma - alto);
             getEnemigo().setEnSuelo(true);
             velocidadY = 0;
-            //alturaFijaY = posPlataforma - alto;
         }
     }
 

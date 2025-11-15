@@ -9,9 +9,10 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+
 public class EstadoMuriendoEnemigo extends EstadoEnemigo {
   private int contadorFrames;
-  private static final int DURACION_MUERTE = 100; // depende del framerate
+  private static final int DURACION_MUERTE = 100;
 
   @Override
   public void entrar() {
@@ -36,7 +37,7 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
     }
 
     if (contadorFrames >= (DURACION_MUERTE+80)) {
-      getEnemigo().setActivo(false); // ahora sí desaparece
+      getEnemigo().setActivo(false);
     }
 
     getEnemigo().notificarObserverGrafico();

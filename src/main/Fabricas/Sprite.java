@@ -16,14 +16,10 @@ public class Sprite {
             imagen = new ImageIcon(url);
         } else {
             System.out.println("⚠ No se encontró la imagen: " + path);
-            imagen = new ImageIcon(); // crea un icono vacío para evitar nulls
+            imagen = new ImageIcon();
         }
         
     }
-
-    /*public void dibujar(Graphics g, float x, float y) {
-        g.drawImageIcon(imagen, (int)x, (int)y, null);
-    }*/
 
     public String getRuta() {
         return ruta;

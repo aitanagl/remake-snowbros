@@ -6,7 +6,7 @@ import Fabricas.Sprite;
 
 public class PocionRoja extends Pocion {
     protected int incrementoFuerza;
-    private static final int INCREMENTO_FUERZA_DEFAULT = 5; // Valor por defecto
+    private static final int INCREMENTO_FUERZA_DEFAULT = 5;
 
     public PocionRoja(float[] posiciones) {
         super(posiciones);
@@ -19,11 +19,9 @@ public class PocionRoja extends Pocion {
         posY -= alto/2;
         hitbox = new java.awt.Rectangle((int)posX, (int)posY, ancho, alto);
         
-        // SOLUCIÓN: Inicializar el incremento de fuerza
         this.incrementoFuerza = INCREMENTO_FUERZA_DEFAULT;
     }
     
-    // Constructor alternativo si quieres especificar el incremento
     public PocionRoja(float[] posiciones, int incrementoFuerza) {
         this(posiciones);
         this.incrementoFuerza = incrementoFuerza;
@@ -39,7 +37,7 @@ public class PocionRoja extends Pocion {
         System.out.println("PocionRoja aplicada - Incremento de fuerza: " + incrementoFuerza);
         SoundManager.playSound("pocion", "pocion.wav");
         jugador.aplicarPocionRoja(incrementoFuerza); 
-        jugador.aumentarPuntaje(puntos); // Dar puntos por recoger la poción
+        jugador.aumentarPuntaje(puntos);
         setActivo(false);    
     }
 

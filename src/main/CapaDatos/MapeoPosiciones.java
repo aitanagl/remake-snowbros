@@ -100,13 +100,7 @@ public class MapeoPosiciones {
         }
     }
 
-    public synchronized void congelarEnemigos() {
-        //TODO alguien necesita avisarme, y no se tampoco donde meter el thread que funcione como timer..
-        //el thread en teoria esta dentro de pocion pero no se como actualizar lo senemigso desde ahi es raro
-    }
-
     public synchronized void limpiarEntidad(EntidadJuego e) {
-        // Eliminar la entidad de TODAS las celdas
         List<Long> keysAEliminar = new ArrayList<>();
         
         for (Map.Entry<Long, List<EntidadJuego>> entry : entidades.entrySet()) {
@@ -133,16 +127,14 @@ public class MapeoPosiciones {
         int celdaFinalX = obtenerCelda(x + ancho);
         int celdaFinalY = obtenerCelda(y + alto);
 
-        // caso especial: una celda
         if (celdaInicioX == celdaFinalX && celdaInicioY == celdaFinalY) {
             List<EntidadJuego> celda = entidades.get(hash(x, y));
             return celda != null ? new ArrayList<>(celda) : new ArrayList<>();
         }
 
-        // celdas múltiples
         Set<EntidadJuego> resultado = new HashSet<>();
 
-        synchronized(entidades){//no modifico mientras recorro el mapa
+        synchronized(entidades){
             for(int i = celdaInicioX; i <= celdaFinalX; i++){
                 for(int j = celdaInicioY; j <= celdaFinalY; j++){
                     float posX = i * tamañoCelda;
@@ -186,7 +178,6 @@ public class MapeoPosiciones {
             (int) entidad.getAlto()
         );
 
-        // buscamos solo entidades cercanas
         List<EntidadJuego> posibles = obtenerEntidadesEnArea(
             nuevaX - 2, nuevaY - 2,
             entidad.getAncho() + 4, entidad.getAlto() + 4

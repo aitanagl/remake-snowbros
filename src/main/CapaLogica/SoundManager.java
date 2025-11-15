@@ -16,16 +16,10 @@ public class SoundManager {
         soundThread.start();
     }
 
-    /**
-     * Interfaz para callbacks cuando termina un sonido
-     */
     public interface SoundCompletionListener {
         void onSoundCompleted();
     }
 
-    /**
-     * Clase interna que extiende Thread para manejar sonidos
-     */
     private static class SoundThread extends Thread {
         private final Queue<SoundTask> taskQueue = new LinkedList<>();
         private volatile boolean running = true;
@@ -75,25 +69,16 @@ public class SoundManager {
         }
     }
 
-    /**
-     * Interfaz para tareas de sonido
-     */
     private interface SoundTask {
         void execute();
     }
 
     // ========== MÉTODOS PÚBLICOS ==========
 
-    /**
-     * Reproduce un sonido una sola vez
-     */
     public static void playSound(String id, String fileName) {
         playSound(id, fileName, null);
     }
 
-    /**
-     * Reproduce un sonido una sola vez con callback cuando termina
-     */
     public static void playSound(String id, String fileName, SoundCompletionListener listener) {
         soundThread.addTask(() -> {
             stopSoundInternal(id);
@@ -101,9 +86,6 @@ public class SoundManager {
         });
     }
 
-    /**
-     * Reproduce un sonido en loop continuo
-     */
     public static void loopSound(String id, String fileName) {
         soundThread.addTask(() -> {
             stopSoundInternal(id);
@@ -111,16 +93,10 @@ public class SoundManager {
         });
     }
 
-    /**
-     * Detiene un sonido específico
-     */
     public static void stopSound(String id) {
         soundThread.addTask(() -> stopSoundInternal(id));
     }
 
-    /**
-     * Detiene todos los sonidos
-     */
     public static void stopAll() {
         soundThread.addTask(() -> {
             for (String id : clips.keySet().toArray(new String[0])) {
@@ -129,9 +105,6 @@ public class SoundManager {
         });
     }
 
-    /**
-     * Cambia el volumen de un sonido (0.0 a 1.0)
-     */
     public static void setVolume(String id, float volume) {
         soundThread.addTask(() -> {
             Clip clip = clips.get(id);
@@ -148,9 +121,6 @@ public class SoundManager {
         });
     }
 
-    /**
-     * Verifica si un sonido está reproduciéndose
-     */
     public static boolean isPlaying(String id) {
         synchronized (clips) {
             Clip clip = clips.get(id);
@@ -158,9 +128,6 @@ public class SoundManager {
         }
     }
 
-    /**
-     * Cierra el SoundManager y libera recursos
-     */
     public static void shutdown() {
         stopAll();
         soundThread.shutdown();
@@ -171,7 +138,7 @@ public class SoundManager {
         }
     }
 
-    // ========== MÉTODOS INTERNOS (ejecutados en el hilo de sonido) ==========
+    // ========== MÉTODOS INTERNOS ==========
 
     private static void loadAndPlaySound(String id, String fileName, boolean loop, SoundCompletionListener listener) {
         try {
@@ -179,7 +146,7 @@ public class SoundManager {
             if (!soundFile.exists()) {
                 System.err.println("Archivo no encontrado: " + soundFile.getAbsolutePath());
                 if (listener != null) {
-                    listener.onSoundCompleted(); // Notifica aunque falle
+                    listener.onSoundCompleted();
                 }
                 return;
             }
@@ -193,7 +160,6 @@ public class SoundManager {
             } else {
                 clip.start();
                 
-                // Listener para limpiar cuando termine
                 clip.addLineListener(event -> {
                     if (event.getType() == LineEvent.Type.STOP) {
                         soundThread.addTask(() -> {
@@ -207,7 +173,6 @@ public class SoundManager {
                                 e.printStackTrace();
                             }
                             
-                            // Ejecutar callback si existe
                             if (listener != null) {
                                 listener.onSoundCompleted();
                             }
@@ -224,7 +189,7 @@ public class SoundManager {
             System.err.println("Error al cargar sonido '" + fileName + "': " + e.getMessage());
             e.printStackTrace();
             if (listener != null) {
-                listener.onSoundCompleted(); // Notifica aunque falle
+                listener.onSoundCompleted();
             }
         }
     }

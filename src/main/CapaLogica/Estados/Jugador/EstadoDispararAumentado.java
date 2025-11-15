@@ -91,13 +91,11 @@ public class EstadoDispararAumentado extends EstadoJugador {
     }
 
     private void dispararBolaDeNieve(DisparoListener disparoListener) {
-        // Calcular posición inicial del proyectil frente al jugador usando getters
-        float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32; // 32 es el ancho aproximado del proyectil
-        float offsetY = getJugador().getAlto() / 2; // Centrar verticalmente
+        float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32;
+        float offsetY = getJugador().getAlto() / 2;
 
         float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
 
-        //BolaDeNieve proyectil = new BolaDeNieve(posProyectil, getJugador().getDireccionActual());
         EntidadJuego proyectil= dispararStrategy.ejecutar(getJugador());
         if(disparoListener != null) {
             disparoListener.onDisparoCreado(proyectil);
@@ -105,7 +103,6 @@ public class EstadoDispararAumentado extends EstadoJugador {
             System.err.println("ERROR: DisparoListener no configurado!");
         }
 
-        // Asegurar que el jugador vuelve a estado normal después de disparar
         if (getJugador().getClaveSkinActual() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveSkinActual() != ClaveSkinEntidad.CAYENDO) {
             getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
@@ -124,39 +121,30 @@ public class EstadoDispararAumentado extends EstadoJugador {
         tiempoVida=0;
         getJugador().setVelocidadMovimiento(getJugador().getVelocidadMovimientoBase() + velocidadExtra);
 
-        // --- Inicio del Thread efectoPocion ---
-        long tiempoEsperaMs = (long) (tiempoEfecto * 1000); // Convertir segundos (float) a milisegundos (long)
+        long tiempoEsperaMs = (long) (tiempoEfecto * 1000);
         
         threadEfectoPocion = new Thread(() -> {
             try {
-                
-                // Espera el tiempo definido
                 Thread.sleep(tiempoEsperaMs); 
                 
-                
-                // Vuelve al estado normal del jugador, asegurando la ejecución en el hilo de Swing/Juego (si aplica)
                 javax.swing.SwingUtilities.invokeLater(() -> {
-                    // Solo cambiar si el estado actual sigue siendo EstadoVelocidadAumentada
                     if (getJugador().getEstadoActual() == this) {
-                        getJugador().cambiarEstadoJugador(new EstadoNormalJugador()); // Debes tener una clase EstadoNormalJugador
+                        getJugador().cambiarEstadoJugador(new EstadoNormalJugador());
                     }
                 });
                 
             } catch (InterruptedException e) {
                 System.out.println("Thread efectoPocion (Fuerza Aumentada) interrumpido.");
-                // Opcional: manejar interrupción si el jugador cambia de estado antes de que termine el efecto
             }
         });
         
         threadEfectoPocion.setName("Thread-EfectoFuerzaAumentada");
         threadEfectoPocion.start();
-        // --- Fin del Thread efectoPocion ---
     }
 
     @Override
     public void salir() {
         getJugador().setVelocidadMovimiento(getJugador().getVelocidadMovimientoBase());
-        // Opcional: interrumpir el hilo si se sale del estado antes de tiempo (e.g., por otro power-up)
         if (threadEfectoPocion != null && threadEfectoPocion.isAlive()) {
             threadEfectoPocion.interrupt();
         }
@@ -237,7 +225,7 @@ public class EstadoDispararAumentado extends EstadoJugador {
 
                 Thread threadWink = new Thread(() -> {
                     try {
-                        Thread.sleep(850); // 850ms
+                        Thread.sleep(850);
                         
                         javax.swing.SwingUtilities.invokeLater(() -> {
                             getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);

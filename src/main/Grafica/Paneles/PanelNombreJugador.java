@@ -49,7 +49,6 @@ public class PanelNombreJugador extends JPanel {
         setLayout(null);
         setBackground(Color.BLACK);
         
-        // Ancho del panel (650px según ConstantesVistas.PANEL_ANCHO)
         int anchoPanel = 650;
 
         // Título principal
@@ -59,28 +58,24 @@ public class PanelNombreJugador extends JPanel {
         titulo.setBounds(0, 80, anchoPanel, 60);
         add(titulo);
 
-        // Subtítulo con el modo de juego
         JLabel subtitulo = new JLabel("Modo " + puntaje.getModoDeJuego().toUpperCase(), SwingConstants.CENTER);
         subtitulo.setFont(fuenteCustom.deriveFont(Font.PLAIN, 18f));
         subtitulo.setForeground(new Color(100, 100, 255));
         subtitulo.setBounds(0, 150, anchoPanel, 40);
         add(subtitulo);
 
-        // Mostrar puntaje obtenido
         labelPuntaje = new JLabel(String.format("Puntaje   %06d", puntaje.getPuntaje()), SwingConstants.CENTER);
         labelPuntaje.setFont(fuenteCustom.deriveFont(Font.BOLD, 28f));
         labelPuntaje.setForeground(new Color(100, 255, 100)); // Verde claro
         labelPuntaje.setBounds(0, 200, anchoPanel, 50);
         add(labelPuntaje);
 
-        // Label para "Ingresa tu nombre"
         JLabel labelNombre = new JLabel("INGRESA TU NOMBRE", SwingConstants.CENTER);
         labelNombre.setFont(fuenteCustom.deriveFont(Font.PLAIN, 20f));
         labelNombre.setForeground(Color.WHITE);
         labelNombre.setBounds(0, 280, anchoPanel, 40);
         add(labelNombre);
 
-        // Campo de texto personalizado (centrado)
         int anchoCampo = 300;
         int xCampo = (anchoPanel - anchoCampo) / 2;
         
@@ -97,7 +92,6 @@ public class PanelNombreJugador extends JPanel {
         campoNombre.setBounds(xCampo, 340, anchoCampo, 60);
         add(campoNombre);
 
-        // Botón Aceptar personalizado (centrado)
         int anchoBoton = 200;
         int xBoton = (anchoPanel - anchoBoton) / 2;
         
@@ -109,7 +103,6 @@ public class PanelNombreJugador extends JPanel {
         botonAceptar.setFocusPainted(false);
         botonAceptar.setBounds(xBoton, 440, anchoBoton, 60);
         
-        // Efecto hover para el botón
         botonAceptar.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent e) {
@@ -124,7 +117,6 @@ public class PanelNombreJugador extends JPanel {
         
         add(botonAceptar);
 
-        // Límite de caracteres
         JLabel labelLimite = new JLabel("MAX 10 CARACTERES", SwingConstants.CENTER);
         labelLimite.setFont(fuenteCustom.deriveFont(Font.PLAIN, 12f));
         labelLimite.setForeground(new Color(150, 150, 150));
@@ -133,12 +125,10 @@ public class PanelNombreJugador extends JPanel {
 
         configurarAcciones();
         
-        // Focus automático en el campo de texto
         SwingUtilities.invokeLater(() -> campoNombre.requestFocusInWindow());
     }
 
     private void configurarAcciones() {
-        // Limitar caracteres del campo de texto
         campoNombre.addKeyListener(new KeyAdapter() {
             @Override
             public void keyTyped(KeyEvent e) {

@@ -95,5 +95,7 @@ public class PlataformaQuebradiza extends Plataforma {
             reestablecerPlataformasCompletasAMisLados();
             desaparecer();
         }
+        j.actualizarHitbox();
+        j.notificarObserverGrafico();
     }
 }

@@ -13,7 +13,7 @@ public class EstadoPatrullandoTroll extends EstadoPatrullandoEnemigo {
 
     @Override
     public void actualizar(){
-         float deltaTime = 0.016f; // Idealmente esto debería venir del game loop
+         float deltaTime = 0.016f;
         
         if (!troll.isEnSuelo()) {
             
