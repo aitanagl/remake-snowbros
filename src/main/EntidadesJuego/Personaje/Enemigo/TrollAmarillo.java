@@ -25,7 +25,8 @@ public class TrollAmarillo extends Enemigo {
         ancho=spriteActual.getWidth();
         alto=spriteActual.getHeight();
         resistencia = 1;
-     
+        this.relevanteEnPasajeDeNivel=true;
+
 
         posX-=ancho/2;
         posY-=alto/2;
