@@ -18,6 +18,7 @@ public class DemonioRojo extends Enemigo {
         posY-=alto/2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia=1;
+        this.relevanteEnPasajeDeNivel=true;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
