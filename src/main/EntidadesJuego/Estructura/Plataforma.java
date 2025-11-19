@@ -1,11 +1,9 @@
 package EntidadesJuego.Estructura;
 
-import java.util.List;
-
 import CapaLogica.ClaveSkinEntidad;
+import CapaLogica.Direccion;
 
 import java.awt.Rectangle;
-import java.util.ArrayList;
 
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
@@ -57,8 +55,29 @@ public class Plataforma extends Estructura {
     }
 
     public void aplicarEfecto(Enemigo e) {
+        aplicarAjuste(e);
+    }
+
+    public void aplicarAjuste(Enemigo e) {
         if(e.isEnSuelo() && !e.isSaltando()) {
             e.setPosY(getPosY() - e.getSpriteActual().getHeight());
         }
     }
+
+    public void cambiarDireccion(Enemigo e) {
+        Direccion nuevaDir = (e.getDireccionActual()==Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
+
+        if(nuevaDir==Direccion.DERECHA && getDireccionActual()==Direccion.DERECHA) {
+            if(e.getPosX()+e.getAncho() == getPosX()+getAncho()) {
+                e.setDireccionActual(nuevaDir);
+            }
+        }
+        else if(nuevaDir==Direccion.IZQUIERDA && getDireccionActual()==Direccion.IZQUIERDA) {
+            if(e.getPosX() == getPosX()) {
+                e.setDireccionActual(nuevaDir);
+            }
+        }
+
+        e.setDireccionActual(nuevaDir);
+    }    
 }

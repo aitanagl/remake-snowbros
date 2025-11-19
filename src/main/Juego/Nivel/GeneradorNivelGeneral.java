@@ -14,9 +14,6 @@ import Juego.ModoDeJuego;
 
 public class GeneradorNivelGeneral extends GeneradorNivel {
     protected final int cellSizePorDefecto=32;
-    protected List<Integer> mapeoSwitchExtremosDerecho;
-    protected List<Integer> mapeoSwitchPlataforma;
-    protected List<Integer> mapeoSwitchExtremosIzquierda;
 
     public GeneradorNivelGeneral() {
         nivelActual=1;

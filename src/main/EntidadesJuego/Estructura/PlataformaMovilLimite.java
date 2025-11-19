@@ -1,6 +1,5 @@
 package EntidadesJuego.Estructura;
 
-import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public class PlataformaMovilLimite extends PlataformaMovil {
@@ -12,9 +11,11 @@ public class PlataformaMovilLimite extends PlataformaMovil {
     @Override
     public void aplicarEfecto(Enemigo e) {
         super.aplicarEfecto(e);
+        cambiarDireccion(e);
+    }
 
-        Direccion nuevaDir = (e.getDireccionActual()==Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
-
-        e.setDireccionActual(nuevaDir);
-    }    
+    @Override
+    public void colisionarCon(Enemigo e) {
+        e.colisionarCon(this);
+    }
 }
