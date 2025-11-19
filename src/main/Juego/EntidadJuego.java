@@ -39,7 +39,6 @@ public abstract class EntidadJuego {
     protected Direccion direccionActual;
     protected ClaveSkinEntidad claveSkinActual;
     protected MapeoPosiciones mapeoPosiciones;
-    protected Direccion chocandoConPlataforma;
     protected boolean enSuelo;
     protected boolean relevanteEnPasajeDeNivel;
     protected boolean entidadEnemigo;
@@ -52,7 +51,6 @@ public abstract class EntidadJuego {
         enSuelo = true;
         
         saltando = false;
-        chocandoConPlataforma = null;
        
         this.claveSkinActual = ClaveSkinEntidad.QUIETO;
         
@@ -143,14 +141,6 @@ public abstract class EntidadJuego {
         saltando = valor;
     }
 
-    public Direccion isChocandoConPlataforma() {
-        return chocandoConPlataforma;
-    }
-
-    public void setChocandoConPlataforma(Direccion valor) {
-        chocandoConPlataforma = valor;
-    }
-
     public boolean isEntidadEnemigo() {
         return entidadEnemigo;
     }
@@ -198,11 +188,11 @@ public abstract class EntidadJuego {
     }
 
     public float getAncho(){
-        return ancho;
+        return spriteActual.getWidth();
     }
 
     public float getAlto(){
-        return alto;
+        return spriteActual.getHeight();
     }
 
     public boolean isActivo() {

@@ -37,7 +37,7 @@ public class EstadoNormalJugador extends EstadoJugador {
             caminarStrategy = new CaminarNormalStrategy(getJugador().getDireccionActual());
         }
 
-        if(!getJugador().isTrepando()) {
+        if(!getJugador().isTrepando() && getJugador().isChocandoConPlataforma()!=dire) {
             mecanismoCaminarNormal(dire); 
         }
     }
@@ -48,7 +48,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         int multiplicadorDireccion = (dire == Direccion.IZQUIERDA) ? -1 : 1;
 
         if(getJugador().isEmpujandoBola()) {
-            float anchoBola = getJugador().getEnemigoQueEmpujo().getSpriteActual().getWidth();
+            float anchoBola = getJugador().getEnemigoQueEmpujo().getAncho();
 
             anchoBola = anchoBola*multiplicadorDireccion;
 

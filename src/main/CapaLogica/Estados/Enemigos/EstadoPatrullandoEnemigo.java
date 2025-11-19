@@ -132,6 +132,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         p.aplicarEfecto(getEnemigo());
         
         registrarPlataforma(p);
+        getEnemigo().getComportamientoMovimiento().colisionarCon(p, getEnemigo());
     }
 
 

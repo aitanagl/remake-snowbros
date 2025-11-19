@@ -141,8 +141,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
         roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
 
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.gif");
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.gif");     
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.png");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.png");     
     }
 
     public void inicializarRoperoRanaDeFuego() {
@@ -182,8 +182,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
         roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
 
-        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.gif");
-        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.gif");   
+        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.png");
+        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.png");   
     }
 
     public void inicializarRoperoTrollAmarillo() {
@@ -223,8 +223,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
         roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
 
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.gif");
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.gif");    
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.png");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.png");    
     }
 
     public void inicializarRoperoCalabaza() {

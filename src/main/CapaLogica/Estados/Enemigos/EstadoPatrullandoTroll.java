@@ -27,13 +27,12 @@ public class EstadoPatrullandoTroll extends EstadoPatrullandoEnemigo {
             troll.setVelocidadVertical(0);
         }
         
+        troll.notificarObserverMovimiento();
+        troll.notificarObserverGrafico();
+        
         if (troll.getComportamientoMovimiento() != null) {
             troll.getComportamientoMovimiento().ejecutar(troll);
         }
-        
-        troll.actualizarHitbox();
-        
-        troll.notificarObserverMovimiento();
-        troll.notificarObserverGrafico();
+    
     }
 }
