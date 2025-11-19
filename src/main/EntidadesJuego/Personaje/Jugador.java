@@ -16,9 +16,9 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.PlataformaQuebradiza;
 import EntidadesJuego.Estructura.PlataformaResbaladiza;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Jefe.Jefe;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -48,6 +48,8 @@ public class Jugador extends Personaje {
     protected boolean trepando;
     protected boolean enEscalera;
     protected Enemigo enemigoQueEmpujo;
+    private int paddingX = 15; 
+    private int paddingY = 5;
 
     private static final float velocidadMovimientoBase = 160.0f;
     private static final int fuerzaBase = 1;
@@ -86,7 +88,13 @@ public class Jugador extends Personaje {
         posXInicial = posX;
         posXInicial = posY;
         
-        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
+        hitbox = new Rectangle(
+            (int)posX + paddingX / 2, 
+            (int)posY + paddingY, 
+            ancho - paddingX, 
+            alto - paddingY
+        );
+
         observadoresGrafico = new ArrayList<>();
         observadoresEstado = new ArrayList<>();
         observadoresMuerte = new ArrayList<>();
@@ -358,10 +366,13 @@ public class Jugador extends Personaje {
     }
 
     public void actualizarHitbox() {
-        hitbox.setLocation((int)posX, (int)posY);
-        hitbox.setSize(ancho, alto);
+        hitbox.setBounds(
+            (int)posX + paddingX / 2,
+            (int)posY + paddingY,
+            ancho - paddingX, 
+            alto - paddingY
+        );
     }
-
     
     // ==================== GESTIÓN DE VIDAS Y MUERTE ====================
     public void morir() {
@@ -409,10 +420,7 @@ public class Jugador extends Personaje {
     }
     
     public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {
-        float velocidadAumentada = getVelocidadMovimiento() + incrementoVelocidad;
-
         cambiarEstadoJugador(new EstadoVelocidadAumentada(incrementoVelocidad, tiempoEfecto));
-
     }
 
     
@@ -508,6 +516,5 @@ public void colisionarCon(PowerUp p) {
     public void setEmpujandoBola(boolean empujandoBola) {
         this.empujandoBola = empujandoBola;
     }
-
 
 }

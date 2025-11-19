@@ -17,7 +17,6 @@ public class TrollAmarillo extends Enemigo {
     private static final float gravedad = 800f;
     private static final float impulsoBajar = 400f;
     private static final float impulsoSalto = 300f;
-    private static final float maxCaida = 500f;
 
     public TrollAmarillo(float[] posiciones) {
         super(posiciones);

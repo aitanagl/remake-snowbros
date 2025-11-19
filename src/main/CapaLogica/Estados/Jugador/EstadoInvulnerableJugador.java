@@ -16,14 +16,13 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
 
-public class EstadoInvulnerableJugador extends EstadoJugador {
+public class EstadoInvulnerableJugador extends EstadoNormalJugador {
     
     private Thread threadMuriendo;
     private Thread threadTiempoInvulnerable;
 
     public EstadoInvulnerableJugador() {
         getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-        
     }
 
     @Override

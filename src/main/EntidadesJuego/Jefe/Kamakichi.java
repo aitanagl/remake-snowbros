@@ -118,10 +118,7 @@ public class Kamakichi extends Jefe {
     public void noHayColisiones() {}
 
     @Override
-    public void colisionarCon(Jefe j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
+    public void colisionarCon(Jefe j) {}
     @Override
     public void setDisparoListener(DisparoListener disparo){
         disparoListener=disparo;

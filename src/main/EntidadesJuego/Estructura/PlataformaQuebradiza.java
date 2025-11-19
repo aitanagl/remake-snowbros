@@ -1,16 +1,13 @@
 package EntidadesJuego.Estructura;
 
 import java.awt.Rectangle;
-import java.util.ArrayList;
-import java.util.List;
 
 import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
-import Juego.EntidadJuego;
 
 public class PlataformaQuebradiza extends Plataforma {
     protected float tiempoTranscurrido;
-    protected static final float TIEMPO_MAX = 1;
+    protected static final float TIEMPO_MAX = 3;
     protected static final int puntos = 300;
     protected boolean empezoContadorTiempo;
 
@@ -36,43 +33,6 @@ public class PlataformaQuebradiza extends Plataforma {
         notificarObserverGrafico();
     }
 
-    private void reestablecerPlataformasCompletasAMisLados() {
-        List<EntidadJuego> listaIzquierda = new ArrayList<>();
-        List<EntidadJuego> listaDerecha = new ArrayList<>();
-        List<EntidadJuego> listaEntera = getPlataformaEntera();
-
-        boolean antesDeMi = true;
-
-        for(EntidadJuego ent : listaEntera) {
-            if(ent==this)
-                antesDeMi = false;
-            else {
-                if(antesDeMi) {
-                    listaIzquierda.add(ent);
-                }
-                else {
-                    listaDerecha.add(ent);
-                }
-            }
-        }
-
-        antesDeMi = true;
-
-        for(EntidadJuego ent : listaEntera) {
-            if(ent==this)
-                antesDeMi = false;
-            else {
-                Plataforma p = (Plataforma) ent;
-                if(antesDeMi) {
-                    p.setPlataformaEntera(listaIzquierda);
-                }
-                else {
-                    p.setPlataformaEntera(listaDerecha);
-                }
-            }
-        }
-    }
-
     @Override
     public void aplicarEfecto(Jugador j) {
         if(!empezoContadorTiempo) {
@@ -90,9 +50,9 @@ public class PlataformaQuebradiza extends Plataforma {
             j.aumentarPuntaje(puntos);
             soportaEntidades = false;
             j.setEnSuelo(false);
-            reestablecerPlataformasCompletasAMisLados();
             desaparecer();
         }
+        
         j.actualizarHitbox();
         j.notificarObserverGrafico();
     }

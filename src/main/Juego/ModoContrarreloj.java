@@ -1,9 +1,7 @@
 package Juego;
 
 import java.util.HashMap;
-import java.util.List;
 
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.FabricaEntidades;
 import Juego.Nivel.GeneradorNivelGeneral;
@@ -85,15 +83,5 @@ public class ModoContrarreloj extends ModoDeJuego {
 
     @Override
     public void iniciar(Nivel nivel) {}
-
-    @Override
-    public List<Enemigo> obtenerEnemigosNivelActual() {
-        throw new UnsupportedOperationException("Unimplemented method 'obtenerEnemigosNivelActual'");
-    }
-
-    @Override
-    public int getNivelInterno() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getNivelInterno'");
-    }
+    
 }

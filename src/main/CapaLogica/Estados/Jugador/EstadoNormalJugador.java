@@ -21,6 +21,8 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
+import EntidadesJuego.Estructura.PlataformaMovil;
+
 public class EstadoNormalJugador extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
     protected SaltarStrategy saltarStrategy;
@@ -41,7 +43,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
     }
 
-    private void mecanismoCaminarNormal(Direccion dire) {
+    protected void mecanismoCaminarNormal(Direccion dire) {
 
         float resultado = getJugador().getPosX();
         int multiplicadorDireccion = (dire == Direccion.IZQUIERDA) ? -1 : 1;
@@ -85,11 +87,6 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
 
     private void dispararBolaDeNieve(DisparoListener disparoListener) {
-        float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32;
-        float offsetY = getJugador().getAlto() / 2;
-
-        float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
-
         EntidadJuego proyectil= dispararStrategy.ejecutar(getJugador());
         if(disparoListener != null) {
             disparoListener.onDisparoCreado(proyectil);
@@ -114,7 +111,6 @@ public class EstadoNormalJugador extends EstadoJugador {
         dispararStrategy=new DispararNormalStrategy();
         tiempoVida=0;
         getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
-
 
     }
 
@@ -154,7 +150,7 @@ public class EstadoNormalJugador extends EstadoJugador {
             getJugador().notificarObserverGrafico();
             getJugador().notificarObserverMovimiento();
 
-             int vidas = getJugador().getVidas();
+            int vidas = getJugador().getVidas();
             
             if(vidas > 0) {
                 getJugador().setVidas(vidas - 1);
@@ -252,24 +248,12 @@ public class EstadoNormalJugador extends EstadoJugador {
 
         if(!getJugador().isSaltando()) {
             getJugador().chequearEnSuelo(p);
-            getJugador().chequearChocandoConPlataforma(p);
         }
 
-
-            Direccion choqueLateral = getJugador().isChocandoConPlataforma();
-            if (choqueLateral != null) {
-                if (choqueLateral == Direccion.DERECHA) {
-                    getJugador().setPosX(p.getLimiteRealIzquierda() - getJugador().getAncho());
-                } else if (choqueLateral == Direccion.IZQUIERDA) {
-                    getJugador().setPosX(p.getLimiteRealDerecha());
-                }
-            }
-
-
-            if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
-                getJugador().setEnEscalera(false);
-                p.aplicarEfecto(getJugador());
-            }
+        if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
+            getJugador().setEnEscalera(false);
+            p.aplicarEfecto(getJugador());
+        }
     }
 
     @Override
