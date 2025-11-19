@@ -35,43 +35,6 @@ public class PlataformaQuebradiza extends Plataforma {
         notificarObserverGrafico();
     }
 
-    private void reestablecerPlataformasCompletasAMisLados() {
-        List<EntidadJuego> listaIzquierda = new ArrayList<>();
-        List<EntidadJuego> listaDerecha = new ArrayList<>();
-        List<EntidadJuego> listaEntera = getPlataformaEntera();
-
-        boolean antesDeMi = true;
-
-        for(EntidadJuego ent : listaEntera) {
-            if(ent==this)
-                antesDeMi = false;
-            else {
-                if(antesDeMi) {
-                    listaIzquierda.add(ent);
-                }
-                else {
-                    listaDerecha.add(ent);
-                }
-            }
-        }
-
-        antesDeMi = true;
-
-        for(EntidadJuego ent : listaEntera) {
-            if(ent==this)
-                antesDeMi = false;
-            else {
-                Plataforma p = (Plataforma) ent;
-                if(antesDeMi) {
-                    p.setPlataformaEntera(listaIzquierda);
-                }
-                else {
-                    p.setPlataformaEntera(listaDerecha);
-                }
-            }
-        }
-    }
-
     @Override
     public void aplicarEfecto(Jugador j) {
         if(!empezoContadorTiempo) {
@@ -89,9 +52,9 @@ public class PlataformaQuebradiza extends Plataforma {
             j.aumentarPuntaje(puntos);
             soportaEntidades = false;
             j.setEnSuelo(false);
-            reestablecerPlataformasCompletasAMisLados();
             desaparecer();
         }
+        
         j.actualizarHitbox();
         j.notificarObserverGrafico();
     }

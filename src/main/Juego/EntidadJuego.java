@@ -321,50 +321,6 @@ public abstract class EntidadJuego {
 
         setEnSuelo(sobreHorizontal && sobreVertical);
 
-        // Solo ajustar la posición si NO está saltando ni trepando
-        if(isEnSuelo() && !isSaltando()) {
-            setPosY(plataformaY - jugadorAlto);
-        }
     }
 
-    public void chequearChocandoConPlataforma(Plataforma p) {
-        float jugadorX = getPosX();
-        float jugadorY = getPosY();
-        float jugadorAncho = getAncho();
-        float jugadorAlto = getAlto();
-
-        float limiteIzqPlataforma = p.getLimiteRealIzquierda();
-        float limiteDerPlataforma = p.getLimiteRealDerecha();
-        float plataformaY = p.getPosY();
-        float plataformaAlto = p.getAlto();
-
-        // Comprobamos que estén más o menos a la misma altura (solapamiento vertical)
-        boolean intersectanVerticalmente =
-            (jugadorY < plataformaY + plataformaAlto) &&
-            (jugadorY + jugadorAlto > plataformaY);
-
-        if (intersectanVerticalmente) {
-            float margen = 6f;
-
-            // Choca lado izquierdo de plataforma → bloquea derecha
-            if (jugadorX + jugadorAncho >= limiteIzqPlataforma &&
-                jugadorX + jugadorAncho <= limiteIzqPlataforma + margen)
-            {
-                setChocandoConPlataforma(Direccion.DERECHA);
-            }
-
-            // Choca lado derecho de plataforma → bloquea izquierda
-            else if (jugadorX <= limiteDerPlataforma &&
-                    jugadorX >= limiteDerPlataforma - margen)
-            {
-                setChocandoConPlataforma(Direccion.IZQUIERDA);
-            }
-
-            else setChocandoConPlataforma(null);
-
-        } else {
-            setChocandoConPlataforma(null);
-        }
-
-    }
 }

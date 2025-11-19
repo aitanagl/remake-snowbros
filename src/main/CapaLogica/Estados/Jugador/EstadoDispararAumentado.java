@@ -277,7 +277,6 @@ public class EstadoDispararAumentado extends EstadoJugador {
     public void colisionarCon(Plataforma p){
         if(!getJugador().isSaltando()) {
             getJugador().chequearEnSuelo(p);
-            getJugador().chequearChocandoConPlataforma(p);
 
             if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
                 getJugador().setEnEscalera(false);

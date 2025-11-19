@@ -114,7 +114,6 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
 
     @Override
     public void colisionarCon(Plataforma p) {
-        getEnemigo().chequearChocandoConPlataforma(p);
         getEnemigo().chequearEnSuelo(p);
 
         getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());

@@ -41,7 +41,7 @@ public abstract class GeneradorNivel{
             entidad = fabricaentidades.crearJugador(x,y);
             break;
         case 2: // Plataforma extremo izquierda
-            entidad = fabricaentidades.crearPlataforma(x,y);
+            entidad = fabricaentidades.crearPlataformaLimite(x,y);
             entidad.setDireccionActual(Direccion.IZQUIERDA);
             entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
             break;  
@@ -50,7 +50,7 @@ public abstract class GeneradorNivel{
             entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAMEDIO);
             break;
         case 4: // Plataforma extremo derecha
-            entidad = fabricaentidades.crearPlataforma(x,y);
+            entidad = fabricaentidades.crearPlataformaLimite(x,y);
             entidad.setDireccionActual(Direccion.DERECHA);
             entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
             break;
@@ -125,7 +125,7 @@ public abstract class GeneradorNivel{
             entidad.spriteAutomatico(ClaveSkinEntidad.DESTRUCTIBLE);
             break;
         case 25: 
-            entidad= fabricaentidades.crearPlataformaResbaladiza(x, y);
+            entidad= fabricaentidades.crearPlataformaResbaladizaLimite(x, y);
             entidad.setDireccionActual(Direccion.IZQUIERDA);
             entidad.spriteAutomatico(ClaveSkinEntidad.RESBALADIZAEXTREMO);
             break;
@@ -134,7 +134,7 @@ public abstract class GeneradorNivel{
             entidad.spriteAutomatico(ClaveSkinEntidad.RESBALADIZAMEDIO);
             break;
         case 27:
-            entidad= fabricaentidades.crearPlataformaResbaladiza(x, y);
+            entidad= fabricaentidades.crearPlataformaResbaladizaLimite(x, y);
             entidad.setDireccionActual(Direccion.DERECHA);
             entidad.spriteAutomatico(ClaveSkinEntidad.RESBALADIZAEXTREMO);
             break;
@@ -189,25 +189,25 @@ public abstract class GeneradorNivel{
             entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_GIRO_ABAJO);
             break;
         case 38:
-            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad= fabricaentidades.crearPlataformaLimite(x, y);
             entidad.setDireccionActual(Direccion.IZQUIERDA);
             entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_GIRO_ARRIBA);
             break;
         case 39:
-            entidad= fabricaentidades.crearPlataforma(x, y);
+            entidad= fabricaentidades.crearPlataformaLimite(x, y);
             entidad.setDireccionActual(Direccion.DERECHA);
             entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_GIRO_ARRIBA);
             break;
         case 40:
-            entidad= fabricaentidades.crearPlataformaMovil(x, y,Direccion.DERECHA);
+            entidad= fabricaentidades.crearPlataformaMovilLimite(x, y,Direccion.DERECHA);
             entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
             break;
         case 41:
-            entidad= fabricaentidades.crearPlataformaMovil(x, y,Direccion.IZQUIERDA);
+            entidad= fabricaentidades.crearPlataformaMovilLimite(x, y,Direccion.IZQUIERDA);
             entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
             break;
         case 42:
-            entidad= fabricaentidades.crearPlataformaQuebradiza(x, y);
+            entidad= fabricaentidades.crearPlataformaQuebradizaLimite(x, y);
             entidad.spriteAutomatico(ClaveSkinEntidad.QUEBRADIZA);
             break;
         case 43:
