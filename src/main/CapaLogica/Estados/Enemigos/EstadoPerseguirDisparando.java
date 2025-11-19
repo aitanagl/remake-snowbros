@@ -63,11 +63,6 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
         getEnemigo().notificarObserverMovimiento();
     }
 
-    private float calcularDistaciaConJugador(){
-        float distanciaX=Math.abs(getEnemigo().getPosX()-jugador.getPosX());
-        return distanciaX;
-    }
-    
     private void detenerMovimiento(){
         VELOCIDAD_PERSECUCION=0;
         

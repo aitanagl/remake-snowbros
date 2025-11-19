@@ -86,11 +86,6 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
 
     private void dispararBolaDeNieve(DisparoListener disparoListener) {
-        float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32;
-        float offsetY = getJugador().getAlto() / 2;
-
-        float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
-
         EntidadJuego proyectil= dispararStrategy.ejecutar(getJugador());
         if(disparoListener != null) {
             disparoListener.onDisparoCreado(proyectil);
