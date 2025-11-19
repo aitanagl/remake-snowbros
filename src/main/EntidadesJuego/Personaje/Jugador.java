@@ -48,6 +48,7 @@ public class Jugador extends Personaje {
     protected boolean trepando;
     protected boolean enEscalera;
     protected Enemigo enemigoQueEmpujo;
+    protected Direccion chocandoConPlataforma;
     private int paddingX = 15; 
     private int paddingY = 5;
 
@@ -73,6 +74,7 @@ public class Jugador extends Personaje {
         enEscalera = false;
         trepando = false;
         enemigoQueEmpujo = null;
+        chocandoConPlataforma = null;
         estadoActual = new EstadoNormalJugador();
         this.vidas = 3;
         this.fuerza = fuerzaBase;
@@ -238,6 +240,14 @@ public class Jugador extends Personaje {
 
     public void setEnEscalera(boolean valor) {
         this.enEscalera = valor;
+    }
+
+    public Direccion isChocandoConPlataforma() {
+        return chocandoConPlataforma;
+    }
+
+    public void setChocandoConPlataforma(Direccion valor) {
+        chocandoConPlataforma = valor;
     }
 
     public boolean isTrepando() {
@@ -517,4 +527,44 @@ public void colisionarCon(PowerUp p) {
         this.empujandoBola = empujandoBola;
     }
 
+    public void chequearChocandoConPlataforma(Plataforma p) {
+        
+        float jugadorX = getPosX();
+        float jugadorY = getPosY();
+        float jugadorAncho = getAncho();
+        float jugadorAlto = getAlto();
+
+        float limiteIzqPlataforma = p.getPosX();
+        float limiteDerPlataforma = p.getPosX()+p.getAncho();
+        float plataformaY = p.getPosY();
+        float plataformaAlto = p.getAlto();
+
+        Direccion resultadoDireccion = null;
+
+        // Comprobamos que estén más o menos a la misma altura (solapamiento vertical)
+        boolean intersectanVerticalmente =
+            (jugadorY < plataformaY + plataformaAlto) &&
+            (jugadorY + jugadorAlto > plataformaY);
+
+        if (intersectanVerticalmente) {
+            float margen = 6f;
+
+            // Choca lado izquierdo de plataforma → bloquea derecha
+            if (jugadorX + jugadorAncho >= limiteIzqPlataforma &&
+                jugadorX + jugadorAncho <= limiteIzqPlataforma + margen)
+            {
+                resultadoDireccion = Direccion.DERECHA;
+            }
+
+            // Choca lado derecho de plataforma → bloquea izquierda
+            else if (jugadorX <= limiteDerPlataforma &&
+                    jugadorX >= limiteDerPlataforma - margen)
+            {
+                resultadoDireccion = Direccion.IZQUIERDA;
+            }
+
+        }
+
+        setChocandoConPlataforma(resultadoDireccion);
+    }
 }

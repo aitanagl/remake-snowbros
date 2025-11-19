@@ -200,7 +200,6 @@ public abstract class Enemigo extends EntidadJuego {
 
     public void colisionarCon(ParedDestructible p){
         estado.colisionarCon(p);
-       
     }
 
     @Override

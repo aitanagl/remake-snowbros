@@ -1,12 +1,9 @@
 package CapaLogica.Estados.Enemigos;
 
-import EntidadesJuego.Estructura.Pared;
-import EntidadesJuego.Estructura.ParedDestructible;
-import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.*;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Proyectil.BolaDeNieve;
-import EntidadesJuego.Proyectil.Proyectil;
+import EntidadesJuego.Proyectil.*;
 
 public abstract class EstadoEnemigo {
     protected Enemigo miEnemigo;

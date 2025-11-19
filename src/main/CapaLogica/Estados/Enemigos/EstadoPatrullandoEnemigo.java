@@ -127,10 +127,10 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
    @Override
     public void colisionarCon(Plataforma p) {
         getEnemigo().chequearEnSuelo(p);
-        
         p.aplicarEfecto(getEnemigo());
         
         registrarPlataforma(p);
+        getEnemigo().getComportamientoMovimiento().colisionarCon(p, getEnemigo());
     }
 
 

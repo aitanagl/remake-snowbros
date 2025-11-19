@@ -28,7 +28,7 @@ public class PlataformaMovil extends Plataforma {
                 : -velocidadMovimiento * deltaTime;
         
         float nuevaIzquierda = getPosX() + desplazamiento;
-        float nuevaDerecha = nuevaIzquierda + getSpriteActual().getWidth();
+        float nuevaDerecha = nuevaIzquierda + getAncho();
 
         if (nuevaIzquierda < 0 || nuevaDerecha > ConstantesVistas.PANEL_ANCHO) {
             direccionActual = (direccionActual == Direccion.DERECHA)

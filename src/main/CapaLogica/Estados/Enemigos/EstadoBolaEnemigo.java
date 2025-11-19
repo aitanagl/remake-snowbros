@@ -78,7 +78,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
             int multiplicadorDireccion = (direccionEmpuje == Direccion.IZQUIERDA) ? -1 : 1;
 
-            float resultado = nuevaPosX + ((getEnemigo().getSpriteActual().getWidth())*multiplicadorDireccion);
+            float resultado = nuevaPosX + ((getEnemigo().getAncho())*multiplicadorDireccion);
             
             if(resultado > 0 && resultado < ConstantesVistas.PANEL_ANCHO)
                 getEnemigo().setPosX(nuevaPosX); 
@@ -114,7 +114,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     @Override
     public void colisionarCon(BolaDeNieve b) {}
 
-
     @Override
     public void colisionarCon(Plataforma p) {
       getEnemigo().setEnSuelo(true);
@@ -124,7 +123,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     @Override
     public void colisionarCon(Pared p) {
         miEnemigo.setPosX(p.getPosX()-miEnemigo.getAncho());
-      
     }
 
     @Override
