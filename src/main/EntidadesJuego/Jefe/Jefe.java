@@ -48,13 +48,13 @@ public abstract class Jefe extends EntidadJuego {
     }
     
     @Override
-    public void actualizar() {
+    public void actualizar(float deltaTime) {
         if (!isActivo()) {
             return;
         }
         
         if (estado != null) {
-            estado.actualizar();
+            estado.actualizar(deltaTime);
         }
     }
     

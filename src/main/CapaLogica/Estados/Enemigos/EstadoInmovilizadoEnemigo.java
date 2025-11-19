@@ -37,8 +37,8 @@ public class EstadoInmovilizadoEnemigo extends EstadoEnemigo {
     @Override
     public void aumentarNieve(int fuerza) {}
     @Override
-    public void actualizar() {
-        tiempo+=0.016f;
+    public void actualizar(float deltaTime) {
+        tiempo+=deltaTime;
         if(tiempo>=tiempoInmovil){
             getEnemigo().cambiarEstadoPatrullando();
         }

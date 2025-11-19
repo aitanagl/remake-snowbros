@@ -22,14 +22,14 @@ public class PlataformaMovil extends Plataforma {
     }
 
     @Override
-    public void actualizar() {
+    public void actualizar(float deltaTime) {
         if (listaPlataformaEntera == null || listaPlataformaEntera.size() < 2) {
             System.err.println("PlataformaMovil: lista incompleta, tamaño = " + 
                 (listaPlataformaEntera != null ? listaPlataformaEntera.size() : "null"));
             return;
         }
 
-        float deltaTime = 0.016f;
+
         float desplazamiento = (direccionActual == Direccion.DERECHA)
                 ? velocidadMovimiento * deltaTime
                 : -velocidadMovimiento * deltaTime;

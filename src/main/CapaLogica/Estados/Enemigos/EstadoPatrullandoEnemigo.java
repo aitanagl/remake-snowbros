@@ -69,12 +69,12 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     }
 
     @Override
-    public void actualizar() {
+    public void actualizar(float deltaTime) {
         if(!getEnemigo().isEnSuelo()) {
             getEnemigo().setPosY(getEnemigo().getPosY() + 5 );
         }
         
-        patrullar();
+        patrullar(deltaTime);
         verificarJugadorCercano();
         
     }
@@ -90,14 +90,14 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         }
     }
 
-    public void patrullar(){
+    public void patrullar(float deltaTime){
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
     
         if(estaCercaDelBorde()){
             cambiarDireccion();
         }
-        getEnemigo().getComportamientoMovimiento().ejecutar(getEnemigo());
+        getEnemigo().getComportamientoMovimiento().ejecutar(getEnemigo(),deltaTime);
         getEnemigo().notificarObserverGrafico();
         getEnemigo().notificarObserverMovimiento();
     }

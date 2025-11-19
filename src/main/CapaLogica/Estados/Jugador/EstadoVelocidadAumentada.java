@@ -12,6 +12,7 @@ import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -20,13 +21,12 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-import EntidadesJuego.Estructura.PlataformaMovil;
 public class EstadoVelocidadAumentada extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
     protected SaltarStrategy saltarStrategy;
     protected DispararStrategy dispararStrategy;
     protected int tiempoVida;
-    protected static final int tiempoInvulnerable=200;
+    protected static final int tiempoInvulnerable=5;
     protected float velocidadExtra, tiempoEfecto;
 
     protected Thread threadEfectoPocion;
@@ -121,7 +121,7 @@ public class EstadoVelocidadAumentada extends EstadoJugador {
         tiempoVida=0;
         getJugador().setVelocidadMovimiento(getJugador().getVelocidadMovimientoBase() + velocidadExtra);
 
-        long tiempoEsperaMs = (long) (tiempoEfecto * 1000);
+        long tiempoEsperaMs = (long) (tiempoEfecto * 1);
         
         threadEfectoPocion = new Thread(() -> {
             try {
@@ -160,13 +160,13 @@ public class EstadoVelocidadAumentada extends EstadoJugador {
     }
 
     @Override
-    public void actualizar() {
+    public void actualizar(float deltaTime) {
 
         if(tiempoVida>=tiempoInvulnerable){
             getJugador().setInvulnerable(false);
 
         }else{
-            tiempoVida++;
+            tiempoVida+=deltaTime;
         }
         if(!(getJugador().isSaltando() || getJugador().isTrepando()) && !getJugador().isEnSuelo()) {
             getJugador().setPosY(getJugador().getPosY()+2);

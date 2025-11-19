@@ -143,7 +143,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         
         synchronized (lockActualizacion) {
             if (jugador != null && jugador.getEstadoJugador() != null) {
-                jugador.getEstadoJugador().actualizar();
+                jugador.actualizar(deltaTime);
             }
             
             if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
@@ -161,7 +161,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                             // Marcar para eliminación
                             entidadesAEliminar.add(entidad);
                         } else {
-                            entidad.actualizar();
+                            entidad.actualizar(deltaTime);
                         }
                     }
                 }

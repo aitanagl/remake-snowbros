@@ -1,8 +1,9 @@
 package EntidadesJuego.Estructura;
 
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-import java.awt.Rectangle;
+
 import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
@@ -25,8 +26,8 @@ public class PlataformaQuebradiza extends Plataforma {
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
-    public void actualizar() {
-        tiempoTranscurrido += 0.016f;
+    public void actualizar(float deltaTime) {
+        tiempoTranscurrido += deltaTime;
     }
 
     public void desaparecer() {

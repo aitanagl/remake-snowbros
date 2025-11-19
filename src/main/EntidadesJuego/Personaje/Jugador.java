@@ -344,7 +344,7 @@ public class Jugador extends Personaje {
     
     // ==================== ACTUALIZACIÓN Y SPRITE ====================
     public void actualizar(float deltaTime) {
-        estadoActual.actualizar();
+        estadoActual.actualizar(deltaTime);
     }
 
     public void quieto () {

@@ -8,7 +8,7 @@ public class MovimientoDeambular implements ComportamientoMovimiento {
  
 
     @Override
-    public void ejecutar(Enemigo e) {
+    public void ejecutar(Enemigo e,float deltaTime) {
         Fantasma f = (Fantasma) e;
 
         float a = f.getRadioDeambular()*2;
@@ -17,7 +17,7 @@ public class MovimientoDeambular implements ComportamientoMovimiento {
         float centroX = f.getXCentroRadio();
         float centroY = f.getYCentroRadio();
 
-        t += f.getVelocidadMovimiento() * 0.016f;
+        t += f.getVelocidadMovimiento() * deltaTime;
 
         float nuevaX = centroX + (float)(a * Math.cos(t));
         float nuevaY = centroY + (float)(b * Math.sin(t) * Math.cos(t));
