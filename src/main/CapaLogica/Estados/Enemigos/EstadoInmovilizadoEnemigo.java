@@ -36,6 +36,7 @@ public class EstadoInmovilizadoEnemigo extends EstadoEnemigo {
 
     @Override
     public void aumentarNieve(int fuerza) {}
+
     @Override
     public void actualizar() {
         tiempo+=0.016f;
@@ -51,7 +52,9 @@ public class EstadoInmovilizadoEnemigo extends EstadoEnemigo {
     public void colisionarCon(BolaDeNieve b) {}
 
     @Override
-    public void colisionarCon(Plataforma p) {}
+    public void colisionarCon(Plataforma p) {
+        p.aplicarEfecto(getEnemigo());
+    }
 
     @Override
     public void colisionarCon(Pared p) {}

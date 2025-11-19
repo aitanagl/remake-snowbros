@@ -314,13 +314,12 @@ public abstract class EntidadJuego {
         float plataformaY = p.getPosY();
         float plataformaAncho = p.getAncho();
 
-        float tolerancia = 5f; // margen para aterrizar
+        float tolerancia = 5f;
 
         boolean sobreHorizontal = (jugadorX + jugadorAncho > plataformaX) && (jugadorX < plataformaX + plataformaAncho);
         boolean sobreVertical = (jugadorY + jugadorAlto >= plataformaY - tolerancia) && (jugadorY + jugadorAlto <= plataformaY + tolerancia);
 
         setEnSuelo(sobreHorizontal && sobreVertical);
-
     }
 
 }
