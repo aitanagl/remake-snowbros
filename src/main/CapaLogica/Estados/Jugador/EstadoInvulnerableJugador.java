@@ -16,15 +16,13 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
 import EntidadesJuego.Estructura.PlataformaMovil;
 
-public class EstadoInvulnerableJugador extends EstadoJugador {
+public class EstadoInvulnerableJugador extends EstadoNormalJugador {
     
-    private int contadorFrames;
     private Thread threadMuriendo;
     private Thread threadTiempoInvulnerable;
 
     public EstadoInvulnerableJugador() {
         getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-        contadorFrames=0;
     }
 
     @Override

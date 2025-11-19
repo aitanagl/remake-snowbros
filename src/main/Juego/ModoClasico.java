@@ -46,6 +46,7 @@ public class ModoClasico extends ModoDeJuego {
   public int getNumeroNivelActual() {
     return nivelReal;
   }
+
   public int getNivelInterno() {
     return nivelInterno; 
   }

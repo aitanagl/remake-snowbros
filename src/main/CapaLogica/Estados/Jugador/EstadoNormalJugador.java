@@ -21,6 +21,7 @@ import Grafica.ConstantesVistas;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 import EntidadesJuego.Estructura.PlataformaMovil;
+
 public class EstadoNormalJugador extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
     protected SaltarStrategy saltarStrategy;
@@ -41,7 +42,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
     }
 
-    private void mecanismoCaminarNormal(Direccion dire) {
+    protected void mecanismoCaminarNormal(Direccion dire) {
 
         float resultado = getJugador().getPosX();
         int multiplicadorDireccion = (dire == Direccion.IZQUIERDA) ? -1 : 1;
@@ -115,7 +116,6 @@ public class EstadoNormalJugador extends EstadoJugador {
         tiempoVida=0;
         getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
 
-
     }
 
     @Override
@@ -154,7 +154,7 @@ public class EstadoNormalJugador extends EstadoJugador {
             getJugador().notificarObserverGrafico();
             getJugador().notificarObserverMovimiento();
 
-             int vidas = getJugador().getVidas();
+            int vidas = getJugador().getVidas();
             
             if(vidas > 0) {
                 getJugador().setVidas(vidas - 1);
