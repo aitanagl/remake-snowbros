@@ -18,7 +18,6 @@ import CapaLogica.Commands.CommandSaltar;
 import CapaLogica.Commands.CommandSaltarRelease;
 import CapaLogica.Commands.CommandWink;
 import CapaLogica.Direccion;
-import CapaLogica.Estados.Jugador.EstadoInvulnerableJugador;
 import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
@@ -216,29 +215,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         // ELIMINAR la inicialización de tiempo, lo maneja TimerManager
     }
     
-    private void reiniciarNivelActual() {
-        System.out.println("=== REINICIANDO NIVEL ACTUAL ===");
-        
-        // CAMBIAR: Usar TimerManager para reiniciar tiempo
-        if (timerManager != null) {
-            timerManager.reiniciar();
-        }
-        
-        // Reiniciar posición del jugador
-        if (jugador != null) {
-            jugador.cambiarEstadoJugador(new EstadoInvulnerableJugador());
-        }
-        
-        // Recargar el nivel actual
-        int numeroNivelActual = nivelActual.getNumeroNivel();
-        desactivarEntidadesNivelActual();
-        cargarNivel(numeroNivelActual);
-        
-        // Actualizar HUD
-        controladorGrafica.registrarHUDJugador(jugador);
-        controladorGrafica.registrarHUDNivel(nivelActual);
-    }
-    
     // ==================== GAME LOOP ====================
     
     @Override
@@ -352,8 +328,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         
         for (EntidadJuego entidad : entidades) {
             if (entidad != null) {
-                float x = entidad.getPosX();
-                float y = entidad.getPosY();
                 
                 controladorGrafica.registrarEntidad(entidad);
                 controladorGrafica.registrarSilueta(entidad);

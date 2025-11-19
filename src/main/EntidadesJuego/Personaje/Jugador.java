@@ -363,6 +363,7 @@ public class Jugador extends Personaje {
     // ==================== ACTUALIZACIÓN Y SPRITE ====================
     public void actualizar(float deltaTime) {
         estadoActual.actualizar();
+        actualizarHitbox();
     }
 
     public void quieto () {
@@ -430,10 +431,7 @@ public class Jugador extends Personaje {
     }
     
     public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {
-        float velocidadAumentada = getVelocidadMovimiento() + incrementoVelocidad;
-
         cambiarEstadoJugador(new EstadoVelocidadAumentada(incrementoVelocidad, tiempoEfecto));
-
     }
 
     

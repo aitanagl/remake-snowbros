@@ -22,8 +22,10 @@ public abstract class ModoDeJuego implements GestorCondicionesNivel {
   public abstract boolean verificarFin();
   public abstract void iniciar(Nivel nivel);
   public abstract Nivel cargarNivel(int i);
-  public abstract List<Enemigo> obtenerEnemigosNivelActual();
-  public abstract int getNivelInterno();
+
+  public int getNivelInterno() {
+    return nivelActual;
+  }
 
   public boolean permiteCalabaza() {
     return true;
@@ -45,13 +47,16 @@ public abstract class ModoDeJuego implements GestorCondicionesNivel {
     this.nivelActualRef = nivel;
   }
 
-  public void actualizar(float deltaTime) {
+  public void actualizar(float deltaTime) {}
+
+  public List<Enemigo> obtenerEnemigosNivelActual() {
+    return null;
   }
   
   @Override
   public void notificarAvanceNivel() {
-     if (nivelActualRef != null) {
-        nivelActualRef.setNumeroNivel(nivelInterno);
+    if (nivelActualRef != null) {
+      nivelActualRef.setNumeroNivel(nivelInterno);
     }
   }
 }
