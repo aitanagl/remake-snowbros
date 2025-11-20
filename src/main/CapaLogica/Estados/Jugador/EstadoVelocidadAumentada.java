@@ -1,20 +1,32 @@
 package CapaLogica.Estados.Jugador;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import CapaLogica.SoundManager;
 import CapaLogica.Strategies.StrategiesJugador.CaminarRapidoStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
+import EntidadesJuego.Estructura.Escalera;
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.Trampa;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.Proyectil.BolaDeNieve;
+import EntidadesJuego.Proyectil.Proyectil;
+import Grafica.ConstantesVistas;
+import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-
-public class EstadoVelocidadAumentada extends EstadoNormalJugador {
+import EntidadesJuego.Estructura.PlataformaMovil;
+public class EstadoVelocidadAumentada extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
     protected SaltarStrategy saltarStrategy;
     protected DispararStrategy dispararStrategy;
     protected int tiempoVida;
-    protected static final int tiempoInvulnerable=5;
+    protected static final int tiempoInvulnerable=200;
     protected float velocidadExtra, tiempoEfecto;
 
     protected Thread threadEfectoPocion;
@@ -35,13 +47,70 @@ public class EstadoVelocidadAumentada extends EstadoNormalJugador {
         }
     }
 
-    protected void mecanismoCaminarNormal(Direccion dire) {
-        super.mecanismoCaminarNormal(dire);
+    private void mecanismoCaminarNormal(Direccion dire) {
+
+        float resultado = getJugador().getPosX();
+        int multiplicadorDireccion = (dire == Direccion.IZQUIERDA) ? -1 : 1;
+
+        if(getJugador().isEmpujandoBola()) {
+            float anchoBola = getJugador().getEnemigoQueEmpujo().getSpriteActual().getWidth();
+
+            anchoBola = anchoBola*multiplicadorDireccion;
+
+            resultado += anchoBola;
+
+            if(resultado < ConstantesVistas.PANEL_ANCHO && resultado > 0) {
+                getJugador().setDireccionActual(dire);
+                caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
+            }
+        }
+        else {
+            getJugador().setDireccionActual(dire);
+            caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
+        }
+
+        getJugador().notificarObserverGrafico();
+        getJugador().notificarObserverMovimiento();
     }
 
     @Override
     public void disparar(DisparoListener disparoListener) {
-        super.disparar(disparoListener);
+        if(dispararStrategy == null) {
+            dispararStrategy = new DispararNormalStrategy();
+        }
+        if(!getJugador().isDisparando()) {
+            getJugador().setDisparando(true);
+            if(!getJugador().isEmpujandoBola()){
+                getJugador().setDisparando(true);
+                dispararBolaDeNieve(disparoListener);
+            }
+            else {
+                dispararEnemigo();
+            }
+        }
+    }
+
+    private void dispararBolaDeNieve(DisparoListener disparoListener) {
+        float offsetX = (getJugador().getDireccionActual() == Direccion.DERECHA) ? getJugador().getAncho() : -32;
+        float offsetY = getJugador().getAlto() / 2;
+
+        float[] posProyectil = {getJugador().getPosX() + offsetX, getJugador().getPosY() + offsetY};
+
+        EntidadJuego proyectil= dispararStrategy.ejecutar(getJugador());
+        if(disparoListener != null) {
+            disparoListener.onDisparoCreado(proyectil);
+        } else {
+            System.err.println("ERROR: DisparoListener no configurado!");
+        }
+
+        if (getJugador().getClaveSkinActual() != ClaveSkinEntidad.SALTANDO && getJugador().getClaveSkinActual() != ClaveSkinEntidad.CAYENDO) {
+            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+        }
+    }
+
+    private void dispararEnemigo() {
+        getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+        dispararStrategy.ejecutar(getJugador());
     }
 
     @Override
@@ -52,7 +121,7 @@ public class EstadoVelocidadAumentada extends EstadoNormalJugador {
         tiempoVida=0;
         getJugador().setVelocidadMovimiento(getJugador().getVelocidadMovimientoBase() + velocidadExtra);
 
-        long tiempoEsperaMs = (long) (tiempoEfecto * 1);
+        long tiempoEsperaMs = (long) (tiempoEfecto * 1000);
         
         threadEfectoPocion = new Thread(() -> {
             try {
@@ -79,5 +148,176 @@ public class EstadoVelocidadAumentada extends EstadoNormalJugador {
         if (threadEfectoPocion != null && threadEfectoPocion.isAlive()) {
             threadEfectoPocion.interrupt();
         }
+    }
+
+    @Override
+    public void saltar() {
+        if(saltarStrategy == null) {
+            saltarStrategy = new SaltarNormalStrategy();
+        }
+        
+        saltarStrategy.ejecutar(getJugador());
+    }
+
+    @Override
+    public void actualizar() {
+
+        if(tiempoVida>=tiempoInvulnerable){
+            getJugador().setInvulnerable(false);
+
+        }else{
+            tiempoVida++;
+        }
+        if(!(getJugador().isSaltando() || getJugador().isTrepando()) && !getJugador().isEnSuelo()) {
+            getJugador().setPosY(getJugador().getPosY()+2);
+            getJugador().spriteAutomatico(ClaveSkinEntidad.CAYENDO);
+            getJugador().notificarObserverGrafico();
+            getJugador().notificarObserverMovimiento();
+        }
+    }
+
+    @Override
+    public void recibirDaño() {
+        if(!getJugador().isInvulnerable()) {
+            getJugador().setInvulnerable(true);
+            getJugador().notificarObserverGrafico();
+            getJugador().notificarObserverMovimiento();
+
+             int vidas = getJugador().getVidas();
+            
+            if(vidas > 0) {
+                getJugador().setVidas(vidas - 1);
+                
+                if(getJugador().getObserverEstadoJugador() != null) {
+                    getJugador().notificarCambioVidas();
+                }
+
+                getJugador().cambiarEstadoJugador(new EstadoInvulnerableJugador());
+            }
+        }
+    }
+
+    @Override
+    public void bailar(String codigo) {
+        switch (codigo) {
+            case "Emote1": {
+                getJugador().spriteAutomatico(ClaveSkinEntidad.BAILANDO);
+                SoundManager.playSound("jetset", "jetSetEmote.wav");
+
+                Thread threadEmote= new Thread(()->{
+                    try {
+                        Thread.sleep(2000);
+
+                        javax.swing.SwingUtilities.invokeLater(()->{
+                            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+                            
+                        });
+                    } catch (InterruptedException e) {
+                        System.out.println("Thread emote interrumpido");
+                    }
+                });
+                threadEmote.setName("Thread-Emote");
+                threadEmote.start();
+            }
+
+            case "Guiño": {
+                getJugador().spriteAutomatico(ClaveSkinEntidad.GUIÑANDO);
+                SoundManager.playSound("wink", "wink.wav");
+
+                Thread threadWink = new Thread(() -> {
+                    try {
+                        Thread.sleep(850);
+                        
+                        javax.swing.SwingUtilities.invokeLater(() -> {
+                            getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+                        });
+                    } catch (InterruptedException e) {
+                        System.out.println("Thread wink interrumpido");
+                    }
+                });
+                
+                threadWink.setName("Thread-Wink");
+                threadWink.start();
+                break;
+            }
+        
+            default:
+                break;
+        }    
+    }
+
+    public void jugadorQuieto() {
+        getJugador().spriteAutomatico(ClaveSkinEntidad.QUIETO);
+    }
+
+    @Override
+    public void colisionarCon(Enemigo e){
+        e.impactarJugador(getJugador());
+    }
+    @Override
+    public void colisionarCon(PowerUp p) {
+        getJugador().recogerPowerUp(p);
+    }
+
+    @Override
+    public void colisionarCon(Pared p) {
+        float posJugador = getJugador().getPosX();
+        float anchoJugador = getJugador().getAncho();
+        float posPared = p.getPosX();
+        float anchoPared = p.getAncho();
+
+        if (posJugador + anchoJugador <= posPared + anchoPared / 2f) {
+            getJugador().setPosX(posPared - anchoJugador);
+        } 
+        else {
+            getJugador().setPosX(posPared + anchoPared);
+        }
+
+    }
+    @Override
+    public void colisionarCon(Plataforma p){
+        if(!getJugador().isSaltando()) {
+            getJugador().chequearEnSuelo(p);
+            getJugador().chequearChocandoConPlataforma(p);
+
+            if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
+                getJugador().setEnEscalera(false);
+                p.aplicarEfecto(getJugador());
+            }
+        }
+    }
+
+    @Override
+    public void colisionarCon(Trampa t) {
+        if(getJugador().getPosY()+getJugador().getSpriteActual().getHeight() >= t.getPosY() + 8)
+            getJugador().perderUnaVida();
+    }
+    
+    @Override
+    public void colisionarCon(Escalera p) {
+        getJugador().setEnEscalera(true);
+    }
+    
+    @Override
+    public void colisionarCon(BolaDeNieve b) {}
+    
+    @Override
+    public void colisionarCon(Proyectil p){
+        if(p.getDuenio() != getJugador());
+            getJugador().aceptarImpacto(p);
+    }
+
+    @Override
+    public void colisionarCon(PlataformaMovil p) {
+        p.aplicarEfecto(getJugador());
+        getJugador().setEnSuelo(true);
+    }
+
+    @Override
+    public void noHayColisiones() {
+        getJugador().setEnSuelo(false);
+        getJugador().setEnEscalera(false);
+        getJugador().setEmpujandoBola(false);
+        getJugador().setEnemigoQueEmpujo(null);
     }
 }

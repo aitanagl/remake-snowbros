@@ -5,7 +5,7 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Jugador;
 
 public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
-    protected static final float rangoDisparo=200;
+    protected static final float rangoDisparo=100;
     private Jugador jugador;
     private boolean enRango;
     @Override
@@ -14,7 +14,7 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
         enRango=false;
     }
     @Override
-    public void perseguir(float deltaTime) {
+    public void perseguir() {
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
         if (!getEnemigo().isEnSuelo()) return;
 
@@ -23,16 +23,16 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
         float enemigoX = getEnemigo().getPosX();
 
         if (jugadorX > enemigoX) {
-            getEnemigo().setPosX((enemigoX + velocidad*deltaTime));
+            getEnemigo().setPosX((enemigoX + velocidad)*0.016f);
             getEnemigo().setDireccionActual(Direccion.DERECHA);
         } else {
-            getEnemigo().setPosX((enemigoX - velocidad*deltaTime));
+            getEnemigo().setPosX((enemigoX - velocidad)*0.016f);
             getEnemigo().setDireccionActual(Direccion.IZQUIERDA);
         }
     }
 
     @Override
-    public void actualizar(float deltaTime) {
+    public void actualizar() {
         float distanciaX = Math.abs(getEnemigo().getPosX() - jugador.getPosX());
         float distanciaY = Math.abs(getEnemigo().getPosY() - jugador.getPosY());
 
@@ -56,14 +56,19 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
             detenerMovimiento();
             getEnemigo().disparar();
         } else {
-            perseguir(deltaTime);
+            perseguir();
         }
 
         getEnemigo().notificarObserverGrafico();
         getEnemigo().notificarObserverMovimiento();
     }
 
+    private float calcularDistaciaConJugador(){
+        float distanciaX=Math.abs(getEnemigo().getPosX()-jugador.getPosX());
+        return distanciaX;
+    }
     private void detenerMovimiento(){
         VELOCIDAD_PERSECUCION=0;
+        
     }
 }

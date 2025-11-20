@@ -1,10 +1,5 @@
 package CapaLogica.Strategies.StrategiesEnemigo;
 
-import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Estructura.PlataformaLimite;
-import EntidadesJuego.Estructura.PlataformaMovilLimite;
-import EntidadesJuego.Estructura.PlataformaQuebradizaLimite;
-import EntidadesJuego.Estructura.PlataformaResbaladizaLimite;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Enemigo.Fantasma;
 
@@ -13,7 +8,7 @@ public class MovimientoDeambular implements ComportamientoMovimiento {
  
 
     @Override
-    public void ejecutar(Enemigo e,float deltaTime) {
+    public void ejecutar(Enemigo e) {
         Fantasma f = (Fantasma) e;
 
         float a = f.getRadioDeambular()*2;
@@ -22,7 +17,7 @@ public class MovimientoDeambular implements ComportamientoMovimiento {
         float centroX = f.getXCentroRadio();
         float centroY = f.getYCentroRadio();
 
-        t += f.getVelocidadMovimiento() * deltaTime;
+        t += f.getVelocidadMovimiento() * 0.016f;
 
         float nuevaX = centroX + (float)(a * Math.cos(t));
         float nuevaY = centroY + (float)(b * Math.sin(t) * Math.cos(t));
@@ -34,13 +29,4 @@ public class MovimientoDeambular implements ComportamientoMovimiento {
         f.notificarObserverMovimiento();
     }
     
-    public void colisionarCon(Plataforma plataforma, Enemigo enemigo) {}
-
-    public void colisionarCon(PlataformaLimite p, Enemigo enemigo) {}
-
-    public void colisionarCon(PlataformaMovilLimite p, Enemigo enemigo) {}
-
-    public void colisionarCon(PlataformaQuebradizaLimite p, Enemigo enemigo) {}
-
-    public void colisionarCon(PlataformaResbaladizaLimite p, Enemigo enemigo) {}
 }

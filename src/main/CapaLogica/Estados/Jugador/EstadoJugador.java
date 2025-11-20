@@ -4,7 +4,6 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
@@ -12,6 +11,7 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
+import EntidadesJuego.Estructura.PlataformaMovil;
 
 public abstract class EstadoJugador {
     protected Jugador jugador;
@@ -34,7 +34,7 @@ public abstract class EstadoJugador {
     public abstract void entrar();
     public abstract void salir();
     public abstract void saltar();
-    public abstract void actualizar(float deltaTime);
+    public abstract void actualizar();
     public abstract void jugadorQuieto();
     public abstract void recibirDaño();
     public abstract void bailar(String codigo);

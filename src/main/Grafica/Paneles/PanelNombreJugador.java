@@ -5,7 +5,6 @@ import java.awt.event.*;
 import java.io.File;
 import javax.swing.*;
 
-import Grafica.ConstantesVistas;
 import Juego.Ranking.PuntajeJugador;
 import Juego.Ranking.Ranking;
 
@@ -50,7 +49,7 @@ public class PanelNombreJugador extends JPanel {
         setLayout(null);
         setBackground(Color.BLACK);
         
-        int anchoPanel = ConstantesVistas.PANEL_ANCHO;
+        int anchoPanel = 650;
 
         // Título principal
         JLabel titulo = new JLabel("NUEVO RECORD", SwingConstants.CENTER);
@@ -93,7 +92,7 @@ public class PanelNombreJugador extends JPanel {
         campoNombre.setBounds(xCampo, 340, anchoCampo, 60);
         add(campoNombre);
 
-        int anchoBoton = ConstantesVistas.BOTON_ANCHO;
+        int anchoBoton = 200;
         int xBoton = (anchoPanel - anchoBoton) / 2;
         
         botonAceptar = new JButton("ACEPTAR");
@@ -151,7 +150,7 @@ public class PanelNombreJugador extends JPanel {
 
     private void guardarYContinuar() {
         String nombre = campoNombre.getText().trim();
-        int anchoPanel = ConstantesVistas.PANEL_ANCHO;
+        int anchoPanel = 650;
 
         if (!nombre.isEmpty()) {
             // Guardar el nombre en el puntaje

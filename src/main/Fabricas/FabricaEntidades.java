@@ -1,12 +1,31 @@
 package Fabricas;
 
 import CapaLogica.Direccion;
-import EntidadesJuego.Estructura.*;
-import EntidadesJuego.Jefe.*;
-import EntidadesJuego.Personaje.Enemigo.*;
+import EntidadesJuego.Estructura.Escalera;
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.ParedDestructible;
+import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.PlataformaMovil;
+import EntidadesJuego.Estructura.PlataformaQuebradiza;
+import EntidadesJuego.Estructura.PlataformaResbaladiza;
+import EntidadesJuego.Estructura.Trampa;
+import EntidadesJuego.Jefe.Kamakichi;
+import EntidadesJuego.Jefe.Moghera;
+import EntidadesJuego.Personaje.Enemigo.Calabaza;
+import EntidadesJuego.Personaje.Enemigo.DemonioRojo;
+import EntidadesJuego.Personaje.Enemigo.Fantasma;
+import EntidadesJuego.Personaje.Enemigo.RanaDeFuego;
+import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.PowerUp.*;
-import EntidadesJuego.Proyectil.*;
+import EntidadesJuego.PowerUp.Fruta;
+import EntidadesJuego.PowerUp.PocionAzul;
+import EntidadesJuego.PowerUp.PocionRoja;
+import EntidadesJuego.PowerUp.PocionVerde;
+import EntidadesJuego.PowerUp.PowerUp;
+import EntidadesJuego.PowerUp.Vida;
+import EntidadesJuego.Proyectil.BolaDeNieve;
+import EntidadesJuego.Proyectil.Bomba;
+import EntidadesJuego.Proyectil.Fuego;
 import Juego.EntidadJuego;
 
 public class FabricaEntidades {
@@ -114,30 +133,15 @@ public class FabricaEntidades {
         return plataforma;
     }
 
-    public Plataforma crearPlataformaLimite(float x, float y) {
-        Plataforma plataforma = new PlataformaLimite(nuevaPos(x, y));
-        return plataforma;
-    }
-
     public PlataformaMovil crearPlataformaMovil(float x, float y, Direccion dir) {
         PlataformaMovil plataformamovil = new PlataformaMovil(nuevaPos(x, y));
         plataformamovil.setDireccionActual(dir);
         return plataformamovil;
     }
 
-    public PlataformaMovilLimite crearPlataformaMovilLimite(float x, float y, Direccion dir) {
-        PlataformaMovilLimite plataforma = new PlataformaMovilLimite(nuevaPos(x, y));
-        return plataforma;
-    }
-
     public PlataformaQuebradiza crearPlataformaQuebradiza(float x, float y) {
         PlataformaQuebradiza plataformaquebradiza = new PlataformaQuebradiza(nuevaPos(x, y));
         return plataformaquebradiza;
-    }
-
-    public PlataformaQuebradizaLimite crearPlataformaQuebradizaLimite(float x, float y) {
-        PlataformaQuebradizaLimite plataforma = new PlataformaQuebradizaLimite(nuevaPos(x, y));
-        return plataforma;
     }
 
     public Trampa crearTrampa(float x, float y) {
@@ -148,11 +152,6 @@ public class FabricaEntidades {
     public PlataformaResbaladiza crearPlataformaResbaladiza(float x, float y) {
         PlataformaResbaladiza plataformaresbaladiza = new PlataformaResbaladiza(nuevaPos(x, y));
         return plataformaresbaladiza;
-    }
-
-    public PlataformaResbaladizaLimite crearPlataformaResbaladizaLimite(float x, float y) {
-        PlataformaResbaladizaLimite plataforma = new PlataformaResbaladizaLimite(nuevaPos(x, y));
-        return plataforma;
     }
 
     public Escalera crearEscalera(float x, float y) {

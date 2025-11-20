@@ -31,6 +31,9 @@ public class PlataformaResbaladiza extends Plataforma {
         j.setEnSuelo(true);
         j.setEnPlataformaResbaladiza(true);
         
+        ClaveSkinEntidad clave = j.getClaveSkinActual();
+
+        
         j.spriteAutomatico(ClaveSkinEntidad.CORRIENDO);
         
         soportaEntidades = true;

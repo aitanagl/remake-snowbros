@@ -16,10 +16,11 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     protected Direccion direccionRodar;
     private volatile boolean derritiendose;
     private static final int MAX_REBOTES=3;
-    private static final float DURACION_DERRETIR=3f;
+    private static final int DURACION_DERRETIR=900;
     private float velocidadBola;
-    private float contadorRebotes, contadorTiempo;
-    private static final float velocidadRodando=0.5f;
+    private int contadorRebotes, contadorFrames;
+    private static final float velocidadRodando=1f;
+    //private float alturaFijaY;
     private static final float gravedad=0.8f;
     private float velocidadY;
 
@@ -30,10 +31,11 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void entrar() {
-        contadorTiempo = 0;
+        contadorFrames = 0;
         derritiendose = false;
         setVelocidad(velocidadRodando);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
+        //alturaFijaY=getEnemigo().getPosY();
         getEnemigo().setEnSuelo(true);
         velocidadY=0;
     }
@@ -71,28 +73,29 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     }
 
  @Override
-    public void actualizar(float deltaTime) {
+    public void actualizar() {
         if (contadorRebotes == MAX_REBOTES) {
             morir();
         }
         if(getEnemigo().getPosY()>=ConstantesVistas.PANEL_ALTO-10)
             if(getEnemigo().getPosX()<=0 || getEnemigo().getPosX()>=ConstantesVistas.PANEL_ANCHO)
-                if(contadorTiempo==MAX_REBOTES)
+                if(contadorFrames==MAX_REBOTES)
                     morir();
 
         if (derritiendose) {
             getEnemigo().setPosX(getEnemigo().getPosX());
 
-            contadorTiempo+=deltaTime;
+            contadorFrames++;
 
-            if (contadorTiempo>= DURACION_DERRETIR) {
+            if (contadorFrames >= DURACION_DERRETIR) {
                 getEnemigo().setActivo(false);
             }
-            return; 
+            return; // corta para no ejecutar más abajo
         }
         // comportamiento normal de movimiento y rebote
         else {
             float posX = getEnemigo().getPosX();
+            //float posY = getEnemigo().getPosY();
             float ancho = getEnemigo().getAncho();
             
             

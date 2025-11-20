@@ -39,6 +39,7 @@ public abstract class EntidadJuego {
     protected Direccion direccionActual;
     protected ClaveSkinEntidad claveSkinActual;
     protected MapeoPosiciones mapeoPosiciones;
+    protected Direccion chocandoConPlataforma;
     protected boolean enSuelo;
     protected boolean relevanteEnPasajeDeNivel;
     protected boolean entidadEnemigo;
@@ -51,6 +52,7 @@ public abstract class EntidadJuego {
         enSuelo = true;
         
         saltando = false;
+        chocandoConPlataforma = null;
        
         this.claveSkinActual = ClaveSkinEntidad.QUIETO;
         
@@ -141,6 +143,14 @@ public abstract class EntidadJuego {
         saltando = valor;
     }
 
+    public Direccion isChocandoConPlataforma() {
+        return chocandoConPlataforma;
+    }
+
+    public void setChocandoConPlataforma(Direccion valor) {
+        chocandoConPlataforma = valor;
+    }
+
     public boolean isEntidadEnemigo() {
         return entidadEnemigo;
     }
@@ -188,11 +198,11 @@ public abstract class EntidadJuego {
     }
 
     public float getAncho(){
-        return spriteActual.getWidth();
+        return ancho;
     }
 
     public float getAlto(){
-        return spriteActual.getHeight();
+        return alto;
     }
 
     public boolean isActivo() {
@@ -203,7 +213,13 @@ public abstract class EntidadJuego {
         this.activo = visible;
         notificarObserverGrafico(); // para que la GUI actualice el sprite
     }
-     
+    
+    //abstractos
+
+    /*public abstract void notificarObservers();
+    public abstract void agregarObserver(Observer obs);
+    */
+    
     public void agregarObserverGrafico(ObserverGrafico o) {
         observadoresGrafico.add(o);
     }
@@ -267,7 +283,7 @@ public abstract class EntidadJuego {
 
     public abstract void noHayColisiones();
     
-    public void actualizar(float deltaTime) {}
+    public void actualizar() {}
     
 
     public void setObservadoresGrafico(List<ObserverGrafico> observadoresGrafico) {
@@ -298,12 +314,57 @@ public abstract class EntidadJuego {
         float plataformaY = p.getPosY();
         float plataformaAncho = p.getAncho();
 
-        float tolerancia = 5f;
+        float tolerancia = 5f; // margen para aterrizar
 
         boolean sobreHorizontal = (jugadorX + jugadorAncho > plataformaX) && (jugadorX < plataformaX + plataformaAncho);
         boolean sobreVertical = (jugadorY + jugadorAlto >= plataformaY - tolerancia) && (jugadorY + jugadorAlto <= plataformaY + tolerancia);
 
         setEnSuelo(sobreHorizontal && sobreVertical);
+
+        // Solo ajustar la posición si NO está saltando ni trepando
+        if(isEnSuelo() && !isSaltando()) {
+            setPosY(plataformaY - jugadorAlto);
+        }
     }
 
+    public void chequearChocandoConPlataforma(Plataforma p) {
+        float jugadorX = getPosX();
+        float jugadorY = getPosY();
+        float jugadorAncho = getAncho();
+        float jugadorAlto = getAlto();
+
+        float limiteIzqPlataforma = p.getLimiteRealIzquierda();
+        float limiteDerPlataforma = p.getLimiteRealDerecha();
+        float plataformaY = p.getPosY();
+        float plataformaAlto = p.getAlto();
+
+        // Comprobamos que estén más o menos a la misma altura (solapamiento vertical)
+        boolean intersectanVerticalmente =
+            (jugadorY < plataformaY + plataformaAlto) &&
+            (jugadorY + jugadorAlto > plataformaY);
+
+        if (intersectanVerticalmente) {
+            float margen = 6f;
+
+            // Choca lado izquierdo de plataforma → bloquea derecha
+            if (jugadorX + jugadorAncho >= limiteIzqPlataforma &&
+                jugadorX + jugadorAncho <= limiteIzqPlataforma + margen)
+            {
+                setChocandoConPlataforma(Direccion.DERECHA);
+            }
+
+            // Choca lado derecho de plataforma → bloquea izquierda
+            else if (jugadorX <= limiteDerPlataforma &&
+                    jugadorX >= limiteDerPlataforma - margen)
+            {
+                setChocandoConPlataforma(Direccion.IZQUIERDA);
+            }
+
+            else setChocandoConPlataforma(null);
+
+        } else {
+            setChocandoConPlataforma(null);
+        }
+
+    }
 }

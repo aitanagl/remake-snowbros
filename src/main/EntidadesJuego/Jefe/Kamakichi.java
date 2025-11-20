@@ -41,11 +41,11 @@ public class Kamakichi extends Jefe {
     }
 
     @Override
-    public void actualizar(float deltaTime){
-        super.actualizar(deltaTime);
+    public void actualizar(){
+        super.actualizar();
 
         if(disparando){
-            tiempoDesdeQueDisparo+=deltaTime;
+            tiempoDesdeQueDisparo+=0.016f;
         }
         if(tiempoDesdeQueDisparo>=MAX_tiempoEntreAtaques){
             tiempoDesdeQueDisparo=0;
@@ -118,7 +118,10 @@ public class Kamakichi extends Jefe {
     public void noHayColisiones() {}
 
     @Override
-    public void colisionarCon(Jefe j) {}
+    public void colisionarCon(Jefe j) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
+    }
     @Override
     public void setDisparoListener(DisparoListener disparo){
         disparoListener=disparo;

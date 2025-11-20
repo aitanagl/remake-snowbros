@@ -15,7 +15,8 @@ public class CaminarNormalStrategy implements CaminarStrategy {
     public void ejecutar(Jugador jugador, Direccion dir) {
         
         if(jugador.getPosX() < ConstantesVistas.PANEL_ANCHO && jugador.getPosX() > 0) {
-
+            
+            if(jugador.isChocandoConPlataforma() != dir) { 
                 
                 if(jugador.getClaveJugador() != ClaveSkinEntidad.SALTANDO && jugador.getClaveJugador() != ClaveSkinEntidad.CAYENDO)
                     jugador.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
@@ -28,6 +29,7 @@ public class CaminarNormalStrategy implements CaminarStrategy {
                 if (nuevaX >= 0 && nuevaX + jugador.getAncho() <= ConstantesVistas.PANEL_ANCHO) {
                     jugador.setPosX(nuevaX);
                 }
+            }
         }
         
     }

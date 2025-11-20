@@ -46,10 +46,10 @@ public class ColisionManager {
     }
     
     private List<EntidadJuego> obtenerEntidadesCercanas(EntidadJuego entidad) {
-        float alturaExtra = 7;
+        float alturaExtra=10;
         return grid.obtenerEntidadesEnArea(
             entidad.getPosX() - MARGEN_BUSQUEDA, 
-            entidad.getPosY() - MARGEN_BUSQUEDA, 
+            entidad.getPosY() - MARGEN_BUSQUEDA +2, 
             entidad.getAncho() + (MARGEN_BUSQUEDA * 2),
             entidad.getAlto() + (MARGEN_BUSQUEDA * 4)+alturaExtra
         );
@@ -87,6 +87,7 @@ public class ColisionManager {
             return true;
         }
         if (otra.getHitbox() == null) {
+            System.err.println("[CollisionManager] ⚠️ Entidad sin hitbox: " + otra.getClass().getSimpleName());
             return true;
         }
         return false;

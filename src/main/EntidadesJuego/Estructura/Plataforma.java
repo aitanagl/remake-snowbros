@@ -1,14 +1,18 @@
 package EntidadesJuego.Estructura;
 
-import java.awt.Rectangle;
+import java.util.List;
 
 import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.Direccion;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
+
+import java.awt.Rectangle;
+import java.util.ArrayList;
+
 import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Juego.EntidadJuego;
 
 public class Plataforma extends Estructura {
+    protected List<EntidadJuego> listaPlataformaEntera;
 
     public Plataforma(float[] posiciones) {
         super(posiciones);
@@ -16,12 +20,14 @@ public class Plataforma extends Estructura {
         
         ancho = spriteActual.getWidth();
         alto = spriteActual.getHeight();
+
+        listaPlataformaEntera = new ArrayList<>();
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
     @Override
-    public void actualizar(float deltaTime) {
+    public void actualizar() {
     }
 
     public boolean esResbaladiza() {
@@ -38,6 +44,40 @@ public class Plataforma extends Estructura {
         soportaEntidades = true;
     }
 
+    public float getLargoReal() {
+        EntidadJuego primero, ultimo;
+        primero = listaPlataformaEntera.get(0);
+        ultimo = listaPlataformaEntera.get(listaPlataformaEntera.size()-1);
+
+        float resultado = ((ultimo.getPosX() + ultimo.getSpriteActual().getWidth()) - primero.getPosX());
+        
+        return resultado;
+    }
+
+    public void setPlataformaEntera(List<EntidadJuego> lista) {
+        listaPlataformaEntera = lista;
+    }
+
+    public List<EntidadJuego> getPlataformaEntera() {
+        return listaPlataformaEntera;
+    }
+    
+    public float getLimiteRealIzquierda() {
+        if (listaPlataformaEntera == null || listaPlataformaEntera.isEmpty())
+            return this.getPosX();
+
+        return listaPlataformaEntera.get(0).getPosX();
+    }
+
+    public float getLimiteRealDerecha() {
+        if (listaPlataformaEntera == null || listaPlataformaEntera.isEmpty())
+            return this.getPosX() + this.getSpriteActual().getWidth();
+
+        EntidadJuego ultima = listaPlataformaEntera.get(listaPlataformaEntera.size()-1);
+        return ultima.getPosX() + ultima.getSpriteActual().getWidth();
+    }   
+
+
     @Override
     public void colisionarCon(EntidadJuego e) {
         e.colisionarCon(this);
@@ -52,31 +92,4 @@ public class Plataforma extends Estructura {
     public void colisionarCon(Jugador j) {
         j.colisionarCon(this);
     }
-
-    public void aplicarEfecto(Enemigo e) {
-        aplicarAjuste(e);
-    }
-
-    public void aplicarAjuste(Enemigo e) {
-        if(e.isEnSuelo() && !e.isSaltando()) {
-            e.setPosY(getPosY() - e.getSpriteActual().getHeight());
-        }
-    }
-
-    public void cambiarDireccion(Enemigo e) {
-        Direccion nuevaDir = (e.getDireccionActual()==Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
-
-        if(nuevaDir==Direccion.DERECHA && getDireccionActual()==Direccion.DERECHA) {
-            if(e.getPosX()+e.getAncho() == getPosX()+getAncho()) {
-                e.setDireccionActual(nuevaDir);
-            }
-        }
-        else if(nuevaDir==Direccion.IZQUIERDA && getDireccionActual()==Direccion.IZQUIERDA) {
-            if(e.getPosX() == getPosX()) {
-                e.setDireccionActual(nuevaDir);
-            }
-        }
-
-        e.setDireccionActual(nuevaDir);
-    }    
 }

@@ -80,6 +80,8 @@ public class ModoSupervivencia extends ModoDeJuego {
     }
 
     Nivel oleada = generadorNivel.crearNivel(2, this);
+
+    int agregados = 0;
     for (EntidadJuego e : oleada.obtenerMapeo().obtenerTodasLasEntidades()) {
 
       nivelActualRef.agregarEntidad(e);
@@ -88,6 +90,8 @@ public class ModoSupervivencia extends ModoDeJuego {
 
       nivelActualRef.registrarEnColisiones(e);
       nivelActualRef.notificarNuevaEntidad(e);
+
+      agregados++;
     }
   }
 

@@ -75,10 +75,10 @@ public class BolaDeNieve extends Proyectil {
     
 
   @Override
-  public void actualizar(float deltaTime) {
+  public void actualizar() {
     if (!activo) return;
     
-    tiempoTranscurrido += deltaTime;
+    tiempoTranscurrido += 0.016f;
     
     if (tiempoTranscurrido >= tiempoVida) {
       desaparecer();

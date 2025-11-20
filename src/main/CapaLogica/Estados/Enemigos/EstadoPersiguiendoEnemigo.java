@@ -57,15 +57,15 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     }
 
     @Override
-    public void actualizar(float deltaTime) {
+    public void actualizar() {
         if(!getEnemigo().isEnSuelo()) {
             getEnemigo().setPosY(getEnemigo().getPosY() + 8 );
         }
         
-        perseguir(deltaTime);
+        perseguir();
     }
 
-    public void perseguir(float deltaTime) {
+    public void perseguir() {
         Jugador jugador = Jugador.getInstance();
         if (jugador == null) {
             getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());
@@ -90,7 +90,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
             return;
         }
 
-        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION*deltaTime;
+        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION*0.016f;
         if (getEnemigo().isEnSuelo()) {
             if (jugadorX > enemigoX) {
                 getEnemigo().setPosX((enemigoX + velocidad));
@@ -114,6 +114,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
 
     @Override
     public void colisionarCon(Plataforma p) {
+        getEnemigo().chequearChocandoConPlataforma(p);
         getEnemigo().chequearEnSuelo(p);
 
         getEnemigo().setPosY(p.getPosY() - getEnemigo().getAlto());

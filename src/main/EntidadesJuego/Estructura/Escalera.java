@@ -14,7 +14,7 @@ public class Escalera extends Estructura {
     }
 
     @Override
-    public void actualizar(float deltaTime) {
+    public void actualizar() {
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {

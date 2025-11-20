@@ -16,7 +16,7 @@ public class RanaDeFuego extends Enemigo {
     protected boolean disparando;
     protected DisparoListener disparoListener;
     protected FabricaEntidades fabricaEntidades;
-    protected static final float coolDownDisparo=6;
+    protected static final float coolDownDisparo=5;
     protected float tiempoDesdeQueDisparo;
 
     public RanaDeFuego(float[] posiciones) {
@@ -44,11 +44,11 @@ public class RanaDeFuego extends Enemigo {
     }
 
     @Override
-    public void actualizar(float deltaTime){
-        estado.actualizar(deltaTime);
+    public void actualizar(){
+        estado.actualizar();
       
         if(disparando){
-            tiempoDesdeQueDisparo+=deltaTime;
+            tiempoDesdeQueDisparo+=0.016f;
         }
         if(tiempoDesdeQueDisparo>=coolDownDisparo){
             tiempoDesdeQueDisparo=0;

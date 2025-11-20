@@ -1,7 +1,9 @@
 package Juego;
 
 import java.util.HashMap;
+import java.util.List;
 
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Juego.Nivel.GeneradorNivelGeneral;
 import Juego.Nivel.Nivel;
@@ -33,12 +35,17 @@ public class ModoClasico extends ModoDeJuego {
 
   @Override
   public void iniciar(Nivel nivel) {}
+  
+  @Override
+  public List<Enemigo> obtenerEnemigosNivelActual() {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'obtenerEnemigosNivelActual'");
+  }
 
   @Override
   public int getNumeroNivelActual() {
     return nivelReal;
   }
-
   public int getNivelInterno() {
     return nivelInterno; 
   }

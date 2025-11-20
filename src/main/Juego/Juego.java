@@ -18,6 +18,7 @@ import CapaLogica.Commands.CommandSaltar;
 import CapaLogica.Commands.CommandSaltarRelease;
 import CapaLogica.Commands.CommandWink;
 import CapaLogica.Direccion;
+import CapaLogica.Estados.Jugador.EstadoInvulnerableJugador;
 import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
@@ -142,7 +143,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         
         synchronized (lockActualizacion) {
             if (jugador != null && jugador.getEstadoJugador() != null) {
-                jugador.actualizar(deltaTime);
+                jugador.getEstadoJugador().actualizar();
             }
             
             if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
@@ -160,7 +161,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                             // Marcar para eliminación
                             entidadesAEliminar.add(entidad);
                         } else {
-                            entidad.actualizar(deltaTime);
+                            entidad.actualizar();
                         }
                     }
                 }
@@ -213,6 +214,29 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     public void setObserverHUD(ObserverHUD hud) {
         this.observerHUD = hud;
         // ELIMINAR la inicialización de tiempo, lo maneja TimerManager
+    }
+    
+    private void reiniciarNivelActual() {
+        System.out.println("=== REINICIANDO NIVEL ACTUAL ===");
+        
+        // CAMBIAR: Usar TimerManager para reiniciar tiempo
+        if (timerManager != null) {
+            timerManager.reiniciar();
+        }
+        
+        // Reiniciar posición del jugador
+        if (jugador != null) {
+            jugador.cambiarEstadoJugador(new EstadoInvulnerableJugador());
+        }
+        
+        // Recargar el nivel actual
+        int numeroNivelActual = nivelActual.getNumeroNivel();
+        desactivarEntidadesNivelActual();
+        cargarNivel(numeroNivelActual);
+        
+        // Actualizar HUD
+        controladorGrafica.registrarHUDJugador(jugador);
+        controladorGrafica.registrarHUDNivel(nivelActual);
     }
     
     // ==================== GAME LOOP ====================
@@ -328,6 +352,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         
         for (EntidadJuego entidad : entidades) {
             if (entidad != null) {
+                float x = entidad.getPosX();
+                float y = entidad.getPosY();
                 
                 controladorGrafica.registrarEntidad(entidad);
                 controladorGrafica.registrarSilueta(entidad);

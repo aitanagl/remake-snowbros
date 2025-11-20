@@ -1,9 +1,12 @@
 package CapaLogica.Estados.Enemigos;
 
-import EntidadesJuego.Estructura.*;
+import EntidadesJuego.Estructura.Pared;
+import EntidadesJuego.Estructura.ParedDestructible;
+import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Proyectil.*;
+import EntidadesJuego.Proyectil.BolaDeNieve;
+import EntidadesJuego.Proyectil.Proyectil;
 
 public abstract class EstadoEnemigo {
     protected Enemigo miEnemigo;
@@ -33,7 +36,7 @@ public abstract class EstadoEnemigo {
 
     public abstract void aumentarNieve(int fuerza);
     
-    public abstract void actualizar(float deltaTime);
+    public abstract void actualizar();
 
     public abstract void colisionarCon(Enemigo otroEnemigo);
 

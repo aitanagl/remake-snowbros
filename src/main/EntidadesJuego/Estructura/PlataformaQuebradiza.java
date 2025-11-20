@@ -1,13 +1,15 @@
 package EntidadesJuego.Estructura;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.awt.Rectangle;
-
 import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
+import Juego.EntidadJuego;
 
 public class PlataformaQuebradiza extends Plataforma {
     protected float tiempoTranscurrido;
-    protected static final float TIEMPO_MAX = 3;
+    protected static final float TIEMPO_MAX = 1;
     protected static final int puntos = 300;
     protected boolean empezoContadorTiempo;
 
@@ -23,14 +25,51 @@ public class PlataformaQuebradiza extends Plataforma {
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
-    public void actualizar(float deltaTime) {
-        tiempoTranscurrido += deltaTime;
+    public void actualizar() {
+        tiempoTranscurrido += 0.016f;
     }
 
     public void desaparecer() {
         SoundManager.playSound(this.toString(), "lego-breaking.wav");
         setActivo(false);
         notificarObserverGrafico();
+    }
+
+    private void reestablecerPlataformasCompletasAMisLados() {
+        List<EntidadJuego> listaIzquierda = new ArrayList<>();
+        List<EntidadJuego> listaDerecha = new ArrayList<>();
+        List<EntidadJuego> listaEntera = getPlataformaEntera();
+
+        boolean antesDeMi = true;
+
+        for(EntidadJuego ent : listaEntera) {
+            if(ent==this)
+                antesDeMi = false;
+            else {
+                if(antesDeMi) {
+                    listaIzquierda.add(ent);
+                }
+                else {
+                    listaDerecha.add(ent);
+                }
+            }
+        }
+
+        antesDeMi = true;
+
+        for(EntidadJuego ent : listaEntera) {
+            if(ent==this)
+                antesDeMi = false;
+            else {
+                Plataforma p = (Plataforma) ent;
+                if(antesDeMi) {
+                    p.setPlataformaEntera(listaIzquierda);
+                }
+                else {
+                    p.setPlataformaEntera(listaDerecha);
+                }
+            }
+        }
     }
 
     @Override
@@ -50,9 +89,9 @@ public class PlataformaQuebradiza extends Plataforma {
             j.aumentarPuntaje(puntos);
             soportaEntidades = false;
             j.setEnSuelo(false);
+            reestablecerPlataformasCompletasAMisLados();
             desaparecer();
         }
-        
         j.actualizarHitbox();
         j.notificarObserverGrafico();
     }

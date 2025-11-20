@@ -16,6 +16,7 @@ public class Bomba extends Proyectil {
   private float posYInicial;
   private float tiempoTranscurrido;
   private static final float tiempoVida = 7;
+  private int fuerza;
 
   public Bomba(float[] posiciones, Direccion direccionDuenio) {
     super(posiciones);
@@ -29,6 +30,7 @@ public class Bomba extends Proyectil {
     danio=1;
     velocidad=4;
     duenio=null;
+    this.fuerza = fuerza;
     activo = true;
     this.direccionActual = direccionDuenio;
     this.posYInicial = posiciones[1];
@@ -47,10 +49,10 @@ public class Bomba extends Proyectil {
   }
 
   @Override
-  public void actualizar(float deltaTime){
+  public void actualizar(){
     if (!activo) return;
     
-    tiempoTranscurrido += deltaTime;
+    tiempoTranscurrido += 0.016f;
     
     if (tiempoTranscurrido >= tiempoVida) {
       desaparecer();

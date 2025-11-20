@@ -89,9 +89,7 @@ public class Moghera extends Jefe {
     public void colisionarCon(Pared pared) {}
 
     @Override
-    public void colisionarCon(Jugador jugador) {
-        estado.colisionarCon(jugador);
-    }
+    public void colisionarCon(Jugador jugador) {}
     
 
     @Override

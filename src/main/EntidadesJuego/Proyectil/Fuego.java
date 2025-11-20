@@ -2,8 +2,8 @@ package EntidadesJuego.Proyectil;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 
@@ -19,7 +19,7 @@ public class Fuego extends Proyectil {
     spriteActual=fabricasprites.crearFuego(direccionActual);
     tiempoTranscurrido=0.0f;
     tiempoVida=3.0f;
-    velocidad=100f;
+    velocidad=3f;
     activo=true;
     if (spriteActual != null) {
       this.ancho = spriteActual.getWidth();
@@ -31,15 +31,15 @@ public class Fuego extends Proyectil {
     
   }
   @Override
-  public void actualizar(float deltaTime){
+  public void actualizar(){
 
     if(!activo) return;
-    tiempoTranscurrido+=deltaTime;
+    tiempoTranscurrido+=0.016f;
     if(tiempoTranscurrido>= tiempoVida){
       desaparecer();
       return;
     }
-    float dx= (direccionActual==Direccion.DERECHA) ? velocidad*deltaTime : -velocidad*deltaTime;
+    float dx= (direccionActual==Direccion.DERECHA) ? velocidad : -velocidad;
     setPosX(posX+dx);
     notificarObserverGrafico();
     notificarObserverMovimiento();

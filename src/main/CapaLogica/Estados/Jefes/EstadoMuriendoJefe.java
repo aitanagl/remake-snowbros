@@ -40,7 +40,7 @@ public class EstadoMuriendoJefe extends EstadoJefe {
     public void aumentarNieve(int fuerza) {}
 
     @Override
-    public void actualizar(float deltaTime) {}
+    public void actualizar() {}
 
     @Override
     public void colisionarCon(BolaDeNieve b) {}

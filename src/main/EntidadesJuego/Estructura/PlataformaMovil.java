@@ -4,6 +4,7 @@ import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.ConstantesVistas;
+import Juego.EntidadJuego;
 
 public class PlataformaMovil extends Plataforma {
     protected static final int puntos = 200;
@@ -21,14 +22,26 @@ public class PlataformaMovil extends Plataforma {
     }
 
     @Override
-    public void actualizar(float deltaTime) {
+    public void actualizar() {
+        if (listaPlataformaEntera == null || listaPlataformaEntera.size() < 2) {
+            System.err.println("PlataformaMovil: lista incompleta, tamaño = " + 
+                (listaPlataformaEntera != null ? listaPlataformaEntera.size() : "null"));
+            return;
+        }
 
+        float deltaTime = 0.016f;
         float desplazamiento = (direccionActual == Direccion.DERECHA)
                 ? velocidadMovimiento * deltaTime
                 : -velocidadMovimiento * deltaTime;
+
+        EntidadJuego primerBloque = listaPlataformaEntera.get(0);
+        EntidadJuego ultimoBloque = listaPlataformaEntera.get(listaPlataformaEntera.size() - 1);
         
-        float nuevaIzquierda = getPosX() + desplazamiento;
-        float nuevaDerecha = nuevaIzquierda + getAncho();
+        float posIzqActual = primerBloque.getPosX();
+        float anchoTotal = getLargoReal();
+        
+        float nuevaIzquierda = posIzqActual + desplazamiento;
+        float nuevaDerecha = nuevaIzquierda + anchoTotal;
 
         if (nuevaIzquierda < 0 || nuevaDerecha > ConstantesVistas.PANEL_ANCHO) {
             direccionActual = (direccionActual == Direccion.DERECHA)
@@ -36,8 +49,16 @@ public class PlataformaMovil extends Plataforma {
                     : Direccion.DERECHA;
             return;
         }
-        
-        setPosX(getPosX() + desplazamiento);
+
+        for (EntidadJuego bloque : listaPlataformaEntera) {
+            if (bloque != this) {
+                bloque.setPosX(bloque.getPosX() + desplazamiento);
+                bloque.actualizarHitbox();
+                bloque.notificarObserverGrafico();
+            }
+        }
+
+        this.posX += desplazamiento;
         actualizarHitbox();
         notificarObserverGrafico();
         notificarObserverMovimiento();

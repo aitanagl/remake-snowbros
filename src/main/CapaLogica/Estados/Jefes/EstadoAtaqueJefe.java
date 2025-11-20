@@ -76,12 +76,12 @@ public class EstadoAtaqueJefe extends EstadoJefe {
     }
 
     @Override
-    public void actualizar(float deltaTime) {
+    public void actualizar() {
         getJefe().notificarObserverGrafico();
         getJefe().notificarObserverMovimiento();
         
-        contadorEntreAtaques += deltaTime;
-        contadorEntreMovimientos += deltaTime;
+        contadorEntreAtaques += 0.016f;
+        contadorEntreMovimientos += 0.016f;
 
         if(contadorEntreMovimientos >= getJefe().getTiempoMaxEntreMovimientos()) {
             contadorEntreMovimientos = 0;

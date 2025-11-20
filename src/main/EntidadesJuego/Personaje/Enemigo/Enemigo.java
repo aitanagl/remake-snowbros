@@ -53,7 +53,7 @@ public abstract class Enemigo extends EntidadJuego {
         this.estado=new EstadoPatrullandoEnemigo();
         this.enSuelo=true;
         this.relevanteEnPasajeDeNivel=true;
-        this.velocidadMovimiento = 10;
+        this.velocidadMovimiento = 20;
         this.comportamientoMovimiento=new MovimientoNormal();
 
         entidadEnemigo=true;
@@ -150,11 +150,11 @@ public abstract class Enemigo extends EntidadJuego {
     public void dropearPocion() {
     }
     @Override
-    public void actualizar(float deltaTime) {
+    public void actualizar() {
         if(!isActivo()){
             return;
         }
-        estado.actualizar(deltaTime);
+        estado.actualizar();
     }
     
     @Override
@@ -200,6 +200,7 @@ public abstract class Enemigo extends EntidadJuego {
 
     public void colisionarCon(ParedDestructible p){
         estado.colisionarCon(p);
+       
     }
 
     @Override
