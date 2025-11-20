@@ -6,20 +6,17 @@ public class EstadoPatrullandoTroll extends EstadoPatrullandoEnemigo {
     private TrollAmarillo troll;
     private static final float gravedad=800f;
     public EstadoPatrullandoTroll(TrollAmarillo t){
-        super();
-
         troll=t;
     }
 
     @Override
-    public void actualizar(){
-         float deltaTime = 0.016f;
+    public void actualizar(float deltaTime){
         
         if (!troll.isEnSuelo()) {
             
-            troll.setVelocidadVertical(troll.getVelocidadVertical()+gravedad*0.016f);
-            if (troll.getVelocidadVertical() > 500f) {
-                troll.setVelocidadVertical(500f);
+            troll.setVelocidadVertical(troll.getVelocidadVertical()+gravedad*deltaTime);
+            if (troll.getVelocidadVertical() > 200f) {
+                troll.setVelocidadVertical(200f);
             }
             
             troll.setPosY(troll.getPosY() + troll.getVelocidadVertical() * deltaTime);
@@ -27,13 +24,12 @@ public class EstadoPatrullandoTroll extends EstadoPatrullandoEnemigo {
             troll.setVelocidadVertical(0);
         }
         
-        if (troll.getComportamientoMovimiento() != null) {
-            troll.getComportamientoMovimiento().ejecutar(troll);
-        }
-        
-        troll.actualizarHitbox();
-        
         troll.notificarObserverMovimiento();
         troll.notificarObserverGrafico();
+        
+        if (troll.getComportamientoMovimiento() != null) {
+            troll.getComportamientoMovimiento().ejecutar(troll,deltaTime);
+        }
+    
     }
 }

@@ -11,7 +11,6 @@ import javax.swing.SwingUtilities;
 import java.awt.Color;
 
 import EntidadesJuego.Personaje.Jugador;
-import Fabricas.FabricaEntidades;
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
 import Grafica.Paneles.PanelGameOver;

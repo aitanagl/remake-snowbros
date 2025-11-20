@@ -16,9 +16,9 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.PlataformaQuebradiza;
 import EntidadesJuego.Estructura.PlataformaResbaladiza;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Jefe.Jefe;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -48,6 +48,9 @@ public class Jugador extends Personaje {
     protected boolean trepando;
     protected boolean enEscalera;
     protected Enemigo enemigoQueEmpujo;
+    protected Direccion chocandoConPlataforma;
+    private int paddingX = 15; 
+    private int paddingY = 5;
 
     private static final float velocidadMovimientoBase = 160.0f;
     private static final int fuerzaBase = 1;
@@ -71,6 +74,7 @@ public class Jugador extends Personaje {
         enEscalera = false;
         trepando = false;
         enemigoQueEmpujo = null;
+        chocandoConPlataforma = null;
         estadoActual = new EstadoNormalJugador();
         this.vidas = 3;
         this.fuerza = fuerzaBase;
@@ -86,7 +90,13 @@ public class Jugador extends Personaje {
         posXInicial = posX;
         posXInicial = posY;
         
-        hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
+        hitbox = new Rectangle(
+            (int)posX + paddingX / 2, 
+            (int)posY + paddingY, 
+            ancho - paddingX, 
+            alto - paddingY
+        );
+
         observadoresGrafico = new ArrayList<>();
         observadoresEstado = new ArrayList<>();
         observadoresMuerte = new ArrayList<>();
@@ -232,6 +242,14 @@ public class Jugador extends Personaje {
         this.enEscalera = valor;
     }
 
+    public Direccion isChocandoConPlataforma() {
+        return chocandoConPlataforma;
+    }
+
+    public void setChocandoConPlataforma(Direccion valor) {
+        chocandoConPlataforma = valor;
+    }
+
     public boolean isTrepando() {
         return trepando;
     }
@@ -344,7 +362,7 @@ public class Jugador extends Personaje {
     
     // ==================== ACTUALIZACIÓN Y SPRITE ====================
     public void actualizar(float deltaTime) {
-        estadoActual.actualizar();
+        estadoActual.actualizar(deltaTime);
     }
 
     public void quieto () {
@@ -358,10 +376,13 @@ public class Jugador extends Personaje {
     }
 
     public void actualizarHitbox() {
-        hitbox.setLocation((int)posX, (int)posY);
-        hitbox.setSize(ancho, alto);
+        hitbox.setBounds(
+            (int)posX + paddingX / 2,
+            (int)posY + paddingY,
+            ancho - paddingX, 
+            alto - paddingY
+        );
     }
-
     
     // ==================== GESTIÓN DE VIDAS Y MUERTE ====================
     public void morir() {
@@ -409,10 +430,7 @@ public class Jugador extends Personaje {
     }
     
     public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {
-        float velocidadAumentada = getVelocidadMovimiento() + incrementoVelocidad;
-
         cambiarEstadoJugador(new EstadoVelocidadAumentada(incrementoVelocidad, tiempoEfecto));
-
     }
 
     
@@ -509,5 +527,44 @@ public void colisionarCon(PowerUp p) {
         this.empujandoBola = empujandoBola;
     }
 
+    public void chequearChocandoConPlataforma(Plataforma p) {
+        
+        float jugadorX = getPosX();
+        float jugadorY = getPosY();
+        float jugadorAncho = getAncho();
+        float jugadorAlto = getAlto();
 
+        float limiteIzqPlataforma = p.getPosX();
+        float limiteDerPlataforma = p.getPosX()+p.getAncho();
+        float plataformaY = p.getPosY();
+        float plataformaAlto = p.getAlto();
+
+        Direccion resultadoDireccion = null;
+
+        // Comprobamos que estén más o menos a la misma altura (solapamiento vertical)
+        boolean intersectanVerticalmente =
+            (jugadorY < plataformaY + plataformaAlto) &&
+            (jugadorY + jugadorAlto > plataformaY);
+
+        if (intersectanVerticalmente) {
+            float margen = 6f;
+
+            // Choca lado izquierdo de plataforma → bloquea derecha
+            if (jugadorX + jugadorAncho >= limiteIzqPlataforma &&
+                jugadorX + jugadorAncho <= limiteIzqPlataforma + margen)
+            {
+                resultadoDireccion = Direccion.DERECHA;
+            }
+
+            // Choca lado derecho de plataforma → bloquea izquierda
+            else if (jugadorX <= limiteDerPlataforma &&
+                    jugadorX >= limiteDerPlataforma - margen)
+            {
+                resultadoDireccion = Direccion.IZQUIERDA;
+            }
+
+        }
+
+        setChocandoConPlataforma(resultadoDireccion);
+    }
 }

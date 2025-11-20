@@ -50,8 +50,8 @@ public abstract class Proyectil extends EntidadJuego {
     }
 
 
-    public void actualizar() {
-        posX += velocidad * (direccionActual == Direccion.DERECHA ? 1 : -1);
+    public void actualizar(float deltaTime) {
+        posX += velocidad * (direccionActual == Direccion.DERECHA ? 1 : -1)*deltaTime;
         actualizarHitbox();
     }
 

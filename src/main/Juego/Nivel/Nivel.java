@@ -49,7 +49,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         cantFantasmas=0;
         this.calabazaAparecida = false;
         this.tiempoAcumuladoCalabaza = 0f;
-        this.tiempoParaCalabaza = 30f;
+        this.tiempoParaCalabaza = 120f;
 
         if(numero==1 || numero==3 || numero==5) {
             permiteCalabaza=true;
@@ -208,7 +208,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
                 }
                 return;
             }else{
-                tiempoAcumuladoFantasma+=0.016f;
+                tiempoAcumuladoFantasma+=deltaTime;
                 if(tiempoAcumuladoFantasma>=tiempoParaFantasma && cantFantasmas<maxFantasmas){
                     tiempoAcumuladoFantasma=0f;
                     aparecerFantasma();
@@ -227,7 +227,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         
         float[] nuevaPos = {
             (ConstantesVistas.PANEL_ANCHO / 2f),
-            14
+            20
         };
         
         Calabaza calabaza = new Calabaza(nuevaPos);

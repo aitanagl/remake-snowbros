@@ -19,8 +19,8 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
     //atributos para que se descongelxe
     private int cantidadNieveActual;
-    private int tiempoCongelado;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 5000;
+    private float tiempoCongelado;
+    private static final int tiempoParaDescongelar = 10;
     private boolean descongelando;
     
 
@@ -64,8 +64,8 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
 
     @Override
-    public void actualizar() {
-        tiempoCongelado++;
+    public void actualizar(float deltaTime) {
+        tiempoCongelado+=deltaTime;
         getEnemigo().notificarObserverMovimiento();
         
         if (jugadorEmpujando) {
@@ -78,7 +78,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
             int multiplicadorDireccion = (direccionEmpuje == Direccion.IZQUIERDA) ? -1 : 1;
 
-            float resultado = nuevaPosX + ((getEnemigo().getSpriteActual().getWidth())*multiplicadorDireccion);
+            float resultado = nuevaPosX + ((getEnemigo().getAncho())*multiplicadorDireccion);
             
             if(resultado > 0 && resultado < ConstantesVistas.PANEL_ANCHO)
                 getEnemigo().setPosX(nuevaPosX); 
@@ -92,11 +92,9 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
             if (!descongelando) {
                 descongelando = true;
                 tiempoCongelado = 0;
-                // CORRECCIÓN: Asegurar que el sprite vuelva a CONGELADO
                 getEnemigo().spriteAutomatico(ClaveSkinEntidad.CONGELADO);
             }
-            // CORRECCIÓN: Verificar descongelamiento
-            if (tiempoCongelado >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
+            if (tiempoCongelado >= tiempoParaDescongelar) {
                 iniciarDescongelamiento();
             }
         }
@@ -116,7 +114,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     @Override
     public void colisionarCon(BolaDeNieve b) {}
 
-
     @Override
     public void colisionarCon(Plataforma p) {
       getEnemigo().setEnSuelo(true);
@@ -126,7 +123,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     @Override
     public void colisionarCon(Pared p) {
         miEnemigo.setPosX(p.getPosX()-miEnemigo.getAncho());
-      
     }
 
     @Override

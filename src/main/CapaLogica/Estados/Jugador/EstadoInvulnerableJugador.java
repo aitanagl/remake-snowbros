@@ -7,24 +7,22 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.Trampa;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.Nivel.DisparoListener;
-import EntidadesJuego.Estructura.PlataformaMovil;
 
-public class EstadoInvulnerableJugador extends EstadoJugador {
+public class EstadoInvulnerableJugador extends EstadoNormalJugador {
     
-    private int contadorFrames;
     private Thread threadMuriendo;
     private Thread threadTiempoInvulnerable;
 
     public EstadoInvulnerableJugador() {
         getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-        contadorFrames=0;
     }
 
     @Override
@@ -126,7 +124,7 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
     public void saltar() {}
 
     @Override
-    public void actualizar() {}
+    public void actualizar(float deltaTime) {}
 
     @Override
     public void jugadorQuieto() {}

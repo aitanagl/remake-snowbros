@@ -11,8 +11,8 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoMuriendoEnemigo extends EstadoEnemigo {
-  private int contadorFrames;
-  private static final int DURACION_MUERTE = 100;
+  private float contadorTiempo=0;
+  private static final float DURACION_MUERTE = 3f;
 
   @Override
   public void entrar() {
@@ -21,22 +21,23 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
     System.out.println("sume 300 ptos");
     jugador.aumentarPuntaje(getEnemigo().getPuntosAlEmpujar());
     getEnemigo().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-    contadorFrames = 0;
+    
   }
 
   @Override
-  public void actualizar() {
-    contadorFrames++;
+  public void actualizar(float deltaTime) {
+    contadorTiempo+=deltaTime;
+   
 
-    if(contadorFrames >= DURACION_MUERTE) {
+    if(contadorTiempo >= DURACION_MUERTE) {
       getEnemigo().spriteAutomatico(ClaveSkinEntidad.MUERTO);
     }
 
-    if(contadorFrames==DURACION_MUERTE+70) {
+    if(contadorTiempo>=DURACION_MUERTE+3) {
       getEnemigo().dropearPocion();
     }
 
-    if (contadorFrames >= (DURACION_MUERTE+80)) {
+    if (contadorTiempo >= (DURACION_MUERTE+3)) {
       getEnemigo().setActivo(false);
     }
 

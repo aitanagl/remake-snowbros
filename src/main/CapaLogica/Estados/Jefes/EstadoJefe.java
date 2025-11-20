@@ -37,7 +37,7 @@ public abstract class EstadoJefe {
 
     public abstract void aumentarNieve(int fuerza);
     
-    public abstract void actualizar();
+    public abstract void actualizar(float deltaTime);
 
     public abstract void colisionarCon(Jefe otroJefe);
 

@@ -17,7 +17,6 @@ public class TrollAmarillo extends Enemigo {
     private static final float gravedad = 800f;
     private static final float impulsoBajar = 400f;
     private static final float impulsoSalto = 300f;
-    private static final float maxCaida = 500f;
 
     public TrollAmarillo(float[] posiciones) {
         super(posiciones);
@@ -35,7 +34,7 @@ public class TrollAmarillo extends Enemigo {
         comportamientoMovimiento=new MovimientoConSalto();
         cambiarEstado(new EstadoPatrullandoTroll(this));
         
-        velocidadMovimiento = 30f;
+        velocidadMovimiento = 20f;
     }
 
     public void spriteAutomatico(ClaveSkinEntidad estado) {
@@ -74,8 +73,8 @@ public class TrollAmarillo extends Enemigo {
         }
     }
 
-    public void moverHorizontal(int dir){
-         float nuevaX = posX + velocidadMovimiento*dir*0.016f;
+    public void moverHorizontal(int dir,float deltaTime){
+         float nuevaX = posX + velocidadMovimiento*dir*deltaTime;
          spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
         if (nuevaX <= 0) {
