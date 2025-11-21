@@ -202,10 +202,10 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
                 
                 if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
                     calabazaAparecida = true;
-                    System.out.println("¡SPAWNEANDO CALABAZA!");
                     aparecerCalabaza();
                 }
                 return;
+
             }else{
                 tiempoAcumuladoFantasma+=deltaTime;
                 if(tiempoAcumuladoFantasma>=tiempoParaFantasma && cantFantasmas<maxFantasmas){
@@ -220,13 +220,12 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     private void aparecerCalabaza() {
         Jugador jugador = Jugador.getInstance();
         if (jugador == null) {
-            System.err.println("ERROR: Jugador es NULL, no se puede spawnear calabaza");
             return;
         }
         
         float[] nuevaPos = {
             (ConstantesVistas.PANEL_ANCHO / 2f),
-            14
+            70
         };
         
         Calabaza calabaza = new Calabaza(nuevaPos);
@@ -239,15 +238,12 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
             obs.agregarEntidadNueva(calabaza);
         }
-        
-        System.out.println("¡Calabaza spawneada en posición: [" + nuevaPos[0] + ", " + nuevaPos[1] + "]");
     }
 
     private void aparecerFantasma(){
         Jugador jugador = Jugador.getInstance();
         cantFantasmas++;
         if (jugador == null) {
-            System.err.println("ERROR: Jugador es NULL, no se puede spawnear calabaza");
             return;
         }
 
@@ -262,9 +258,6 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
             obs.agregarEntidadNueva(fantasma);
         }
-
-        System.out.println("soy un fantasma aparecido en posición: [" + pos[0] + ", " + pos[1] + "]");
-
     }
 
     // ===== MÉTODOS AUXILIARES =====

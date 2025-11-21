@@ -348,7 +348,6 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         }
 
         List<EntidadJuego> entidades = nivelActual.obtenerMapeo().obtenerTodasLasEntidades();
-        int total = 0;
         
         for (EntidadJuego entidad : entidades) {
             if (entidad != null) {
@@ -358,11 +357,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                 controladorGrafica.registrarEntidad(entidad);
                 controladorGrafica.registrarSilueta(entidad);
                 entidad.setMapeoPosiciones(nivelActual.obtenerMapeo());
-                total++;
             }
         }
-        
-        System.out.println("Total de entidades registradas: " + total);
     }
 
     // ==================== INPUT ====================
