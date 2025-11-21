@@ -13,6 +13,7 @@ import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Personaje;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -20,7 +21,7 @@ import Helpers.PowerUpManager;
 import Juego.EntidadJuego;
  
 
-public abstract class Enemigo extends EntidadJuego {
+public abstract class Enemigo extends Personaje {
     
     protected EstadoEnemigo estado;
     protected static final int puntosAlEmpujar = 300;

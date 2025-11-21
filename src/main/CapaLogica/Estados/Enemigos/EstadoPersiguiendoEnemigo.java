@@ -16,6 +16,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     protected float VELOCIDAD_PERSECUCION = 1f;
     @Override
     public void entrar() {
+     
     }
 
     @Override
@@ -90,7 +91,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
             return;
         }
 
-        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION*deltaTime;
+        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION*getEnemigo().getDeltaLimitado(deltaTime);
         if (getEnemigo().isEnSuelo()) {
             if (jugadorX > enemigoX) {
                 getEnemigo().setPosX((enemigoX + velocidad));

@@ -26,7 +26,7 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
 
   @Override
   public void actualizar(float deltaTime) {
-    contadorTiempo+=deltaTime;
+    contadorTiempo+=getEnemigo().getDeltaLimitado(deltaTime);
    
 
     if(contadorTiempo >= DURACION_MUERTE) {

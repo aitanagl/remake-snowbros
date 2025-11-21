@@ -20,8 +20,11 @@ public abstract class Personaje extends EntidadJuego {
     protected float posYInicial;
     protected float posXInicial;
     protected float tiempoSalto;
+    protected static final float MAX_DELTA_TIME=0.009f;
     
-    
+    public float getDeltaLimitado(float deltaTime){
+        return Math.min(deltaTime,MAX_DELTA_TIME);
+    }
     public int getVidas() {
         return vidas;
     }
@@ -62,24 +65,6 @@ public abstract class Personaje extends EntidadJuego {
         this.posXInicial = posXInicial;
     }
 
-    public float getTiempoSalto() {
-        return tiempoSalto;
-    }
-
-    public void setTiempoSalto(float tiempoSalto) {
-        this.tiempoSalto = tiempoSalto;
-    }
-
-
-    public void mover(float x, float y) {
-        posX += x * velocidadMovimiento;
-        posY += y;
-
-    }
-
-    public boolean estaVivo() {
-        return vidas > VIDA_MINIMA;
-    }
 
     public abstract void aceptarImpacto(Proyectil proyectil);
 

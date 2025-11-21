@@ -74,7 +74,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
             getEnemigo().setPosY(getEnemigo().getPosY() + 5 );
         }
         
-        patrullar(deltaTime);
+        patrullar(getEnemigo().getDeltaLimitado(deltaTime));
         verificarJugadorCercano();
         
     }

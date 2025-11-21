@@ -48,10 +48,19 @@ public class TrollAmarillo extends Enemigo {
         powerUpManager.dropPocion(posX, posY);
     }
 
-    public void aplicarFisica(){
+    public void aplicarFisica(float deltaTime){
         if(!isEnSuelo()){
-            setPosY(getPosY()+gravedad);
+            velocidadVertical+=gravedad*deltaTime;
+            if(velocidadVertical>maxCaida){
+                velocidadVertical=maxCaida;
+            }
+        }else{
+            if(velocidadVertical>0){
+                velocidadVertical=0;
+            }
         }
+        float nuevaY = getPosY() + (velocidadVertical * deltaTime);
+        setPosY(nuevaY);
     }
 
    
@@ -79,13 +88,13 @@ public class TrollAmarillo extends Enemigo {
          spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
         if (nuevaX <= 0) {
-            posX = 0;
+            setPosX(0);
             direccionActual = (this.getDireccionActual() == Direccion.IZQUIERDA) ? Direccion.DERECHA: Direccion.IZQUIERDA;
         } else if (nuevaX + ancho >= ConstantesVistas.PANEL_ANCHO) {
-            posX = ConstantesVistas.PANEL_ANCHO - ancho;
+            setPosX(ConstantesVistas.PANEL_ANCHO - ancho);
             direccionActual = (this.getDireccionActual() == Direccion.DERECHA) ? Direccion.IZQUIERDA: Direccion.DERECHA;
         } else {
-            posX = nuevaX;
+            setPosX(nuevaX);
         }
     }
     @Override

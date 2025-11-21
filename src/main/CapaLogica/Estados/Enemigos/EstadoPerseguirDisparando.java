@@ -56,7 +56,7 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
             detenerMovimiento();
             getEnemigo().disparar();
         } else {
-            perseguir(deltaTime);
+            perseguir(getEnemigo().getDeltaLimitado(deltaTime));
         }
 
         getEnemigo().notificarObserverGrafico();

@@ -65,7 +65,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
     @Override
     public void actualizar(float deltaTime) {
-        tiempoCongelado+=deltaTime;
+        tiempoCongelado+=getEnemigo().getDeltaLimitado(deltaTime);
         getEnemigo().notificarObserverMovimiento();
         
         if (jugadorEmpujando) {
