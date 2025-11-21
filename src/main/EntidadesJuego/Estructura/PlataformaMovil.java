@@ -3,8 +3,6 @@ package EntidadesJuego.Estructura;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Jugador;
-import Grafica.ConstantesVistas;
-import Juego.EntidadJuego;
 
 public class PlataformaMovil extends Plataforma {
     protected static final int puntos = 200;
@@ -23,18 +21,12 @@ public class PlataformaMovil extends Plataforma {
 
     @Override
     public void actualizar(float deltaTime) {
-        if (listaPlataformaEntera == null || listaPlataformaEntera.size() < 2) {
-            System.err.println("PlataformaMovil: lista incompleta, tamaño = " + 
-                (listaPlataformaEntera != null ? listaPlataformaEntera.size() : "null"));
-            return;
-        }
-
 
         float desplazamiento = (direccionActual == Direccion.DERECHA)
                 ? velocidadMovimiento * deltaTime
                 : -velocidadMovimiento * deltaTime;
 
-        EntidadJuego primerBloque = listaPlataformaEntera.get(0);
+        /*EntidadJuego primerBloque = listaPlataformaEntera.get(0);
         EntidadJuego ultimoBloque = listaPlataformaEntera.get(listaPlataformaEntera.size() - 1);
         
         float posIzqActual = primerBloque.getPosX();
@@ -56,7 +48,10 @@ public class PlataformaMovil extends Plataforma {
                 bloque.actualizarHitbox();
                 bloque.notificarObserverGrafico();
             }
-        }
+        }*/
+       //lo dejo comentado por si a more le sirve ver lo que ella había hecho antes
+       //para adaptarlo a la nueva forma sin lista de plataforma
+       //yo no me animo mucho ahora
 
         this.posX += desplazamiento;
         actualizarHitbox();

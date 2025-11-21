@@ -13,7 +13,6 @@ public abstract class Personaje extends EntidadJuego {
         super(posiciones);
     }
 
-    private static final int VIDA_MINIMA = 0;
     protected int vidas;
     protected float velocidadMovimiento;
     protected Plataforma plataformaActual;
