@@ -540,6 +540,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
         if (controladorGrafica != null) {
             controladorGrafica.mostrarTransicion(() -> {
+                getJugador().resetEstadoFisico();
                 //desactivar entidades
                 desactivarEntidadesNivelActual();
 

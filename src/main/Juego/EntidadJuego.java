@@ -313,11 +313,11 @@ public abstract class EntidadJuego {
         boolean sobreHorizontal = (jugadorX + jugadorAncho > plataformaX) && (jugadorX < plataformaX + plataformaAncho);
         boolean sobreVertical = (jugadorY + jugadorAlto >= plataformaY - tolerancia) && (jugadorY + jugadorAlto <= plataformaY + tolerancia);
 
-        setEnSuelo(sobreHorizontal && sobreVertical);
-
-        // Solo ajustar la posición si NO está saltando ni trepando
-        if(isEnSuelo() && !isSaltando()) {
-            setPosY(plataformaY - jugadorAlto);
+        if (sobreHorizontal && sobreVertical) {
+            if (!isSaltando()) { 
+                setEnSuelo(true);
+                setPosY(plataformaY - jugadorAlto);
+            }
         }
     }
 

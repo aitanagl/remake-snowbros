@@ -6,8 +6,8 @@ import java.util.List;
 import CapaDatos.MapeoPosiciones;
 import EntidadesJuego.Personaje.Enemigo.Calabaza;
 import EntidadesJuego.Personaje.Enemigo.Fantasma;
-import Fabricas.FabricaEntidades;
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.FabricaEntidades;
 import Grafica.ConstantesVistas;
 import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
@@ -21,7 +21,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected ModoDeJuego modoDeJuego;
     protected ColisionManager collisionManager;
-    protected ConfiguracionNivel config;
+
     protected float[] puntoInicial;
     protected int numeroNivel;
     protected List<ObserverNivel> observadoresNivel; 
@@ -167,13 +167,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         return mapeoEntidades.obtenerEntidadesEnArea(x, y, ancho, alto);
     }
 
-    public ConfiguracionNivel getConfiguracion() {
-        return config;
-    }
-    
-    public void setConfig(ConfiguracionNivel n){
-        config = n;
-    }
+   
     
     public MapeoPosiciones obtenerMapeo(){
         return mapeoEntidades;
