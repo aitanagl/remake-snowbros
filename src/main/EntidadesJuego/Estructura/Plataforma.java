@@ -1,8 +1,6 @@
 package EntidadesJuego.Estructura;
 
 import java.awt.Rectangle;
-import java.util.ArrayList;
-import java.util.List;
 
 import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;

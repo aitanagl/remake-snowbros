@@ -86,14 +86,14 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
 
     @Override
     public void actualizar(float deltaTime) {
-        tiempoCongelado+=deltaTime;
+        tiempoCongelado+=getEnemigo().getDeltaLimitado(deltaTime);
 
         if(tiempoCongelado>=TIEMPO_MAX_CONGELADO){
             if(!descongelando){
                 descongelando = true;
                 contadorDescongelamiento=0;
             }else {
-                contadorDescongelamiento+=deltaTime;
+                contadorDescongelamiento+=getEnemigo().getDeltaLimitado(deltaTime);
                 if (contadorDescongelamiento >= tiempoPorFase) {
 
                     contadorDescongelamiento = 0;

@@ -18,9 +18,12 @@ public class EstadoPatrullandoTroll extends EstadoPatrullandoEnemigo {
         troll.notificarObserverGrafico();
         troll.notificarObserverMovimiento();
     }
+    
     @Override
-    public void noHayColisiones(){
-        troll.setEnSuelo(false);
+    public void morir() {
+        troll.setVelocidadVertical(0);
+        troll.setEnSuelo(true); 
+        troll.cambiarEstado(new EstadoMuriendoEnemigo());
     }
    
 }
