@@ -3,8 +3,6 @@ package EntidadesJuego.Estructura;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Personaje.Jugador;
-import Grafica.ConstantesVistas;
-import Juego.EntidadJuego;
 
 public class PlataformaMovil extends Plataforma {
     protected static final int puntos = 200;
