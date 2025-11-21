@@ -152,7 +152,13 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     @Override
     public void colisionarCon(Pared p) {
         float ajuste = (getEnemigo().getDireccionActual() == Direccion.DERECHA) ? -5 : 5;
+        if(getEnemigo().getDireccionActual()==Direccion.DERECHA){
+            getEnemigo().setDireccionActual(Direccion.IZQUIERDA);
+        }else{
+            getEnemigo().setDireccionActual(Direccion.DERECHA);
+        }
         getEnemigo().setPosX(getEnemigo().getPosX() + ajuste);
+        
         
     }
 

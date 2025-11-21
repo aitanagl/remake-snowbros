@@ -30,6 +30,7 @@ public class RanaDeFuego extends Enemigo {
         resistencia=1;
         disparando=false;
         tiempoDesdeQueDisparo=0;
+        velocidadMovimiento=15;
         this.relevanteEnPasajeDeNivel=true;
     }
 

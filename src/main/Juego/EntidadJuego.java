@@ -10,6 +10,7 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
@@ -276,6 +277,9 @@ public abstract class EntidadJuego {
     public abstract void colisionarCon(Jugador jugador);
 
     public abstract void noHayColisiones();
+    public void colisionarCon(Trampa t){
+        
+    }
     
     public void actualizar(float deltaTime) {}
     

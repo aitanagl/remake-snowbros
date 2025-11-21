@@ -426,16 +426,20 @@ public class Jugador extends Personaje {
 
     
     // ==================== COLISIONES ====================
+    @Override
     public void colisionarCon(EntidadJuego e) {
         e.colisionarCon(this);
     }
 
+    @Override
     public void colisionarCon(Jugador j) {}
     
+    @Override
     public void colisionarCon(Enemigo e) {
         e.colisionarCon(this);
     }
     
+    @Override
     public void colisionarCon(Jefe j) {
         j.colisionarCon(this);
     }
@@ -465,7 +469,7 @@ public class Jugador extends Personaje {
     public void colisionarCon(Pared p) {
         estadoActual.colisionarCon(p);
     }
-    
+    @Override
     public void colisionarCon(Trampa t) {
         estadoActual.colisionarCon(t);
     }

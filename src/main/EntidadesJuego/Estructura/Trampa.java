@@ -5,6 +5,7 @@ import java.awt.Rectangle;
 import CapaLogica.ClaveSkinEntidad;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
+import Juego.EntidadJuego;
 
 public class Trampa extends Estructura {
 
@@ -26,5 +27,9 @@ public class Trampa extends Estructura {
     @Override
     public void colisionarCon(Jugador j) {
         j.colisionarCon(this);
+    }
+    @Override
+    public void colisionarCon(EntidadJuego e){
+        e.colisionarCon(this);
     }
 }
