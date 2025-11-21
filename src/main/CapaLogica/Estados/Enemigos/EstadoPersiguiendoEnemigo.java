@@ -1,5 +1,6 @@
 package CapaLogica.Estados.Enemigos;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
@@ -16,7 +17,12 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     protected float VELOCIDAD_PERSECUCION = 1f;
     @Override
     public void entrar() {
-     
+        if(Jugador.getInstance().getPosX() > getEnemigo().getPosX()){
+            getEnemigo().setDireccionActual(Direccion.DERECHA);
+        } else {
+            getEnemigo().setDireccionActual(Direccion.IZQUIERDA);
+        }
+        getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
     }
 
     @Override
