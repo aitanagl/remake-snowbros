@@ -16,9 +16,9 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.PlataformaQuebradiza;
 import EntidadesJuego.Estructura.PlataformaResbaladiza;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Jefe.Jefe;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -44,7 +44,6 @@ public class Jugador extends Personaje {
     protected boolean disparando;
     protected boolean invulnerabilidad;
     protected boolean empujandoBola;
-    protected boolean saltando;
     protected boolean trepando;
     protected boolean enEscalera;
     protected Enemigo enemigoQueEmpujo;
@@ -134,7 +133,20 @@ public class Jugador extends Personaje {
         }
         return instancia;
     }
-
+    public void resetEstadoFisico(){
+        this.saltando = false;
+        this.trepando = false;
+        this.enEscalera = false;
+        this.empujandoBola = false;
+        this.enSuelo = true; // Fundamental para que no crea que está cayendo al nacer
+        this.disparando = false;
+        
+        this.velocidadMovimiento = velocidadMovimientoBase;
+        
+        this.estadoActual = new EstadoNormalJugador();
+        this.estadoActual.entrar(); 
+        this.spriteAutomatico(ClaveSkinEntidad.QUIETO);
+    }
     
     // ==================== GETTERS Y SETTERS BÁSICOS ====================
     public float getPosXInicial() {
@@ -428,26 +440,26 @@ public class Jugador extends Personaje {
         j.colisionarCon(this);
     }
 
-   @Override
-public void colisionarCon(PowerUp p) {
-    if(!p.isRecogido()) {
-        p.setRecogido(true);
-        estadoActual.colisionarCon(p);
-        
-        if (p.getClass().getSimpleName().equals("Pocion")) {
-            misPocionesActivas.removeIf(pocion -> 
-                pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
-            );
+    @Override
+    public void colisionarCon(PowerUp p) {
+        if(!p.isRecogido()) {
+            p.setRecogido(true);
+            estadoActual.colisionarCon(p);
             
-            for (PowerUp pocion : misPocionesActivas) {
-                if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
-                    ((Pocion)pocion).detenerEfecto();
+            if (p.getClass().getSimpleName().equals("Pocion")) {
+                misPocionesActivas.removeIf(pocion -> 
+                    pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
+                );
+                
+                for (PowerUp pocion : misPocionesActivas) {
+                    if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
+                        ((Pocion)pocion).detenerEfecto();
+                    }
                 }
+                misPocionesActivas.add(p);
             }
-            misPocionesActivas.add(p);
         }
     }
-}
 
     @Override
     public void colisionarCon(Pared p) {

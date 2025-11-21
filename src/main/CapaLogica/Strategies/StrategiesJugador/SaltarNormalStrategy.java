@@ -36,14 +36,17 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                         final int alturaMax = 30;
                         int paso = 0;
 
-                        while (hiloActivo && paso < alturaMax) {
+                        while (hiloActivo && paso < alturaMax&& jugador.isSaltando()) {
                             Thread.sleep(10);
 
                             javax.swing.SwingUtilities.invokeLater(() -> {
-                                jugador.setPosY(jugador.getPosY() - 5);
-                                jugador.actualizarHitbox();
-                                jugador.notificarObserverMovimiento();
-                                jugador.notificarObserverGrafico();
+                                if(hiloActivo&& jugador.isSaltando()){
+                                    jugador.setPosY(jugador.getPosY() - 5);
+                                    jugador.actualizarHitbox();
+                                    jugador.notificarObserverMovimiento();
+                                    jugador.notificarObserverGrafico();
+                                }
+                                
                             });
 
                             paso++;

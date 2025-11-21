@@ -135,7 +135,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         }else{
             tiempoVida += deltaTime;
         }
-        if(!(getJugador().isSaltando() || getJugador().isTrepando()) && !getJugador().isEnSuelo()) {
+        if(!getJugador().isSaltando() && !getJugador().isTrepando() && !getJugador().isEnSuelo()) {
             getJugador().setPosY(getJugador().getPosY()+30*deltaTime);
             getJugador().spriteAutomatico(ClaveSkinEntidad.CAYENDO);
             getJugador().notificarObserverGrafico();
@@ -247,9 +247,9 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void colisionarCon(Plataforma p) {
 
         if(!getJugador().isSaltando()) {
-           getJugador().chequearEnSuelo(p);
-           getJugador().chequearChocandoConPlataforma(p);
-            //getJugador().setEnSuelo(true);
+            //getJugador().chequearEnSuelo(p);
+            //getJugador().chequearChocandoConPlataforma(p);
+            getJugador().setEnSuelo(true);
         }
 
         if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
