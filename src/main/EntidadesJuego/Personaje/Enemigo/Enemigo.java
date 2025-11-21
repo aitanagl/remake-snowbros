@@ -34,6 +34,9 @@ public abstract class Enemigo extends Personaje {
     protected int resistencia;
     protected PowerUpManager powerUpManager;
     protected ComportamientoMovimiento comportamientoMovimiento;
+    protected final float MAX_DISTANCIA_RECORRER = 300; //distancia default
+    protected float maxDistanciaRecorrer;
+    protected float distanciaRecorrida;
 
     public Enemigo(float[] posiciones) {
         super(posiciones);
@@ -55,6 +58,8 @@ public abstract class Enemigo extends Personaje {
         this.enSuelo=true;
         this.relevanteEnPasajeDeNivel=true;
         this.velocidadMovimiento = 10;
+        this.maxDistanciaRecorrer = MAX_DISTANCIA_RECORRER;
+        this.distanciaRecorrida = 0;
         this.comportamientoMovimiento=new MovimientoNormal();
 
         entidadEnemigo=true;
@@ -67,7 +72,6 @@ public abstract class Enemigo extends Personaje {
     public void setClaveSkinActual(ClaveSkinEntidad estado) {
         this.claveSkinActual = estado;
     }
-   
 
     public int getPuntosAlCongelar() {
         return puntosAlCongelar;
@@ -85,7 +89,28 @@ public abstract class Enemigo extends Personaje {
         this.cantidadNieveActual = cantidadNieveActual;
     }
     
-     public int getResistencia() {
+    public float getMaximoDistanciaRecorrida() {
+        return maxDistanciaRecorrer;
+    }
+
+    public void setMaximoDistanciaRecorrida(float maximo) {
+        this.maxDistanciaRecorrer = maximo;
+    }
+    
+    public float getDistanciaRecorrida() {
+        return distanciaRecorrida;
+    }
+
+    public void setDistanciaRecorrida(float distancia) {
+        this.distanciaRecorrida = distancia;
+    }
+
+    public void aumentarDistanciaRecorrida(float distancia) {
+        this.distanciaRecorrida += distancia;
+    }
+
+
+    public int getResistencia() {
         return resistencia;
     }
 

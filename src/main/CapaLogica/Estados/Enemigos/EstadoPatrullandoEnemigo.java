@@ -9,13 +9,13 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Grafica.ConstantesVistas;
 
 public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     //manejo de plataformas 
     protected Plataforma plataformaActual;
     protected float limiteIzquierdoPlataforma;
     protected float limiteDerechoPlataforma;
-    protected float distanciaRecorrida;
     protected boolean bordeDetectado;
     //cambio a perseguir
     protected static final float rangoDeteccion=200f;
@@ -94,9 +94,13 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
     
-        if(estaCercaDelBorde()){
+        if(yaRecorriDistancia()) {
             cambiarDireccion();
         }
+        else if(getEnemigo().getPosX() + getEnemigo().getAncho() + 2 >= ConstantesVistas.PANEL_ANCHO || getEnemigo().getPosX() - 2 <= 0) {
+            cambiarDireccion();
+        }
+
         getEnemigo().getComportamientoMovimiento().ejecutar(getEnemigo(),deltaTime);
         getEnemigo().notificarObserverGrafico();
         getEnemigo().notificarObserverMovimiento();
@@ -123,6 +127,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
        getEnemigo().setEnSuelo(false);
        getEnemigo().notificarObserverGrafico();
        getEnemigo().notificarObserverMovimiento();
+       plataformaActual = null;
     }
 
 
@@ -165,23 +170,11 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     public void registrarPlataforma(Plataforma p){
         if(plataformaActual!=p){
             plataformaActual=p;
-            calcularLimitesPlataforma();
         }
     }
 
-    private void calcularLimitesPlataforma(){
-        if(plataformaActual!=null){
-            limiteDerechoPlataforma = plataformaActual.getLimiteRealDerecha();
-            limiteIzquierdoPlataforma = plataformaActual.getLimiteRealIzquierda();
-        }
-    }
-
-    public boolean estaCercaDelBorde(){
-        if(plataformaActual==null){
-            return false;
-        }
-
-        return (plataformaActual!=null && ((getEnemigo().getPosX() + getEnemigo().getSpriteActual().getWidth()) >= limiteDerechoPlataforma || getEnemigo().getPosX() <= limiteIzquierdoPlataforma));
+    public boolean yaRecorriDistancia(){
+        return (getEnemigo().getDistanciaRecorrida() >= getEnemigo().getMaximoDistanciaRecorrida());
     }
     
     public void cambiarDireccion(){
@@ -190,6 +183,8 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         } else {
             getEnemigo().setDireccionActual(Direccion.DERECHA);
         }
+        
+        getEnemigo().setDistanciaRecorrida(0);
 
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
     }

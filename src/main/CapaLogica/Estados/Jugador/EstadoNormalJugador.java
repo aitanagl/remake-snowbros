@@ -255,21 +255,10 @@ public class EstadoNormalJugador extends EstadoJugador {
             getJugador().chequearChocandoConPlataforma(p);
         }
 
-
-            Direccion choqueLateral = getJugador().isChocandoConPlataforma();
-            if (choqueLateral != null) {
-                if (choqueLateral == Direccion.DERECHA) {
-                    getJugador().setPosX(p.getLimiteRealIzquierda() - getJugador().getAncho());
-                } else if (choqueLateral == Direccion.IZQUIERDA) {
-                    getJugador().setPosX(p.getLimiteRealDerecha());
-                }
-            }
-
-
-            if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
-                getJugador().setEnEscalera(false);
-                p.aplicarEfecto(getJugador());
-            }
+        if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
+            getJugador().setEnEscalera(false);
+            p.aplicarEfecto(getJugador());
+        }
     }
 
     @Override

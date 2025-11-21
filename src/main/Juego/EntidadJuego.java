@@ -327,8 +327,6 @@ public abstract class EntidadJuego {
         float jugadorAncho = getAncho();
         float jugadorAlto = getAlto();
 
-        float limiteIzqPlataforma = p.getLimiteRealIzquierda();
-        float limiteDerPlataforma = p.getLimiteRealDerecha();
         float plataformaY = p.getPosY();
         float plataformaAlto = p.getAlto();
 
@@ -341,15 +339,15 @@ public abstract class EntidadJuego {
             float margen = 6f;
 
             // Choca lado izquierdo de plataforma → bloquea derecha
-            if (jugadorX + jugadorAncho >= limiteIzqPlataforma &&
-                jugadorX + jugadorAncho <= limiteIzqPlataforma + margen)
+            if (jugadorX + jugadorAncho >= p.getPosX() &&
+                jugadorX + jugadorAncho <= p.getPosX() + margen)
             {
                 setChocandoConPlataforma(Direccion.DERECHA);
             }
 
             // Choca lado derecho de plataforma → bloquea izquierda
-            else if (jugadorX <= limiteDerPlataforma &&
-                    jugadorX >= limiteDerPlataforma - margen)
+            else if (jugadorX <= p.getPosX()+p.getAncho() &&
+                    jugadorX >= p.getPosX()+p.getAncho() - margen)
             {
                 setChocandoConPlataforma(Direccion.IZQUIERDA);
             }
