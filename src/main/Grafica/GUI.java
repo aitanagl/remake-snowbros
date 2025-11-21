@@ -13,15 +13,7 @@ import java.awt.Color;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
-import Grafica.Paneles.PanelGameOver;
-import Grafica.Paneles.PanelJugable;
-import Grafica.Paneles.PanelMenu;
-import Grafica.Paneles.PanelModoClasico;
-import Grafica.Paneles.PanelModoContraReloj;
-import Grafica.Paneles.PanelModoJuego;
-import Grafica.Paneles.PanelModoSupervivencia;
-import Grafica.Paneles.PanelNombreJugador;
-import Grafica.Paneles.PanelRanking;
+import Grafica.Paneles.*;
 import Helpers.InputHandler;
 import Helpers.TimerManager;
 import Helpers.TransicionManager;
@@ -44,6 +36,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   protected PanelModoContraReloj PanelModoContraReloj;
   protected PanelModoSupervivencia panelModoSupervivencia;
   protected PanelGameOver panelGameOver;
+  protected PanelCongratulations panelCongratulations;
   protected PanelNombreJugador panelNombreJugador;
   protected TransicionManager transicionManager;
   protected PanelMenu panelMenu;
@@ -141,6 +134,12 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   public void mostrarPantallaFinJuego(){
     pantalla.setContentPane(panelGameOver);
+    pantalla.revalidate();
+    pantalla.repaint();
+  }
+
+  public void mostrarPantallaGanarJuego(){
+    pantalla.setContentPane(panelCongratulations);
     pantalla.revalidate();
     pantalla.repaint();
   }
@@ -316,8 +315,72 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     threadEspera.start();
   }
 
+  @Override
+  public void juegoTerminado(Jugador jugador) {
+    controladorJuego.finalizarPartida();
+    
+    long puntaje = jugador.getPuntaje();
+    String modo = modoActual;
+
+    PuntajeJugador nuevo = new PuntajeJugador("???", puntaje, modo);
+    Ranking ranking = Ranking.getInstancia();
+    
+    
+    SoundManager.playSound("congratulations","79.-Airship-Clear.wav");
+    
+    this.mostrarTransicion(() -> {
+      mostrarGifCongratulations(() -> {
+        mostrarPantallaFinJuego();
+
+        if (ranking.calificaParaTop5(modo, nuevo)) {
+          Runnable callback = () -> {
+            panelRanking.setModoYActualizar(modo);
+            mostrarPantallaRanking();
+          };
+          panelNombreJugador = new PanelNombreJugador(nuevo, callback);
+          mostrarPantallaNombreJugador(nuevo);
+        }
+      });
+    });
+    
+    limpiarPanelJugable();
+    Jugador.resetInstancia();
+  }
+
+
+  private void mostrarGifCongratulations(Runnable callback) {
+    JPanel panelGif = new JPanel();
+    panelGif.setLayout(null);
+    panelGif.setBackground(Color.BLACK);
+    panelGif.setSize(ConstantesVistas.PANEL_ANCHO, ConstantesVistas.PANEL_ALTO);
+    ImageIcon gifIcon = new ImageIcon("src/main/resources/Assets/Sprites/fondo_congratulations.png");
+    JLabel labelGif = new JLabel(gifIcon);
+    int x = (ConstantesVistas.PANEL_ANCHO - gifIcon.getIconWidth()) / 2;
+    int y = (ConstantesVistas.PANEL_ALTO - gifIcon.getIconHeight()) / 2;
+    labelGif.setBounds(x, y, gifIcon.getIconWidth(), gifIcon.getIconHeight());
+    panelGif.add(labelGif);
+    pantalla.setContentPane(panelGif);
+    pantalla.revalidate();
+    pantalla.repaint();
+    
+    Thread threadEspera = new Thread(() -> {
+      try {
+        Thread.sleep(5000);
+        SwingUtilities.invokeLater(callback);
+          
+      } catch (InterruptedException e) {
+        e.printStackTrace();
+      }
+    });
+    threadEspera.start();
+  }
+
   private void accionarPanelGameOver() {
     mostrarPantallaFinJuego();
+  }
+  
+  private void accionarPanelCongratulations() {
+    mostrarPantallaGanarJuego();
   }
 
   @Override
