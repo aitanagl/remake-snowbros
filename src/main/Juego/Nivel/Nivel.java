@@ -6,6 +6,7 @@ import java.util.List;
 import CapaDatos.MapeoPosiciones;
 import EntidadesJuego.Personaje.Enemigo.Calabaza;
 import EntidadesJuego.Personaje.Enemigo.Fantasma;
+import Fabricas.FabricaEntidades;
 import EntidadesJuego.Personaje.Jugador;
 import Grafica.ConstantesVistas;
 import Interfaces.GestorCondicionesNivel;
@@ -32,6 +33,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected boolean calabazaAparecida;
     protected float tiempoAcumuladoCalabaza;
     protected float tiempoParaCalabaza;
+    protected FabricaEntidades fabricaEntidades = FabricaEntidades.getfabricaentidades();
     //spawn fantasma
     protected float tiempoParaFantasma=40f;
     protected float tiempoAcumuladoFantasma=0f;
@@ -223,12 +225,16 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
             return;
         }
         
+        
         float[] nuevaPos = {
             (ConstantesVistas.PANEL_ANCHO / 2f),
             70
         };
         
-        Calabaza calabaza = new Calabaza(nuevaPos);
+        float x = nuevaPos[0];
+        float y = nuevaPos[1];
+
+        Calabaza calabaza = fabricaEntidades.crearCalabaza(x, y);
         
         // IMPORTANTE: Registrar en el mapeo
         calabaza.setMapeoPosiciones(mapeoEntidades);
@@ -250,7 +256,11 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         int index=(int)(Math.random()*posicionesFantasma.size());
         float[] pos= posicionesFantasma.get(index);
 
-        Fantasma fantasma = new Fantasma(pos);
+        
+        float x = pos[0];
+        float y = pos[1];
+
+        Fantasma fantasma = fabricaEntidades.crearFantasma(x, y);
 
         fantasma.setMapeoPosiciones(mapeoEntidades);
         agregarEntidad(fantasma);
