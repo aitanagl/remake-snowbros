@@ -1,6 +1,5 @@
 package Helpers;
 
-import Visitors.ColisionManager;
 import Juego.EntidadJuego;
 import Juego.Nivel.Nivel;
 import java.util.ArrayList;
@@ -14,10 +13,7 @@ public class SistemaFisica {
         this.nivel = nivel;
         this.collisionManager = new ColisionManager(nivel.obtenerMapeo());
     }
-
-    /**
-     *verifica colisiones
-     */
+    
     public void actualizar() {
         if (nivel == null || nivel.obtenerMapeo() == null) return;
 

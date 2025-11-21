@@ -22,7 +22,6 @@ public abstract class Estructura extends EntidadJuego {
         inicializarAtributos();
     }
 
-
     private void inicializarAtributos() {
         this.activo = true;
         this.destructible = false;

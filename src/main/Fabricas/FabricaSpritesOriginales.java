@@ -39,8 +39,6 @@ public class FabricaSpritesOriginales implements FabricaSprites {
     public String getMusicaFondo() {
         return "05. Yukidama Ondo (World 1).wav";
     }
-
-
     
     public void inicializarRoperos() {
         inicializarRoperoJugador();
@@ -285,8 +283,6 @@ public class FabricaSpritesOriginales implements FabricaSprites {
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.RESBALADIZAMEDIO), ruta + "plataforma_resbaladiza_medio.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.RESBALADIZAMEDIO), ruta+"plataforma_resbaladiza_medio.png");
-        System.out.println("Ruta resbaladiza: " + ruta+"plataforma_resbaladiza_der.png");
-        System.out.println("Existe archivo: " + new File(ruta).exists());
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.CUSTOM_EXTREMO_ARRIBA), ruta + "plataforma_custom_extremo_arriba_derecha.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.CUSTOM_EXTREMO_ARRIBA), ruta+"plataforma_custom_extremo_arriba_izquierda.png");
@@ -307,6 +303,9 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.CUSTOM_GIRO_ABAJO), ruta+"plataforma_custom_giro_abajo_izquierda.png");
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.QUEBRADIZA), ruta+ "plataforma_destructible.png");
+
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PLATAFORMAMOVIL), ruta + "plataforma_entera.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PLATAFORMAMOVIL), ruta + "plataforma_entera.png");
     }
 
     public void inicializarRoperoBolaDeNieve() {
