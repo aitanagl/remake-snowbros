@@ -105,8 +105,9 @@ public abstract class Enemigo extends Personaje {
         this.distanciaRecorrida = distancia;
     }
 
-    public void aumentarDistanciaRecorrida(float distancia) {
-        this.distanciaRecorrida += distancia;
+    public void aumentarDistanciaRecorrida(float nuevaX) {
+        float diferencia = Math.abs(getPosX() - nuevaX);
+        this.distanciaRecorrida += diferencia;
     }
 
 
