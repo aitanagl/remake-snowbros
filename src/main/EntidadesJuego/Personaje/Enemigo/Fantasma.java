@@ -31,14 +31,17 @@ public class Fantasma extends Enemigo {
         this.relevanteEnPasajeDeNivel=false;
         xCentroRadio = getPosX();
         yCentroRadio = getPosY();
-        velocidadMovimiento=0.08f;
+        velocidadMovimiento=20f;
 
         comportamientoMovimiento=new MovimientoDeambular();
 
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
          
     }
-
+    @Override
+    public boolean isEnSuelo(){
+        return true; //para los metodos que la logica requiere que este en suelo 
+    }
     public float getRadioDeambular() { return radioDeambular; }
 
     public float getXCentroRadio() { return xCentroRadio; }

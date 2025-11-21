@@ -33,7 +33,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected float tiempoAcumuladoCalabaza;
     protected float tiempoParaCalabaza;
     //spawn fantasma
-    protected float tiempoParaFantasma=20f;
+    protected float tiempoParaFantasma=40f;
     protected float tiempoAcumuladoFantasma=0f;
     protected List<float[]> posicionesFantasma; 
     protected int maxFantasmas=5;
@@ -49,7 +49,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         cantFantasmas=0;
         this.calabazaAparecida = false;
         this.tiempoAcumuladoCalabaza = 0f;
-        this.tiempoParaCalabaza = 120f;
+        this.tiempoParaCalabaza = 30f;
 
         if(numero==1 || numero==3 || numero==5) {
             permiteCalabaza=true;
@@ -204,7 +204,6 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
                     calabazaAparecida = true;
                     System.out.println("¡SPAWNEANDO CALABAZA!");
                     aparecerCalabaza();
-                    aparecerFantasma();
                 }
                 return;
             }else{

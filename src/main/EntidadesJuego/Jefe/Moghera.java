@@ -1,10 +1,5 @@
 package EntidadesJuego.Jefe;
 
-import Fabricas.FabricaEntidades;
-import Fabricas.Sprite;
-import Juego.EntidadJuego;
-import Juego.Nivel.DisparoListener;
-
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
@@ -12,11 +7,15 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Fuego;
 import EntidadesJuego.Proyectil.Proyectil;
+import Fabricas.FabricaEntidades;
+import Fabricas.Sprite;
+import Juego.EntidadJuego;
+import Juego.Nivel.DisparoListener;
 
 public class Moghera extends Jefe {
     protected boolean disparando;
@@ -88,9 +87,9 @@ public class Moghera extends Jefe {
     @Override
     public void colisionarCon(Pared pared) {}
 
-    @Override
-    public void colisionarCon(Jugador jugador) {}
-    
+    public void colisionarCon(Jugador jugador) {
+        estado.colisionarCon(jugador);
+    }
 
     @Override
     public void noHayColisiones() {}
