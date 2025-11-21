@@ -409,10 +409,7 @@ public class Jugador extends Personaje {
     }
     
     public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {
-        float velocidadAumentada = getVelocidadMovimiento() + incrementoVelocidad;
-
         cambiarEstadoJugador(new EstadoVelocidadAumentada(incrementoVelocidad, tiempoEfecto));
-
     }
 
     
