@@ -538,6 +538,11 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     public void actualizarNumeroNivel(int numeroNivel) {
         System.out.println("==== NIVEL COMPLETADO ====");
 
+        if(numeroNivel>6) {
+            controladorGrafica.juegoTerminado(jugador);
+        }
+
+        else
         if (controladorGrafica != null) {
             controladorGrafica.mostrarTransicion(() -> {
                 //desactivar entidades
