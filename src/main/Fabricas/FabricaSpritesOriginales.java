@@ -202,8 +202,8 @@ public class FabricaSpritesOriginales implements FabricaSprites {
         roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "troll_amarillo_muriendo.gif");
         roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "troll_amarillo_muriendo.gif");
 
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MUERTO), ruta + "troll_amarillo_saltando_derecha.png");
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MUERTO), ruta + "troll_amarillo_saltando_izquierda.png");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MUERTO), ruta + "troll_amarillo_muerto_derecha.png");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MUERTO), ruta + "troll_amarillo_muerto_izquierda.png");
 
         roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.SALTANDO), ruta + "troll_amarillo_saltando_derecha.png");
         roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.SALTANDO), ruta + "troll_amarillo_saltando_izquierda.png");

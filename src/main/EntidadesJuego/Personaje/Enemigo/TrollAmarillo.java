@@ -77,7 +77,7 @@ public class TrollAmarillo extends Enemigo {
     
     public void bajar(){
         if (isEnSuelo()) {
-            spriteAutomatico(ClaveSkinEntidad.CAYENDO);
+            spriteAutomatico(ClaveSkinEntidad.SALTANDO);
             velocidadVertical = impulsoBajar;
             setEnSuelo(false);
         }
