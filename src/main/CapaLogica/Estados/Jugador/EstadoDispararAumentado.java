@@ -197,7 +197,7 @@ public class EstadoDispararAumentado extends EstadoJugador {
         switch (codigo) {
             case "Emote1": {
                 getJugador().spriteAutomatico(ClaveSkinEntidad.BAILANDO);
-                SoundManager.playSound("jetset", "jetSetEmote.wav");
+                SoundManager.playSound(this.toString(), "jetSetEmote.wav");
 
                 Thread threadEmote= new Thread(()->{
                     try {
@@ -217,7 +217,7 @@ public class EstadoDispararAumentado extends EstadoJugador {
 
             case "Guiño": {
                 getJugador().spriteAutomatico(ClaveSkinEntidad.GUIÑANDO);
-                SoundManager.playSound("wink", "wink.wav");
+                SoundManager.playSound(this.toString(), "wink.wav");
 
                 Thread threadWink = new Thread(() -> {
                     try {

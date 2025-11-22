@@ -79,6 +79,31 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     }
 
     @Override
+    public void reiniciarGameLoopThread() {
+        System.out.println("=== REINICIANDO GAMELOOP THREAD ===");
+        
+        detenerGameLoopThread();
+        
+        iniciarGameLoopThread();
+        
+    }
+
+    public void iniciarGameLoopThread() {
+        if (gameLoop == null || !gameLoop.isEjecutando()) {
+            gameLoop = new GameLoopThread(this);
+            gameLoop.start();
+        }
+    }
+
+    public void detenerGameLoopThread() {
+        if (gameLoop != null && gameLoop.isEjecutando()) {
+            gameLoop.detener();
+        }
+    }
+
+
+
+    @Override
     public void iniciarPartida(String modo) {
         sistemaInput.setMiJugador();
         System.out.println("=== INICIANDO PARTIDA ===");
@@ -126,10 +151,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             }
         }
         
-        if (gameLoop == null || !gameLoop.isEjecutando()) {
-            gameLoop = new GameLoopThread(this);
-            gameLoop.start();
-        }
+        iniciarGameLoopThread();
         
         System.out.println("Estado: EN_CURSO");
     }
@@ -268,6 +290,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
     public void finalizarPartida() {
 
         System.out.println("=== FINALIZANDO PARTIDA ===");
+
         
         SoundManager.stopSound("musicanivel");
         
@@ -276,10 +299,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             timerManager.detenerTimer();
             timerManager = null;
         }
+
+        detenerGameLoopThread();
         
-        if (gameLoop != null && gameLoop.isEjecutando()) {
-            gameLoop.detener();
-        }
         
         if (nivelActual != null) {
             nivelActual.limpiarEntidades();

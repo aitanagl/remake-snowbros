@@ -73,7 +73,7 @@ public class SaltarNormalStrategy implements SaltarStrategy {
 
     private void trepar(Jugador jugador) {
         if (!activo && !jugador.isTrepando() && jugador.isEnEscalera()) {
-            SoundManager.playSound("trepando", "squeak_escalera.wav");
+            SoundManager.playSound(this.toString(), "squeak_escalera.wav");
             jugador.setTrepando(true);
             jugador.setEnSuelo(false);
             activo = true;

@@ -18,7 +18,7 @@ public class Vida extends PowerUp {
 
     @Override
     public void visitarJugador(Jugador jugador) {
-        SoundManager.playSound("pocion", "pocion.wav");
+        SoundManager.playSound(this.toString(), "pocion.wav");
         if (!isActivo()) return;
 
         jugador.ganarUnaVida();
