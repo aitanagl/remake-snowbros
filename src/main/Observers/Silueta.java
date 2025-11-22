@@ -60,7 +60,8 @@ public class Silueta extends ObserverGrafico {
         }
 
         //comentar/descomentar como ON/OFF para ver las hitbox dibujadas
-        dibujarHitbox(g);
+        if(entidadObservada.isActivo())
+            dibujarHitbox(g);
     }
 
     private void dibujarHitbox(Graphics g) {
