@@ -563,18 +563,21 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         else
         if (controladorGrafica != null) {
             controladorGrafica.mostrarTransicion(() -> {
-                //desactivar entidades
+
+                if (sistemaInput != null) {
+                    sistemaInput.resetearEstado(); 
+                }
+
+                getJugador().resetEstadoFisico();
+
                 desactivarEntidadesNivelActual();
 
-                //cargar nivel nuevo
                 cargarNivel(numeroNivel);
                 
-                // CAMBIAR: Usar TimerManager para reiniciar tiempo
                 if (timerManager != null) {
                     timerManager.reiniciar();
                 }
 
-                //registrar HUD y entidades del nuevo nivel
                 controladorGrafica.registrarHUDJugador(jugador);
                 controladorGrafica.registrarHUDNivel(nivelActual);
             });

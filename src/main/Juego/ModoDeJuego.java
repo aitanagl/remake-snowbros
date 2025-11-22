@@ -2,6 +2,7 @@ package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.FabricaEntidades;
+import Interfaces.ControladorGrafica;
 import Interfaces.GestorCondicionesNivel;
 import Juego.Nivel.GeneradorNivel;
 import Juego.Nivel.Nivel;
@@ -51,7 +52,7 @@ public abstract class ModoDeJuego implements GestorCondicionesNivel {
   @Override
   public void notificarAvanceNivel() {
      if (nivelActualRef != null) {
-        nivelActualRef.setNumeroNivel(nivelInterno);
+      nivelActualRef.setNumeroNivel(nivelInterno);
     }
   }
 }

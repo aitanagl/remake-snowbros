@@ -15,6 +15,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     protected  static final float RANGO_ABANDONO_X = 300f;
     protected static final float RANGO_ABANDONO_Y = 100f;
     protected float VELOCIDAD_PERSECUCION = 1f;
+    
     @Override
     public void entrar() {
         if(Jugador.getInstance().getPosX() > getEnemigo().getPosX()){

@@ -135,7 +135,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         }else{
             tiempoVida += deltaTime;
         }
-        if(!(getJugador().isSaltando() || getJugador().isTrepando()) && !getJugador().isEnSuelo()) {
+        if(!getJugador().isSaltando() && !getJugador().isTrepando() && !getJugador().isEnSuelo()) {
             getJugador().setPosY(getJugador().getPosY()+30*deltaTime);
             getJugador().spriteAutomatico(ClaveSkinEntidad.CAYENDO);
             getJugador().notificarObserverGrafico();
@@ -247,8 +247,9 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void colisionarCon(Plataforma p) {
 
         if(!getJugador().isSaltando()) {
-            getJugador().chequearEnSuelo(p);
-            getJugador().chequearChocandoConPlataforma(p);
+            //getJugador().chequearEnSuelo(p);
+            //getJugador().chequearChocandoConPlataforma(p);
+            getJugador().setEnSuelo(true);
         }
 
         if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
@@ -259,8 +260,16 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Trampa t) {
-        if(getJugador().getPosY()+getJugador().getSpriteActual().getHeight() >= t.getPosY() + 8)
-            getJugador().perderUnaVida();
+        // Obtenemos coordenadas
+        float piesJugador = getJugador().getPosY() + getJugador().getAlto();
+        float techoTrampa = t.getPosY();
+        
+        // Condición corregida:
+        // Si los pies están POR DEBAJO del borde superior de la trampa (es decir, la está pisando)
+        // O si están muy cerca (margen de error)
+        if (piesJugador >= techoTrampa + 2) { 
+             getJugador().perderUnaVida();
+        }
     }
      
     @Override

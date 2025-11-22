@@ -232,13 +232,17 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
       controladorJuego.iniciarPartida(modoActual);
     } 
   }
+  // En GUI.java
   public void limpiarPanelJugable() {
-
     if (panelJugable != null) {
       panelJugable.removeAll();
     }
     panelJugable = new PanelJugable(this); 
     panelJugable.registrarControladorJuego(controladorJuego);
+    
+    panelJugable.addKeyListener(inputHandler);
+    panelJugable.setFocusable(true);
+    panelJugable.requestFocusInWindow();
   }
 
   @Override
@@ -378,10 +382,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   private void accionarPanelGameOver() {
     mostrarPantallaFinJuego();
-  }
-  
-  private void accionarPanelCongratulations() {
-    mostrarPantallaGanarJuego();
   }
 
   @Override

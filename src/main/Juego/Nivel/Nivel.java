@@ -6,22 +6,22 @@ import java.util.List;
 import CapaDatos.MapeoPosiciones;
 import EntidadesJuego.Personaje.Enemigo.Calabaza;
 import EntidadesJuego.Personaje.Enemigo.Fantasma;
-import Fabricas.FabricaEntidades;
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.FabricaEntidades;
 import Grafica.ConstantesVistas;
+import Helpers.ColisionManager;
 import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
-import Visitors.ColisionManager;
 
 public class Nivel implements DisparoListener, ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected ModoDeJuego modoDeJuego;
     protected ColisionManager collisionManager;
-    protected ConfiguracionNivel config;
+
     protected float[] puntoInicial;
     protected int numeroNivel;
     protected List<ObserverNivel> observadoresNivel; 
@@ -108,6 +108,9 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     
     public void agregarEntidad(EntidadJuego e){
         mapeoEntidades.agregarEntidad(e);
+
+        e.agregarObserverMovimiento(this);
+        
         if(e.isRelevanteEnPasajeDeNivel()){
             entidadesRestantes++;
         }
@@ -142,6 +145,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     @Override
     public void actualizar(EntidadJuego ent) {
         ent.actualizarHitbox();
+        collisionManager.actualizarEntidad(ent);
         collisionManager.checkColision(ent);
     }
 
@@ -167,13 +171,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         return mapeoEntidades.obtenerEntidadesEnArea(x, y, ancho, alto);
     }
 
-    public ConfiguracionNivel getConfiguracion() {
-        return config;
-    }
-    
-    public void setConfig(ConfiguracionNivel n){
-        config = n;
-    }
+   
     
     public MapeoPosiciones obtenerMapeo(){
         return mapeoEntidades;

@@ -133,10 +133,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         if(getEnemigo() != otroEnemigo){
             if(!otroEnemigo.getEstado().getClass().getSimpleName().equals("EstadoMuriendoEnemigo")) {
                 otroEnemigo.morir();
-                
-                Jugador jugador = Jugador.getInstance();
-                System.out.println("sume 300 ptos");
-                jugador.aumentarPuntaje(300);
             }
         }
     }

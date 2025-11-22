@@ -10,6 +10,7 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
@@ -276,6 +277,9 @@ public abstract class EntidadJuego {
     public abstract void colisionarCon(Jugador jugador);
 
     public abstract void noHayColisiones();
+    public void colisionarCon(Trampa t){
+        
+    }
     
     public void actualizar(float deltaTime) {}
     
@@ -313,11 +317,11 @@ public abstract class EntidadJuego {
         boolean sobreHorizontal = (jugadorX + jugadorAncho > plataformaX) && (jugadorX < plataformaX + plataformaAncho);
         boolean sobreVertical = (jugadorY + jugadorAlto >= plataformaY - tolerancia) && (jugadorY + jugadorAlto <= plataformaY + tolerancia);
 
-        setEnSuelo(sobreHorizontal && sobreVertical);
-
-        // Solo ajustar la posición si NO está saltando ni trepando
-        if(isEnSuelo() && !isSaltando()) {
-            setPosY(plataformaY - jugadorAlto);
+        if (sobreHorizontal && sobreVertical) {
+            if (!isSaltando()) { 
+                setEnSuelo(true);
+                setPosY(plataformaY - jugadorAlto);
+            }
         }
     }
 

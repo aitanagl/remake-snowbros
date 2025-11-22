@@ -171,7 +171,6 @@ public abstract class Enemigo extends Personaje {
 
     public void morir() {
         estado.morir();
-        
     }
 
     public void dropearPocion() {

@@ -87,6 +87,13 @@ public synchronized void teclaSoltada(int keycode) {
         }
     }
 
+    public void resetearEstado() {
+        synchronized (teclasPresionadas) {
+            teclasPresionadas.clear();
+        }
+        System.out.println("SistemaInput: Teclas reseteadas (Memoria limpia).");
+    }
+
     public void setMiJugador() { 
         jugador = Jugador.getInstance();
     }

@@ -1,79 +1,66 @@
 package EntidadesJuego.Estructura;
 
+import java.awt.Rectangle;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import Grafica.ConstantesVistas; 
 import EntidadesJuego.Personaje.Jugador;
 
 public class PlataformaMovil extends Plataforma {
+    
     protected static final int puntos = 200;
-    private static final float velocidadMovimiento = 10f;
+    private static final float velocidadMovimiento = 7f; 
     private boolean primeraVez;
+    
+    private float ultimoDesplazamiento; 
 
     public PlataformaMovil(float[] posiciones) {
-        /*En una de las ultimas versiones de hoy la plataforma movil funcionaba correctamente y en el proceso de debuggeo del codigo 
-         * empezó a fallar, estuvimos hasta antes de entregar testeando los motivos por los que podria persistir el error y no
-         * logramos solucionarlo de una manera que nos dejara cómodas con el resultado. No nos queda más que comentar el error.
-         */
         super(posiciones);
-        primeraVez = true;
-        spriteActual = fabricasprites.crearPlataformaMovil();
+        this.primeraVez = true;
+        this.spriteActual = fabricasprites.crearPlataformaMovil();
+        
+        this.ancho = spriteActual.getWidth();
+        this.alto = spriteActual.getHeight();
+        this.hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
     @Override
     public void actualizar(float deltaTime) {
-
-        float desplazamiento = (direccionActual == Direccion.DERECHA)
+        this.ultimoDesplazamiento = (direccionActual == Direccion.DERECHA)
                 ? velocidadMovimiento * deltaTime
                 : -velocidadMovimiento * deltaTime;
 
-        /*EntidadJuego primerBloque = listaPlataformaEntera.get(0);
-        EntidadJuego ultimoBloque = listaPlataformaEntera.get(listaPlataformaEntera.size() - 1);
-        
-        float posIzqActual = primerBloque.getPosX();
-        float anchoTotal = getLargoReal();
-        
-        float nuevaIzquierda = posIzqActual + desplazamiento;
-        float nuevaDerecha = nuevaIzquierda + anchoTotal;
+        float futuraX = this.posX + ultimoDesplazamiento;
+        float futuroExtremoDerecho = futuraX + this.ancho;
 
-        if (nuevaIzquierda < 0 || nuevaDerecha > ConstantesVistas.PANEL_ANCHO) {
-            direccionActual = (direccionActual == Direccion.DERECHA)
-                    ? Direccion.IZQUIERDA
-                    : Direccion.DERECHA;
-            return;
+        if (futuraX < 0 || futuroExtremoDerecho > ConstantesVistas.PANEL_ANCHO) {
+            direccionActual = (direccionActual == Direccion.DERECHA) 
+                            ? Direccion.IZQUIERDA 
+                            : Direccion.DERECHA;
+            this.ultimoDesplazamiento = 0; 
+        } else {
+            this.posX += ultimoDesplazamiento;
         }
 
-        for (EntidadJuego bloque : listaPlataformaEntera) {
-            if (bloque != this) {
-                bloque.setPosX(bloque.getPosX() + desplazamiento);
-                bloque.actualizarHitbox();
-                bloque.notificarObserverGrafico();
-            }
-        }*/
-       //lo dejo comentado por si a more le sirve ver lo que ella había hecho antes
-       //para adaptarlo a la nueva forma sin lista de plataforma
-       //yo no me animo mucho ahora
-
-        this.posX += desplazamiento;
         actualizarHitbox();
+
         notificarObserverGrafico();
         notificarObserverMovimiento();
     }
 
     @Override
     public void aplicarEfecto(Jugador j) {
-        j.setPosY(posY - j.getAlto());
-        j.setEnSuelo(true);
-        j.setEnPlataformaResbaladiza(false);
-
-        float deltaTime = 0.016f;
-        float desplazamiento = (direccionActual == Direccion.DERECHA)? velocidadMovimiento * deltaTime : -velocidadMovimiento * deltaTime;
-
-        j.setPosX(j.getPosX() + desplazamiento);
+        j.setPosX(j.getPosX() + this.ultimoDesplazamiento);
+        
+        j.setPosY(this.posY - j.getAlto());
         j.actualizarHitbox();
         
-        if (j.getClaveSkinActual().equals(ClaveSkinEntidad.CAYENDO)) {
+        j.setEnSuelo(true);
+        j.setEnPlataformaResbaladiza(false);
+        
+        //if (j.getClaveSkinActual().equals(ClaveSkinEntidad.CAYENDO)) {
             j.spriteAutomatico(ClaveSkinEntidad.QUIETO);
-        }
+        //}
         
         j.notificarObserverGrafico();
 
@@ -85,8 +72,9 @@ public class PlataformaMovil extends Plataforma {
         soportaEntidades = true;
     }
 
-    @Override
-    public void colisionarCon(Jugador j) {
-        j.colisionarCon(this);
+    public void colisionarCon(Plataforma p){
+        direccionActual = (direccionActual == Direccion.DERECHA) 
+                            ? Direccion.IZQUIERDA 
+                            : Direccion.DERECHA;
     }
 }
