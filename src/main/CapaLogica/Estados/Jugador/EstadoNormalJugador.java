@@ -29,7 +29,12 @@ public class EstadoNormalJugador extends EstadoJugador {
     protected static final int tiempoInvulnerable=5;
 
     public EstadoNormalJugador() {}
-
+    private void limpiarEstrategias(){
+        if(saltarStrategy!=null){
+            ((SaltarNormalStrategy) saltarStrategy).detenerSalto();
+            ((SaltarNormalStrategy) saltarStrategy).detenerTrepar();
+        }
+    }
     @Override
     public void caminar(Direccion dire) {
         if(caminarStrategy == null) {
@@ -105,6 +110,7 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void entrar() {
+        limpiarEstrategias();
         caminarStrategy=new CaminarNormalStrategy(getJugador().getDireccionActual());
         saltarStrategy= new SaltarNormalStrategy();
         dispararStrategy=new DispararNormalStrategy();
@@ -115,7 +121,9 @@ public class EstadoNormalJugador extends EstadoJugador {
     }
 
     @Override
-    public void salir() {}
+    public void salir() {
+        limpiarEstrategias();
+    }
 
     @Override
     public void saltar() {
@@ -247,9 +255,9 @@ public class EstadoNormalJugador extends EstadoJugador {
     public void colisionarCon(Plataforma p) {
 
         if(!getJugador().isSaltando()) {
-            //getJugador().chequearEnSuelo(p);
-            //getJugador().chequearChocandoConPlataforma(p);
-            getJugador().setEnSuelo(true);
+            getJugador().chequearEnSuelo(p);
+            getJugador().chequearChocandoConPlataforma(p);
+        
         }
 
         if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {

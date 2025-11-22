@@ -71,7 +71,7 @@ public class Jugador extends Personaje {
         trepando = false;
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
-        this.vidas = 3;
+        this.vidas = 10;
         this.fuerza = fuerzaBase;
         this.velocidadMovimiento = velocidadMovimientoBase;
         this.puntaje = 0;
@@ -140,9 +140,11 @@ public class Jugador extends Personaje {
         this.empujandoBola = false;
         this.enSuelo = true; // Fundamental para que no crea que está cayendo al nacer
         this.disparando = false;
-        
+        this.chocandoConPlataforma=null;
         this.velocidadMovimiento = velocidadMovimientoBase;
-        
+        if(estadoActual!=null){
+            estadoActual.salir();
+        }
         this.estadoActual = new EstadoNormalJugador();
         this.estadoActual.entrar(); 
         this.spriteAutomatico(ClaveSkinEntidad.QUIETO);

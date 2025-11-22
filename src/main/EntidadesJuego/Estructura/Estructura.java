@@ -4,8 +4,8 @@ import java.util.ArrayList;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Jefe.Jefe;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -68,6 +68,8 @@ public abstract class Estructura extends EntidadJuego {
 
     @Override
     public void colisionarCon(PowerUp powerup) {}
+
+    public void colisionarCon(Estructura e) {}
 
     @Override
     public void colisionarCon(Plataforma plataforma) {}
