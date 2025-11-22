@@ -182,7 +182,7 @@ public class Jugador extends Personaje {
     }
 
     public void cambiarClaveJugador(ClaveSkinEntidad estado){
-         claveActual=estado;
+        claveActual=estado;
     }
     public ClaveSkinEntidad getClaveJugador(){
         return claveActual;
