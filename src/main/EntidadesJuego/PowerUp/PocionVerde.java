@@ -27,7 +27,7 @@ public class PocionVerde extends Pocion {
     @Override
     public void aplicarEfecto(Jugador jugador) {
         System.out.println("PocionVerde recogida por jugador");
-        SoundManager.playSound("pocion", "pocion.wav");
+        SoundManager.playSound(this.toString(), "pocion.wav");
         manager.aplicarPocionVerde();
         jugador.aumentarPuntaje(puntos);
         setActivo(false); 

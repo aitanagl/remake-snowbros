@@ -26,7 +26,6 @@ public class SistemaInput {
     this.mapeoTypeadas = new HashMap<>();
     this.mapeoSoltadas = new HashMap<>();
     
-    setMiJugador();
 }
 
 public synchronized void actualizar() {

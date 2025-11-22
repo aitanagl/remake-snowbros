@@ -207,8 +207,4 @@ public class FabricaSpritesManager {
     public Sprite crearPared() {
         return fabricaElegida.crearPared();
     }
-
-    public String crearPathIcon(String nombreclase) {
-        return fabricaElegida.crearPathIcon(nombreclase);
-    }
 }

@@ -234,11 +234,11 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
 
         Calabaza calabaza = fabricaEntidades.crearCalabaza(x, y);
         
-        // IMPORTANTE: Registrar en el mapeo
+        //registrar en el mapeo
         calabaza.setMapeoPosiciones(mapeoEntidades);
         agregarEntidad(calabaza);
         
-        // Notificar a todos los observers (esto registra en la capa gráfica)
+        //notificar a todos los observers (asi registra en la capa gráfica)
         for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
             obs.agregarEntidadNueva(calabaza);
         }

@@ -45,17 +45,27 @@ public class Silueta extends ObserverGrafico {
 
     @Override
     protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
         if (entidadObservada != null && entidadObservada.getSpriteActual() != null) {
             Graphics2D g2d = (Graphics2D) g.create();
             g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
 
             Sprite sprite = entidadObservada.getSpriteActual();
             Image img = sprite.getIcon().getImage();
-            
-            // Dibuja la imagen escalada al tamaño del JLabel
+
             g2d.drawImage(img, 0, 0, getWidth(), getHeight(), null);
 
             g2d.dispose();
         }
+
+        //comentar/descomentar como ON/OFF para ver las hitbox dibujadas
+        if(entidadObservada.isActivo())
+            dibujarHitbox(g);
+    }
+
+    private void dibujarHitbox(Graphics g) {
+        g.setColor(java.awt.Color.RED);
+        g.drawRect(0, 0, getWidth() - 1, getHeight() - 1);
     }
 }
