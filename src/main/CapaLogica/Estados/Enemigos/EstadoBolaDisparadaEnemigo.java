@@ -11,6 +11,7 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
+import Helpers.SoundManager;
 
 public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     protected Direccion direccionRodar;
@@ -146,46 +147,38 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         float alto = getEnemigo().getAlto();
         float posPlataforma = p.getPosY();
 
-        // Si viene cayendo y toca la plataforma desde arriba
         if (velocidadY >= 0 && posY + alto >= posPlataforma && posY + alto - velocidadY <= posPlataforma) {
             getEnemigo().setPosY(posPlataforma - alto);
             getEnemigo().setEnSuelo(true);
             velocidadY = 0;
-            //alturaFijaY = posPlataforma - alto;
         }
     }
 
     @Override
     public void colisionarCon(Pared p) {
-        // Evitar cálculos si ya se está derritiendo
         if (derritiendose) return;
 
-        // 1. Determinar de qué lado ocurrió el choque comparando los centros
-        // Esto es más seguro que confiar solo en la dirección actual
         float centroEnemigo = getEnemigo().getPosX() + getEnemigo().getAncho() / 2f;
         float centroPared = p.getPosX() + p.getAncho() / 2f;
 
-        // Margen pequeño para asegurar que deje de tocar la pared
+        
         float margenSeguridad = 1.0f; 
 
-        // --- CHOQUE LADO IZQUIERDO DE LA PARED (La bola viene de la izquierda) ---
+        SoundManager.playSound(p.toString(), "bolarebotapared.wav");
+        
         if (centroEnemigo < centroPared) {
-            // Movemos la bola a la izquierda de la pared
             getEnemigo().setPosX(p.getPosX() - getEnemigo().getAncho() - margenSeguridad);
             direccionRodar = Direccion.IZQUIERDA;
         } 
-        // --- CHOQUE LADO DERECHO DE LA PARED (La bola viene de la derecha) ---
+        
         else {
-            // Movemos la bola a la derecha de la pared
             getEnemigo().setPosX(p.getPosX() + p.getAncho() + margenSeguridad);
             direccionRodar = Direccion.DERECHA;
         }
 
-        // 2. Lógica de rebotes
         velocidadY = 0;
         contadorRebotes++;
 
-        // Usar >= por seguridad, por si se salta un número
         if(contadorRebotes >= MAX_REBOTES) {
             getEnemigo().morir();
         }

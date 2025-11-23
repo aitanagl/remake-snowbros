@@ -17,7 +17,7 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 
-public abstract class Jefe extends Personaje {
+public abstract class Jefe extends EntidadJuego {
 
     protected EstadoJefe estado;
     protected int resistencia;
@@ -26,6 +26,7 @@ public abstract class Jefe extends Personaje {
     protected int cantidadNieveActual;
     protected static final int puntosAlCongelar = 1000;
     protected static final int puntosAlEliminar = 5000;
+    protected static final float MAX_DELTA_TIME=0.009f;
 
     protected List<Float> posicionesParaAtacar;
     
@@ -61,6 +62,7 @@ public abstract class Jefe extends Personaje {
     }
     
     public void disparar(){}
+
     public void cambiarEstado(EstadoJefe estado) {
         if(this.estado!=null){
             this.estado.salir();
@@ -87,6 +89,10 @@ public abstract class Jefe extends Personaje {
         }
     }
     
+    public float getDeltaLimitado(float deltaTime){
+        return Math.min(deltaTime,MAX_DELTA_TIME);
+    }
+
     public void setVelocidadVertical(float velocidad) {
         this.velocidadVertical = velocidad;
     }
@@ -138,9 +144,6 @@ public abstract class Jefe extends Personaje {
     public int getPuntosAlEliminar() {
         return puntosAlEliminar;
     }
-
-    @Override
-    public void aceptarImpacto(Proyectil p) {}
     
     @Override
     public void colisionarCon(EntidadJuego e) {}

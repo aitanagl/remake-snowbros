@@ -354,8 +354,8 @@ public abstract class FabricaSprites {
         roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_quieto.gif");
         roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DISPARANDO), ruta + "kamakichi_quieto.gif");
 
-        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "kamakichi_quieto.gif");
-        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "kamakichi_quieto.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "kamakichi_ruge.gif");
+        roperokamakichi.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "kamakichi_ruge.gif");
     }
 
     public void inicializarRoperoMoghera() {
@@ -377,8 +377,8 @@ public abstract class FabricaSprites {
         roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DISPARANDO), ruta + "moghera_dispara_derecha.png");
         roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DISPARANDO), ruta + "moghera_dispara_izquierda.png");
 
-        roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "moghera_muere_derecha.gif");
-        roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "moghera_muere_izquierda.gif");
+        roperomoghera.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.MURIENDO), ruta + "moghera_congelado_derecha.gif");
+        roperomoghera.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.MURIENDO), ruta + "moghera_congelado_izquierda.gif");
     }
 
 

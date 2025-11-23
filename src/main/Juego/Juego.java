@@ -380,6 +380,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                 desactivarEntidadesNivelActual();
 
                 cargarNivel(numeroNivel);
+
+                reproduccionDistintasMusicas(numeroNivel);
                 
                 if (timerManager != null) {
                     timerManager.reiniciar();
@@ -388,6 +390,19 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                 controladorGrafica.registrarHUDJugador(jugador);
                 controladorGrafica.registrarHUDNivel(nivelActual);
             });
+        }
+    }
+
+    private void reproduccionDistintasMusicas(int numeronivel) {
+        SoundManager.stopAll();
+        if(numeronivel==1 || numeronivel ==3) {
+            SoundManager.playSound("musicanivel", "musicanivelclasico.wav");
+        }
+        else if(numeronivel==2) {
+            SoundManager.playSound("mogheramusic", "mogheramusic.wav");
+        }
+        else if(numeronivel==4) {
+            SoundManager.playSound("kamakichimusic", "kamakichimusic.wav");
         }
     }
  

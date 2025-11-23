@@ -7,6 +7,7 @@ import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
+import Helpers.SoundManager;
 import Juego.EntidadJuego;
  
 
@@ -53,6 +54,7 @@ public class BolaDeNieve extends Proyectil {
   @Override
   public void impactarJefe(Jefe jefe) {
     if (activo) {
+      SoundManager.playSound(this.toString() + "a", "jeferecibedanio.wav");
       jefe.aumentarNieve(fuerza);
       desaparecer();
     }

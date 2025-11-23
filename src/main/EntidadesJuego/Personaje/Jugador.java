@@ -76,7 +76,7 @@ public class Jugador extends Personaje {
         posXSpawn = getPosX();
         posYSpawn = getPosY();
         estadoActual = new EstadoNormalJugador();
-        this.vidas = 15;
+        this.vidas = 2;
         this.fuerza = fuerzaBase;
         this.velocidadMovimiento = velocidadMovimientoBase;
         velocidadCaida = velocidadCaidaBase;

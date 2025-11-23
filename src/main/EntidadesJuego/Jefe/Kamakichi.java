@@ -14,6 +14,7 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Bomba;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Helpers.SoundManager;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 
@@ -65,6 +66,7 @@ public class Kamakichi extends Jefe {
     public void disparar(){
         if(!disparando){
             Bomba proyectil=dispararBomba();
+            SoundManager.playSound(proyectil.toString(), "dispararbomba.wav");
             float ajuste=getDireccionActual()==Direccion.DERECHA? getAncho(): -proyectil.getAncho();
             proyectil.setPosX(getPosX()+ajuste);
             proyectil.setPosY(getPosY()+getAlto()/2);

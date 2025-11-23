@@ -155,7 +155,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   public void mostrarPantallaNombreJugador(PuntajeJugador nuevo) {
     panelNombreJugador = new PanelNombreJugador(nuevo, () -> {
-      mostrarPantallaRanking();
+      accionarPantallaPuntajes();
     });
 
     pantalla.setContentPane(panelNombreJugador);
@@ -201,6 +201,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   }
 
   public void accionarPantallaMenu() {
+    SoundManager.stopAll();
     mostrarPantallaMenu();
   }
 
@@ -230,6 +231,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public void accionarInicioJuego() {
     fabricasprites = FabricaSpritesManager.getfabricasprites();
+    SoundManager.stopAll();
     SoundManager.playSound("musicanivel", "musicanivelclasico.wav");
     if (controladorJuego != null) {
       mostrarPantallaJugable();
@@ -257,12 +259,17 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
 
   @Override
   public void accionarPantallaPuntajes() {
+    SoundManager.stopAll();
+    SoundManager.playSound("musicaranking", "musicaranking.wav");
     mostrarPantallaRanking();
   }
   @Override
   public void accionarPantallaModoJuego() {
+    SoundManager.stopAll();
+    SoundManager.playSound("musicamenu", "musicamenu.wav");
     mostrarPantallaModoJuego();
   }
+
   @Override
   public void cambiarModoJuego(int modo) {
     System.out.println("Cambiar modo de juego: " + modo); 
@@ -280,7 +287,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     PuntajeJugador nuevo = new PuntajeJugador("???", puntaje, modo);
     Ranking ranking = Ranking.getInstancia();
     
-    
+    SoundManager.stopAll();
     SoundManager.playSound("gameover","gameover.wav");
     
     this.mostrarTransicion(() -> {
@@ -290,7 +297,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
         if (ranking.calificaParaTop5(modo, nuevo)) {
           Runnable callback = () -> {
             panelRanking.setModoYActualizar(modo);
-            mostrarPantallaRanking();
+            accionarPantallaPuntajes();
           };
           panelNombreJugador = new PanelNombreJugador(nuevo, callback);
           mostrarPantallaNombreJugador(nuevo);
@@ -341,16 +348,15 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     Ranking ranking = Ranking.getInstancia();
     
     
+    SoundManager.stopAll();
     SoundManager.playSound("congratulations","wingame.wav");
     
     this.mostrarTransicion(() -> {
       mostrarGifCongratulations(() -> {
-        mostrarPantallaFinJuego();
-
         if (ranking.calificaParaTop5(modo, nuevo)) {
           Runnable callback = () -> {
             panelRanking.setModoYActualizar(modo);
-            mostrarPantallaRanking();
+            accionarPantallaPuntajes();
           };
           panelNombreJugador = new PanelNombreJugador(nuevo, callback);
           mostrarPantallaNombreJugador(nuevo);
