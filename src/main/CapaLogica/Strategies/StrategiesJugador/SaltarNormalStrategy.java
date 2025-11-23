@@ -118,5 +118,9 @@ public class SaltarNormalStrategy implements SaltarStrategy {
         activo = false;
         if (threadTrepar != null && threadTrepar.isAlive())
             threadTrepar.interrupt();
+        
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            Jugador.getInstance().setTrepando(false);
+        });
     }
 }
