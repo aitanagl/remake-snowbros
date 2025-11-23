@@ -3,6 +3,7 @@ package Helpers;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Estados.Enemigos.EstadoInmovilizadoEnemigo;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.Pocion;
@@ -123,8 +124,11 @@ public class PowerUpManager {
         for(EntidadJuego e: juego.getNivelActual().obtenerMapeo().obtenerTodasLasEntidades()){
             if(e.isEntidadEnemigo()) {//si es enemigo
                 Enemigo enemigo= (Enemigo)e;
-                enemigo.cambiarEstado(new EstadoInmovilizadoEnemigo());
+                if(enemigo.getClaveSkinActual().equals(ClaveSkinEntidad.CAMINANDO) || enemigo.getClaveSkinActual().equals(ClaveSkinEntidad.QUIETO) ||enemigo.getClaveSkinActual().equals(ClaveSkinEntidad.SALTANDO)){
+                    enemigo.cambiarEstado(new EstadoInmovilizadoEnemigo());
             }
+                }
+               
         }
     }
     // Getters

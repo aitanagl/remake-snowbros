@@ -33,7 +33,7 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
       getEnemigo().spriteAutomatico(ClaveSkinEntidad.MUERTO);
     }
 
-    if(contadorTiempo>=DURACION_MUERTE+1) {
+    if(contadorTiempo>=DURACION_MUERTE+0.6f) {
       getEnemigo().dropearPocion();
     }
 
