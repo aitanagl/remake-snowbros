@@ -71,7 +71,7 @@ public class Jugador extends Personaje {
         trepando = false;
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
-        this.vidas = 10;
+        this.vidas = 3;
         this.fuerza = fuerzaBase;
         this.velocidadMovimiento = velocidadMovimientoBase;
         this.puntaje = 0;
@@ -124,6 +124,8 @@ public class Jugador extends Personaje {
         if (instancia == null) {
             instancia = new Jugador(pos);
         }
+        instancia.setPosX(pos[0]);
+        instancia.setPosY(pos[1]);
         return instancia;
     }
 

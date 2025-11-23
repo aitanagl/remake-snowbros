@@ -22,10 +22,8 @@ public class ModoClasico extends ModoDeJuego {
     rutaNiveles.put(2, "resources/Niveles/NivelClasicoMoghera.txt");
 
     rutaNiveles.put(3, "resources/Niveles/NivelClasico2.txt");
-    rutaNiveles.put(4, "resources/Niveles/NivelClasicoMoghera.txt");
 
-    rutaNiveles.put(5, "resources/Niveles/NivelClasico3.txt");
-    rutaNiveles.put(6, "resources/Niveles/NivelClasicoKamakichi.txt");
+    rutaNiveles.put(4, "resources/Niveles/NivelClasicoKamakichi.txt");
   }
   
   @Override

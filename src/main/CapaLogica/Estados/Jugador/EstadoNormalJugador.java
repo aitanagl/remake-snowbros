@@ -257,7 +257,7 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(!getJugador().isSaltando()) {
             getJugador().chequearEnSuelo(p);
             getJugador().chequearChocandoConPlataforma(p);
-        
+            //getJugador().setEnSuelo(true);
         }
 
         if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {

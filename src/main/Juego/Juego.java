@@ -325,6 +325,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             if(nivelActual!=null){
                 desactivarEntidadesNivelActual();
             }
+            
             nivelActual = modoJuego.cargarNivel(numero);
             
             if (nivelActual == null) {
@@ -355,7 +356,51 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             e.printStackTrace();
         }
     }
+@Override
+    public void actualizarNumeroNivel(int numeroNivel) {
+        System.out.println("==== NIVEL COMPLETADO ====");
 
+        if(numeroNivel>4) {
+            controladorGrafica.juegoTerminado(jugador);
+        }
+
+        else
+        if (controladorGrafica != null) {
+            controladorGrafica.mostrarTransicion(() -> {
+
+                if (sistemaInput != null) {
+                    sistemaInput.resetearEstado(); 
+                }
+
+                getJugador().resetEstadoFisico();
+
+                desactivarEntidadesNivelActual();
+
+                cargarNivel(numeroNivel);
+                
+                if (timerManager != null) {
+                    timerManager.reiniciar();
+                }
+
+                controladorGrafica.registrarHUDJugador(jugador);
+                controladorGrafica.registrarHUDNivel(nivelActual);
+            });
+        }
+    }
+ 
+    public void desactivarEntidadesNivelActual() {
+        if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
+            List<EntidadJuego> entidades = new ArrayList<>(
+                nivelActual.obtenerMapeo().obtenerTodasLasEntidades()
+            );
+            for(EntidadJuego entidad : entidades) {
+                if(entidad != jugador) {
+                    entidad.setActivo(false);
+                    entidad.setOpacidadSilueta(0);
+                }
+            }
+        }
+    }
     public void cargarNivelSolicitadoPorModo() {
         int interno = modoJuego.getNivelInterno();
         cargarNivel(interno);   
@@ -552,48 +597,5 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         return modoJuego;
     }
 
-    @Override
-    public void actualizarNumeroNivel(int numeroNivel) {
-        System.out.println("==== NIVEL COMPLETADO ====");
-
-        if(numeroNivel>6) {
-            controladorGrafica.juegoTerminado(jugador);
-        }
-
-        else
-        if (controladorGrafica != null) {
-            controladorGrafica.mostrarTransicion(() -> {
-
-                if (sistemaInput != null) {
-                    sistemaInput.resetearEstado(); 
-                }
-
-                getJugador().resetEstadoFisico();
-
-                desactivarEntidadesNivelActual();
-
-                cargarNivel(numeroNivel);
-                
-                if (timerManager != null) {
-                    timerManager.reiniciar();
-                }
-
-                controladorGrafica.registrarHUDJugador(jugador);
-                controladorGrafica.registrarHUDNivel(nivelActual);
-            });
-        }
-    }
- 
-    public void desactivarEntidadesNivelActual() {
-        if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
-            List<EntidadJuego> entidades = new ArrayList<>(
-                nivelActual.obtenerMapeo().obtenerTodasLasEntidades()
-            );
-            for(EntidadJuego entidad : entidades) {
-                if(entidad != jugador) {
-                    entidad.setActivo(false);
-                }
-            }
-        }
-    }
+    
 }

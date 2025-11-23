@@ -1,5 +1,6 @@
 package Grafica;
 
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,12 +9,21 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-import java.awt.Color;
 
+import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
-import Grafica.Paneles.*;
+import Grafica.Paneles.PanelCongratulations;
+import Grafica.Paneles.PanelGameOver;
+import Grafica.Paneles.PanelJugable;
+import Grafica.Paneles.PanelMenu;
+import Grafica.Paneles.PanelModoClasico;
+import Grafica.Paneles.PanelModoContraReloj;
+import Grafica.Paneles.PanelModoJuego;
+import Grafica.Paneles.PanelModoSupervivencia;
+import Grafica.Paneles.PanelNombreJugador;
+import Grafica.Paneles.PanelRanking;
 import Helpers.InputHandler;
 import Helpers.TimerManager;
 import Helpers.TransicionManager;
@@ -26,7 +36,6 @@ import Juego.Ranking.PuntajeJugador;
 import Juego.Ranking.Ranking;
 import Observers.ObserverGrafico;
 import Observers.ObserverMuerte;
-import CapaLogica.SoundManager;
 
 public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuerte {
   protected PanelRanking panelRanking;
@@ -232,7 +241,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
       controladorJuego.iniciarPartida(modoActual);
     } 
   }
-  // En GUI.java
+  @Override
   public void limpiarPanelJugable() {
     if (panelJugable != null) {
       panelJugable.removeAll();
