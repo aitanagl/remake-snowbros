@@ -48,7 +48,7 @@ public class Jugador extends Personaje {
     protected boolean enEscalera;
     protected Enemigo enemigoQueEmpujo;
 
-    private static final float velocidadMovimientoBase = 160.0f;
+    private static final float velocidadMovimientoBase = 200.0f;
     private static final int fuerzaBase = 1;
     private boolean enPlataformaResbaladiza = false;
 

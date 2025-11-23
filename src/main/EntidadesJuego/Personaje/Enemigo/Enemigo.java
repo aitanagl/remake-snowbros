@@ -57,7 +57,7 @@ public abstract class Enemigo extends Personaje {
         this.estado=new EstadoPatrullandoEnemigo();
         this.enSuelo=true;
         this.relevanteEnPasajeDeNivel=true;
-        this.velocidadMovimiento = 10;
+        this.velocidadMovimiento = 20;
         this.maxDistanciaRecorrer = MAX_DISTANCIA_RECORRER;
         this.distanciaRecorrida = 0;
         this.comportamientoMovimiento=new MovimientoNormal();

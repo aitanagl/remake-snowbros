@@ -30,6 +30,8 @@ public class Kamakichi extends Jefe {
         alto=spriteActual.getHeight();
         posX-=ancho/2;
         posY-=alto/2;
+        MAX_tiempoEntreAtaques=0.5f;
+        MAX_tiempoEntreMovimientos=2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia = resistenciaFija;
         tiempoDesdeQueDisparo=0;

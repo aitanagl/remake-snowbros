@@ -31,7 +31,7 @@ public class Fantasma extends Enemigo {
         this.relevanteEnPasajeDeNivel=false;
         xCentroRadio = getPosX();
         yCentroRadio = getPosY();
-        velocidadMovimiento=20f;
+        velocidadMovimiento=50f;
 
         comportamientoMovimiento=new MovimientoDeambular();
 

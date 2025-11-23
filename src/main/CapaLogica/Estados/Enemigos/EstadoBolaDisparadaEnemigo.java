@@ -19,7 +19,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     private static final float DURACION_DERRETIR=3f;
     private float velocidadBola;
     private float contadorRebotes, contadorTiempo;
-    private static final float velocidadRodando=0.5f;
+    private static final float velocidadRodando=2f;
     private static final float gravedad=0.8f;
     private float velocidadY;
 

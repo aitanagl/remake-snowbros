@@ -12,7 +12,7 @@ import EntidadesJuego.Proyectil.Proyectil;
 
 public class EstadoMuriendoEnemigo extends EstadoEnemigo {
   private float contadorTiempo=0;
-  private static final float DURACION_MUERTE = 3f;
+  private static final float DURACION_MUERTE = 0.5f;
 
   @Override
   public void entrar() {
@@ -33,11 +33,11 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
       getEnemigo().spriteAutomatico(ClaveSkinEntidad.MUERTO);
     }
 
-    if(contadorTiempo>=DURACION_MUERTE+3) {
+    if(contadorTiempo>=DURACION_MUERTE+1) {
       getEnemigo().dropearPocion();
     }
 
-    if (contadorTiempo >= (DURACION_MUERTE+3)) {
+    if (contadorTiempo >= (DURACION_MUERTE+0.5f)) {
       getEnemigo().setActivo(false);
     }
 

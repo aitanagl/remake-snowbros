@@ -28,7 +28,7 @@ public class Bomba extends Proyectil {
     }
     
     danio=1;
-    velocidad=4;
+    velocidad=8;
     duenio=null;
     this.fuerza = fuerza;
     activo = true;

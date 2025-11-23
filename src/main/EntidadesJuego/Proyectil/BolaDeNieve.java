@@ -28,7 +28,7 @@ public class BolaDeNieve extends Proyectil {
     }
     
     danio=1;
-    velocidad=4;
+    velocidad=6;
     this.fuerza = fuerza;
     duenio=Jugador.getInstance();
     activo=true;
