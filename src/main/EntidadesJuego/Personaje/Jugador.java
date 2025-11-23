@@ -71,7 +71,7 @@ public class Jugador extends Personaje {
         trepando = false;
         enemigoQueEmpujo = null;
         estadoActual = new EstadoNormalJugador();
-        this.vidas = 3;
+        this.vidas = 15;
         this.fuerza = fuerzaBase;
         this.velocidadMovimiento = velocidadMovimientoBase;
         this.puntaje = 0;
@@ -83,7 +83,7 @@ public class Jugador extends Personaje {
         posX -= ancho / 2;
         posY -= alto / 2;
         posXInicial = posX;
-        posXInicial = posY;
+        posYInicial = posY;
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         observadoresGrafico = new ArrayList<>();
