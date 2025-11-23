@@ -23,4 +23,5 @@ public interface ControladorGrafica {
 	public void eliminarEntidad(EntidadJuego entidad);
 	public void mostrarTransicion(Runnable cambioDeNivel);
 	public void registrarHUDTimer(TimerManager timerManager);
+	public void limpiarPanelJugable();
 }

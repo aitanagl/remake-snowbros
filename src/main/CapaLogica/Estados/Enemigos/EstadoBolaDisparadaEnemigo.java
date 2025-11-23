@@ -157,13 +157,37 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void colisionarCon(Pared p) {
-        velocidadY=0;
-        contadorRebotes++;
-        if(contadorRebotes==MAX_REBOTES) {
-            getEnemigo().morir();
-        }
+        // Evitar cálculos si ya se está derritiendo
+        if (derritiendose) return;
+
+        // 1. Determinar de qué lado ocurrió el choque comparando los centros
+        // Esto es más seguro que confiar solo en la dirección actual
+        float centroEnemigo = getEnemigo().getPosX() + getEnemigo().getAncho() / 2f;
+        float centroPared = p.getPosX() + p.getAncho() / 2f;
+
+        // Margen pequeño para asegurar que deje de tocar la pared
+        float margenSeguridad = 1.0f; 
+
+        // --- CHOQUE LADO IZQUIERDO DE LA PARED (La bola viene de la izquierda) ---
+        if (centroEnemigo < centroPared) {
+            // Movemos la bola a la izquierda de la pared
+            getEnemigo().setPosX(p.getPosX() - getEnemigo().getAncho() - margenSeguridad);
+            direccionRodar = Direccion.IZQUIERDA;
+        } 
+        // --- CHOQUE LADO DERECHO DE LA PARED (La bola viene de la derecha) ---
         else {
-            direccionRodar = (direccionRodar == Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
+            // Movemos la bola a la derecha de la pared
+            getEnemigo().setPosX(p.getPosX() + p.getAncho() + margenSeguridad);
+            direccionRodar = Direccion.DERECHA;
+        }
+
+        // 2. Lógica de rebotes
+        velocidadY = 0;
+        contadorRebotes++;
+
+        // Usar >= por seguridad, por si se salta un número
+        if(contadorRebotes >= MAX_REBOTES) {
+            getEnemigo().morir();
         }
     }
 

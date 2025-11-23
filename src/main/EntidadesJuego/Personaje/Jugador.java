@@ -136,6 +136,7 @@ public class Jugador extends Personaje {
         return instancia;
     }
     public void resetEstadoFisico(){
+        this.limpiarObservadores();
         this.saltando = false;
         this.trepando = false;
         this.enEscalera = false;
@@ -151,7 +152,14 @@ public class Jugador extends Personaje {
         this.estadoActual.entrar(); 
         this.spriteAutomatico(ClaveSkinEntidad.QUIETO);
     }
-    
+    public void limpiarObservadores(){
+        if(observadoresMovimiento!=null){
+            observadoresMovimiento.clear();
+        }
+        if(observadoresGrafico!=null){
+            observadoresGrafico.clear();
+        }
+    }
     // ==================== GETTERS Y SETTERS BÁSICOS ====================
     public float getPosXInicial() {
         return posXInicial;

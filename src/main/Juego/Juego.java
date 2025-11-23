@@ -371,7 +371,10 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                 if (sistemaInput != null) {
                     sistemaInput.resetearEstado(); 
                 }
-
+                controladorGrafica.limpiarPanelJugable();
+                
+               
+                controladorGrafica.mostrarPantallaJugable();
                 getJugador().resetEstadoFisico();
 
                 desactivarEntidadesNivelActual();
@@ -381,7 +384,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                 if (timerManager != null) {
                     timerManager.reiniciar();
                 }
-
+                controladorGrafica.registrarHUDTimer(timerManager);
                 controladorGrafica.registrarHUDJugador(jugador);
                 controladorGrafica.registrarHUDNivel(nivelActual);
             });
