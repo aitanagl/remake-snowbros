@@ -1,5 +1,6 @@
 package EntidadesJuego.Jefe;
 
+import java.net.PortUnreachableException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,12 +11,13 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Personaje;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Juego.EntidadJuego;
 
-public abstract class Jefe extends EntidadJuego {
+public abstract class Jefe extends Personaje {
 
     protected EstadoJefe estado;
     protected int resistencia;
@@ -101,7 +103,6 @@ public abstract class Jefe extends EntidadJuego {
         this.cantidadNieveActual = cantidadNieveActual;
     }
 
-   
     public int getContadorNieve() {
         return cantidadNieveActual;
     }
@@ -137,6 +138,9 @@ public abstract class Jefe extends EntidadJuego {
     public int getPuntosAlEliminar() {
         return puntosAlEliminar;
     }
+
+    @Override
+    public void aceptarImpacto(Proyectil p) {}
     
     @Override
     public void colisionarCon(EntidadJuego e) {}

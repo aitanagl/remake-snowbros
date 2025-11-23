@@ -15,6 +15,8 @@ public abstract class Personaje extends EntidadJuego {
 
     protected int vidas;
     protected float velocidadMovimiento;
+    protected float velocidadCaida;
+    protected float velocidadSalto;
     protected Plataforma plataformaActual;
     protected float posYInicial;
     protected float posXInicial;
@@ -36,8 +38,24 @@ public abstract class Personaje extends EntidadJuego {
         return velocidadMovimiento;
     }
 
-    public void setVelocidadMovimiento(float velocidadMovimiento) {
-        this.velocidadMovimiento = velocidadMovimiento;
+    public void setVelocidadMovimiento(float velocidad) {
+        this.velocidadMovimiento = velocidad;
+    }
+
+    public float getVelocidadCaida() {
+        return velocidadCaida;
+    }
+
+    public void setVelocidadCaida(float velocidad) {
+        this.velocidadCaida = velocidad;
+    }
+
+    public float getVelocidadSalto() {
+        return velocidadSalto;
+    }
+
+    public void setVelocidadSalto(float velocidad) {
+        this.velocidadSalto = velocidad;
     }
 
     public Plataforma getPlataformaActual() {

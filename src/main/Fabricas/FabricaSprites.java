@@ -324,8 +324,8 @@ public abstract class FabricaSprites {
         roperoproyectil = new HashMap<PairClaveSprite, String>();
         String ruta = rutaACarpeta + "Proyectil/";
 
-        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_bomba_derecha.png");
-        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_bomba_izquierda.png");
+        roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_bomba_derecha.gif");
+        roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.EXPLOSION), ruta + "explosion_bomba_izquierda.gif");
 
         roperoproyectil.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOMBA), ruta + "bomba_derecha.png");
         roperoproyectil.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOMBA), ruta + "bomba_izquierda.png");
