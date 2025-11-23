@@ -424,8 +424,8 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                 float x = entidad.getPosX();
                 float y = entidad.getPosY();
                 
-                controladorGrafica.registrarEntidad(entidad);
-                controladorGrafica.registrarSilueta(entidad);
+                controladorGrafica.registrarSilueta(entidad); //esto YA registra entidad tambien
+
                 entidad.setMapeoPosiciones(nivelActual.obtenerMapeo());
             }
         }

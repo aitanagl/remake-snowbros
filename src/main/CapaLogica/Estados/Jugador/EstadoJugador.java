@@ -38,6 +38,8 @@ public abstract class EstadoJugador {
     public abstract void jugadorQuieto();
     public abstract void recibirDaño();
     public abstract void bailar(String codigo);
+    public abstract void aplicarPocionRoja(int incrementoFuerza);
+    public abstract void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto);
     public abstract void colisionarCon(Enemigo e);
     public abstract void colisionarCon(BolaDeNieve b);
     public abstract void colisionarCon(Proyectil p);

@@ -18,12 +18,12 @@ public class ModoClasico extends ModoDeJuego {
     generadorNivel=new GeneradorNivelGeneral();
     nivelActual=1;
     rutaNiveles=new HashMap<>();
-    rutaNiveles.put(1, "resources/Niveles/NivelClasico2.txt");
+    rutaNiveles.put(6, "resources/Niveles/NivelClasico2.txt");
     rutaNiveles.put(2, "resources/Niveles/NivelClasicoMoghera.txt");
 
     rutaNiveles.put(3, "resources/Niveles/NivelClasico2.txt");
 
-    rutaNiveles.put(4, "resources/Niveles/NivelClasicoKamakichi.txt");
+    rutaNiveles.put(1, "resources/Niveles/NivelClasicoKamakichi.txt");
   }
   
   @Override
