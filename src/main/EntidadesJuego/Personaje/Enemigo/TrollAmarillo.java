@@ -5,10 +5,10 @@ import java.awt.Rectangle;
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Enemigos.EstadoPatrullandoTroll;
-import CapaLogica.SoundManager;
 import CapaLogica.Strategies.StrategiesEnemigo.MovimientoConSalto;
 import Fabricas.Sprite;
 import Grafica.ConstantesVistas;
+import Helpers.SoundManager;
 
 public class TrollAmarillo extends Enemigo {
     protected static final int puntosAlCongelar = 300;

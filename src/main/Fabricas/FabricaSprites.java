@@ -42,8 +42,6 @@ public abstract class FabricaSprites {
 
     public abstract String getFondo();
 
-    public abstract String getMusicaFondo();
-
 //===========INICIALIZACION ROPEROS INVIDIVIDUALES===========
 
     public void inicializarRoperoJugador() {
@@ -124,8 +122,8 @@ public abstract class FabricaSprites {
         roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
         roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
 
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.gif");
-        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.gif");     
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.png");
+        roperodemoniorojo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.png");     
     }
 
     public void inicializarRoperoRanaDeFuego() {
@@ -165,8 +163,8 @@ public abstract class FabricaSprites {
         roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
         roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
 
-        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.gif");
-        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.gif");   
+        roperoranadefuego.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.png");
+        roperoranadefuego.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.png");   
     }
 
     public void inicializarRoperoTrollAmarillo() {
@@ -206,8 +204,8 @@ public abstract class FabricaSprites {
         roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
         roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLARODANDO), ruta + "bola_rodando.gif");
 
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.gif");
-        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.gif");    
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_derecha.png");
+        roperotrollamarillo.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.BOLACHOCA), ruta + "bola_enemigo_choca_izquierda.png");    
     }
 
     public void inicializarRoperoCalabaza() {

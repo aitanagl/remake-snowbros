@@ -1,8 +1,8 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
+import Helpers.SoundManager;
 
 public class PocionAzul extends Pocion {
     protected static final float incrementoVelocidad = 5f;

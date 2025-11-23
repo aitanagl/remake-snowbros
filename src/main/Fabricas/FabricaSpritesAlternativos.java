@@ -17,10 +17,4 @@ public class FabricaSpritesAlternativos extends FabricaSprites {
     public String getFondo() {
         return "src/main/resources/Assets/Sprites/fondo_navidad.png";
     }
-
-    public String getMusicaFondo() {
-        return "Last-Christmas-_8-Bit-Version_.wav";
-    }
-
-
 }

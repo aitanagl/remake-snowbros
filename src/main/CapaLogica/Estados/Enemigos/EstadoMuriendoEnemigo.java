@@ -1,7 +1,6 @@
 package CapaLogica.Estados.Enemigos;
 
 import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.SoundManager;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -9,6 +8,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Helpers.SoundManager;
 
 public class EstadoMuriendoEnemigo extends EstadoEnemigo {
   private float contadorTiempo=0;

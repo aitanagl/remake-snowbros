@@ -10,7 +10,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.FabricaSprites;
 import Fabricas.FabricaSpritesManager;
@@ -25,6 +24,7 @@ import Grafica.Paneles.PanelModoSupervivencia;
 import Grafica.Paneles.PanelNombreJugador;
 import Grafica.Paneles.PanelRanking;
 import Helpers.InputHandler;
+import Helpers.SoundManager;
 import Helpers.TimerManager;
 import Helpers.TransicionManager;
 import Interfaces.ControladorGrafica;
@@ -230,7 +230,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public void accionarInicioJuego() {
     fabricasprites = FabricaSpritesManager.getfabricasprites();
-    SoundManager.playSound("musicanivel", fabricasprites.getMusicaFondo());
+    SoundManager.playSound("musicanivel", "musicanivelclasico.wav");
     if (controladorJuego != null) {
       mostrarPantallaJugable();
       Jugador jugador = Jugador.getInstance();
@@ -281,7 +281,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     Ranking ranking = Ranking.getInstancia();
     
     
-    SoundManager.playSound("gameover","96.-Mission-Failure.wav");
+    SoundManager.playSound("gameover","gameover.wav");
     
     this.mostrarTransicion(() -> {
       mostrarGifGameOver(() -> {
@@ -341,7 +341,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     Ranking ranking = Ranking.getInstancia();
     
     
-    SoundManager.playSound("congratulations","79.-Airship-Clear.wav");
+    SoundManager.playSound("congratulations","wingame.wav");
     
     this.mostrarTransicion(() -> {
       mostrarGifCongratulations(() -> {

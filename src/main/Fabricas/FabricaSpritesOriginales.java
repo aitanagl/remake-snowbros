@@ -14,10 +14,6 @@ public class FabricaSpritesOriginales extends FabricaSprites {
         return fabricasprites;
     }
 
-    public String getMusicaFondo() {
-        return "05. Yukidama Ondo (World 1).wav";
-    }
-
     public String getFondo() {
         return "src/main/resources/Assets/Sprites/clasico_fondo_nivel_1.png";
     }

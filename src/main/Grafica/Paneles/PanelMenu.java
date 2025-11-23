@@ -6,10 +6,11 @@ import java.awt.event.ActionListener;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import CapaLogica.SoundManager;
+
 import Fabricas.ClaveFabricaSprites;
 import Fabricas.FabricaSpritesManager;
 import Grafica.ConstantesVistas;
+import Helpers.SoundManager;
 import Interfaces.ControladorVistas;
 
 public class PanelMenu extends PanelVista {
@@ -79,6 +80,7 @@ public class PanelMenu extends PanelVista {
 			public void actionPerformed(ActionEvent e){
 				SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
 					FabricaSpritesManager.setDominioSprites(ClaveFabricaSprites.ORIGINALES);
+					SoundManager.setSoundFolder(ClaveFabricaSprites.ORIGINALES);
 					controladorVistas.accionarPantallaModoJuego();
 				});
 			}
@@ -91,6 +93,7 @@ public class PanelMenu extends PanelVista {
 			public void actionPerformed(ActionEvent e){
 				SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
 					FabricaSpritesManager.setDominioSprites(ClaveFabricaSprites.ALTERNATIVOS);
+					SoundManager.setSoundFolder(ClaveFabricaSprites.ALTERNATIVOS);
 					controladorVistas.accionarPantallaModoJuego();
 				});
 			}

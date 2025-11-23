@@ -2,7 +2,6 @@ package CapaLogica.Estados.Jugador;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import CapaLogica.SoundManager;
 import CapaLogica.Strategies.StrategiesJugador.CaminarNormalStrategy;
 import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
@@ -19,6 +18,7 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
+import Helpers.SoundManager;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 public class EstadoNormalJugador extends EstadoJugador {

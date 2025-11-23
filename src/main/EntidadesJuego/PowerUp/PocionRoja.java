@@ -1,8 +1,8 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
+import Helpers.SoundManager;
 
 public class PocionRoja extends Pocion {
     protected int incrementoFuerza;

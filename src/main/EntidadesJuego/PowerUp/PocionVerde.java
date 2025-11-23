@@ -1,9 +1,9 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 import Helpers.PowerUpManager;
+import Helpers.SoundManager;
 
 public class PocionVerde extends Pocion {
     protected PowerUpManager manager;

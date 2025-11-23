@@ -1,6 +1,9 @@
-package CapaLogica;
+package Helpers;
 
 import javax.sound.sampled.*;
+
+import Fabricas.ClaveFabricaSprites;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
@@ -8,9 +11,11 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 public class SoundManager {
-    private static final String SOUND_FOLDER = "src/main/resources/Assets/Sonido";
+    private static final String SOUND_FOLDER_ORIGINAL = "src/main/resources/Assets/Sonido/Originales";
+    private static final String SOUND_FOLDER_ALTERNATIVO = "src/main/resources/Assets/Sonido/Alternativos";
     private static final HashMap<String, Clip> clips = new HashMap<>();
     private static final SoundThread soundThread = new SoundThread();
+    private static String soundFolder;
     
     static {
         soundThread.start();
@@ -18,6 +23,19 @@ public class SoundManager {
 
     public interface SoundCompletionListener {
         void onSoundCompleted();
+    }
+
+    private String getSoundFolder() {
+        return soundFolder;
+    }
+
+    public static void setSoundFolder(ClaveFabricaSprites clave) {
+        if(clave==ClaveFabricaSprites.ALTERNATIVOS) {
+            soundFolder = SOUND_FOLDER_ALTERNATIVO;
+        }
+        else {
+            soundFolder = SOUND_FOLDER_ORIGINAL;
+        }
     }
 
     private static class SoundThread extends Thread {
@@ -142,7 +160,7 @@ public class SoundManager {
 
     private static void loadAndPlaySound(String id, String fileName, boolean loop, SoundCompletionListener listener) {
         try {
-            File soundFile = new File(SOUND_FOLDER + File.separator + fileName);
+            File soundFile = new File(soundFolder + File.separator + fileName);
             if (!soundFile.exists()) {
                 System.err.println("Archivo no encontrado: " + soundFile.getAbsolutePath());
                 if (listener != null) {

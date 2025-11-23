@@ -2,8 +2,8 @@ package EntidadesJuego.Estructura;
 
 import java.awt.Rectangle;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
+import Helpers.SoundManager;
 
 public class PlataformaQuebradiza extends Plataforma {
     protected float tiempoTranscurrido;

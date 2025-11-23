@@ -3,8 +3,8 @@ package CapaLogica.Strategies.StrategiesJugador;
 import java.util.Random;
 
 import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
+import Helpers.SoundManager;
 
 public class SaltarNormalStrategy implements SaltarStrategy {
     private Thread threadSalto;
