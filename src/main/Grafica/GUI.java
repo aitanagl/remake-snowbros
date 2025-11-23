@@ -244,6 +244,7 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public void limpiarPanelJugable() {
     if (panelJugable != null) {
+      panelJugable.detenerActualizacion();
       panelJugable.removeAll();
     }
     panelJugable = new PanelJugable(this); 
