@@ -191,8 +191,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     return obs;
   }
   @Override
-  public ObserverGrafico registrarSilueta(EntidadJuego entidadLogica) {
-    return registrarEntidad(entidadLogica);
+  public ObserverGrafico registrarSilueta(EntidadJuego entidadJuego) {
+    return registrarEntidad(entidadJuego);
   }
   protected void registrarOyentesVentana(){}
 
