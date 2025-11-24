@@ -1,13 +1,12 @@
 package Juego;
 
-import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
-import Juego.Nivel.GeneradorNivelGeneral;
-import Juego.Nivel.Nivel;
-
+import java.util.HashMap;
 import java.util.List;
 
-import java.util.HashMap;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
+import Juego.Nivel.GeneradorNivelGeneral;
+import Juego.Nivel.Nivel;
 
 public class ModoSupervivencia extends ModoDeJuego {
   protected int puntajeObjetivo;
@@ -19,7 +18,7 @@ public class ModoSupervivencia extends ModoDeJuego {
 
   public ModoSupervivencia() {
     tiempoLimite = 0;
-    tiempoEntreOleadas = 30;
+    tiempoEntreOleadas = 3;
     puntajeObjetivo = 999999;
     oleadaActual = 0;
     esperandoSiguienteOleada = false;
