@@ -249,6 +249,9 @@ public abstract class FabricaSprites {
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PLATAFORMAMEDIO), ruta + "plataforma_medio.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PLATAFORMAMEDIO), ruta + "plataforma_medio.png");
         
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PLATAFORMAMOVIL), ruta + "plataforma_entera.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PLATAFORMAMOVIL), ruta + "plataforma_entera.png");
+        
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.PARED), ruta + "pared_derecha.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.PARED), ruta + "pared_izquierda.png");
         
@@ -516,7 +519,7 @@ public abstract class FabricaSprites {
     }
 
     public Sprite crearPlataformaMovil() {
-        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.MOVIL);
+        return roperoEstructura(Direccion.DERECHA, ClaveSkinEntidad.PLATAFORMAMOVIL);
     }
 
     public Sprite crearPlataformaQuebradiza() {
