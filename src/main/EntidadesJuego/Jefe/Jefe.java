@@ -76,12 +76,11 @@ public abstract class Jefe extends EntidadJuego {
 
     public void desaparecer(){
         if(isActivo()){
-            setActivo(false);
-
             Jugador jugador = Jugador.getInstance();
             if(jugador != null) {
                 jugador.aumentarPuntaje(puntosAlEliminar);
             }
+            setActivo(false);
            
         }
     }

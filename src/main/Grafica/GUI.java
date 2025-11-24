@@ -347,9 +347,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     Ranking ranking = Ranking.getInstancia();
     
     
-    SoundManager.stopAll();
-    SoundManager.playSound("congratulations","wingame.wav");
-    
     this.mostrarTransicion(() -> {
       mostrarGifCongratulations(() -> {
         if (ranking.calificaParaTop5(modo, nuevo)) {
@@ -360,15 +357,20 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
           panelNombreJugador = new PanelNombreJugador(nuevo, callback);
           mostrarPantallaNombreJugador(nuevo);
         }
+        else
+          accionarPantallaMenu();
       });
     });
     
     limpiarPanelJugable();
     Jugador.resetInstancia();
+
   }
 
 
   private void mostrarGifCongratulations(Runnable callback) {
+    SoundManager.stopAll();
+    SoundManager.playSound("congratulations","wingame.wav");
     JPanel panelGif = new JPanel();
     panelGif.setLayout(null);
     panelGif.setBackground(Color.BLACK);
