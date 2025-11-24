@@ -1,7 +1,9 @@
 package Juego;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Random;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
@@ -15,7 +17,8 @@ public class ModoSupervivencia extends ModoDeJuego {
   protected float tiempoEsperaActual;
   protected boolean esperandoSiguienteOleada;
   protected boolean partidaTerminada;
-
+  private Random random;
+  private List<Integer> idsOleadas;
   public ModoSupervivencia() {
     tiempoLimite = 0;
     tiempoEntreOleadas = 3;
@@ -28,9 +31,15 @@ public class ModoSupervivencia extends ModoDeJuego {
     generadorNivel = new GeneradorNivelGeneral();
     nivelActual = 1;
     rutaNiveles = new HashMap<>();
-
+    idsOleadas=new ArrayList<>();
+    random= new Random();
     rutaNiveles.put(1, "resources/Niveles/NivelSupervivencia1.txt");
     rutaNiveles.put(2, "resources/Niveles/Oleada.txt");
+    rutaNiveles.put(3,"resources/Niveles/Oleada1.txt");
+    rutaNiveles.put(4,"resources/Niveles/Oleada2.txt");
+    idsOleadas.add(2);
+    idsOleadas.add(3);
+    idsOleadas.add(4);
 
   }
 
@@ -72,17 +81,17 @@ public class ModoSupervivencia extends ModoDeJuego {
       return;
     }
 
-    String rutaOleada = rutaNiveles.get(2);
-    if (rutaOleada == null) {
-      rutaOleada = "resources/Niveles/Oleada.txt";
-      rutaNiveles.put(2, rutaOleada);
-    }
+    int indiceRandom=random.nextInt(idsOleadas.size());
+    int idNivelSeleccionado=idsOleadas.get(indiceRandom);
 
-    Nivel oleada = generadorNivel.crearNivel(2, this);
+
+    Nivel oleada = generadorNivel.crearNivel(idNivelSeleccionado, this);
 
     for (EntidadJuego e : oleada.obtenerMapeo().obtenerTodasLasEntidades()) {
 
       nivelActualRef.agregarEntidad(e);
+      e.setDisparoListener(nivelActualRef);
+
       e.setMapeoPosiciones(nivelActualRef.obtenerMapeo());
       e.agregarObserverMovimiento(nivelActualRef);
 

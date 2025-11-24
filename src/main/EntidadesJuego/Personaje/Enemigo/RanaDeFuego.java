@@ -16,7 +16,7 @@ public class RanaDeFuego extends Enemigo {
     protected boolean disparando;
     protected DisparoListener disparoListener;
     protected FabricaEntidades fabricaEntidades;
-    protected static final float coolDownDisparo=6;
+    protected static final float coolDownDisparo=3;
     protected float tiempoDesdeQueDisparo;
 
     public RanaDeFuego(float[] posiciones) {
