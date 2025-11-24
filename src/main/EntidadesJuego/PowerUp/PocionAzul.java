@@ -5,7 +5,7 @@ import Fabricas.Sprite;
 import Helpers.SoundManager;
 
 public class PocionAzul extends Pocion {
-    protected static final float incrementoVelocidad = 5f;
+    protected static final float incrementoVelocidad = 150f;
 
     public PocionAzul(float[] posiciones) {
         super(posiciones);
