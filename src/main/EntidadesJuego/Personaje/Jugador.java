@@ -313,7 +313,7 @@ public class Jugador extends Personaje {
     }
     
     public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {
-        estadoActual.aplicarPocionRoja(fuerza);
+        estadoActual.aplicarPocionAzul(incrementoVelocidad,tiempoEfecto);
     }
 
     

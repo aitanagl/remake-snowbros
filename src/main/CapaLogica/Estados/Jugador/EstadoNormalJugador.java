@@ -82,11 +82,11 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         if(!getJugador().isTrepando()) {
-            mecanismoCaminarNormal(dire); 
+            mecanismoCaminarNormal(dire,this.caminarStrategy); 
         }
     }
 
-    protected void mecanismoCaminarNormal(Direccion dire) {
+    protected void mecanismoCaminarNormal(Direccion dire, CaminarStrategy caminar) {
 
         float resultado = getJugador().getPosX();
         int multiplicadorDireccion = (dire == Direccion.IZQUIERDA) ? -1 : 1;
@@ -100,12 +100,12 @@ public class EstadoNormalJugador extends EstadoJugador {
 
             if(resultado < ConstantesVistas.PANEL_ANCHO && resultado > 0) {
                 getJugador().setDireccionActual(dire);
-                caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
+                caminar.ejecutar(getJugador(),getJugador().getDireccionActual());
             }
         }
         else {
             getJugador().setDireccionActual(dire);
-            caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
+            caminar.ejecutar(getJugador(),getJugador().getDireccionActual());
         }
 
         getJugador().notificarObserverGrafico();
