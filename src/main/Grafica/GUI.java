@@ -231,8 +231,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public void accionarInicioJuego() {
     fabricasprites = FabricaSpritesManager.getfabricasprites();
-    SoundManager.stopAll();
-    SoundManager.playSound("musicanivel", "musicanivelclasico.wav");
     if (controladorJuego != null) {
       mostrarPantallaJugable();
       Jugador jugador = Jugador.getInstance();
