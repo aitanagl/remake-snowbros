@@ -266,9 +266,7 @@ public abstract class FabricaSprites {
 
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.RESBALADIZAMEDIO), ruta + "plataforma_resbaladiza_medio.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.RESBALADIZAMEDIO), ruta+"plataforma_resbaladiza_medio.png");
-        System.out.println("Ruta resbaladiza: " + ruta+"plataforma_resbaladiza_der.png");
-        System.out.println("Existe archivo: " + new File(ruta).exists());
-
+        
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA,ClaveSkinEntidad.CUSTOM_EXTREMO_ARRIBA), ruta + "plataforma_custom_extremo_arriba_derecha.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.CUSTOM_EXTREMO_ARRIBA), ruta+"plataforma_custom_extremo_arriba_izquierda.png");
 

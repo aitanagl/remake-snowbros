@@ -39,7 +39,7 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
                 contadorMientrasCamina = 0;
             }
         }else{
-            contadorMientrasCamina=0; //para que no acumule mientras cae
+            contadorMientrasCamina=0;
         }
 
      

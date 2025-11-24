@@ -12,12 +12,11 @@ import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
 
 public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
-    //manejo de plataformas 
     protected Plataforma plataformaActual;
     protected float limiteIzquierdoPlataforma;
     protected float limiteDerechoPlataforma;
     protected boolean bordeDetectado;
-    //cambio a perseguir
+    
     protected static final float rangoDeteccion=200f;
 
     public EstadoPatrullandoEnemigo() {
@@ -63,7 +62,6 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
             getEnemigo().cambiarEstado(new EstadoCongeladoEnemigo(getEnemigo().getCantidadNieveActual()));
 
             Jugador jugador = Jugador.getInstance();
-            System.out.println("sume 150 ptos");
             jugador.aumentarPuntaje(getEnemigo().getPuntosAlCongelar());
         }
     }

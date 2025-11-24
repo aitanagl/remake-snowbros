@@ -71,7 +71,6 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
             miEnemigo.spriteAutomatico(claveNieve);
 
             Jugador jugador = Jugador.getInstance();
-            System.out.println("sume 150 ptos");
             jugador.aumentarPuntaje(miEnemigo.getPuntosAlCongelar());
         }
         
@@ -79,7 +78,7 @@ public class EstadoCongeladoEnemigo extends EstadoEnemigo {
         if(miEnemigo.getCantidadNieveActual()>=3){
             miEnemigo.cambiarEstado(new EstadoBolaEnemigo());
         }
-        tiempoCongelado = 0; //deberia resetear el contador
+        tiempoCongelado = 0;
         contadorDescongelamiento = 0;
     }
 

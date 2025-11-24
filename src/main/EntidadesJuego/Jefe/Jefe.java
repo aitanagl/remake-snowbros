@@ -81,7 +81,6 @@ public abstract class Jefe extends EntidadJuego {
             Jugador jugador = Jugador.getInstance();
             if(jugador != null) {
                 jugador.aumentarPuntaje(puntosAlEliminar);
-                System.out.println("Jugador recibió " + puntosAlEliminar + " puntos por derrotar al jefe");
             }
            
         }

@@ -24,16 +24,14 @@ public class MovimientoDeambular implements ComportamientoMovimiento {
             t -= Math.PI * 2;
         }
 
-        // Posición objetivo según la elipse
         float targetX = centroX + (float)(a * Math.cos(t));
         float targetY = centroY + (float)(b * Math.sin(t) * Math.cos(t));
 
-        float maxDelta = 4f; // píxeles máximos por frame
+        float maxDelta = 4f;
 
         float dx = targetX - f.getPosX();
         float dy = targetY - f.getPosY();
 
-        // si se mueve demasiado rápido, recortar
         if (Math.abs(dx) > maxDelta)
             dx = Math.signum(dx) * maxDelta;
 
@@ -42,9 +40,7 @@ public class MovimientoDeambular implements ComportamientoMovimiento {
 
         float nuevaX = f.getPosX() + dx;
         float nuevaY = f.getPosY() + dy;
-        // ------------------------------
 
-        // Límites del panel
         if (nuevaX < 0) {
             nuevaX = 0;
         } else if (nuevaX + f.getAncho() > ConstantesVistas.PANEL_ANCHO) {

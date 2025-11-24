@@ -25,7 +25,6 @@ public class Ranking implements Serializable {
         return instancia;
     }
 
-    // ✅ Solo verifica si califica
     public boolean calificaParaTop5(String modo, PuntajeJugador nuevo) {
         List<PuntajeJugador> lista = rankingsPorModo.getOrDefault(modo, new ArrayList<>());
 
@@ -35,7 +34,6 @@ public class Ranking implements Serializable {
         return nuevo.getPuntaje() > menor;
     }
 
-    // ✅ Agrega y guarda de verdad
     public void agregarPuntaje(String modo, PuntajeJugador nuevo) {
         List<PuntajeJugador> lista = rankingsPorModo.getOrDefault(modo, new ArrayList<>());
 

@@ -99,7 +99,6 @@ public class ModoSupervivencia extends ModoDeJuego {
     if (entidadesRestantes <= 0 && !esperandoSiguienteOleada) {
       esperandoSiguienteOleada = true;
       tiempoEsperaActual = 0;
-      System.out.println("Oleada " + oleadaActual + " completada. Próxima en " + tiempoEntreOleadas + " segundos...");
     }
   }
 

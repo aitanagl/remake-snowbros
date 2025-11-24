@@ -18,7 +18,6 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
   public void entrar() {
     SoundManager.playSound(this.toString(), "winddead.wav");
     Jugador jugador = Jugador.getInstance();
-    System.out.println("sume 300 ptos");
     jugador.aumentarPuntaje(getEnemigo().getPuntosAlEmpujar());
     getEnemigo().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
     

@@ -58,7 +58,6 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
             getEnemigo().cambiarEstado(new EstadoCongeladoEnemigo(getEnemigo().getCantidadNieveActual()));
 
             Jugador jugador = Jugador.getInstance();
-            System.out.println("sume 150 ptos");
             jugador.aumentarPuntaje(getEnemigo().getPuntosAlCongelar());
         }
 
