@@ -14,7 +14,7 @@ public class ModoClasico extends ModoDeJuego {
  
 
   public ModoClasico(){
-    tiempoLimite = 0; // Sin limite de tiempo
+    tiempoLimite = 0;
     generadorNivel=new GeneradorNivelGeneral();
     nivelActual=1;
     rutaNiveles=new HashMap<>();

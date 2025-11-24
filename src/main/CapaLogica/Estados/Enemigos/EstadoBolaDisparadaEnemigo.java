@@ -51,7 +51,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         setVelocidad(0);
         velocidadY = 0;
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLACHOCA);
-        getEnemigo().setEnSuelo(true); // asegura que no caiga
+        getEnemigo().setEnSuelo(true);
     }
 
     @Override
@@ -91,7 +91,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
             }
             return; 
         }
-        // comportamiento normal de movimiento y rebote
         else {
             float posX = getEnemigo().getPosX();
             float ancho = getEnemigo().getAncho();
@@ -111,11 +110,9 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
             float desplazamiento = ((direccionRodar == Direccion.DERECHA) ? 1 : -1) * getVelocidad();
             posX += desplazamiento;
             
-            // Movimiento vertical
             float nuevaY = getEnemigo().getPosY() + velocidadY;
             getEnemigo().setPosY(nuevaY);
 
-            // Aplicar gravedad solo si no está en el suelo
             if (!getEnemigo().isEnSuelo()) {
                 velocidadY += gravedad;
             } else {
@@ -191,7 +188,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     public void colisionarCon(ParedDestructible p) {
         p.desaparecer();
         Jugador jugador = Jugador.getInstance();
-        System.out.println("sume 150 ptos");
         jugador.aumentarPuntaje(p.getPuntos());
     }
 

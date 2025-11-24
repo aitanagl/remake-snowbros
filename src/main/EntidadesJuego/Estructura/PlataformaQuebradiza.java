@@ -49,7 +49,6 @@ public class PlataformaQuebradiza extends Plataforma {
 
         else{
             if(primeraVez){
-                System.out.println("sume 300 ptos");
                 j.aumentarPuntaje(puntos);
                 primeraVez = false;
             }

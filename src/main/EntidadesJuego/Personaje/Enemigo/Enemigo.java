@@ -34,7 +34,7 @@ public abstract class Enemigo extends Personaje {
     protected int resistencia;
     protected PowerUpManager powerUpManager;
     protected ComportamientoMovimiento comportamientoMovimiento;
-    protected final float MAX_DISTANCIA_RECORRER = 300; //distancia default
+    protected final float MAX_DISTANCIA_RECORRER = 300;
     protected float maxDistanciaRecorrer;
     protected float distanciaRecorrida;
 

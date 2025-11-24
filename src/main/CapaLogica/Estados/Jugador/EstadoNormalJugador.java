@@ -286,7 +286,6 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(!getJugador().isSaltando()) {
             getJugador().chequearEnSuelo(p);
             getJugador().chequearChocandoConPlataforma(p);
-            //getJugador().setEnSuelo(true);
         }
 
         if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
@@ -297,13 +296,9 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Trampa t) {
-        // Obtenemos coordenadas
         float piesJugador = getJugador().getPosY() + getJugador().getAlto();
         float techoTrampa = t.getPosY();
         
-        // Condición corregida:
-        // Si los pies están POR DEBAJO del borde superior de la trampa (es decir, la está pisando)
-        // O si están muy cerca (margen de error)
         if (piesJugador >= techoTrampa + 2) { 
              getJugador().perderUnaVida();
         }

@@ -47,10 +47,8 @@ public class ModoContrarreloj extends ModoDeJuego {
     
     @Override
     public void onTiempoActualizado(int segundosTranscurridos) {
-      // Verificar si el tiempo se agotó (solo una vez)
       if (segundosTranscurridos <= 0 && !tiempoAgotadoNotificado) {
           tiempoAgotadoNotificado = true;
-          System.out.println("Tiempo agotado en ModoContrarreloj");
           if (Jugador.getInstance() != null) {
             Jugador.getInstance().morir();
           }
@@ -58,9 +56,7 @@ public class ModoContrarreloj extends ModoDeJuego {
     }
     
     @Override
-    public void onPuntajeActualizado(int puntaje) {
-        // No usa puntaje
-    }
+    public void onPuntajeActualizado(int puntaje) {}
     
     @Override
     public Nivel cargarNivel(int i) {

@@ -10,15 +10,15 @@ public class TimerManager {
   private static TimerManager instance;
   private Thread timerThread;
   private int segundosTranscurridos;
-  private int limiteSegundos; // Para modo countdown
-  private boolean modoCountdown; // true = decrecer, false = incrementar
+  private int limiteSegundos;
+  private boolean modoCountdown;
   private ObserverHUD observerHUD;
   private boolean enPausa;
   private boolean activo;
 
   private TimerManager() {
     segundosTranscurridos = 0;
-    limiteSegundos = 300; // 5 minutos por defecto
+    limiteSegundos = 300;
     modoCountdown = false;
     enPausa = false;
     activo = false;
@@ -36,7 +36,7 @@ public class TimerManager {
   }
 
   public void iniciarTimer(boolean modoCountdown, int segundosIniciales) {
-    detenerTimer(); // Por si había uno anterior
+    detenerTimer();
 
     this.modoCountdown = modoCountdown;
     this.enPausa = false;
@@ -66,7 +66,7 @@ public class TimerManager {
       }
     });
 
-    timerThread.setDaemon(true); // Se cierra automáticamente al cerrar el juego
+    timerThread.setDaemon(true);
     timerThread.start();
 
     actualizarDisplay();
@@ -110,11 +110,10 @@ public class TimerManager {
     System.out.println("¡Tiempo agotado!");
     detenerTimer();
     
-    // Notificar al sistema principal en el hilo de Swing
     SwingUtilities.invokeLater(() -> {
       Jugador jugador = Jugador.getInstance();
       if (jugador != null) {
-        jugador.morir();  // delega la muerte al propio jugador
+        jugador.morir();
       }
     });
   }
@@ -168,7 +167,6 @@ public class TimerManager {
     actualizarDisplay();
   }
 
-  // Getters
   public int getSegundosTranscurridos() {
     return segundosTranscurridos;
   }

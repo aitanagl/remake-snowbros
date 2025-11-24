@@ -152,7 +152,7 @@ public class Jugador extends Personaje {
         this.trepando = false;
         this.enEscalera = false;
         this.empujandoBola = false;
-        this.enSuelo = true; // Fundamental para que no crea que está cayendo al nacer
+        this.enSuelo = true;
         this.disparando = false;
         this.chocandoConPlataforma=null;
         this.velocidadMovimiento = velocidadMovimientoBase;

@@ -58,9 +58,7 @@ public class PlataformaMovil extends Plataforma {
         j.setEnSuelo(true);
         j.setEnPlataformaResbaladiza(false);
         
-        //if (j.getClaveSkinActual().equals(ClaveSkinEntidad.CAYENDO)) {
-            j.spriteAutomatico(ClaveSkinEntidad.QUIETO);
-        //}
+        j.spriteAutomatico(ClaveSkinEntidad.QUIETO);
         
         j.notificarObserverGrafico();
 

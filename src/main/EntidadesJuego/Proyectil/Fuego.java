@@ -62,11 +62,6 @@ public class Fuego extends Proyectil {
   }
   @Override
   public void colisionarCon(Jugador j){
-    System.out.println("COLISION! fuego.x=" + posX + 
-                   " jugador.x=" + j.getPosX() + 
-                   " anchoFuego=" + ancho + 
-                   " anchoJugador=" + j.getAncho());
-
     j.colisionarCon(this);
   }
 }
