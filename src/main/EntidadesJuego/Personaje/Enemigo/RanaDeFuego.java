@@ -54,7 +54,6 @@ public class RanaDeFuego extends Enemigo {
         if(tiempoDesdeQueDisparo>=coolDownDisparo){
             tiempoDesdeQueDisparo=0;
             disparando=false;
-            spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
     }
 
