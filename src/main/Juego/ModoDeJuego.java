@@ -2,7 +2,6 @@ package Juego;
 
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import Fabricas.FabricaEntidades;
-import Interfaces.ControladorGrafica;
 import Interfaces.GestorCondicionesNivel;
 import Juego.Nivel.GeneradorNivel;
 import Juego.Nivel.Nivel;

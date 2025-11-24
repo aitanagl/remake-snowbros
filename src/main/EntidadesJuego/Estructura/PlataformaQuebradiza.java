@@ -10,12 +10,14 @@ public class PlataformaQuebradiza extends Plataforma {
     protected static final float TIEMPO_MAX = 1;
     protected static final int puntos = 300;
     protected boolean empezoContadorTiempo;
+    private boolean primeraVez;
 
     public PlataformaQuebradiza(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearPlataformaQuebradiza();
         tiempoTranscurrido = 0;
         empezoContadorTiempo = false;
+        primeraVez = true;
 
         ancho = spriteActual.getWidth();
         alto = spriteActual.getHeight();
@@ -46,8 +48,11 @@ public class PlataformaQuebradiza extends Plataforma {
         }
 
         else{
-            System.out.println("sume 300 ptos");
-            j.aumentarPuntaje(puntos);
+            if(primeraVez){
+                System.out.println("sume 300 ptos");
+                j.aumentarPuntaje(puntos);
+                primeraVez = false;
+            }
             soportaEntidades = false;
             j.setEnSuelo(false);
             desaparecer();
