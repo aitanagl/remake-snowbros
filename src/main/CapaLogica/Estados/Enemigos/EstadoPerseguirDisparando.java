@@ -14,7 +14,7 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
     public void entrar(){
         jugador=Jugador.getInstance();
         enRango=false;
-        getEnemigo().setDisparando(true); //para que no me dispare ni bien me detecta 
+        getEnemigo().setDisparando(true);
     }
 
     @Override

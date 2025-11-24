@@ -11,7 +11,7 @@ import Fabricas.Sprite;
 public class Silueta extends ObserverGrafico {
     
     private static final long serialVersionUID = 1L;
-    private float alpha = 1f; // opacidad 1 = visible, 0 = invisible
+    private float alpha = 1f;
 
     public Silueta(EntidadJuego entidadObservada) {
         super(entidadObservada);
@@ -59,7 +59,6 @@ public class Silueta extends ObserverGrafico {
             g2d.dispose();
         }
 
-        //comentar/descomentar como ON/OFF para ver las hitbox dibujadas
         if(entidadObservada.isActivo())
             dibujarHitbox(g);
     }

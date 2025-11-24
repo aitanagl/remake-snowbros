@@ -82,11 +82,11 @@ public class EstadoNormalJugador extends EstadoJugador {
         }
 
         if(!getJugador().isTrepando()) {
-            mecanismoCaminarNormal(dire); 
+            mecanismoCaminarNormal(dire,this.caminarStrategy); 
         }
     }
 
-    protected void mecanismoCaminarNormal(Direccion dire) {
+    protected void mecanismoCaminarNormal(Direccion dire, CaminarStrategy caminar) {
 
         float resultado = getJugador().getPosX();
         int multiplicadorDireccion = (dire == Direccion.IZQUIERDA) ? -1 : 1;
@@ -100,12 +100,12 @@ public class EstadoNormalJugador extends EstadoJugador {
 
             if(resultado < ConstantesVistas.PANEL_ANCHO && resultado > 0) {
                 getJugador().setDireccionActual(dire);
-                caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
+                caminar.ejecutar(getJugador(),getJugador().getDireccionActual());
             }
         }
         else {
             getJugador().setDireccionActual(dire);
-            caminarStrategy.ejecutar(getJugador(),getJugador().getDireccionActual());
+            caminar.ejecutar(getJugador(),getJugador().getDireccionActual());
         }
 
         getJugador().notificarObserverGrafico();
@@ -286,7 +286,6 @@ public class EstadoNormalJugador extends EstadoJugador {
         if(!getJugador().isSaltando()) {
             getJugador().chequearEnSuelo(p);
             getJugador().chequearChocandoConPlataforma(p);
-            //getJugador().setEnSuelo(true);
         }
 
         if(getJugador().isEnSuelo() && !getJugador().isSaltando() && !getJugador().isTrepando()) {
@@ -297,13 +296,9 @@ public class EstadoNormalJugador extends EstadoJugador {
 
     @Override
     public void colisionarCon(Trampa t) {
-        // Obtenemos coordenadas
         float piesJugador = getJugador().getPosY() + getJugador().getAlto();
         float techoTrampa = t.getPosY();
         
-        // Condición corregida:
-        // Si los pies están POR DEBAJO del borde superior de la trampa (es decir, la está pisando)
-        // O si están muy cerca (margen de error)
         if (piesJugador >= techoTrampa + 2) { 
              getJugador().perderUnaVida();
         }

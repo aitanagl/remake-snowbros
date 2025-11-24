@@ -51,10 +51,9 @@ public class PanelNombreJugador extends JPanel {
         
         int anchoPanel = 650;
 
-        // Título principal
         JLabel titulo = new JLabel("NUEVO RECORD", SwingConstants.CENTER);
         titulo.setFont(fuenteCustom.deriveFont(Font.BOLD, 36f));
-        titulo.setForeground(new Color(255, 215, 0)); // Dorado
+        titulo.setForeground(new Color(255, 215, 0));
         titulo.setBounds(0, 80, anchoPanel, 60);
         add(titulo);
 
@@ -66,7 +65,7 @@ public class PanelNombreJugador extends JPanel {
 
         labelPuntaje = new JLabel(String.format("Puntaje   %06d", puntaje.getPuntaje()), SwingConstants.CENTER);
         labelPuntaje.setFont(fuenteCustom.deriveFont(Font.BOLD, 28f));
-        labelPuntaje.setForeground(new Color(100, 255, 100)); // Verde claro
+        labelPuntaje.setForeground(new Color(100, 255, 100));
         labelPuntaje.setBounds(0, 200, anchoPanel, 50);
         add(labelPuntaje);
 
@@ -153,18 +152,14 @@ public class PanelNombreJugador extends JPanel {
         int anchoPanel = 650;
 
         if (!nombre.isEmpty()) {
-            // Guardar el nombre en el puntaje
             puntaje.setNombreJugador(nombre);
 
-            // Agregar al ranking y persistirlo
             Ranking ranking = Ranking.getInstancia();
             ranking.agregarPuntaje(puntaje.getModoDeJuego(), puntaje);
 
-            // Volver al panel correspondiente
             if (callback != null)
                 callback.run();
         } else {
-            // Mensaje de error estilizado
             JLabel error = new JLabel("DEBES INGRESAR UN NOMBRE", SwingConstants.CENTER);
             error.setFont(fuenteCustom.deriveFont(Font.PLAIN, 16f));
             error.setForeground(Color.RED);
@@ -173,7 +168,6 @@ public class PanelNombreJugador extends JPanel {
             revalidate();
             repaint();
 
-            // Remover el mensaje después de 2 segundos
             Timer timer = new Timer(2000, e -> {
                 remove(error);
                 revalidate();
@@ -182,7 +176,6 @@ public class PanelNombreJugador extends JPanel {
             timer.setRepeats(false);
             timer.start();
             
-            // Animar el campo de texto
             campoNombre.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(Color.RED, 3),
                 BorderFactory.createEmptyBorder(10, 10, 10, 10)

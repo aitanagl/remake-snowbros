@@ -14,13 +14,17 @@ public class ModoContrarreloj extends ModoDeJuego {
     protected boolean tiempoAgotadoNotificado = false;
 
     public ModoContrarreloj(){
-        tiempoLimite = 59;
+        tiempoLimite = 150; //2 min y medio
         fabrica = FabricaEntidades.getfabricaentidades();
         generadorNivel = new GeneradorNivelGeneral();
         nivelActual = 1;
         rutaNiveles = new HashMap<>();
-        rutaNiveles.put(1, "resources/Niveles/NivelContrarreloj1.txt");
-        rutaNiveles.put(3, "resources/Niveles/NivelContrarreloj2.txt");
+        rutaNiveles.put(1, "resources/Niveles/NivelClasico1.txt");
+        rutaNiveles.put(2, "resources/Niveles/NivelClasicoMoghera.txt");
+
+        rutaNiveles.put(3, "resources/Niveles/NivelClasico2.txt");
+        rutaNiveles.put(4, "resources/Niveles/NivelClasicoKamakichi.txt");
+
     }
     
     @Override
@@ -43,10 +47,8 @@ public class ModoContrarreloj extends ModoDeJuego {
     
     @Override
     public void onTiempoActualizado(int segundosTranscurridos) {
-      // Verificar si el tiempo se agotó (solo una vez)
       if (segundosTranscurridos <= 0 && !tiempoAgotadoNotificado) {
           tiempoAgotadoNotificado = true;
-          System.out.println("Tiempo agotado en ModoContrarreloj");
           if (Jugador.getInstance() != null) {
             Jugador.getInstance().morir();
           }
@@ -54,9 +56,7 @@ public class ModoContrarreloj extends ModoDeJuego {
     }
     
     @Override
-    public void onPuntajeActualizado(int puntaje) {
-        // No usa puntaje
-    }
+    public void onPuntajeActualizado(int puntaje) {}
     
     @Override
     public Nivel cargarNivel(int i) {
@@ -93,7 +93,6 @@ public class ModoContrarreloj extends ModoDeJuego {
 
     @Override
     public int getNivelInterno() {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getNivelInterno'");
     }
 }

@@ -21,7 +21,6 @@ public class SistemaInput {
     private Jugador jugador;
 
     public SistemaInput() {
-    System.out.println("SistemaInput creado: " + this);
     this.mapeoPresionadas = new HashMap<>();
     this.mapeoTypeadas = new HashMap<>();
     this.mapeoSoltadas = new HashMap<>();
@@ -91,7 +90,6 @@ public synchronized void teclaSoltada(int keycode) {
         synchronized (teclasPresionadas) {
             teclasPresionadas.clear();
         }
-        System.out.println("SistemaInput: Teclas reseteadas (Memoria limpia).");
     }
 
     public void setMiJugador() { 

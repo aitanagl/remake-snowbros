@@ -76,7 +76,7 @@ public class Jugador extends Personaje {
         posXSpawn = getPosX();
         posYSpawn = getPosY();
         estadoActual = new EstadoNormalJugador();
-        this.vidas = 2;
+        this.vidas = 3;
         this.fuerza = fuerzaBase;
         this.velocidadMovimiento = velocidadMovimientoBase;
         velocidadCaida = velocidadCaidaBase;
@@ -152,7 +152,7 @@ public class Jugador extends Personaje {
         this.trepando = false;
         this.enEscalera = false;
         this.empujandoBola = false;
-        this.enSuelo = true; // Fundamental para que no crea que está cayendo al nacer
+        this.enSuelo = true;
         this.disparando = false;
         this.chocandoConPlataforma=null;
         this.velocidadMovimiento = velocidadMovimientoBase;
@@ -313,7 +313,7 @@ public class Jugador extends Personaje {
     }
     
     public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {
-        estadoActual.aplicarPocionRoja(fuerza);
+        estadoActual.aplicarPocionAzul(incrementoVelocidad,tiempoEfecto);
     }
 
     

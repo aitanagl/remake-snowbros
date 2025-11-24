@@ -33,20 +33,28 @@ public class Fantasma extends Enemigo {
         yCentroRadio = getPosY();
         velocidadMovimiento=50f;
 
-        comportamientoMovimiento=new MovimientoDeambular();
+        comportamientoMovimiento = new MovimientoDeambular();
 
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
          
     }
+
     @Override
     public boolean isEnSuelo(){
-        return true; //para los metodos que la logica requiere que este en suelo 
+        return true;
     }
-    public float getRadioDeambular() { return radioDeambular; }
+    
+    public float getRadioDeambular() { 
+        return radioDeambular; 
+    }
 
-    public float getXCentroRadio() { return xCentroRadio; }
+    public float getXCentroRadio() { 
+        return xCentroRadio; 
+    }
 
-    public float getYCentroRadio() { return yCentroRadio; }
+    public float getYCentroRadio() { 
+        return yCentroRadio; 
+    }
     
     @Override
     public Sprite getSpriteActual() {

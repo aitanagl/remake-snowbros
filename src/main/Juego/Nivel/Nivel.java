@@ -26,7 +26,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected int numeroNivel;
     protected List<ObserverNivel> observadoresNivel; 
     protected List<ObserverNuevasEntidades> observerNuevasEntidades;
-    protected int entidadesRestantes; //restantes para que se complete el nivel  
+    protected int entidadesRestantes;
     protected GestorCondicionesNivel gestorCondiciones;
     //calabaza
     protected boolean permiteCalabaza;
@@ -34,7 +34,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     protected float tiempoAcumuladoCalabaza;
     protected float tiempoParaCalabaza;
     protected FabricaEntidades fabricaEntidades = FabricaEntidades.getfabricaentidades();
-    //spawn fantasma
+    //fantasma
     protected float tiempoParaFantasma=40f;
     protected float tiempoAcumuladoFantasma=0f;
     protected List<float[]> posicionesFantasma; 
@@ -81,7 +81,6 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         notificarCambioNivel();
     }
     
-    // Métodos para manejar observers
     public void agregarObserverNivel(ObserverNivel observer) {
         observadoresNivel.add(observer);
     }
@@ -135,7 +134,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
             mapeoEntidades.clear();
         }
         if (collisionManager != null) {
-            collisionManager.limpiar(); // si no existe, agregalo (ver abajo)
+            collisionManager.limpiar();
         }
         entidadesRestantes = 0;
         observadoresNivel.clear();
@@ -234,11 +233,9 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
 
         Calabaza calabaza = fabricaEntidades.crearCalabaza(x, y);
         
-        //registrar en el mapeo
         calabaza.setMapeoPosiciones(mapeoEntidades);
         agregarEntidad(calabaza);
         
-        //notificar a todos los observers (asi registra en la capa gráfica)
         for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
             obs.agregarEntidadNueva(calabaza);
         }

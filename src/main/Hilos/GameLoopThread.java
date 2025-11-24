@@ -13,7 +13,7 @@ public class GameLoopThread extends Thread {
     this.controladorJuego = controlador;
     this.ejecutando = false;
     this.setName("GameLoop-Thread");
-    this.setDaemon(true); // Se detiene automáticamente cuando termina la app
+    this.setDaemon(true); 
   }
   
   @Override
@@ -26,12 +26,10 @@ public class GameLoopThread extends Thread {
       long tiempoActual = System.currentTimeMillis();
       float deltaTime = (tiempoActual - tiempoAnterior) / 1000.0f;
       
-      // ACTUALIZAR LÓGICA (en este hilo, NO en EDT)
       if (controladorJuego != null) {
         controladorJuego.actualizar(deltaTime);
       }
       
-      // REPINTAR GUI (sí se encola en EDT)
       SwingUtilities.invokeLater(() -> {
         if (controladorJuego != null) {
           controladorJuego.repintar();
@@ -40,7 +38,6 @@ public class GameLoopThread extends Thread {
       
       tiempoAnterior = tiempoActual;
       
-      // Mantener 60 FPS
       try {
         Thread.sleep(FRAME_TIME);
       } catch (InterruptedException e) {

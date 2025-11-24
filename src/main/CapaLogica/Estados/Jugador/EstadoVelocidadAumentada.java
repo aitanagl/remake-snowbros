@@ -2,17 +2,9 @@ package CapaLogica.Estados.Jugador;
 
 import CapaLogica.Direccion;
 import CapaLogica.Strategies.StrategiesJugador.CaminarRapidoStrategy;
-import CapaLogica.Strategies.StrategiesJugador.CaminarStrategy;
 import CapaLogica.Strategies.StrategiesJugador.DispararNormalStrategy;
-import CapaLogica.Strategies.StrategiesJugador.DispararStrategy;
 import CapaLogica.Strategies.StrategiesJugador.SaltarNormalStrategy;
-import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 public class EstadoVelocidadAumentada extends EstadoNormalJugador {
-    protected CaminarStrategy caminarStrategy;
-    protected SaltarStrategy saltarStrategy;
-    protected DispararStrategy dispararStrategy;
-    protected int tiempoVida;
-    protected static final int tiempoInvulnerable=5;
     protected float velocidadExtra, tiempoEfecto;
 
     protected Thread threadEfectoPocion;
@@ -24,12 +16,15 @@ public class EstadoVelocidadAumentada extends EstadoNormalJugador {
     
     @Override
     public void caminar(Direccion dire) {
+        float velocidadObjetivo = getJugador().getVelocidadMovimientoBase() + velocidadExtra;
+        if(getJugador().getVelocidadMovimiento() != velocidadObjetivo) {
+             getJugador().setVelocidadMovimiento(velocidadObjetivo);
+        }
         if(caminarStrategy == null) {
             caminarStrategy = new CaminarRapidoStrategy(getJugador().getDireccionActual());
         }
-
         if(!getJugador().isTrepando()) {
-            super.mecanismoCaminarNormal(dire);
+            super.mecanismoCaminarNormal(dire,this.caminarStrategy);
         }
     }
 
@@ -40,8 +35,7 @@ public class EstadoVelocidadAumentada extends EstadoNormalJugador {
         dispararStrategy=new DispararNormalStrategy();
         tiempoVida=0;
         getJugador().setVelocidadMovimiento(getJugador().getVelocidadMovimientoBase() + velocidadExtra);
-
-        long tiempoEsperaMs = (long) (tiempoEfecto * 1);
+        long tiempoEsperaMs = (long) (tiempoEfecto * 1000);
         
         threadEfectoPocion = new Thread(() -> {
             try {
