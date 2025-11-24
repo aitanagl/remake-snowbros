@@ -96,7 +96,9 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     }
     
     private void notificarCambioNivel() {
-        for(ObserverNivel observer : observadoresNivel) {
+        List<ObserverNivel> copiaObservadores = new ArrayList<>(observadoresNivel); 
+        
+        for(ObserverNivel observer : copiaObservadores) {
             observer.actualizarNumeroNivel(numeroNivel);
         }
     }

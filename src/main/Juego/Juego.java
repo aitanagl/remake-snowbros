@@ -283,15 +283,13 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
             timerManager.detenerTimer();
             timerManager = null;
         }
-
-        detenerGameLoopThread();
         
         
         if (nivelActual != null) {
             nivelActual.limpiarEntidades();
             System.out.println("ENTIDADES ELIMINADAS");
         }
-        
+
         estado = EstadoJuego.MENU_INICIAL;
         nivelActual = null;
         jugador = null;

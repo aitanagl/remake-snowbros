@@ -64,10 +64,8 @@ public class ModoClasico extends ModoDeJuego {
     if (entidadesRestantes == 0){
       nivelReal++;
       nivelInterno = nivelReal;
-      if(nivelInterno<5){
-        notificarAvanceNivel();
-      }
       
+      notificarAvanceNivel();     
     }
   }
   
