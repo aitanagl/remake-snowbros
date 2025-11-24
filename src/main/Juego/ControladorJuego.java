@@ -34,4 +34,5 @@ public interface ControladorJuego {
     public void reiniciarGameLoopThread();
     public ModoDeJuego getModoDeJuego();
     public void cargarNivelSolicitadoPorModo();
+    public void reproduccionDistintasMusicas();
 }
