@@ -1,6 +1,5 @@
 package EntidadesJuego.Jefe;
 
-import java.net.PortUnreachableException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +10,6 @@ import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
-import EntidadesJuego.Personaje.Personaje;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;

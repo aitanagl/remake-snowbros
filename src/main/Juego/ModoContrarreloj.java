@@ -14,13 +14,17 @@ public class ModoContrarreloj extends ModoDeJuego {
     protected boolean tiempoAgotadoNotificado = false;
 
     public ModoContrarreloj(){
-        tiempoLimite = 59;
+        tiempoLimite = 150; //2 min y medio
         fabrica = FabricaEntidades.getfabricaentidades();
         generadorNivel = new GeneradorNivelGeneral();
         nivelActual = 1;
         rutaNiveles = new HashMap<>();
-        rutaNiveles.put(1, "resources/Niveles/NivelContrarreloj1.txt");
-        rutaNiveles.put(3, "resources/Niveles/NivelContrarreloj2.txt");
+        rutaNiveles.put(1, "resources/Niveles/NivelClasico1.txt");
+        rutaNiveles.put(2, "resources/Niveles/NivelClasicoMoghera.txt");
+
+        rutaNiveles.put(3, "resources/Niveles/NivelClasico2.txt");
+        rutaNiveles.put(4, "resources/Niveles/NivelClasicoKamakichi.txt");
+
     }
     
     @Override
@@ -93,7 +97,6 @@ public class ModoContrarreloj extends ModoDeJuego {
 
     @Override
     public int getNivelInterno() {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getNivelInterno'");
     }
 }

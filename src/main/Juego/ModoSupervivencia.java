@@ -32,6 +32,7 @@ public class ModoSupervivencia extends ModoDeJuego {
 
     rutaNiveles.put(1, "resources/Niveles/NivelSupervivencia1.txt");
     rutaNiveles.put(2, "resources/Niveles/Oleada.txt");
+
   }
 
   @Override
@@ -44,7 +45,6 @@ public class ModoSupervivencia extends ModoDeJuego {
 
     nivel.setGestorCondiciones(this);
 
-    System.out.println("Iniciando modo supervivencia (Oleada 1)");
     avanzarOleada();
   }
 
