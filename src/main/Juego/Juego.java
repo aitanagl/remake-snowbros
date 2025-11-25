@@ -147,7 +147,11 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                 observerHUD.setMostrarEfectosTimer(false);
             }
         }
-        
+
+        System.out.println("reproduccion por iniciarpartida");
+        SoundManager.stopAll();
+        reproduccionDistintasMusicas();
+
         iniciarGameLoopThread();
         
         System.out.println("Estado: EN_CURSO");
@@ -161,7 +165,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         
         synchronized (lockActualizacion) {
             if (jugador != null && jugador.getEstadoJugador() != null) {
-                jugador.getEstadoJugador().actualizar();
+                jugador.actualizar(deltaTime);
             }
             
             if (nivelActual != null && nivelActual.obtenerMapeo() != null) {
@@ -178,7 +182,7 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
                         if (!entidad.isActivo()) {
                             entidadesAEliminar.add(entidad);
                         } else {
-                            entidad.actualizar();
+                            entidad.actualizar(deltaTime);
                         }
                     }
                 }
@@ -361,7 +365,9 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
 
                 cargarNivel(numeroNivel);
 
-                reproduccionDistintasMusicas(numeroNivel);
+                System.out.println("reproduccion por actualizarnuemronil");
+                SoundManager.stopAll();
+                reproduccionDistintasMusicas();
                 
                 if (timerManager != null) {
                     timerManager.reiniciar();
@@ -373,16 +379,28 @@ public class Juego implements ControladorJuego, ObserverNuevasEntidades, Observe
         }
     }
 
-    private void reproduccionDistintasMusicas(int numeronivel) {
+    @Override
+    public void reproduccionDistintasMusicas() {
+        int numeronivel = nivelActual.getNumeroNivel();
+
         SoundManager.stopAll();
-        if(numeronivel==1 || numeronivel ==3) {
-            SoundManager.playSound("musicanivel", "musicanivelclasico.wav");
+
+        if(modoJuego.getClass().getSimpleName().equals("ModoClasico")) {
+            if(numeronivel==1 || numeronivel ==3) {
+                SoundManager.playSound("musicanivel", "musicanivelclasico.wav");
+            }
+            else if(numeronivel==2) {
+                SoundManager.playSound("mogheramusic", "mogheramusic.wav");
+            }
+            else if(numeronivel==4) {
+                SoundManager.playSound("kamakichimusic", "kamakichimusic.wav");
+            }
         }
-        else if(numeronivel==2) {
-            SoundManager.playSound("mogheramusic", "mogheramusic.wav");
+        else if(modoJuego.getClass().getSimpleName().equals("ModoSupervivencia")) {
+            SoundManager.playSound("musicanivel", "musicanivelsupervivencia.wav");
         }
-        else if(numeronivel==4) {
-            SoundManager.playSound("kamakichimusic", "kamakichimusic.wav");
+        else if(modoJuego.getClass().getSimpleName().equals("ModoContrarreloj")) {
+            SoundManager.playSound("musicanivel", "musicanivelcontrarreloj.wav");
         }
     }
  

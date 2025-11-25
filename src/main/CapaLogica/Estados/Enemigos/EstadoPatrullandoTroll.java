@@ -5,8 +5,6 @@ import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
 public class EstadoPatrullandoTroll extends EstadoPatrullandoEnemigo {
     private TrollAmarillo troll;
     public EstadoPatrullandoTroll(TrollAmarillo t){
-        super();
-
         troll=t;
     }
 

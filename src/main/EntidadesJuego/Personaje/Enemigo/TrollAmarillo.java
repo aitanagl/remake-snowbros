@@ -83,8 +83,8 @@ public class TrollAmarillo extends Enemigo {
         }
     }
 
-    public void moverHorizontal(int dir){
-         float nuevaX = posX + velocidadMovimiento*dir*0.016f;
+    public void moverHorizontal(int dir,float deltaTime){
+         float nuevaX = posX + velocidadMovimiento*dir*deltaTime;
          spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
         if (nuevaX <= 0) {

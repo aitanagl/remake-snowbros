@@ -5,7 +5,7 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 
 public class MovimientoNormal implements ComportamientoMovimiento {
 
-    public void ejecutar(Enemigo enemigo) {
+    public void ejecutar(Enemigo enemigo,float deltaTime) {
         float multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
 
         float velocidad=enemigo.getVelocidadMovimiento();

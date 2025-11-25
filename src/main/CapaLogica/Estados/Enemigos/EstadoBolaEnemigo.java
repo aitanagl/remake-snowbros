@@ -18,8 +18,8 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     private boolean jugadorEmpujando;
 
     private int cantidadNieveActual;
-    private int tiempoCongelado;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 5000;
+    private float tiempoCongelado;
+    private static final int tiempoParaDescongelar = 10;
     private boolean descongelando;
     
 
@@ -91,11 +91,9 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
             if (!descongelando) {
                 descongelando = true;
                 tiempoCongelado = 0;
-                // CORRECCIÓN: Asegurar que el sprite vuelva a CONGELADO
                 getEnemigo().spriteAutomatico(ClaveSkinEntidad.CONGELADO);
             }
-            // CORRECCIÓN: Verificar descongelamiento
-            if (tiempoCongelado >= FRAMES_POR_FASE_DESCONGELAMIENTO) {
+            if (tiempoCongelado >= tiempoParaDescongelar) {
                 iniciarDescongelamiento();
             }
         }

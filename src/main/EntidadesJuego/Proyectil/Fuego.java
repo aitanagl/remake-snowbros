@@ -2,8 +2,8 @@ package EntidadesJuego.Proyectil;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Jefe.Jefe;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 
@@ -31,15 +31,15 @@ public class Fuego extends Proyectil {
     
   }
   @Override
-  public void actualizar(){
+  public void actualizar(float deltaTime){
 
     if(!activo) return;
-    tiempoTranscurrido+=0.016f;
+    tiempoTranscurrido+=deltaTime;
     if(tiempoTranscurrido>= tiempoVida){
       desaparecer();
       return;
     }
-    float dx= (direccionActual==Direccion.DERECHA) ? velocidad : -velocidad;
+    float dx= (direccionActual==Direccion.DERECHA) ? velocidad*deltaTime : -velocidad*deltaTime;
     setPosX(posX+dx);
     notificarObserverGrafico();
     notificarObserverMovimiento();

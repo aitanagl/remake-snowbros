@@ -176,11 +176,11 @@ public abstract class Enemigo extends Personaje {
     public void dropearPocion() {
     }
     @Override
-    public void actualizar() {
+    public void actualizar(float deltaTime) {
         if(!isActivo()){
             return;
         }
-        estado.actualizar();
+        estado.actualizar(deltaTime);
     }
     
     @Override

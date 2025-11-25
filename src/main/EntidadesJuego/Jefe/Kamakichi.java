@@ -44,11 +44,11 @@ public class Kamakichi extends Jefe {
     }
 
     @Override
-    public void actualizar(){
-        super.actualizar();
+    public void actualizar(float deltaTime){
+        super.actualizar(deltaTime);
 
         if(disparando){
-            tiempoDesdeQueDisparo+=0.016f;
+            tiempoDesdeQueDisparo+=deltaTime;
         }
         if(tiempoDesdeQueDisparo>=MAX_tiempoEntreAtaques){
             tiempoDesdeQueDisparo=0;

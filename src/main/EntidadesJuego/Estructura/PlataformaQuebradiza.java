@@ -25,8 +25,8 @@ public class PlataformaQuebradiza extends Plataforma {
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
     }
 
-    public void actualizar() {
-        tiempoTranscurrido += 0.016f;
+    public void actualizar(float deltaTime) {
+        tiempoTranscurrido += deltaTime;
     }
 
     public void desaparecer() {

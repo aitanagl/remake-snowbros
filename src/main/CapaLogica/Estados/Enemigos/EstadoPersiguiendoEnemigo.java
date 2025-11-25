@@ -64,15 +64,15 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     }
 
     @Override
-    public void actualizar() {
+    public void actualizar(float deltaTime) {
         if(!getEnemigo().isEnSuelo()) {
             getEnemigo().setPosY(getEnemigo().getPosY() + 8 );
         }
         
-        perseguir();
+        perseguir(deltaTime);
     }
 
-    public void perseguir() {
+    public void perseguir(float deltaTime) {
         Jugador jugador = Jugador.getInstance();
         if (jugador == null) {
             getEnemigo().cambiarEstado(new EstadoPatrullandoEnemigo());

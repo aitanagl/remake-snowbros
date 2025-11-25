@@ -214,13 +214,7 @@ public abstract class EntidadJuego {
         this.activo = visible;
         notificarObserverGrafico();
     }
-    
-    //abstractos
-
-    /*public abstract void notificarObservers();
-    public abstract void agregarObserver(Observer obs);
-    */
-    
+     
     public void agregarObserverGrafico(ObserverGrafico o) {
         observadoresGrafico.add(o);
     }
@@ -286,7 +280,7 @@ public abstract class EntidadJuego {
         
     }
     
-    public void actualizar() {}
+    public void actualizar(float deltaTime) {}
     
 
     public void setObservadoresGrafico(List<ObserverGrafico> observadoresGrafico) {

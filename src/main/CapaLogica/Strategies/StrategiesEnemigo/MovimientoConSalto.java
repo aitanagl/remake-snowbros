@@ -18,12 +18,11 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
     }
 
     @Override
-    public void ejecutar(Enemigo e) {
+    public void ejecutar(Enemigo e,float deltaTime) {
         TrollAmarillo enemigo = (TrollAmarillo) e;
-        float deltaTime = 0.016f;
 
         int multiplicadorDireccion = (enemigo.getDireccionActual() == Direccion.IZQUIERDA) ? -1 : 1;
-        enemigo.moverHorizontal(multiplicadorDireccion);
+        enemigo.moverHorizontal(multiplicadorDireccion,deltaTime);
         
         if (enemigo.isEnSuelo() && !enemigo.isSaltando()) {
             contadorMientrasCamina += deltaTime;

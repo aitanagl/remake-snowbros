@@ -11,6 +11,7 @@ import CapaLogica.Strategies.StrategiesJugador.SaltarStrategy;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.PowerUp;
@@ -20,7 +21,6 @@ import Grafica.ConstantesVistas;
 import Helpers.SoundManager;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
-import EntidadesJuego.Estructura.PlataformaMovil;
 public class EstadoNormalJugador extends EstadoJugador {
     protected CaminarStrategy caminarStrategy;
     protected SaltarStrategy saltarStrategy;
@@ -28,7 +28,7 @@ public class EstadoNormalJugador extends EstadoJugador {
     protected int contadorDisparosFuertes;
     protected final int maximoDisparosFuertes = 10;
     protected int tiempoVida;
-    protected static final int tiempoInvulnerable=200;
+    protected static final int tiempoInvulnerable=5;
 
     public EstadoNormalJugador() {}
 

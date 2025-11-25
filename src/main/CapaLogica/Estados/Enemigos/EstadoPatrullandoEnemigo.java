@@ -67,7 +67,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
     }
 
     @Override
-    public void actualizar() {
+    public void actualizar(float deltaTime) {
         if(!getEnemigo().isEnSuelo()) {
             getEnemigo().setPosY(getEnemigo().getPosY() + 5 );
         }
@@ -88,7 +88,7 @@ public class EstadoPatrullandoEnemigo extends EstadoEnemigo{
         }
     }
 
-    public void patrullar(){
+    public void patrullar(float deltaTime){
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
 
     

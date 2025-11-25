@@ -208,7 +208,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
                 return;
 
             }else{
-                tiempoAcumuladoFantasma+=0.016f;
+                tiempoAcumuladoFantasma+=deltaTime;
                 if(tiempoAcumuladoFantasma>=tiempoParaFantasma && cantFantasmas<maxFantasmas){
                     tiempoAcumuladoFantasma=0f;
                     aparecerFantasma();

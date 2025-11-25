@@ -3,12 +3,8 @@ package EntidadesJuego.Estructura;
 import java.awt.Rectangle;
 
 import CapaLogica.ClaveSkinEntidad;
-
-import java.awt.Rectangle;
-import java.util.ArrayList;
-
-import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
+import EntidadesJuego.Personaje.Jugador;
 import Juego.EntidadJuego;
 
 public class Plataforma extends Estructura {
@@ -24,7 +20,7 @@ public class Plataforma extends Estructura {
     }
 
     @Override
-    public void actualizar() {
+    public void actualizar(float deltaTime) {
     }
 
     public boolean esResbaladiza() {

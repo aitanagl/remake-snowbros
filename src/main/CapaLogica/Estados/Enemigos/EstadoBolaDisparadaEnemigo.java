@@ -17,7 +17,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     protected Direccion direccionRodar;
     private volatile boolean derritiendose;
     private static final int MAX_REBOTES=3;
-    private static final int DURACION_DERRETIR=900;
+    private static final float DURACION_DERRETIR=3f;
     private float velocidadBola;
     private float contadorRebotes, contadorTiempo;
     private static final float velocidadRodando=2f;
@@ -31,11 +31,10 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
     @Override
     public void entrar() {
-        contadorFrames = 0;
+        contadorTiempo = 0;
         derritiendose = false;
         setVelocidad(velocidadRodando);
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLARODANDO);
-        //alturaFijaY=getEnemigo().getPosY();
         getEnemigo().setEnSuelo(true);
         velocidadY=0;
     }
@@ -73,13 +72,13 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     }
 
  @Override
-    public void actualizar() {
+    public void actualizar(float deltaTime) {
         if (contadorRebotes == MAX_REBOTES) {
             morir();
         }
         if(getEnemigo().getPosY()>=ConstantesVistas.PANEL_ALTO-10)
             if(getEnemigo().getPosX()<=0 || getEnemigo().getPosX()>=ConstantesVistas.PANEL_ANCHO)
-                if(contadorFrames==MAX_REBOTES)
+                if(contadorTiempo==MAX_REBOTES)
                     morir();
 
         if (derritiendose) {
@@ -87,14 +86,13 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
 
             contadorTiempo+=getEnemigo().getDeltaLimitado(deltaTime);
 
-            if (contadorFrames >= DURACION_DERRETIR) {
+            if (contadorTiempo>= DURACION_DERRETIR) {
                 getEnemigo().setActivo(false);
             }
-            return; // corta para no ejecutar más abajo
+            return; 
         }
         else {
             float posX = getEnemigo().getPosX();
-            //float posY = getEnemigo().getPosY();
             float ancho = getEnemigo().getAncho();
             
             

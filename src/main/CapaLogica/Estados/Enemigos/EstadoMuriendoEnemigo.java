@@ -20,7 +20,7 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
     Jugador jugador = Jugador.getInstance();
     jugador.aumentarPuntaje(getEnemigo().getPuntosAlEmpujar());
     getEnemigo().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
-    contadorFrames = 0;
+    
   }
 
   @Override
@@ -28,7 +28,7 @@ public class EstadoMuriendoEnemigo extends EstadoEnemigo {
     contadorTiempo+=getEnemigo().getDeltaLimitado(deltaTime);
    
 
-    if(contadorFrames >= DURACION_MUERTE) {
+    if(contadorTiempo >= DURACION_MUERTE) {
       getEnemigo().spriteAutomatico(ClaveSkinEntidad.MUERTO);
     }
 

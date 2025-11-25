@@ -50,10 +50,10 @@ public class Bomba extends Proyectil {
   }
 
   @Override
-  public void actualizar(){
+  public void actualizar(float deltaTime){
     if (!activo) return;
     
-    tiempoTranscurrido += 0.016f;
+    tiempoTranscurrido += deltaTime;
     
     if (tiempoTranscurrido >= maxTiempoVida) {
       desaparecer();

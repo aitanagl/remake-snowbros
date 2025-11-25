@@ -17,11 +17,11 @@ import EntidadesJuego.Proyectil.Proyectil;
 public class EstadoCongeladoEnemigo extends EstadoEnemigo {
     private Map<Integer,ClaveSkinEntidad> mapeoSkins;
     private int cantidadNieveActual;
-    private int tiempoCongelado;
-    private static final int TIEMPO_MAX_CONGELADO = 200;
-    private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 7000;
+    private float tiempoCongelado;
+    private static final int TIEMPO_MAX_CONGELADO = 2;
+    private static final int tiempoPorFase = 5;
 
-    private int contadorDescongelamiento;
+    private float contadorDescongelamiento;
     private boolean descongelando;
 
     public EstadoCongeladoEnemigo(int cantidadNieve) {

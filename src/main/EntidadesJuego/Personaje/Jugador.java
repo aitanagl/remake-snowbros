@@ -76,7 +76,7 @@ public class Jugador extends Personaje {
         posXSpawn = getPosX();
         posYSpawn = getPosY();
         estadoActual = new EstadoNormalJugador();
-        this.vidas = 7;
+        this.vidas = 3;
         this.fuerza = fuerzaBase;
         this.velocidadMovimiento = velocidadMovimientoBase;
         velocidadCaida = velocidadCaidaBase;
@@ -249,7 +249,7 @@ public class Jugador extends Personaje {
     
     // ==================== ACTUALIZACIÓN Y SPRITE ====================
     public void actualizar(float deltaTime) {
-        estadoActual.actualizar();
+        estadoActual.actualizar(deltaTime);
     }
 
     public void quieto () {

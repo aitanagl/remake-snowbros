@@ -15,7 +15,7 @@ import Juego.EntidadJuego;
 import Observers.ObserverGrafico;
 
 public abstract class PowerUp extends EntidadJuego {
-    protected static final int tiempoEnPantalla = 1500;
+    protected static final int tiempoEnPantalla = 2;
     protected int tiempoTranscurrido;
     protected boolean recogido;
 
@@ -47,8 +47,8 @@ public abstract class PowerUp extends EntidadJuego {
         observadoresGrafico.remove(o);
     }
 
-    public void actualizar() {
-        tiempoTranscurrido += 0.016f;
+    public void actualizar(float deltaTime) {
+        tiempoTranscurrido += deltaTime;
         if(tiempoTranscurrido >= tiempoEnPantalla){
             setActivo(false);
         }
