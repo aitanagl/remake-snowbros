@@ -53,12 +53,14 @@ public class FabricaEntidades {
     public Jugador crearJugador(float x, float y) {
         Jugador jugador = Jugador.getInstance();
 
+        jugador.setPosXInicial(x);
+        jugador.setPosYInicial(y);
+
         jugador.setPosX(x);
         jugador.setPosY(y);
 
-        jugador.setPosXInicial(x);
-        jugador.setPosYInicial(y);
-        
+        jugador.notificarObserverGrafico();
+
         return jugador;
     }
 

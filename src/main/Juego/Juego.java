@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import javax.sql.rowset.spi.SyncResolver;
+
 import CapaLogica.AdaptadorPosicionPixel;
 import CapaLogica.Commands.Command;
 import CapaLogica.Commands.CommandCaminar;
