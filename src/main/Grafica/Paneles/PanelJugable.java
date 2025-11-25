@@ -64,10 +64,10 @@ public class PanelJugable extends PanelVista {
     
   }
 
-  public ObserverGrafico agregarElemento(EntidadJuego entidadLogica) {
-    ObserverGrafico observer = new Silueta(entidadLogica);
+  public ObserverGrafico agregarElemento(EntidadJuego entidadJuego) {
+    ObserverGrafico observer = new Silueta(entidadJuego);
     this.add(observer);
-    entidadLogica.agregarObserverGrafico(observer);
+    entidadJuego.agregarObserverGrafico(observer);
     observer.actualizar();
     this.setComponentZOrder(imagenFondo, getComponentCount()-1);
     this.revalidate();

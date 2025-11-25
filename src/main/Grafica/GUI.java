@@ -191,8 +191,8 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
     return obs;
   }
   @Override
-  public ObserverGrafico registrarSilueta(EntidadJuego entidadLogica) {
-    return registrarEntidad(entidadLogica);
+  public ObserverGrafico registrarSilueta(EntidadJuego entidadJuego) {
+    return registrarEntidad(entidadJuego);
   }
   protected void registrarOyentesVentana(){}
 
@@ -231,8 +231,6 @@ public class GUI implements ControladorVistas, ControladorGrafica, ObserverMuert
   @Override
   public void accionarInicioJuego() {
     fabricasprites = FabricaSpritesManager.getfabricasprites();
-    SoundManager.stopAll();
-    SoundManager.playSound("musicanivel", "musicanivelclasico.wav");
     if (controladorJuego != null) {
       mostrarPantallaJugable();
       Jugador jugador = Jugador.getInstance();

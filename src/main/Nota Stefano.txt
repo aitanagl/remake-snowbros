@@ -1,0 +1,1 @@
+Chicas, una nota que me faltó mencionar el martes: no está cargando el sprite alternativo del jugador (Nick con el gorrito de navidad). Carga el original en el modo alternativo.

@@ -116,6 +116,7 @@ public class SoundManager {
     }
 
     public static void stopAll() {
+        System.out.println("STOP ALL MUSIC");
         soundThread.addTask(() -> {
             for (String id : clips.keySet().toArray(new String[0])) {
                 stopSoundInternal(id);
