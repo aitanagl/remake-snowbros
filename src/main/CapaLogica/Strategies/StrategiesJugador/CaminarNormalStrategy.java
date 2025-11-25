@@ -18,9 +18,9 @@ public class CaminarNormalStrategy implements CaminarStrategy {
             
             if(jugador.isChocandoConPlataforma() != dir) { 
                 
-                if(jugador.getClaveJugador() != ClaveSkinEntidad.SALTANDO && jugador.getClaveJugador() != ClaveSkinEntidad.CAYENDO)
+                if (jugador.isEnSuelo() && !jugador.isSaltando()) {
                     jugador.spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
-
+                }
                 int multiplicadorDireccion = (dir == Direccion.IZQUIERDA) ? -1 : 1;
                 float desplazamiento = multiplicadorDireccion * jugador.getVelocidadMovimiento();
 

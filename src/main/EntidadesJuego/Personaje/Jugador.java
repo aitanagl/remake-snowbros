@@ -8,7 +8,6 @@ import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import CapaLogica.Estados.Jugador.EstadoJugador;
 import CapaLogica.Estados.Jugador.EstadoNormalJugador;
-import CapaLogica.Estados.Jugador.EstadoVelocidadAumentada;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
@@ -16,9 +15,9 @@ import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Estructura.PlataformaMovil;
 import EntidadesJuego.Estructura.PlataformaQuebradiza;
 import EntidadesJuego.Estructura.PlataformaResbaladiza;
-import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Jefe.Jefe;
+import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.Pocion;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
@@ -34,6 +33,8 @@ public class Jugador extends Personaje {
     // ==================== ATRIBUTOS ====================
     protected int fuerza;
     protected int puntaje;
+    protected float posXSpawn;
+    protected float posYSpawn;
     protected ClaveSkinEntidad claveActual;
     protected EstadoJugador estadoActual;
     protected DisparoListener disparoListener;
@@ -44,13 +45,14 @@ public class Jugador extends Personaje {
     protected boolean disparando;
     protected boolean invulnerabilidad;
     protected boolean empujandoBola;
-    protected boolean saltando;
     protected boolean trepando;
     protected boolean enEscalera;
     protected Enemigo enemigoQueEmpujo;
 
-    private static final float velocidadMovimientoBase = 160.0f;
+    private static final float velocidadMovimientoBase = 300.0f;
     private static final int fuerzaBase = 1;
+    private static final float velocidadSaltoBase = 35.0f;
+    private static final float velocidadCaidaBase = 70.0f;
     private boolean enPlataformaResbaladiza = false;
 
 
@@ -71,10 +73,14 @@ public class Jugador extends Personaje {
         enEscalera = false;
         trepando = false;
         enemigoQueEmpujo = null;
+        posXSpawn = getPosX();
+        posYSpawn = getPosY();
         estadoActual = new EstadoNormalJugador();
-        this.vidas = 3;
+        this.vidas = 7;
         this.fuerza = fuerzaBase;
         this.velocidadMovimiento = velocidadMovimientoBase;
+        velocidadCaida = velocidadCaidaBase;
+        velocidadSalto = velocidadSaltoBase;
         this.puntaje = 0;
         this.direccionActual = Direccion.DERECHA;
         
@@ -84,7 +90,7 @@ public class Jugador extends Personaje {
         posX -= ancho / 2;
         posY -= alto / 2;
         posXInicial = posX;
-        posXInicial = posY;
+        posYInicial = posY;
         
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         observadoresGrafico = new ArrayList<>();
@@ -125,6 +131,12 @@ public class Jugador extends Personaje {
         if (instancia == null) {
             instancia = new Jugador(pos);
         }
+        instancia.setPosX(pos[0]);
+        instancia.setPosY(pos[1]);
+
+        instancia.setPosXInicial(pos[0]);
+        instancia.setPosYInicial(pos[1]);
+
         return instancia;
     }
 
@@ -134,136 +146,29 @@ public class Jugador extends Personaje {
         }
         return instancia;
     }
-
-    
-    // ==================== GETTERS Y SETTERS BÁSICOS ====================
-    public float getPosXInicial() {
-        return posXInicial;
-    }
-    
-    public float getPosYInicial() {
-        return posYInicial;
-    }
-
-    public EstadoJugador getEstadoActual() {
-        return estadoActual;
-    }
-
-    public void setEstadoActual(ClaveSkinEntidad nuevoestado) {
-        this.claveActual = nuevoestado;
-    }
-
-    public ClaveSkinEntidad getClaveSkinActual() {
-        return claveActual;
-    }
-
-    public void setEstadoActual(EstadoJugador nuevoestado) {
+    public void resetEstadoFisico(){
+        this.limpiarObservadores();
+        this.saltando = false;
+        this.trepando = false;
+        this.enEscalera = false;
+        this.empujandoBola = false;
+        this.enSuelo = true;
+        this.disparando = false;
+        this.chocandoConPlataforma=null;
+        this.velocidadMovimiento = velocidadMovimientoBase;
         if(estadoActual!=null){
             estadoActual.salir();
         }
-        this.estadoActual = nuevoestado;
-        estadoActual.entrar();
+        this.estadoActual = new EstadoNormalJugador();
+        this.estadoActual.entrar(); 
+        this.spriteAutomatico(ClaveSkinEntidad.QUIETO);
     }
-
-    public void setOpacidadSprite(boolean opacidad) {
-        
-    }
-
-    public void cambiarClaveJugador(ClaveSkinEntidad estado){
-         claveActual=estado;
-    }
-    public ClaveSkinEntidad getClaveJugador(){
-        return claveActual;
-    }
-
-    public int getFuerza() {
-        return fuerza;
-    }
-
-    public float getFuerzaBase() {
-        return fuerzaBase;
-    }
-
-    public void setFuerza(int fuerza) {
-        this.fuerza = fuerza;
-    }
-
-    public Enemigo getEnemigoQueEmpujo() {
-        return enemigoQueEmpujo;
-    }
-
-    public void setEnemigoQueEmpujo(Enemigo e) {
-        enemigoQueEmpujo = e;
-    }
-
-    public int getPuntaje() {
-        return puntaje;
-    }
-
-    public void setPuntaje(int puntaje) {
-        this.puntaje = puntaje;
-    }
-
-    public void setDisparoListener(DisparoListener lis) {
-        disparoListener = lis;
-    }
-
-    public boolean isInvulnerable() {
-        return invulnerabilidad;
-    }
-
-    public void setInvulnerable(boolean valor) {
-        invulnerabilidad = valor;
-    }
-
-    public boolean isSaltando() {
-        return saltando;
-    }
-
-    public void setSaltando(boolean valor) {
-        saltando = valor;
-    }
-
-    public boolean isEnEscalera() {
-        return enEscalera;
-    }
-
-    public void setEnEscalera(boolean valor) {
-        this.enEscalera = valor;
-    }
-
-    public boolean isTrepando() {
-        return trepando;
-    }
-
-    public void setTrepando(boolean valor) {
-        this.trepando = valor;
-    }
-
-    public boolean isDisparando() {
-        return disparando;
-    }
-
-    public void setDisparando(boolean valor) {
-        disparando = valor;
-    }
-    
-    public boolean isEnPlataformaResbaladiza() {
-        return enPlataformaResbaladiza;
-    }
-
-    public void setEnPlataformaResbaladiza(boolean valor) {
-        this.enPlataformaResbaladiza = valor;
-    }
-
-    public float getVelocidadMovimientoBase() {
-        return velocidadMovimientoBase;
-    }
-
-    public void restaurarVelocidadNormal() {
-        if (enPlataformaResbaladiza) {
-            this.velocidadMovimiento = velocidadMovimientoBase;
-            this.enPlataformaResbaladiza = false;
+    public void limpiarObservadores(){
+        if(observadoresMovimiento!=null){
+            observadoresMovimiento.clear();
+        }
+        if(observadoresGrafico!=null){
+            observadoresGrafico.clear();
         }
     }
 
@@ -404,59 +309,59 @@ public class Jugador extends Personaje {
    
     
     public void aplicarPocionRoja(int incrementoFuerza) {
-        fuerza += incrementoFuerza;
-        notificarObserverGrafico();
+        estadoActual.aplicarPocionRoja(incrementoFuerza);
     }
     
     public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {
-        float velocidadAumentada = getVelocidadMovimiento() + incrementoVelocidad;
-
-        cambiarEstadoJugador(new EstadoVelocidadAumentada(incrementoVelocidad, tiempoEfecto));
-
+        estadoActual.aplicarPocionAzul(incrementoVelocidad,tiempoEfecto);
     }
 
     
     // ==================== COLISIONES ====================
+    @Override
     public void colisionarCon(EntidadJuego e) {
         e.colisionarCon(this);
     }
 
+    @Override
     public void colisionarCon(Jugador j) {}
     
+    @Override
     public void colisionarCon(Enemigo e) {
         e.colisionarCon(this);
     }
     
+    @Override
     public void colisionarCon(Jefe j) {
         j.colisionarCon(this);
     }
 
-   @Override
-public void colisionarCon(PowerUp p) {
-    if(!p.isRecogido()) {
-        p.setRecogido(true);
-        estadoActual.colisionarCon(p);
-        
-        if (p.getClass().getSimpleName().equals("Pocion")) {
-            misPocionesActivas.removeIf(pocion -> 
-                pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
-            );
+    @Override
+    public void colisionarCon(PowerUp p) {
+        if(!p.isRecogido()) {
+            p.setRecogido(true);
+            estadoActual.colisionarCon(p);
             
-            for (PowerUp pocion : misPocionesActivas) {
-                if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
-                    ((Pocion)pocion).detenerEfecto();
+            if (p.getClass().getSimpleName().equals("Pocion")) {
+                misPocionesActivas.removeIf(pocion -> 
+                    pocion.getClass() == p.getClass() && !((Pocion)pocion).isEfectoActivo()
+                );
+                
+                for (PowerUp pocion : misPocionesActivas) {
+                    if (pocion.getClass() == p.getClass() && pocion instanceof Pocion) {
+                        ((Pocion)pocion).detenerEfecto();
+                    }
                 }
+                misPocionesActivas.add(p);
             }
-            misPocionesActivas.add(p);
         }
     }
-}
 
     @Override
     public void colisionarCon(Pared p) {
         estadoActual.colisionarCon(p);
     }
-    
+    @Override
     public void colisionarCon(Trampa t) {
         estadoActual.colisionarCon(t);
     }
@@ -509,5 +414,151 @@ public void colisionarCon(PowerUp p) {
         this.empujandoBola = empujandoBola;
     }
 
+// ==================== GETTERS Y SETTERS BÁSICOS ====================
+    public float getPosXInicial() {
+        return posXInicial;
+    }
+    
+    public float getPosYInicial() {
+        return posYInicial;
+    }
+    
+    public void setPosXInicial(float x) {
+        posXInicial = x;
+    }
+    
+    public void setPosYInicial(float y) {
+        posYInicial = y;
+    }
+
+    public EstadoJugador getEstadoActual() {
+        return estadoActual;
+    }
+
+    public void setEstadoActual(ClaveSkinEntidad nuevoestado) {
+        this.claveActual = nuevoestado;
+    }
+
+    public ClaveSkinEntidad getClaveSkinActual() {
+        return claveActual;
+    }
+
+    public void setEstadoActual(EstadoJugador nuevoestado) {
+        if(estadoActual!=null){
+            estadoActual.salir();
+        }
+        this.estadoActual = nuevoestado;
+        estadoActual.entrar();
+    }
+
+    public void setOpacidadSprite(boolean opacidad) {
+        
+    }
+
+    public void cambiarClaveJugador(ClaveSkinEntidad estado){
+        claveActual=estado;
+    }
+    public ClaveSkinEntidad getClaveJugador(){
+        return claveActual;
+    }
+
+    public int getFuerza() {
+        return fuerza;
+    }
+
+    public int getFuerzaBase() {
+        return fuerzaBase;
+    }
+
+    public void setFuerza(int fuerza) {
+        this.fuerza = fuerza;
+    }
+
+    public float getVelocidadCaidaBase() {
+        return velocidadCaidaBase;
+    }
+
+    public float getVelocidadSaltoBase() {
+        return velocidadSaltoBase;
+    }
+
+    public float getVelocidadMovimientoBase() {
+        return velocidadMovimientoBase;
+    }
+
+    public Enemigo getEnemigoQueEmpujo() {
+        return enemigoQueEmpujo;
+    }
+
+    public void setEnemigoQueEmpujo(Enemigo e) {
+        enemigoQueEmpujo = e;
+    }
+
+    public int getPuntaje() {
+        return puntaje;
+    }
+
+    public void setPuntaje(int puntaje) {
+        this.puntaje = puntaje;
+    }
+
+    public void setDisparoListener(DisparoListener lis) {
+        disparoListener = lis;
+    }
+
+    public boolean isInvulnerable() {
+        return invulnerabilidad;
+    }
+
+    public void setInvulnerable(boolean valor) {
+        invulnerabilidad = valor;
+    }
+
+    public boolean isSaltando() {
+        return saltando;
+    }
+
+    public void setSaltando(boolean valor) {
+        saltando = valor;
+    }
+
+    public boolean isEnEscalera() {
+        return enEscalera;
+    }
+
+    public void setEnEscalera(boolean valor) {
+        this.enEscalera = valor;
+    }
+
+    public boolean isTrepando() {
+        return trepando;
+    }
+
+    public void setTrepando(boolean valor) {
+        this.trepando = valor;
+    }
+
+    public boolean isDisparando() {
+        return disparando;
+    }
+
+    public void setDisparando(boolean valor) {
+        disparando = valor;
+    }
+    
+    public boolean isEnPlataformaResbaladiza() {
+        return enPlataformaResbaladiza;
+    }
+
+    public void setEnPlataformaResbaladiza(boolean valor) {
+        this.enPlataformaResbaladiza = valor;
+    }
+
+    public void restaurarVelocidadNormal() {
+        if (enPlataformaResbaladiza) {
+            this.velocidadMovimiento = velocidadMovimientoBase;
+            this.enPlataformaResbaladiza = false;
+        }
+    }
 
 }

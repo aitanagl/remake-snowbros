@@ -7,8 +7,8 @@ import java.awt.event.ActionListener;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
-import CapaLogica.SoundManager;
 import Grafica.ConstantesVistas;
+import Helpers.SoundManager;
 import Interfaces.ControladorVistas;
 
 public class PanelModoClasico extends PanelVista {

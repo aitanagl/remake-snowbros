@@ -1,9 +1,9 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
 import Helpers.PowerUpManager;
+import Helpers.SoundManager;
 
 public class PocionVerde extends Pocion {
     protected PowerUpManager manager;
@@ -26,8 +26,7 @@ public class PocionVerde extends Pocion {
 
     @Override
     public void aplicarEfecto(Jugador jugador) {
-        System.out.println("PocionVerde recogida por jugador");
-        SoundManager.playSound("pocion", "pocion.wav");
+        SoundManager.playSound(this.toString(), "pocion.wav");
         manager.aplicarPocionVerde();
         jugador.aumentarPuntaje(puntos);
         setActivo(false); 

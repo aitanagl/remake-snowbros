@@ -6,8 +6,8 @@ public class AdaptadorPosicionPixel {
     public static final float ANCHO_GRAFICO = 960.0f;
     public static final float ALTO_GRAFICO = 720.0f;
     
-    private static final float ESCALA_X = ANCHO_GRAFICO / ANCHO_LOGICO;  // 3.0
-    private static final float ESCALA_Y = ALTO_GRAFICO / ALTO_LOGICO;    // 3.0
+    private static final float ESCALA_X = ANCHO_GRAFICO / ANCHO_LOGICO;
+    private static final float ESCALA_Y = ALTO_GRAFICO / ALTO_LOGICO;
 
     public float transformar_xAGrafica(float x){
         return x/ESCALA_X;

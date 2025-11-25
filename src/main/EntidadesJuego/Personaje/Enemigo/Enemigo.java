@@ -13,6 +13,7 @@ import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
 import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
+import EntidadesJuego.Personaje.Personaje;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
@@ -20,7 +21,7 @@ import Helpers.PowerUpManager;
 import Juego.EntidadJuego;
  
 
-public abstract class Enemigo extends EntidadJuego {
+public abstract class Enemigo extends Personaje {
     
     protected EstadoEnemigo estado;
     protected static final int puntosAlEmpujar = 300;
@@ -33,6 +34,9 @@ public abstract class Enemigo extends EntidadJuego {
     protected int resistencia;
     protected PowerUpManager powerUpManager;
     protected ComportamientoMovimiento comportamientoMovimiento;
+    protected final float MAX_DISTANCIA_RECORRER = 300;
+    protected float maxDistanciaRecorrer;
+    protected float distanciaRecorrida;
 
     public Enemigo(float[] posiciones) {
         super(posiciones);
@@ -54,6 +58,8 @@ public abstract class Enemigo extends EntidadJuego {
         this.enSuelo=true;
         this.relevanteEnPasajeDeNivel=true;
         this.velocidadMovimiento = 20;
+        this.maxDistanciaRecorrer = MAX_DISTANCIA_RECORRER;
+        this.distanciaRecorrida = 0;
         this.comportamientoMovimiento=new MovimientoNormal();
 
         entidadEnemigo=true;
@@ -66,7 +72,6 @@ public abstract class Enemigo extends EntidadJuego {
     public void setClaveSkinActual(ClaveSkinEntidad estado) {
         this.claveSkinActual = estado;
     }
-   
 
     public int getPuntosAlCongelar() {
         return puntosAlCongelar;
@@ -84,7 +89,29 @@ public abstract class Enemigo extends EntidadJuego {
         this.cantidadNieveActual = cantidadNieveActual;
     }
     
-     public int getResistencia() {
+    public float getMaximoDistanciaRecorrida() {
+        return maxDistanciaRecorrer;
+    }
+
+    public void setMaximoDistanciaRecorrida(float maximo) {
+        this.maxDistanciaRecorrer = maximo;
+    }
+    
+    public float getDistanciaRecorrida() {
+        return distanciaRecorrida;
+    }
+
+    public void setDistanciaRecorrida(float distancia) {
+        this.distanciaRecorrida = distancia;
+    }
+
+    public void aumentarDistanciaRecorrida(float nuevaX) {
+        float diferencia = Math.abs(getPosX() - nuevaX);
+        this.distanciaRecorrida += diferencia;
+    }
+
+
+    public int getResistencia() {
         return resistencia;
     }
 
@@ -144,7 +171,6 @@ public abstract class Enemigo extends EntidadJuego {
 
     public void morir() {
         estado.morir();
-        
     }
 
     public void dropearPocion() {

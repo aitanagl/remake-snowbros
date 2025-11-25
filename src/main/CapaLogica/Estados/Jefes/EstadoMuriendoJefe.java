@@ -8,8 +8,11 @@ import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Helpers.SoundManager;
 
 public class EstadoMuriendoJefe extends EstadoJefe {
+    protected float contadorMuerte;
+    protected final float maxTiempoMuerte = 2f;
 
     public EstadoMuriendoJefe() {}
 
@@ -17,7 +20,8 @@ public class EstadoMuriendoJefe extends EstadoJefe {
     public void entrar() {
         getJefe().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
         Jugador.getInstance().aumentarPuntaje(getJefe().getPuntosAlEliminar());
-        getJefe().desaparecer();
+        SoundManager.playSound(this.toString(), "bossdeath.wav");
+        contadorMuerte = 0;
     }
 
     @Override
@@ -40,7 +44,12 @@ public class EstadoMuriendoJefe extends EstadoJefe {
     public void aumentarNieve(int fuerza) {}
 
     @Override
-    public void actualizar() {}
+    public void actualizar(float deltaTime) {
+        contadorMuerte += getJefe().getDeltaLimitado(deltaTime);
+        if(contadorMuerte>=maxTiempoMuerte) {
+            getJefe().desaparecer();
+        }
+    }
 
     @Override
     public void colisionarCon(BolaDeNieve b) {}

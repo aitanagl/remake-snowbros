@@ -61,11 +61,7 @@ public class PanelJugable extends PanelVista {
   public void registrarControladorJuego(ControladorJuego controlador) {
     this.controladorJuego = controlador;
     panelHUD.setControlador(controlador);
-    if(gameLoopThread==null|| !gameLoopThread.isEjecutando()){
-      gameLoopThread= new GameLoopThread(controlador);
-      gameLoopThread.start();
-      System.out.println("GameLoop Thread iniciado");
-    }
+    
   }
 
   public ObserverGrafico agregarElemento(EntidadJuego entidadLogica) {

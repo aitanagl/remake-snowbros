@@ -7,33 +7,35 @@ import CapaDatos.MapeoPosiciones;
 import EntidadesJuego.Personaje.Enemigo.Calabaza;
 import EntidadesJuego.Personaje.Enemigo.Fantasma;
 import EntidadesJuego.Personaje.Jugador;
+import Fabricas.FabricaEntidades;
 import Grafica.ConstantesVistas;
+import Helpers.ColisionManager;
 import Interfaces.GestorCondicionesNivel;
 import Juego.EntidadJuego;
 import Juego.ModoDeJuego;
 import Observers.ObserverMovimiento;
 import Observers.ObserverNivel;
 import Observers.ObserverNuevasEntidades;
-import Visitors.ColisionManager;
 
 public class Nivel implements DisparoListener, ObserverMovimiento {
     protected MapeoPosiciones mapeoEntidades;
     protected ModoDeJuego modoDeJuego;
     protected ColisionManager collisionManager;
-    protected ConfiguracionNivel config;
+
     protected float[] puntoInicial;
     protected int numeroNivel;
     protected List<ObserverNivel> observadoresNivel; 
     protected List<ObserverNuevasEntidades> observerNuevasEntidades;
-    protected int entidadesRestantes; //restantes para que se complete el nivel  
+    protected int entidadesRestantes;
     protected GestorCondicionesNivel gestorCondiciones;
     //calabaza
     protected boolean permiteCalabaza;
     protected boolean calabazaAparecida;
     protected float tiempoAcumuladoCalabaza;
     protected float tiempoParaCalabaza;
-    //spawn fantasma
-    protected float tiempoParaFantasma=20f;
+    protected FabricaEntidades fabricaEntidades = FabricaEntidades.getfabricaentidades();
+    //fantasma
+    protected float tiempoParaFantasma=40f;
     protected float tiempoAcumuladoFantasma=0f;
     protected List<float[]> posicionesFantasma; 
     protected int maxFantasmas=5;
@@ -79,7 +81,6 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         notificarCambioNivel();
     }
     
-    // Métodos para manejar observers
     public void agregarObserverNivel(ObserverNivel observer) {
         observadoresNivel.add(observer);
     }
@@ -95,7 +96,9 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     }
     
     private void notificarCambioNivel() {
-        for(ObserverNivel observer : observadoresNivel) {
+        List<ObserverNivel> copiaObservadores = new ArrayList<>(observadoresNivel); 
+        
+        for(ObserverNivel observer : copiaObservadores) {
             observer.actualizarNumeroNivel(numeroNivel);
         }
     }
@@ -106,6 +109,9 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     
     public void agregarEntidad(EntidadJuego e){
         mapeoEntidades.agregarEntidad(e);
+
+        e.agregarObserverMovimiento(this);
+        
         if(e.isRelevanteEnPasajeDeNivel()){
             entidadesRestantes++;
         }
@@ -130,7 +136,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
             mapeoEntidades.clear();
         }
         if (collisionManager != null) {
-            collisionManager.limpiar(); // si no existe, agregalo (ver abajo)
+            collisionManager.limpiar();
         }
         entidadesRestantes = 0;
         observadoresNivel.clear();
@@ -140,6 +146,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     @Override
     public void actualizar(EntidadJuego ent) {
         ent.actualizarHitbox();
+        collisionManager.actualizarEntidad(ent);
         collisionManager.checkColision(ent);
     }
 
@@ -165,13 +172,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         return mapeoEntidades.obtenerEntidadesEnArea(x, y, ancho, alto);
     }
 
-    public ConfiguracionNivel getConfiguracion() {
-        return config;
-    }
-    
-    public void setConfig(ConfiguracionNivel n){
-        config = n;
-    }
+   
     
     public MapeoPosiciones obtenerMapeo(){
         return mapeoEntidades;
@@ -202,11 +203,10 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
                 
                 if (tiempoAcumuladoCalabaza >= tiempoParaCalabaza) {
                     calabazaAparecida = true;
-                    System.out.println("¡SPAWNEANDO CALABAZA!");
                     aparecerCalabaza();
-                    aparecerFantasma();
                 }
                 return;
+
             }else{
                 tiempoAcumuladoFantasma+=0.016f;
                 if(tiempoAcumuladoFantasma>=tiempoParaFantasma && cantFantasmas<maxFantasmas){
@@ -221,41 +221,43 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
     private void aparecerCalabaza() {
         Jugador jugador = Jugador.getInstance();
         if (jugador == null) {
-            System.err.println("ERROR: Jugador es NULL, no se puede spawnear calabaza");
             return;
         }
         
+        
         float[] nuevaPos = {
             (ConstantesVistas.PANEL_ANCHO / 2f),
-            14
+            70
         };
         
-        Calabaza calabaza = new Calabaza(nuevaPos);
+        float x = nuevaPos[0];
+        float y = nuevaPos[1];
+
+        Calabaza calabaza = fabricaEntidades.crearCalabaza(x, y);
         
-        // IMPORTANTE: Registrar en el mapeo
         calabaza.setMapeoPosiciones(mapeoEntidades);
         agregarEntidad(calabaza);
         
-        // Notificar a todos los observers (esto registra en la capa gráfica)
         for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
             obs.agregarEntidadNueva(calabaza);
         }
-        
-        System.out.println("¡Calabaza spawneada en posición: [" + nuevaPos[0] + ", " + nuevaPos[1] + "]");
     }
 
     private void aparecerFantasma(){
         Jugador jugador = Jugador.getInstance();
         cantFantasmas++;
         if (jugador == null) {
-            System.err.println("ERROR: Jugador es NULL, no se puede spawnear calabaza");
             return;
         }
 
         int index=(int)(Math.random()*posicionesFantasma.size());
         float[] pos= posicionesFantasma.get(index);
 
-        Fantasma fantasma = new Fantasma(pos);
+        
+        float x = pos[0];
+        float y = pos[1];
+
+        Fantasma fantasma = fabricaEntidades.crearFantasma(x, y);
 
         fantasma.setMapeoPosiciones(mapeoEntidades);
         agregarEntidad(fantasma);
@@ -263,9 +265,6 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         for(ObserverNuevasEntidades obs : observerNuevasEntidades) {
             obs.agregarEntidadNueva(fantasma);
         }
-
-        System.out.println("soy un fantasma aparecido en posición: [" + pos[0] + ", " + pos[1] + "]");
-
     }
 
     // ===== MÉTODOS AUXILIARES =====

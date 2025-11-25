@@ -1,8 +1,8 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
+import Helpers.SoundManager;
 
 public class Fruta extends PowerUp {
     protected static final int puntos = 500;
@@ -19,7 +19,7 @@ public class Fruta extends PowerUp {
 
     @Override
     public void visitarJugador(Jugador jugador) {
-        SoundManager.playSound("pocion", "pocion.wav");
+        SoundManager.playSound(this.toString(), "pocion.wav");
         if(!isActivo()) return;
         
         jugador.aumentarPuntaje(puntos);

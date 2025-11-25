@@ -3,6 +3,7 @@ package Helpers;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Estados.Enemigos.EstadoInmovilizadoEnemigo;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.PowerUp.Pocion;
@@ -21,19 +22,13 @@ public class PowerUpManager {
     private PowerUp ultimoSpawneado;
     private FabricaEntidades fabricaEntidades;
     private Juego juego;
-    //private List<ObserverNuevasEntidades> observadoresNuevasEntidades;
     
-    // Límites de pantalla para spawns aleatorios
     private float anchoMapa;
     private float altoMapa;
     
-    // Control de tiempo para spawns aleatorios
     private float tiempoTranscurrido;
-    private float intervaloChequeo; // Cada cuánto verificar si spawnear algo aleatorio (en segundos)
+    private float intervaloChequeo;
     
-    // Límite máximo de powerups en pantalla
-    //private int maxPowerUpsEnPantalla;
-
     private PowerUpManager(float probabilidadSpawnAleatorio, float panelAncho, float panelAlto, float intervaloChequeo, Juego j) {
         juego = j;
         this.probabilidadSpawnAleatorio = probabilidadSpawnAleatorio;
@@ -43,7 +38,6 @@ public class PowerUpManager {
         this.ultimoSpawneado = null;
         this.tiempoTranscurrido = 0;
         this.intervaloChequeo = intervaloChequeo;
-        //this.maxPowerUpsEnPantalla = 10; // Límite para no saturar
     }
 
     public static synchronized PowerUpManager getPWUPManagerInstance() {
@@ -73,11 +67,9 @@ public class PowerUpManager {
     public void actualizarSpawnAleatorio(float deltaTime) {
         tiempoTranscurrido += deltaTime;
         
-        // Verificar cada cierto intervalo si spawnear algo
         if (tiempoTranscurrido >= intervaloChequeo) {
             tiempoTranscurrido = 0;
-                
-            // Probabilidad de spawn
+            
             if (random.nextFloat() < probabilidadSpawnAleatorio) {
                 spawnPowerUpAleatorio();
             }
@@ -85,18 +77,16 @@ public class PowerUpManager {
     }
 
     private void spawnPowerUpAleatorio() {
-        // Posición aleatoria en el mapa
         float x = ThreadLocalRandom.current().nextFloat(0 + 20, anchoMapa - 20);
         float y = ThreadLocalRandom.current().nextFloat(0 + 20, altoMapa - 20);
         
-        // 50% vida, 50% fruta
         PowerUp nuevo;
         fabricaEntidades = FabricaEntidades.getfabricaentidades();
         
         if (random.nextBoolean()) {
-            nuevo = fabricaEntidades.crearVida(x,y); // Asumiendo que tenés esta clase
+            nuevo = fabricaEntidades.crearVida(x,y);
         } else {
-            nuevo = fabricaEntidades.crearFruta(x, y); // Asumiendo que tenés esta clase
+            nuevo = fabricaEntidades.crearFruta(x, y);
         }
         juego.agregarEntidadNueva(nuevo);
         this.ultimoSpawneado = nuevo;
@@ -108,7 +98,6 @@ public class PowerUpManager {
     }
 
     public void actualizar(float deltaTime) {
-        // Actualizar spawn aleatorio
         actualizarSpawnAleatorio(deltaTime);
     }
 
@@ -121,13 +110,15 @@ public class PowerUpManager {
     }
     public void aplicarPocionVerde(){
         for(EntidadJuego e: juego.getNivelActual().obtenerMapeo().obtenerTodasLasEntidades()){
-            if(e.isEntidadEnemigo()) {//si es enemigo
+            if(e.isEntidadEnemigo()) {
                 Enemigo enemigo= (Enemigo)e;
-                enemigo.cambiarEstado(new EstadoInmovilizadoEnemigo());
+                if(enemigo.getClaveSkinActual().equals(ClaveSkinEntidad.CAMINANDO) || enemigo.getClaveSkinActual().equals(ClaveSkinEntidad.QUIETO) ||enemigo.getClaveSkinActual().equals(ClaveSkinEntidad.SALTANDO)){
+                    enemigo.cambiarEstado(new EstadoInmovilizadoEnemigo());
             }
+                }
+               
         }
     }
-    // Getters
     public PowerUp getUltimoPowerUpSpawneado() {
         return ultimoSpawneado;
     }

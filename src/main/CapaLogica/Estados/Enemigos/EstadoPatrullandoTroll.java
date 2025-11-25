@@ -4,7 +4,6 @@ import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
 
 public class EstadoPatrullandoTroll extends EstadoPatrullandoEnemigo {
     private TrollAmarillo troll;
-    private static final float gravedad=800f;
     public EstadoPatrullandoTroll(TrollAmarillo t){
         super();
 
@@ -12,28 +11,21 @@ public class EstadoPatrullandoTroll extends EstadoPatrullandoEnemigo {
     }
 
     @Override
-    public void actualizar(){
-         float deltaTime = 0.016f;
-        
-        if (!troll.isEnSuelo()) {
-            
-            troll.setVelocidadVertical(troll.getVelocidadVertical()+gravedad*0.016f);
-            if (troll.getVelocidadVertical() > 500f) {
-                troll.setVelocidadVertical(500f);
-            }
-            
-            troll.setPosY(troll.getPosY() + troll.getVelocidadVertical() * deltaTime);
-        } else {
-            troll.setVelocidadVertical(0);
+    public void actualizar(float deltaTime){
+        if(troll.getComportamientoMovimiento()!=null){
+            troll.getComportamientoMovimiento().ejecutar(troll, troll.getDeltaLimitado(deltaTime));
         }
-        
-        if (troll.getComportamientoMovimiento() != null) {
-            troll.getComportamientoMovimiento().ejecutar(troll);
-        }
-        
+        troll.aplicarFisica(troll.getDeltaLimitado(deltaTime));
         troll.actualizarHitbox();
-        
-        troll.notificarObserverMovimiento();
         troll.notificarObserverGrafico();
+        troll.notificarObserverMovimiento();
     }
+    
+    @Override
+    public void morir() {
+        troll.setVelocidadVertical(0);
+        troll.setEnSuelo(true); 
+        troll.cambiarEstado(new EstadoMuriendoEnemigo());
+    }
+   
 }

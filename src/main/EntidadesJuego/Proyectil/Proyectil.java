@@ -98,8 +98,6 @@ public abstract class Proyectil extends EntidadJuego {
     public void noHayColisiones() {}
 
     public void impactarJugador(Jugador j) {
-        System.out.println("ImpactarJugador() ejecutado, activo antes desaparecer=" + activo);
-
         j.perderUnaVida();
         desaparecer();
     }

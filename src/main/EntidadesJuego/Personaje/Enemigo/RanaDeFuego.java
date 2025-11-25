@@ -30,6 +30,7 @@ public class RanaDeFuego extends Enemigo {
         resistencia=1;
         disparando=false;
         tiempoDesdeQueDisparo=0;
+        velocidadMovimiento=25;
         this.relevanteEnPasajeDeNivel=true;
     }
 
@@ -53,7 +54,6 @@ public class RanaDeFuego extends Enemigo {
         if(tiempoDesdeQueDisparo>=coolDownDisparo){
             tiempoDesdeQueDisparo=0;
             disparando=false;
-            spriteAutomatico(ClaveSkinEntidad.QUIETO);
         }
     }
 

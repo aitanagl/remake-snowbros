@@ -1,11 +1,11 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
+import Helpers.SoundManager;
 
 public class PocionAzul extends Pocion {
-    protected static final float incrementoVelocidad = 5f;
+    protected static final float incrementoVelocidad = 150f;
 
     public PocionAzul(float[] posiciones) {
         super(posiciones);
@@ -25,8 +25,7 @@ public class PocionAzul extends Pocion {
 
     @Override
     public void aplicarEfecto(Jugador jugador) {
-        System.out.println("PocionAzul recogida por jugador");
-        SoundManager.playSound("pocion", "pocion.wav");
+        SoundManager.playSound(this.toString(), "pocion.wav");
         jugador.aplicarPocionAzul(incrementoVelocidad, tiempoEfecto);
         jugador.aumentarPuntaje(puntos);
         setActivo(false);

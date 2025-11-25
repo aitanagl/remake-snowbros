@@ -13,7 +13,9 @@ public class MovimientoNormal implements ComportamientoMovimiento {
         velocidad = (velocidad*multiplicadorDireccion);
 
         float nuevaPosX= enemigo.getPosX();
-        nuevaPosX += velocidad*0.016;
+        nuevaPosX += velocidad*enemigo.getDeltaLimitado(deltaTime);
+
+        enemigo.aumentarDistanciaRecorrida(nuevaPosX);
 
         enemigo.setPosX(nuevaPosX);
     }

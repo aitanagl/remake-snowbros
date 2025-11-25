@@ -1,23 +1,23 @@
 package EntidadesJuego.Estructura;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.awt.Rectangle;
-import CapaLogica.SoundManager;
+
 import EntidadesJuego.Personaje.Jugador;
-import Juego.EntidadJuego;
+import Helpers.SoundManager;
 
 public class PlataformaQuebradiza extends Plataforma {
     protected float tiempoTranscurrido;
     protected static final float TIEMPO_MAX = 1;
     protected static final int puntos = 300;
     protected boolean empezoContadorTiempo;
+    private boolean primeraVez;
 
     public PlataformaQuebradiza(float[] posiciones) {
         super(posiciones);
         spriteActual = fabricasprites.crearPlataformaQuebradiza();
         tiempoTranscurrido = 0;
         empezoContadorTiempo = false;
+        primeraVez = true;
 
         ancho = spriteActual.getWidth();
         alto = spriteActual.getHeight();
@@ -35,43 +35,6 @@ public class PlataformaQuebradiza extends Plataforma {
         notificarObserverGrafico();
     }
 
-    private void reestablecerPlataformasCompletasAMisLados() {
-        List<EntidadJuego> listaIzquierda = new ArrayList<>();
-        List<EntidadJuego> listaDerecha = new ArrayList<>();
-        List<EntidadJuego> listaEntera = getPlataformaEntera();
-
-        boolean antesDeMi = true;
-
-        for(EntidadJuego ent : listaEntera) {
-            if(ent==this)
-                antesDeMi = false;
-            else {
-                if(antesDeMi) {
-                    listaIzquierda.add(ent);
-                }
-                else {
-                    listaDerecha.add(ent);
-                }
-            }
-        }
-
-        antesDeMi = true;
-
-        for(EntidadJuego ent : listaEntera) {
-            if(ent==this)
-                antesDeMi = false;
-            else {
-                Plataforma p = (Plataforma) ent;
-                if(antesDeMi) {
-                    p.setPlataformaEntera(listaIzquierda);
-                }
-                else {
-                    p.setPlataformaEntera(listaDerecha);
-                }
-            }
-        }
-    }
-
     @Override
     public void aplicarEfecto(Jugador j) {
         if(!empezoContadorTiempo) {
@@ -85,11 +48,12 @@ public class PlataformaQuebradiza extends Plataforma {
         }
 
         else{
-            System.out.println("sume 300 ptos");
-            j.aumentarPuntaje(puntos);
+            if(primeraVez){
+                j.aumentarPuntaje(puntos);
+                primeraVez = false;
+            }
             soportaEntidades = false;
             j.setEnSuelo(false);
-            reestablecerPlataformasCompletasAMisLados();
             desaparecer();
         }
         j.actualizarHitbox();

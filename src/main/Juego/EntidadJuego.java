@@ -10,6 +10,7 @@ import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Escalera;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.Plataforma;
+import EntidadesJuego.Estructura.Trampa;
 import EntidadesJuego.Jefe.Jefe;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
@@ -62,7 +63,7 @@ public abstract class EntidadJuego {
         entidadEnemigo = false;
         setOpacidadSilueta(1f);
         setActivo(true);
-        relevanteEnPasajeDeNivel=false; //false por defecto
+        relevanteEnPasajeDeNivel=false;
         fabricasprites = FabricaSpritesManager.getfabricasprites();
     }
     
@@ -211,7 +212,7 @@ public abstract class EntidadJuego {
 
     public void setActivo(boolean visible) {
         this.activo = visible;
-        notificarObserverGrafico(); // para que la GUI actualice el sprite
+        notificarObserverGrafico();
     }
     
     //abstractos
@@ -238,7 +239,6 @@ public abstract class EntidadJuego {
             return null;
         }
         synchronized (observadoresGrafico) {
-            // Devolver una copia para evitar modificación concurrente
             return new ArrayList<>(observadoresGrafico);
         }
     }
@@ -282,6 +282,9 @@ public abstract class EntidadJuego {
     public abstract void colisionarCon(Jugador jugador);
 
     public abstract void noHayColisiones();
+    public void colisionarCon(Trampa t){
+        
+    }
     
     public void actualizar() {}
     
@@ -297,7 +300,7 @@ public abstract class EntidadJuego {
     public void setRelevanteEnPasajeDeNivel(boolean relevanteEnPasajeDeNivel) {
         this.relevanteEnPasajeDeNivel = relevanteEnPasajeDeNivel;
     }
-    public void setDisparoListener(DisparoListener d){} //lo definen los enemigos que disparan
+    public void setDisparoListener(DisparoListener d){}
     public boolean isSolido(){
         return false;
     }
@@ -314,16 +317,16 @@ public abstract class EntidadJuego {
         float plataformaY = p.getPosY();
         float plataformaAncho = p.getAncho();
 
-        float tolerancia = 5f; // margen para aterrizar
+        float tolerancia = 5f;
 
         boolean sobreHorizontal = (jugadorX + jugadorAncho > plataformaX) && (jugadorX < plataformaX + plataformaAncho);
         boolean sobreVertical = (jugadorY + jugadorAlto >= plataformaY - tolerancia) && (jugadorY + jugadorAlto <= plataformaY + tolerancia);
 
-        setEnSuelo(sobreHorizontal && sobreVertical);
-
-        // Solo ajustar la posición si NO está saltando ni trepando
-        if(isEnSuelo() && !isSaltando()) {
-            setPosY(plataformaY - jugadorAlto);
+        if (sobreHorizontal && sobreVertical) {
+            if (!isSaltando()) { 
+                setEnSuelo(true);
+                setPosY(plataformaY - jugadorAlto);
+            }
         }
     }
 
@@ -333,12 +336,9 @@ public abstract class EntidadJuego {
         float jugadorAncho = getAncho();
         float jugadorAlto = getAlto();
 
-        float limiteIzqPlataforma = p.getLimiteRealIzquierda();
-        float limiteDerPlataforma = p.getLimiteRealDerecha();
         float plataformaY = p.getPosY();
         float plataformaAlto = p.getAlto();
 
-        // Comprobamos que estén más o menos a la misma altura (solapamiento vertical)
         boolean intersectanVerticalmente =
             (jugadorY < plataformaY + plataformaAlto) &&
             (jugadorY + jugadorAlto > plataformaY);
@@ -346,16 +346,14 @@ public abstract class EntidadJuego {
         if (intersectanVerticalmente) {
             float margen = 6f;
 
-            // Choca lado izquierdo de plataforma → bloquea derecha
-            if (jugadorX + jugadorAncho >= limiteIzqPlataforma &&
-                jugadorX + jugadorAncho <= limiteIzqPlataforma + margen)
+            if (jugadorX + jugadorAncho >= p.getPosX() &&
+                jugadorX + jugadorAncho <= p.getPosX() + margen)
             {
                 setChocandoConPlataforma(Direccion.DERECHA);
             }
 
-            // Choca lado derecho de plataforma → bloquea izquierda
-            else if (jugadorX <= limiteDerPlataforma &&
-                    jugadorX >= limiteDerPlataforma - margen)
+            else if (jugadorX <= p.getPosX()+p.getAncho() &&
+                    jugadorX >= p.getPosX()+p.getAncho() - margen)
             {
                 setChocandoConPlataforma(Direccion.IZQUIERDA);
             }

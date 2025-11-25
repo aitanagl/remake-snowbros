@@ -14,10 +14,10 @@ public abstract class ModoDeJuego implements GestorCondicionesNivel {
   protected GeneradorNivel generadorNivel;
   protected int nivelActual;
   protected Map<Integer, String> rutaNiveles;
-  protected Nivel nivelActualRef; // AGREGAR - referencia al nivel actual
+  protected Nivel nivelActualRef;
   protected int tiempoLimite;
-  protected int nivelReal = 1;        // el que ve el HUD
-  protected int nivelInterno = 1;     // el que carga archivos
+  protected int nivelReal = 1;
+  protected int nivelInterno = 1;
   
   public abstract boolean verificarFin();
   public abstract void iniciar(Nivel nivel);
@@ -51,7 +51,7 @@ public abstract class ModoDeJuego implements GestorCondicionesNivel {
   @Override
   public void notificarAvanceNivel() {
      if (nivelActualRef != null) {
-        nivelActualRef.setNumeroNivel(nivelInterno);
+      nivelActualRef.setNumeroNivel(nivelInterno);
     }
   }
 }

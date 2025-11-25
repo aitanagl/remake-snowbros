@@ -14,6 +14,7 @@ import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Bomba;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Helpers.SoundManager;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 
@@ -30,6 +31,8 @@ public class Kamakichi extends Jefe {
         alto=spriteActual.getHeight();
         posX-=ancho/2;
         posY-=alto/2;
+        MAX_tiempoEntreAtaques=0.5f;
+        MAX_tiempoEntreMovimientos=2;
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia = resistenciaFija;
         tiempoDesdeQueDisparo=0;
@@ -63,6 +66,7 @@ public class Kamakichi extends Jefe {
     public void disparar(){
         if(!disparando){
             Bomba proyectil=dispararBomba();
+            SoundManager.playSound(proyectil.toString(), "dispararbomba.wav");
             float ajuste=getDireccionActual()==Direccion.DERECHA? getAncho(): -proyectil.getAncho();
             proyectil.setPosX(getPosX()+ajuste);
             proyectil.setPosY(getPosY()+getAlto()/2);
@@ -118,10 +122,8 @@ public class Kamakichi extends Jefe {
     public void noHayColisiones() {}
 
     @Override
-    public void colisionarCon(Jefe j) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colisionarCon'");
-    }
+    public void colisionarCon(Jefe j) {}
+
     @Override
     public void setDisparoListener(DisparoListener disparo){
         disparoListener=disparo;

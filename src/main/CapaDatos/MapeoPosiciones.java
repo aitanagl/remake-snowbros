@@ -22,7 +22,7 @@ public class MapeoPosiciones {
         entidades= new HashMap<Long,List<EntidadJuego>>();
         enemigos= new ArrayList<>();
         tamañoCelda=sizeCelda;
-        //cuantas celdas se puede dividir la pantalla segun su tamaño y tamaño de celdas asignado
+
         anchoGrilla=(int) Math.ceil(anchoMundo/tamañoCelda);
         altoGrilla=(int) Math.ceil(altoMundo/tamañoCelda); 
     }
@@ -31,13 +31,12 @@ public class MapeoPosiciones {
         int x=(int) Math.floor(posx/tamañoCelda);
         int y= (int) Math.floor(posy/tamañoCelda);
 
-        //primos grandes para un hash mejor
         int primo1=73856093;
         int primo2=19349663;
 
         long hasheo = (long)x * primo1 + (long)y * primo2;
         
-        return Long.valueOf(hasheo & 0xffffffffL); // Evita negativos sin perder información
+        return Long.valueOf(hasheo & 0xffffffffL);
     }
 
     private int obtenerCelda(float n){
@@ -73,7 +72,6 @@ public class MapeoPosiciones {
     }
 
     public synchronized void eliminarEntidad(EntidadJuego e) {
-        // Buscar en todas las celdas donde podría estar la entidad
         int celdaInicioX = obtenerCelda(e.getPosX());
         int celdaInicioY = obtenerCelda(e.getPosY());
         int celdaFinalX = obtenerCelda(e.getPosX() + e.getAncho());

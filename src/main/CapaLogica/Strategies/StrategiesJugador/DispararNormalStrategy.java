@@ -1,11 +1,11 @@
 package CapaLogica.Strategies.StrategiesJugador;
 
-import CapaLogica.SoundManager;
 import CapaLogica.Estados.Enemigos.EstadoBolaDisparadaEnemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import Fabricas.FabricaEntidades;
+import Helpers.SoundManager;
 import Juego.EntidadJuego;
 
 public class DispararNormalStrategy implements DispararStrategy {

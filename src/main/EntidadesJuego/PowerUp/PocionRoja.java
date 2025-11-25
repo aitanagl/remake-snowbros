@@ -1,8 +1,8 @@
 package EntidadesJuego.PowerUp;
 
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
 import Fabricas.Sprite;
+import Helpers.SoundManager;
 
 public class PocionRoja extends Pocion {
     protected int incrementoFuerza;
@@ -34,8 +34,7 @@ public class PocionRoja extends Pocion {
 
     @Override
     public void aplicarEfecto(Jugador jugador) {
-        System.out.println("PocionRoja aplicada - Incremento de fuerza: " + incrementoFuerza);
-        SoundManager.playSound("pocion", "pocion.wav");
+        SoundManager.playSound(this.toString(), "pocion.wav");
         jugador.aplicarPocionRoja(incrementoFuerza); 
         jugador.aumentarPuntaje(puntos);
         setActivo(false);    

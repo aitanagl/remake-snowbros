@@ -18,8 +18,10 @@ public interface ControladorGrafica {
 	public ObserverGrafico registrarSilueta(EntidadJuego silueta);
 	public void registrarHUDJugador(Jugador jugador);
 	public void registrarHUDNivel(Nivel nivel);
+	public void juegoTerminado(Jugador jugador);
 	public void repintar();
 	public void eliminarEntidad(EntidadJuego entidad);
 	public void mostrarTransicion(Runnable cambioDeNivel);
 	public void registrarHUDTimer(TimerManager timerManager);
+	public void limpiarPanelJugable();
 }

@@ -21,12 +21,10 @@ public class SistemaInput {
     private Jugador jugador;
 
     public SistemaInput() {
-    System.out.println("SistemaInput creado: " + this);
     this.mapeoPresionadas = new HashMap<>();
     this.mapeoTypeadas = new HashMap<>();
     this.mapeoSoltadas = new HashMap<>();
     
-    setMiJugador();
 }
 
 public synchronized void actualizar() {
@@ -85,6 +83,12 @@ public synchronized void teclaSoltada(int keycode) {
 
         if(comando!=null) {
             comando.execute(jugador);
+        }
+    }
+
+    public void resetearEstado() {
+        synchronized (teclasPresionadas) {
+            teclasPresionadas.clear();
         }
     }
 

@@ -10,13 +10,14 @@ import EntidadesJuego.Personaje.Jugador;
 
 public class Bomba extends Proyectil {
   protected int radio;
-  protected float tiempoExplosion;
+  protected float contadorExplosion;
   private float velocidadVertical;
   private float gravedad;
   private float posYInicial;
   private float tiempoTranscurrido;
-  private static final float tiempoVida = 7;
-  private int fuerza;
+  private boolean explotandoPorImpacto;
+  private static final float maxTiempoVida = 7;
+  private static final float maxTiempoExplosion = 0.2f;
 
   public Bomba(float[] posiciones, Direccion direccionDuenio) {
     super(posiciones);
@@ -28,14 +29,14 @@ public class Bomba extends Proyectil {
     }
     
     danio=1;
-    velocidad=4;
+    velocidad=8;
     duenio=null;
-    this.fuerza = fuerza;
     activo = true;
     this.direccionActual = direccionDuenio;
     this.posYInicial = posiciones[1];
     this.velocidadVertical = -4f;
     this.gravedad = 0.2f;
+    explotandoPorImpacto = false;
     tiempoTranscurrido = 0.0f;
     tiempoTranscurrido = 0;
     
@@ -44,8 +45,8 @@ public class Bomba extends Proyectil {
   
   public void impactarJugador(Jugador jugador) {
     spriteAutomatico(ClaveSkinEntidad.EXPLOSION);
-    jugador.perderUnaVida();    
-    desaparecer();
+    jugador.perderUnaVida();
+    explotandoPorImpacto = true;
   }
 
   @Override
@@ -54,23 +55,32 @@ public class Bomba extends Proyectil {
     
     tiempoTranscurrido += 0.016f;
     
-    if (tiempoTranscurrido >= tiempoVida) {
+    if (tiempoTranscurrido >= maxTiempoVida) {
       desaparecer();
       return;
     }
-    
-    float dx = (direccionActual == Direccion.DERECHA) ? -velocidad : velocidad;            
-    setPosX(posX + dx);
-    velocidadVertical += gravedad;
-    setPosY(posY + velocidadVertical);
-    
-    actualizarHitbox();
-    notificarObserverMovimiento();
-    notificarObserverGrafico();
+
+    if(explotandoPorImpacto) {
+      Jefe duenio = (Jefe) getDuenio();
+      contadorExplosion += duenio.getDeltaLimitado(deltaTime);
+
+      if(contadorExplosion >= maxTiempoExplosion) desaparecer();
+    }
+    else {
+      float dx = (direccionActual == Direccion.DERECHA) ? -velocidad : velocidad;            
+      setPosX(posX + dx);
+      velocidadVertical += gravedad;
+      setPosY(posY + velocidadVertical);
+      
+      actualizarHitbox();
+      notificarObserverMovimiento();
+      notificarObserverGrafico();
+    }
     
     if (posX < -100 || posX > 900 || posY > posYInicial + 100) {
       desaparecer();
     }
+    
   }
   
   @Override

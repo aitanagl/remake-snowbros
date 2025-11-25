@@ -17,7 +17,6 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
     private static final float velocidadEmpuje=2f;
     private boolean jugadorEmpujando;
 
-    //atributos para que se descongelxe
     private int cantidadNieveActual;
     private int tiempoCongelado;
     private static final int FRAMES_POR_FASE_DESCONGELAMIENTO = 5000;
@@ -64,14 +63,14 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
 
 
     @Override
-    public void actualizar() {
-        tiempoCongelado++;
+    public void actualizar(float deltaTime) {
+        tiempoCongelado+=getEnemigo().getDeltaLimitado(deltaTime);
         getEnemigo().notificarObserverMovimiento();
         
         if (jugadorEmpujando) {
             descongelando = false;
             tiempoCongelado = 0;
-            // Empuje lento: determinar dirección según posición del jugador
+            
             Direccion direccionEmpuje = (Jugador.getInstance().getPosX() < getEnemigo().getPosX()) ? Direccion.DERECHA : Direccion.IZQUIERDA;
             float desplazamiento = (direccionEmpuje == Direccion.DERECHA) ? velocidadEmpuje : -velocidadEmpuje;
             float nuevaPosX = getEnemigo().getPosX() + desplazamiento;
@@ -143,7 +142,7 @@ public class EstadoBolaEnemigo extends EstadoEnemigo {
         else {
             if(j.isDisparando()) {
                 DispararStrategy dispararStrategy = new DispararNormalStrategy();
-                dispararStrategy.ejecutar(j); //creo que esta mal
+                dispararStrategy.ejecutar(j); 
 
             }
         }

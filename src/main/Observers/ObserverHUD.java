@@ -66,13 +66,11 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         panel.setBackground(new Color(20, 20, 30));
         panel.setBounds(posX, 5, 150, 50);
         
-        // Etiqueta de título
         JLabel lblTitulo = new JLabel(titulo);
         lblTitulo.setForeground(new Color(150, 150, 180));
         lblTitulo.setFont(fuenteCustom.deriveFont(Font.PLAIN, 14f));
         lblTitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        // Etiqueta de valor
         JLabel lblValor = new JLabel(valorInicial);
         lblValor.setForeground(Color.WHITE);
         lblValor.setFont(fuenteCustom.deriveFont(Font.BOLD, 22f));
@@ -82,7 +80,6 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         panel.add(Box.createVerticalStrut(3));
         panel.add(lblValor);
         
-        // Guardar referencia según el tipo
         if (titulo.equals("NIVEL")) {
             lblNivel = lblValor;
         } else if (titulo.equals("PUNTAJE")) {
@@ -98,13 +95,11 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         panel.setBackground(new Color(20, 20, 30));
         panel.setBounds(posX, 5, 120, 50);
         
-        // Etiqueta de título
         JLabel lblTitulo = new JLabel("TIEMPO");
         lblTitulo.setForeground(new Color(150, 150, 180));
         lblTitulo.setFont(fuenteCustom.deriveFont(Font.PLAIN, 14f));
         lblTitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        // Etiqueta de tiempo en formato MM:SS
         lblTiempo = new JLabel(" ");
         lblTiempo.setForeground(Color.WHITE);
         lblTiempo.setFont(fuenteCustom.deriveFont(Font.BOLD, 22f));
@@ -123,19 +118,16 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         panel.setBackground(new Color(20, 20, 30));
         panel.setBounds(posX, 5, 120, 50);
         
-        // Etiqueta de título
         JLabel lblTitulo = new JLabel("VIDAS");
         lblTitulo.setForeground(new Color(150, 150, 180));
         lblTitulo.setFont(fuenteCustom.deriveFont(Font.PLAIN, 14f));
         lblTitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        // Etiqueta de vidas con icono
         lblVidas = new JLabel("3");
         lblVidas.setForeground(Color.WHITE);
         lblVidas.setFont(fuenteCustom.deriveFont(Font.BOLD, 22f));
         lblVidas.setAlignmentX(Component.LEFT_ALIGNMENT);
         
-        // Cargar y escalar el icono
         try {
             ImageIcon iconoCorazon = new ImageIcon("src/main/resources/Assets/Sprites/Vida/vida.png");
             Image imgEscalada = iconoCorazon.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
@@ -154,7 +146,6 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         return panel;
     }
     
-    // Implementación de ObserverEstadoJugador
     @Override
     public void actualizarPuntaje(int puntaje) {
         SwingUtilities.invokeLater(() -> {
@@ -181,12 +172,10 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         });
     }
     
-    // Implementación de ObserverNivel
 
     @Override
     public void actualizarNumeroNivel(int ignorar) {
         SwingUtilities.invokeLater(() -> {
-            // Mostrar solo el nivel real
             int nivelRealVisible = controlador.getModoDeJuego().getNumeroNivelActual();
             lblNivel.setText(String.valueOf(nivelRealVisible));
             repaint();
@@ -208,7 +197,6 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         int minutos = segundos / 60;
         int segs = segundos % 60;
         
-        // Formatear con HTML para usar diferentes fuentes
         String tiempoHTML = String.format(
             "<html><span style='font-family: %s;'>%02d</span>" +
             "<span style='font-family: Monospaced;'>:</span>" +
@@ -222,7 +210,7 @@ public class ObserverHUD extends JPanel implements ObserverEstadoJugador, Observ
         if(mostrarEfectosTimer){
             if (segundos <= 10) {
                 lblTiempo.setForeground(new Color(255, 50, 50));
-                lblTiempo.setVisible(true); // Sin parpadeo
+                lblTiempo.setVisible(true);
             } else if (segundos <= 30) {
                 lblTiempo.setForeground(new Color(255, 200, 0));
                 lblTiempo.setVisible(true);

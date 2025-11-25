@@ -11,6 +11,7 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Grafica.ConstantesVistas;
+import Helpers.SoundManager;
 
 public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     protected Direccion direccionRodar;
@@ -18,9 +19,8 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     private static final int MAX_REBOTES=3;
     private static final int DURACION_DERRETIR=900;
     private float velocidadBola;
-    private int contadorRebotes, contadorFrames;
-    private static final float velocidadRodando=1f;
-    //private float alturaFijaY;
+    private float contadorRebotes, contadorTiempo;
+    private static final float velocidadRodando=2f;
     private static final float gravedad=0.8f;
     private float velocidadY;
 
@@ -52,7 +52,7 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         setVelocidad(0);
         velocidadY = 0;
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.BOLACHOCA);
-        getEnemigo().setEnSuelo(true); // asegura que no caiga
+        getEnemigo().setEnSuelo(true);
     }
 
     @Override
@@ -85,14 +85,13 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         if (derritiendose) {
             getEnemigo().setPosX(getEnemigo().getPosX());
 
-            contadorFrames++;
+            contadorTiempo+=getEnemigo().getDeltaLimitado(deltaTime);
 
             if (contadorFrames >= DURACION_DERRETIR) {
                 getEnemigo().setActivo(false);
             }
             return; // corta para no ejecutar más abajo
         }
-        // comportamiento normal de movimiento y rebote
         else {
             float posX = getEnemigo().getPosX();
             //float posY = getEnemigo().getPosY();
@@ -113,11 +112,9 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
             float desplazamiento = ((direccionRodar == Direccion.DERECHA) ? 1 : -1) * getVelocidad();
             posX += desplazamiento;
             
-            // Movimiento vertical
             float nuevaY = getEnemigo().getPosY() + velocidadY;
             getEnemigo().setPosY(nuevaY);
 
-            // Aplicar gravedad solo si no está en el suelo
             if (!getEnemigo().isEnSuelo()) {
                 velocidadY += gravedad;
             } else {
@@ -136,10 +133,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         if(getEnemigo() != otroEnemigo){
             if(!otroEnemigo.getEstado().getClass().getSimpleName().equals("EstadoMuriendoEnemigo")) {
                 otroEnemigo.morir();
-                
-                Jugador jugador = Jugador.getInstance();
-                System.out.println("sume 300 ptos");
-                jugador.aumentarPuntaje(300);
             }
         }
     }
@@ -153,24 +146,40 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
         float alto = getEnemigo().getAlto();
         float posPlataforma = p.getPosY();
 
-        // Si viene cayendo y toca la plataforma desde arriba
         if (velocidadY >= 0 && posY + alto >= posPlataforma && posY + alto - velocidadY <= posPlataforma) {
             getEnemigo().setPosY(posPlataforma - alto);
             getEnemigo().setEnSuelo(true);
             velocidadY = 0;
-            //alturaFijaY = posPlataforma - alto;
         }
     }
 
     @Override
     public void colisionarCon(Pared p) {
-        velocidadY=0;
-        contadorRebotes++;
-        if(contadorRebotes==MAX_REBOTES) {
-            getEnemigo().morir();
-        }
+        if (derritiendose) return;
+
+        float centroEnemigo = getEnemigo().getPosX() + getEnemigo().getAncho() / 2f;
+        float centroPared = p.getPosX() + p.getAncho() / 2f;
+
+        
+        float margenSeguridad = 1.0f; 
+
+        SoundManager.playSound(p.toString(), "bolarebotapared.wav");
+        
+        if (centroEnemigo < centroPared) {
+            getEnemigo().setPosX(p.getPosX() - getEnemigo().getAncho() - margenSeguridad);
+            direccionRodar = Direccion.IZQUIERDA;
+        } 
+        
         else {
-            direccionRodar = (direccionRodar == Direccion.DERECHA) ? Direccion.IZQUIERDA : Direccion.DERECHA;
+            getEnemigo().setPosX(p.getPosX() + p.getAncho() + margenSeguridad);
+            direccionRodar = Direccion.DERECHA;
+        }
+
+        velocidadY = 0;
+        contadorRebotes++;
+
+        if(contadorRebotes >= MAX_REBOTES) {
+            getEnemigo().morir();
         }
     }
 
@@ -181,7 +190,6 @@ public class EstadoBolaDisparadaEnemigo extends EstadoEnemigo {
     public void colisionarCon(ParedDestructible p) {
         p.desaparecer();
         Jugador jugador = Jugador.getInstance();
-        System.out.println("sume 150 ptos");
         jugador.aumentarPuntaje(p.getPuntos());
     }
 

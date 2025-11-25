@@ -1,5 +1,6 @@
 package CapaLogica.Estados.Enemigos;
 
+import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
@@ -14,8 +15,15 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
     protected  static final float RANGO_ABANDONO_X = 300f;
     protected static final float RANGO_ABANDONO_Y = 100f;
     protected float VELOCIDAD_PERSECUCION = 1f;
+    
     @Override
     public void entrar() {
+        if(Jugador.getInstance().getPosX() > getEnemigo().getPosX()){
+            getEnemigo().setDireccionActual(Direccion.DERECHA);
+        } else {
+            getEnemigo().setDireccionActual(Direccion.IZQUIERDA);
+        }
+        getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
     }
 
     @Override
@@ -50,7 +58,6 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
             getEnemigo().cambiarEstado(new EstadoCongeladoEnemigo(getEnemigo().getCantidadNieveActual()));
 
             Jugador jugador = Jugador.getInstance();
-            System.out.println("sume 150 ptos");
             jugador.aumentarPuntaje(getEnemigo().getPuntosAlCongelar());
         }
 
@@ -90,7 +97,7 @@ public class EstadoPersiguiendoEnemigo extends EstadoEnemigo{
             return;
         }
 
-        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION*0.016f;
+        float velocidad = getEnemigo().getVelocidadMovimiento() * VELOCIDAD_PERSECUCION*getEnemigo().getDeltaLimitado(deltaTime);
         if (getEnemigo().isEnSuelo()) {
             if (jugadorX > enemigoX) {
                 getEnemigo().setPosX((enemigoX + velocidad));

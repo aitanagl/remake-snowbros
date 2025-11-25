@@ -19,7 +19,7 @@ public class Fuego extends Proyectil {
     spriteActual=fabricasprites.crearFuego(direccionActual);
     tiempoTranscurrido=0.0f;
     tiempoVida=3.0f;
-    velocidad=3f;
+    velocidad=200f;
     activo=true;
     if (spriteActual != null) {
       this.ancho = spriteActual.getWidth();
@@ -66,7 +66,6 @@ public class Fuego extends Proyectil {
                    " jugador.x=" + j.getPosX() + 
                    " anchoFuego=" + ancho + 
                    " anchoJugador=" + j.getAncho());
-
     j.colisionarCon(this);
   }
 }

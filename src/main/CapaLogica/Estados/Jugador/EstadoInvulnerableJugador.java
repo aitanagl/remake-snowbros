@@ -61,8 +61,10 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
 
     private void respawnear() {
         threadMuriendo.interrupt();
-        getJugador().setPosX(200);
-        getJugador().setPosY(480);
+
+        getJugador().setPosX(getJugador().getPosXInicial());
+        getJugador().setPosY(getJugador().getPosYInicial());
+
         getJugador().notificarObserverGrafico();
         getJugador().notificarObserverMovimiento();
                     
@@ -74,10 +76,10 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
                 int repeticiones = 4;
                 for (int i = 0; i < repeticiones; i++) {
                     SwingUtilities.invokeLater(() -> getJugador().setOpacidadSilueta(1f));
-                    Thread.sleep(150);
+                    Thread.sleep(200);
 
                     SwingUtilities.invokeLater(() -> getJugador().setOpacidadSilueta(0.5f));
-                    Thread.sleep(150);
+                    Thread.sleep(200);
                 }
                 SwingUtilities.invokeLater(() -> {
                     getJugador().setOpacidadSilueta(1f);
@@ -108,10 +110,16 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
         });
     }
 
-
     @Override
     public void recibirDaño() {
     }
+
+    @Override
+    public void aplicarPocionAzul(float incrementoVelocidad, float tiempoEfecto) {}
+
+    @Override
+    public void aplicarPocionRoja(int incrementoFuerza) {}
+
 
     @Override
     public void salir() {

@@ -7,8 +7,8 @@ import java.awt.event.ActionListener;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
-import CapaLogica.SoundManager;
 import Grafica.ConstantesVistas;
+import Helpers.SoundManager;
 import Interfaces.ControladorVistas;
 
 public class PanelModoJuego extends PanelVista{
@@ -92,7 +92,7 @@ public class PanelModoJuego extends PanelVista{
     botonSupervivencia.addActionListener(new ActionListener() {
         @Override
         public void actionPerformed(ActionEvent e) {
-            SoundManager.playSound("start", "/seleccionaropcion.wav", () -> {
+            SoundManager.playSound("start", "seleccionaropcion.wav", () -> {
                 controladorVistas.accionarPanelSupervivencia();
             });
         }

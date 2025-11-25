@@ -1,15 +1,21 @@
 package CapaLogica.Strategies.StrategiesJugador;
 
+import java.util.Random;
+
 import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.SoundManager;
 import EntidadesJuego.Personaje.Jugador;
+import Helpers.SoundManager;
+
 public class SaltarNormalStrategy implements SaltarStrategy {
     private Thread threadSalto;
     private Thread threadTrepar;
     private volatile boolean hiloActivo = false;
     private volatile boolean activo = false;
+    private Random randomGenerator;
 
-    public SaltarNormalStrategy() {}
+    public SaltarNormalStrategy() {
+        randomGenerator = new Random();
+    }
 
     @Override
     public void ejecutar(Jugador jugador) {
@@ -29,21 +35,28 @@ public class SaltarNormalStrategy implements SaltarStrategy {
                 hiloActivo = true;
                 jugador.setEnSuelo(false);
                 jugador.setSaltando(true);
-                SoundManager.playSound("jump", "jump.wav");
+                
+                int randomint = randomGenerator.nextInt(10);
+                String nombreRandom = "" + randomint;
+                
+                SoundManager.playSound(nombreRandom, "jump.wav");
 
                 threadSalto = new Thread(() -> {
                     try {
-                        final int alturaMax = 30;
+                        final int alturaMax = 32;
                         int paso = 0;
 
-                        while (hiloActivo && paso < alturaMax) {
+                        while (hiloActivo && paso < alturaMax&& jugador.isSaltando()) {
                             Thread.sleep(10);
 
                             javax.swing.SwingUtilities.invokeLater(() -> {
-                                jugador.setPosY(jugador.getPosY() - 5);
-                                jugador.actualizarHitbox();
-                                jugador.notificarObserverMovimiento();
-                                jugador.notificarObserverGrafico();
+                                if(hiloActivo&& jugador.isSaltando()){
+                                    jugador.setPosY(jugador.getPosY() - 5);
+                                    jugador.actualizarHitbox();
+                                    jugador.notificarObserverMovimiento();
+                                    jugador.notificarObserverGrafico();
+                                }
+                                
                             });
 
                             paso++;
@@ -69,11 +82,14 @@ public class SaltarNormalStrategy implements SaltarStrategy {
         if (threadSalto != null && threadSalto.isAlive()) {
             threadSalto.interrupt();
         }
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            Jugador.getInstance().setSaltando(false);
+        });
     }
 
     private void trepar(Jugador jugador) {
         if (!activo && !jugador.isTrepando() && jugador.isEnEscalera()) {
-            SoundManager.playSound("trepando", "squeak_escalera.wav");
+            SoundManager.playSound(this.toString(), "squeak_escalera.wav");
             jugador.setTrepando(true);
             jugador.setEnSuelo(false);
             activo = true;
@@ -112,5 +128,9 @@ public class SaltarNormalStrategy implements SaltarStrategy {
         activo = false;
         if (threadTrepar != null && threadTrepar.isAlive())
             threadTrepar.interrupt();
+        
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            Jugador.getInstance().setTrepando(false);
+        });
     }
 }

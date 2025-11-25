@@ -33,7 +33,10 @@ public class Escalera extends Estructura {
 
     @Override
     public void colisionarCon(Enemigo e){
-        e.setPosY(e.getPosY()-posY+alto);
+        if(e.getClaveSkinActual()!=ClaveSkinEntidad.BOLARODANDO){
+            e.setPosY(e.getPosY()-posY+alto);
+        }
+        
         e.notificarObserverGrafico();
         e.notificarObserverMovimiento();
     }

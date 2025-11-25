@@ -30,7 +30,6 @@ public abstract class Pocion extends PowerUp {
                     SwingUtilities.invokeLater(() -> {
                         accionRevertir.run();
                         efectoActivo = false;
-                        System.out.println(this.getClass().getSimpleName() + " - Efecto terminado");
                     });
                 }
                 

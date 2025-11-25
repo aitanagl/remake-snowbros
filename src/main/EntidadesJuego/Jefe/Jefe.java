@@ -24,14 +24,15 @@ public abstract class Jefe extends EntidadJuego {
     protected int cantidadNieveActual;
     protected static final int puntosAlCongelar = 1000;
     protected static final int puntosAlEliminar = 5000;
+    protected static final float MAX_DELTA_TIME=0.009f;
 
     protected List<Float> posicionesParaAtacar;
     
     protected float velocidadVertical;
     protected float tiempoEntreMovimientos;
     protected float tiempoEntreAtaques;
-    protected final float MAX_tiempoEntreMovimientos = 5;
-    protected  float MAX_tiempoEntreAtaques = 5;
+    protected  float MAX_tiempoEntreMovimientos = 3;
+    protected  float MAX_tiempoEntreAtaques = 1;
     protected boolean moviendoAbajo;
 
     public Jefe(float[] posiciones) {
@@ -59,6 +60,7 @@ public abstract class Jefe extends EntidadJuego {
     }
     
     public void disparar(){}
+
     public void cambiarEstado(EstadoJefe estado) {
         if(this.estado!=null){
             this.estado.salir();
@@ -74,17 +76,19 @@ public abstract class Jefe extends EntidadJuego {
 
     public void desaparecer(){
         if(isActivo()){
-            setActivo(false);
-
             Jugador jugador = Jugador.getInstance();
             if(jugador != null) {
                 jugador.aumentarPuntaje(puntosAlEliminar);
-                System.out.println("Jugador recibió " + puntosAlEliminar + " puntos por derrotar al jefe");
             }
+            setActivo(false);
            
         }
     }
     
+    public float getDeltaLimitado(float deltaTime){
+        return Math.min(deltaTime,MAX_DELTA_TIME);
+    }
+
     public void setVelocidadVertical(float velocidad) {
         this.velocidadVertical = velocidad;
     }
@@ -101,7 +105,6 @@ public abstract class Jefe extends EntidadJuego {
         this.cantidadNieveActual = cantidadNieveActual;
     }
 
-   
     public int getContadorNieve() {
         return cantidadNieveActual;
     }

@@ -7,7 +7,7 @@ import EntidadesJuego.Personaje.Enemigo.TrollAmarillo;
 public class MovimientoConSalto implements ComportamientoMovimiento {
     protected float contadorMientrasSaltaOBaja;
     protected float contadorMientrasCamina;
-    protected final float maximoEntreMovimientos = 10;
+    protected final float maximoEntreMovimientos = 3;
     protected boolean tocaSaltar;
 
     public MovimientoConSalto() {
@@ -39,6 +39,8 @@ public class MovimientoConSalto implements ComportamientoMovimiento {
                 
                 contadorMientrasCamina = 0;
             }
+        }else{
+            contadorMientrasCamina=0;
         }
 
      

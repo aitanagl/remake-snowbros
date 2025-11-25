@@ -14,7 +14,7 @@ public class ModoClasico extends ModoDeJuego {
  
 
   public ModoClasico(){
-    tiempoLimite = 0; // Sin limite de tiempo
+    tiempoLimite = 0;
     generadorNivel=new GeneradorNivelGeneral();
     nivelActual=1;
     rutaNiveles=new HashMap<>();
@@ -22,10 +22,7 @@ public class ModoClasico extends ModoDeJuego {
     rutaNiveles.put(2, "resources/Niveles/NivelClasicoMoghera.txt");
 
     rutaNiveles.put(3, "resources/Niveles/NivelClasico2.txt");
-    rutaNiveles.put(4, "resources/Niveles/NivelClasicoMoghera.txt");
-
-    rutaNiveles.put(5, "resources/Niveles/NivelClasico3.txt");
-    rutaNiveles.put(6, "resources/Niveles/NivelClasicoKamakichi.txt");
+    rutaNiveles.put(4, "resources/Niveles/NivelClasicoKamakichi.txt");
   }
   
   @Override
@@ -38,7 +35,6 @@ public class ModoClasico extends ModoDeJuego {
   
   @Override
   public List<Enemigo> obtenerEnemigosNivelActual() {
-    // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'obtenerEnemigosNivelActual'");
   }
 
@@ -46,6 +42,7 @@ public class ModoClasico extends ModoDeJuego {
   public int getNumeroNivelActual() {
     return nivelReal;
   }
+  
   public int getNivelInterno() {
     return nivelInterno; 
   }
@@ -67,7 +64,8 @@ public class ModoClasico extends ModoDeJuego {
     if (entidadesRestantes == 0){
       nivelReal++;
       nivelInterno = nivelReal;
-      notificarAvanceNivel();
+      
+      notificarAvanceNivel();     
     }
   }
   

@@ -13,7 +13,6 @@ public class CaminarRapidoStrategy implements CaminarStrategy {
     }
 
     public void ejecutar(Jugador jugador, Direccion dir) {
-        
         if(jugador.getPosX()<ConstantesVistas.PANEL_ANCHO && jugador.getPosX()>0) {
             if(jugador.isChocandoConPlataforma() == null || jugador.isChocandoConPlataforma()!=dir) {
                 if(jugador.getClaveJugador()!=ClaveSkinEntidad.SALTANDO && jugador.getClaveJugador()!=ClaveSkinEntidad.CAYENDO)

@@ -59,18 +59,11 @@ public class EstadoAtaqueJefe extends EstadoJefe {
 
     @Override
     public void aumentarNieve(int fuerza) {
-        //System.out.println("=== EstadoAtaqueJefe.aumentarNieve LLAMADO ===");
-        //System.out.println("jefe nivel nieve inicial: " + getJefe().getCantidadNieveActual());
-        
         getJefe().setCantidadNieveActual(getJefe().getCantidadNieveActual() + fuerza);
-        
-        System.out.println("jefe nivel nieve después: " + getJefe().getCantidadNieveActual());
-        System.out.println("jefe resistencia: " + getJefe().getResistencia());
         
         Jugador.getInstance().aumentarPuntaje(getJefe().getPuntosAlCongelar());
 
         if(getJefe().getCantidadNieveActual() >= getJefe().getResistencia()) {
-            System.out.println("¡Jefe alcanzó resistencia máxima! Muriendo...");
             morir();
         }
     }

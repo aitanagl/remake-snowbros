@@ -1,7 +1,6 @@
 package CapaLogica.Estados.Enemigos;
 
 import CapaLogica.ClaveSkinEntidad;
-import CapaLogica.SoundManager;
 import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Estructura.ParedDestructible;
 import EntidadesJuego.Estructura.Plataforma;
@@ -9,34 +8,35 @@ import EntidadesJuego.Personaje.Enemigo.Enemigo;
 import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Helpers.SoundManager;
 
 public class EstadoMuriendoEnemigo extends EstadoEnemigo {
-  private int contadorFrames;
-  private static final int DURACION_MUERTE = 100;
+  private float contadorTiempo=0;
+  private static final float DURACION_MUERTE = 0.5f;
 
   @Override
   public void entrar() {
     SoundManager.playSound(this.toString(), "winddead.wav");
     Jugador jugador = Jugador.getInstance();
-    System.out.println("sume 300 ptos");
     jugador.aumentarPuntaje(getEnemigo().getPuntosAlEmpujar());
     getEnemigo().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
     contadorFrames = 0;
   }
 
   @Override
-  public void actualizar() {
-    contadorFrames++;
+  public void actualizar(float deltaTime) {
+    contadorTiempo+=getEnemigo().getDeltaLimitado(deltaTime);
+   
 
     if(contadorFrames >= DURACION_MUERTE) {
       getEnemigo().spriteAutomatico(ClaveSkinEntidad.MUERTO);
     }
 
-    if(contadorFrames==DURACION_MUERTE+70) {
+    if(contadorTiempo>=DURACION_MUERTE+0.6f) {
       getEnemigo().dropearPocion();
     }
 
-    if (contadorFrames >= (DURACION_MUERTE+80)) {
+    if (contadorTiempo >= (DURACION_MUERTE+0.5f)) {
       getEnemigo().setActivo(false);
     }
 

@@ -10,14 +10,14 @@ public interface ControladorJuego {
     public void pausar();
     public void reanudar();
     public void finalizarPartida();
-    public void cargarNivel(int numero); //lo delega a modo de juego
+    public void cargarNivel(int numero);
 
     float convertirXLogicaAGrafica(float posLogica);
     float convertirYLogicaAGrafica(float posLogica);
     public float convertirXGraficaALogica(float posGrafica);
     public float convertirYGraficaALogica(float posGrafica);
     
-    public void actualizar(float deltaTime); //deltaTime tiempo entre frames
+    public void actualizar(float deltaTime);
     
     public EstadoJuego obtenerEstadoJuego();
     public float[] obtenerPosicionJugador();
@@ -31,6 +31,7 @@ public interface ControladorJuego {
     public void teclaSoltada(int keycode);
     public void seleccionarModo(ModoDeJuego modoDeJuego);
     public void repintar();
+    public void reiniciarGameLoopThread();
     public ModoDeJuego getModoDeJuego();
     public void cargarNivelSolicitadoPorModo();
 }

@@ -13,15 +13,19 @@ public abstract class Personaje extends EntidadJuego {
         super(posiciones);
     }
 
-    private static final int VIDA_MINIMA = 0;
     protected int vidas;
     protected float velocidadMovimiento;
+    protected float velocidadCaida;
+    protected float velocidadSalto;
     protected Plataforma plataformaActual;
     protected float posYInicial;
     protected float posXInicial;
     protected float tiempoSalto;
+    protected static final float MAX_DELTA_TIME=0.009f;
     
-    
+    public float getDeltaLimitado(float deltaTime){
+        return Math.min(deltaTime,MAX_DELTA_TIME);
+    }
     public int getVidas() {
         return vidas;
     }
@@ -34,8 +38,24 @@ public abstract class Personaje extends EntidadJuego {
         return velocidadMovimiento;
     }
 
-    public void setVelocidadMovimiento(float velocidadMovimiento) {
-        this.velocidadMovimiento = velocidadMovimiento;
+    public void setVelocidadMovimiento(float velocidad) {
+        this.velocidadMovimiento = velocidad;
+    }
+
+    public float getVelocidadCaida() {
+        return velocidadCaida;
+    }
+
+    public void setVelocidadCaida(float velocidad) {
+        this.velocidadCaida = velocidad;
+    }
+
+    public float getVelocidadSalto() {
+        return velocidadSalto;
+    }
+
+    public void setVelocidadSalto(float velocidad) {
+        this.velocidadSalto = velocidad;
     }
 
     public Plataforma getPlataformaActual() {
@@ -62,24 +82,6 @@ public abstract class Personaje extends EntidadJuego {
         this.posXInicial = posXInicial;
     }
 
-    public float getTiempoSalto() {
-        return tiempoSalto;
-    }
-
-    public void setTiempoSalto(float tiempoSalto) {
-        this.tiempoSalto = tiempoSalto;
-    }
-
-
-    public void mover(float x, float y) {
-        posX += x * velocidadMovimiento;
-        posY += y;
-
-    }
-
-    public boolean estaVivo() {
-        return vidas > VIDA_MINIMA;
-    }
 
     public abstract void aceptarImpacto(Proyectil proyectil);
 

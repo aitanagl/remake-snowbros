@@ -199,20 +199,12 @@ public abstract class GeneradorNivel{
             entidad.spriteAutomatico(ClaveSkinEntidad.CUSTOM_GIRO_ARRIBA);
             break;
         case 40:
-            entidad= fabricaentidades.crearPlataformaMovil(x, y,Direccion.DERECHA);
-            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
-            break;
-        case 41:
-            entidad= fabricaentidades.crearPlataformaMovil(x, y,Direccion.IZQUIERDA);
-            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAEXTREMO);
+            entidad = fabricaentidades.crearPlataformaMovil(x, y, Direccion.DERECHA);
+            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAMOVIL);
             break;
         case 42:
             entidad= fabricaentidades.crearPlataformaQuebradiza(x, y);
             entidad.spriteAutomatico(ClaveSkinEntidad.QUEBRADIZA);
-            break;
-        case 43:
-            entidad = fabricaentidades.crearPlataformaMovil(x, y, Direccion.DERECHA);
-            entidad.spriteAutomatico(ClaveSkinEntidad.PLATAFORMAMEDIO);
             break;
         default:
             System.err.println("Tipo de entidad desconocido: " + tipo);

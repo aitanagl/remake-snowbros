@@ -2,17 +2,21 @@ package CapaLogica.Estados.Enemigos;
 
 import CapaLogica.ClaveSkinEntidad;
 import CapaLogica.Direccion;
+import EntidadesJuego.Estructura.Pared;
 import EntidadesJuego.Personaje.Jugador;
 
 public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
     protected static final float rangoDisparo=100;
     private Jugador jugador;
     private boolean enRango;
+    
     @Override
     public void entrar(){
         jugador=Jugador.getInstance();
         enRango=false;
+        getEnemigo().setDisparando(true);
     }
+
     @Override
     public void perseguir() {
         getEnemigo().spriteAutomatico(ClaveSkinEntidad.CAMINANDO);
@@ -56,7 +60,7 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
             detenerMovimiento();
             getEnemigo().disparar();
         } else {
-            perseguir();
+            perseguir(getEnemigo().getDeltaLimitado(deltaTime));
         }
 
         getEnemigo().notificarObserverGrafico();
@@ -71,4 +75,11 @@ public class EstadoPerseguirDisparando extends EstadoPersiguiendoEnemigo {
         VELOCIDAD_PERSECUCION=0;
         
     }
+
+    @Override
+    public void colisionarCon(Pared p) {
+        float ajuste = (getEnemigo().getDireccionActual() == Direccion.DERECHA) ? -5 : 5;
+        getEnemigo().setPosX(getEnemigo().getPosX() + ajuste);
+    }
+
 }
