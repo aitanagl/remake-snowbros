@@ -23,6 +23,7 @@ import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
 import Fabricas.Sprite;
+import Helpers.SoundManager;
 import Juego.EntidadJuego;
 import Juego.Nivel.DisparoListener;
 import Observers.ObserverEstadoJugador;
