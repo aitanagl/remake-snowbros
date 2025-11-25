@@ -5,8 +5,8 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
 
-import Juego.EntidadJuego;
 import Fabricas.Sprite;
+import Juego.EntidadJuego;
 
 public class Silueta extends ObserverGrafico {
     
@@ -59,8 +59,8 @@ public class Silueta extends ObserverGrafico {
             g2d.dispose();
         }
 
-        if(entidadObservada.isActivo())
-            dibujarHitbox(g);
+        /* if(entidadObservada.isActivo())
+            dibujarHitbox(g); */
     }
 
     private void dibujarHitbox(Graphics g) {
