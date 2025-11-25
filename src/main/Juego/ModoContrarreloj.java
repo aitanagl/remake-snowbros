@@ -14,7 +14,7 @@ public class ModoContrarreloj extends ModoDeJuego {
     protected boolean tiempoAgotadoNotificado = false;
 
     public ModoContrarreloj(){
-        tiempoLimite = 150; //2 min y medio
+        tiempoLimite = 40;
         fabrica = FabricaEntidades.getfabricaentidades();
         generadorNivel = new GeneradorNivelGeneral();
         nivelActual = 1;
