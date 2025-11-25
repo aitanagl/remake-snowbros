@@ -33,8 +33,8 @@ public class Moghera extends Jefe {
         posY-=alto/2;
         direccionActual = Direccion.IZQUIERDA;
         setPosY(getPosY() - 30);
-        MAX_tiempoEntreAtaques=1.5f;
-        MAX_tiempoEntreMovimientos=3;
+        MAX_tiempoEntreAtaques=2f;
+        MAX_tiempoEntreMovimientos=4f;
 
         hitbox = new Rectangle((int)posX, (int)posY, ancho, alto);
         resistencia = resistenciaFija;

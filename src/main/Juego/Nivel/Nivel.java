@@ -51,7 +51,7 @@ public class Nivel implements DisparoListener, ObserverMovimiento {
         cantFantasmas=0;
         this.calabazaAparecida = false;
         this.tiempoAcumuladoCalabaza = 0f;
-        this.tiempoParaCalabaza = 30f;
+        this.tiempoParaCalabaza = 40f;
 
         if(numero==1 || numero==3 || numero==5) {
             permiteCalabaza=true;

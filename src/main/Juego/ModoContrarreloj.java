@@ -40,7 +40,8 @@ public class ModoContrarreloj extends ModoDeJuego {
     @Override
     public void onEntidadEliminada(EntidadJuego entidad, int entidadesRestantes) {
         if(entidadesRestantes == 0) {
-            nivelActual++;
+            nivelReal++;
+            nivelInterno=nivelReal;
             notificarAvanceNivel();
         }
     }
@@ -93,6 +94,8 @@ public class ModoContrarreloj extends ModoDeJuego {
 
     @Override
     public int getNivelInterno() {
-        throw new UnsupportedOperationException("Unimplemented method 'getNivelInterno'");
+        return nivelInterno;
     }
+
+  
 }
