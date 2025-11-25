@@ -22,7 +22,7 @@ public class Kamakichi extends Jefe {
     protected boolean disparando; 
     protected DisparoListener disparoListener;
     protected float tiempoDesdeQueDisparo;
-    protected static final int resistenciaFija = 30;
+    protected static final int resistenciaFija = 18;
    
     public Kamakichi(float[] posiciones) {
         super(posiciones);
