@@ -14,6 +14,7 @@ import EntidadesJuego.Personaje.Jugador;
 import EntidadesJuego.PowerUp.PowerUp;
 import EntidadesJuego.Proyectil.BolaDeNieve;
 import EntidadesJuego.Proyectil.Proyectil;
+import Helpers.SoundManager;
 import Juego.Nivel.DisparoListener;
 
 public class EstadoInvulnerableJugador extends EstadoJugador {
@@ -34,6 +35,7 @@ public class EstadoInvulnerableJugador extends EstadoJugador {
 
     @Override
     public void entrar() {
+        SoundManager.playSound("muerejugador", "muerejugador.wav");
         getJugador().spriteAutomatico(ClaveSkinEntidad.MURIENDO);
         getJugador().setInvulnerable(true);
 

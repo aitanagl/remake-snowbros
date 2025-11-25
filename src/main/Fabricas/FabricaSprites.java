@@ -259,8 +259,8 @@ public abstract class FabricaSprites {
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.TRAMPA), ruta + "trampa.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.TRAMPA), ruta + "trampa.png");
 
-        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DESTRUCTIBLE), ruta + "pared_destructible.gif");
-        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DESTRUCTIBLE), ruta + "pared_destructible.gif");
+        roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.DESTRUCTIBLE), ruta + "pared_destructible.png");
+        roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA, ClaveSkinEntidad.DESTRUCTIBLE), ruta + "pared_destructible.png");
         
         roperoestructura.put(new PairClaveSprite(Direccion.DERECHA, ClaveSkinEntidad.RESBALADIZAEXTREMO), ruta+ "plataforma_resbaladiza_der.png");
         roperoestructura.put(new PairClaveSprite(Direccion.IZQUIERDA,ClaveSkinEntidad.RESBALADIZAEXTREMO),ruta + "plataforma_resbaladiza_izq.png");
